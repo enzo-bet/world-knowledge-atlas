@@ -18,5 +18,16 @@ const EDU_TYPES = {
   religion: { n: "Religions", count: 156, min: 5, person: 0, f: ["Founder", "Origin"] },
   war: { n: "Wars", count: 647, min: 10, person: 0, f: ["Part of", "Location", "Participants"] },
   battle: { n: "Battles", count: 2012, min: 12, person: 0, f: ["Part of", "Location", "Participants"] },
-  revolution: { n: "Revolutions", count: 134, min: 3, person: 0, f: ["Location", "Part of"] }
+  revolution: { n: "Revolutions", count: 134, min: 3, person: 0, f: ["Location", "Part of"] },
+  empire: { n: "Empires and historical countries", count: 982, min: 25, person: 0, f: ["Capital", "Religion", "Government"] },
+  dynasty: { n: "Dynasties", count: 402, min: 10, person: 0, f: ["Founder", "Religion"] },
+  civilization: { n: "Civilizations and ancient cultures", count: 621, min: 5, person: 0, f: ["Location", "Period"] },
+  period: { n: "Historical periods and eras", count: 396, min: 10, person: 0, f: ["Part of", "Follows", "Followed by"] },
+  treaty: { n: "Treaties", count: 538, min: 10, person: 0, f: ["Signatories", "Location"] },
+  tool: { n: "Tools", count: 1781, min: 30, person: 0, f: ["Inventor", "Used for", "Made of"] },
+  machine: { n: "Machines and engines", count: 1257, min: 30, person: 0, f: ["Inventor", "Used for", "Powered by"] },
+  instrument: { n: "Scientific and measuring instruments", count: 517, min: 12, person: 0, f: ["Inventor", "Measures", "Used for"] },
+  musicinstrument: { n: "Musical instruments", count: 565, min: 15, person: 0, f: ["Inventor", "Made of"] },
+  resource: { n: "Educational websites, encyclopedias and digital libraries", count: 393, min: 5, person: 0, f: ["Owner", "Subject", "Language"] },
+  university: { n: "Universities", count: 225, min: 40, person: 0, f: ["City", "Founded by"] }
 };
