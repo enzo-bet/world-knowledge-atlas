@@ -16,10 +16,20 @@
     historian: ["Historians", "📚", "#ffb36b", "Thinkers"], inventor: ["Inventors", "🛠️", "#ffd166", "Thinkers"], linguist: ["Linguists", "🔤", "#ff6fae", "Thinkers"],
     tool: ["Tools", "🔨", "#ffb36b", "Machines"], machine: ["Machines and engines", "⚙️", "#ff9466", "Machines"], instrument: ["Scientific instruments", "🔭", "#ffd166", "Machines"], musicinstrument: ["Musical instruments", "🎻", "#ff9fd8", "Machines"],
     resource: ["Learning websites", "🌐", "#5ee0d0", "Learning"], university: ["Universities", "🏫", "#6bb6ff", "Learning"], museum: ["Museums", "🏛️", "#c9a7ff", "Learning"], library: ["Libraries", "📚", "#ffd166", "Learning"], journal: ["Academic journals", "📰", "#9be3a0", "Learning"],
+    country: ["Countries", "🏳️", "#5ee0d0", "Geography"], city: ["Cities", "🏙️", "#6bb6ff", "Geography"], mountain: ["Mountains", "🏔️", "#9fb7d9", "Geography"], volcano: ["Volcanoes", "🌋", "#ff7a59", "Geography"],
+    river: ["Rivers", "🏞️", "#4fb6ff", "Geography"], lake: ["Lakes", "💧", "#5ec8ff", "Geography"], island: ["Islands", "🏝️", "#46e0b0", "Geography"], desert: ["Deserts", "🏜️", "#ffc46b", "Geography"],
+    sea: ["Seas and oceans", "🌊", "#3f8cff", "Geography"], natural: ["Waterfalls, glaciers and caves", "🧊", "#8fe3ff", "Geography"], park: ["National parks", "🌲", "#46e08a", "Geography"],
+    species: ["Animals and plants", "🦁", "#9be36b", "Nature"], mineral: ["Minerals and rocks", "💎", "#c9a7ff", "Nature"], anatomy: ["The human body", "🫀", "#ff8f8f", "Nature"],
+    planet: ["Planets and moons", "🪐", "#ffb36b", "Space"], star: ["Stars", "⭐", "#ffd166", "Space"], galaxy: ["Galaxies and nebulae", "🌌", "#b28bff", "Space"], constellation: ["Constellations", "✨", "#8fa8ff", "Space"], smallbody: ["Asteroids and comets", "☄️", "#9fb7d9", "Space"],
+    sport: ["Sports", "⚽", "#46e08a", "Culture"], dish: ["Dishes and foods", "🍜", "#ffb36b", "Culture"], drink: ["Drinks", "🍵", "#c9a77f", "Culture"],
     artmovement: ["Art movements", "🎨", "#ff9fd8", "Culture"], holiday: ["Holidays and festivals", "🎉", "#ffcf5c", "Culture"]
   };
-  const GROUPS = ["Mathematics", "Science", "Machines", "Philosophy", "History", "Languages", "Thinkers", "Learning", "Culture"];
-  const GICON = { Mathematics: "📐", Science: "🔬", Philosophy: "🏛️", History: "📜", Languages: "🗣️", Thinkers: "🧠", Culture: "🎨", Machines: "⚙️", Learning: "🎓" };
+  const GROUPS = ["Mathematics", "Science", "Machines", "Nature", "Space", "Geography", "History", "Philosophy", "Languages", "Thinkers", "Learning", "Culture"];
+  const GICON = { Mathematics: "📐", Science: "🔬", Philosophy: "🏛️", History: "📜", Languages: "🗣️", Thinkers: "🧠", Culture: "🎨", Machines: "⚙️", Learning: "🎓", Nature: "🌿", Space: "🪐", Geography: "🌍" };
+  // what the number on an entry means, per kind: [label, unit before/after]
+  const NUM = { language: ["Speakers", " speakers"], country: ["Population", " people"], city: ["Population", " people"], mountain: ["Height", " m"], volcano: ["Height", " m"], river: ["Length", " km"], lake: ["Area", " km²"], island: ["Area", " km²"], desert: ["Area", " km²"], sea: ["Area", " km²"], park: ["Area", " km²"] };
+  const numTxt = (k, v) => NUM[k] ? (NUM[k][1].includes("people") || NUM[k][1].includes("speakers") ? fmtN(v) : Math.round(v).toLocaleString("en")) + NUM[k][1] : "";
+  const flag = cc => /^[A-Z]{2}$/.test(cc || "") ? String.fromCodePoint(...[...cc].map(ch => 127397 + ch.charCodeAt(0))) : "";
   const commons = (f, w) => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(String(f).replace(/^~/, "")) + "?width=" + (w || 360);
   const fmtN = n => n >= 1e9 ? (n / 1e9).toFixed(1).replace(/\.0$/, "") + " billion" : n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + " million" : n >= 1e3 ? Math.round(n / 1e3) + " thousand" : String(n);
   const yearTxt = y => y < 0 ? -y + " BC" : String(y);
@@ -56,6 +66,7 @@
   function cover(k, x, big) {
     const K = KINDS[k];
     if (k === "element" && x[6]) return `<span class="cover elem" style="--h:${hue(x[9] || x[0])}"><small class="an">${esc(x[6])}</small><b class="sym">${esc(first(x[10]) || x[0].slice(0, 2))}</b><span class="en">${esc(x[0])}</span></span>`;
+    if (k === "country" && flag(x[6])) return `<span class="cover elem" style="--h:${hue(x[0])}"><b class="sym flagc">${flag(x[6])}</b><span class="en">${esc(x[0])}</span></span>`;
     if (isMath(x[6])) return `<span class="cover fcover" style="--h:${hue(x[0])}"><span class="fm">${mathHtml(x[6], true)}</span><b>${esc(x[0])}</b></span>`;
     return `<span class="cover" style="--h:${hue(x[0])}"><span>${K[1]}</span><b>${esc(x[0])}</b><small>${esc(first(x[9]) || K[0])}</small></span>`;
   }
@@ -63,7 +74,7 @@
     const K = KINDS[k], info = T()[k] || {}, person = info.person;
     const showPic = x[3] && !(k === "element");
     const pic = showPic ? `<img src="${commons(x[3])}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
-    const meta = [first(x[10]), first(x[9]), first(x[8]), k === "language" && x[7] ? fmtN(x[7]) + " speakers" : ""].filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 2).map(esc).join(" · ");
+    const meta = [first(x[10]), first(x[9]), first(x[8]), NUM[k] && x[7] ? numTxt(k, x[7]) : ""].filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 2).map(esc).join(" · ");
     return `<article class="card k-${k}${person ? " person" : ""}${isMath(x[6]) ? " hasf" : ""}" data-k="${k}" data-q="${x[1]}" tabindex="0" role="button" aria-label="${esc(x[0])}: more details">
       <div class="pic">${cover(k, x)}${pic}${isMath(x[6]) && pic ? `<span class="fbadge">${mathHtml(x[6])}</span>` : ""}
         ${rank ? `<span class="rank">#${rank}</span>` : ""}${x[2] ? `<span class="yr">${yearTxt(x[2])}</span>` : ""}</div>
@@ -82,7 +93,7 @@
     const rows = (info.f || []).map((f, i) => chips(f, x[10 + i], f)).join("") + ((info.f || []).includes("Field") ? "" : chips(k === "language" || k === "family" ? "Family" : "Field", x[9], "Field")) + chips(info.person ? "Country" : "Place", x[8], "Place") +
       (x[2] ? `<div class="drow"><span>${info.person ? "Born" : "Year"}</span><div><a class="dchip" href="browse.html?kind=${k}&by=Century&v=${Math.floor(x[2] / 100) * 100}">${yearTxt(x[2])}</a></div></div>` : "") +
       (k === "element" && x[6] ? `<div class="drow"><span>Atomic number</span><div><b>${esc(x[6])}</b></div></div>` : "") +
-      (k === "language" && x[7] ? `<div class="drow"><span>Speakers</span><div><b>${fmtN(x[7])}</b></div></div>` : "") +
+      (NUM[k] && x[7] ? `<div class="drow"><span>${NUM[k][0]}</span><div><b>${numTxt(k, x[7])}</b></div></div>` : "") +
       ((k === "language" || k === "script") && x[6] ? `<div class="drow"><span>${k === "language" ? "ISO 639-3" : "ISO 15924"}</span><div><code>${esc(x[6])}</code></div></div>` : "") +
       `<div class="drow"><span>Fame</span><div>Wikipedia articles in <b>${x[5]}</b> languages</div></div>`;
     let m = document.getElementById("dmodal");
@@ -117,13 +128,13 @@
   document.addEventListener("click", e => { const s = e.target.closest("[data-surprise]"); if (s) { e.preventDefault(); surprise(); return; }
     const c = e.target.closest("[data-q][data-k]"); if (!c || e.target.closest("a")) return; open(c.dataset.k, c.dataset.q); });
   document.addEventListener("keydown", e => { if (e.key !== "Enter") return; const c = e.target.closest && e.target.closest("[data-q][data-k]"); if (c) c.click(); });
-  window.MA = { clean, esc, hue, KINDS, GROUPS, GICON, card, detail, commons, fmtN, first, yearTxt, open, loadKind, surprise, mathHtml, isMath };
+  window.MA = { NUM, numTxt, flag, clean, esc, hue, KINDS, GROUPS, GICON, card, detail, commons, fmtN, first, yearTxt, open, loadKind, surprise, mathHtml, isMath };
 
   const page = document.body.dataset.page;
   const EXTRA = [["learn-online.html", "🌐 Learn online", "online"], ["formulas.html", "∑ Formula sheet", "formulas"], ["elements.html", "🧪 Periodic table", "elements"], ["timeline.html", "⏳ History timeline", "timeline"], ["quiz.html", "❓ Quizzes", "quiz"]];
   document.body.insertAdjacentHTML("afterbegin", `<header class="site"><a class="logo" href="index.html"><img src="logo.svg" alt="" width="40" height="40"> WORLD KNOWLEDGE <b>ATLAS</b></a>
-    <nav>${["Home", ...GROUPS].map(g => g === "Home" ? `<a class="nav-link${page === "home" ? " on" : ""}" href="index.html">Home</a>` :
-      `<span class="nav-g"><a class="nav-link${KINDS[page] && KINDS[page][3] === g ? " on" : ""}" href="index.html#g-${g}">${g}</a><span class="nav-menu">${Object.entries(KINDS).filter(([, v]) => v[3] === g).map(([k, v]) => `<a href="browse.html?kind=${k}">${v[1]} ${v[0]}</a>`).join("")}</span></span>`).join("")}
+    <nav><a class="nav-link${page === "home" ? " on" : ""}" href="index.html">Home</a>
+      <span class="nav-g"><a class="nav-link${KINDS[page] ? " on" : ""}" href="index.html#groups">📚 Subjects</a><span class="nav-menu mega">${GROUPS.map(g => `<div><a class="mg" href="index.html#g-${g}">${GICON[g]} ${g}</a>${Object.entries(KINDS).filter(([, v]) => v[3] === g).map(([k, v]) => `<a href="browse.html?kind=${k}">${v[0]}</a>`).join("")}</div>`).join("")}</span></span>
       <span class="nav-g"><a class="nav-link nav-disc${EXTRA.some(e => e[2] === page) ? " on" : ""}" href="formulas.html">✨ Learn</a><span class="nav-menu">${EXTRA.map(e => `<a href="${e[0]}">${e[1]}</a>`).join("")}<a href="#" data-surprise>🎲 Surprise me</a></span></span>
       <a class="nav-link${page === "about" ? " on" : ""}" href="about.html">About</a></nav>
     <button type="button" class="surprise" data-surprise title="Open a random entry">🎲 <span>Surprise me</span></button></header>`);
