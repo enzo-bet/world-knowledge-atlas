@@ -29,5 +29,8 @@ const EDU_TYPES = {
   instrument: { n: "Scientific and measuring instruments", count: 517, min: 12, person: 0, f: ["Inventor", "Measures", "Used for"] },
   musicinstrument: { n: "Musical instruments", count: 565, min: 15, person: 0, f: ["Inventor", "Made of"] },
   resource: { n: "Educational websites, encyclopedias and digital libraries", count: 393, min: 5, person: 0, f: ["Owner", "Subject", "Language"] },
-  university: { n: "Universities", count: 225, min: 40, person: 0, f: ["City", "Founded by"] }
+  university: { n: "Universities", count: 225, min: 40, person: 0, f: ["City", "Founded by"] },
+  museum: { n: "Museums", count: 237, min: 30, person: 0, f: ["City"] },
+  library: { n: "Libraries", count: 163, min: 15, person: 0, f: ["City"] },
+  journal: { n: "Academic journals", count: 144, min: 12, person: 0, f: ["Publisher", "Subject"] }
 };
