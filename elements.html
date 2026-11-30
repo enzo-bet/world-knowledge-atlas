@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Periodic table · World Knowledge Atlas</title>
+<meta name="description" content="An interactive periodic table of all 118 chemical elements, coloured by family. Click an element for its symbol, discovery, name origin and a short explanation.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="google-adsense-account" content="ca-pub-4542412548451450">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4542412548451450" crossorigin="anonymous"></script>
+</head>
+<body data-page="elements">
+<main>
+  <section class="hero">
+    <p class="kicker">Learn · Chemistry</p>
+    <h1>The periodic <span class="grad">table</span></h1>
+    <p class="lead">All 118 chemical elements, arranged by atomic number and coloured by family. Hover a family to highlight it; click an element to learn about it.</p>
+  </section>
+  <div class="ptlegend" id="legend"></div>
+  <div class="ptwrap"><div class="ptable" id="pt" aria-label="Periodic table"></div></div>
+  <p class="muted" style="font-size:12.5px;margin-top:16px">Rows are periods and columns are groups. The lanthanides (57 to 71) and actinides (89 to 103) are shown underneath, as is usual. Element facts come from Wikidata.</p>
+</main>
+<script src="data-index.js"></script>
+<script src="common.js"></script>
+<script src="lang.js"></script>
+<script>
+(function () {
+  "use strict";
+  const { esc, first } = MA, $ = s => document.querySelector(s);
+  // where each atomic number sits: [row, column]; rows 9 and 10 are the lanthanide and actinide rows
+  function pos(z) {
+    if (z === 1) return [1, 1]; if (z === 2) return [1, 18];
+    if (z <= 10) return [2, z <= 4 ? z - 2 : z + 8]; if (z <= 18) return [3, z <= 12 ? z - 10 : z];
+    if (z <= 36) return [4, z - 18]; if (z <= 54) return [5, z - 36];
+    if (z <= 56) return [6, z - 54]; if (z <= 71) return [9, z - 54]; if (z <= 86) return [6, z - 68];
+    if (z <= 88) return [7, z - 86]; if (z <= 103) return [10, z - 86]; return [7, z - 100];
+  }
+  const FAM = [
+    ["alkali", "Alkali metals", "#ff8a65", [3, 11, 19, 37, 55, 87]], ["alkaline", "Alkaline earth metals", "#ffc46b", [4, 12, 20, 38, 56, 88]],
+    ["transition", "Transition metals", "#f5d76e", [...range(21, 30), ...range(39, 48), ...range(72, 80), ...range(104, 112)]],
+    ["post", "Post-transition metals", "#9be3a0", [13, 31, 49, 50, 81, 82, 83, 84, 113, 114, 115, 116]], ["metalloid", "Metalloids", "#5ee0d0", [5, 14, 32, 33, 51, 52]],
+    ["nonmetal", "Other nonmetals", "#6bb6ff", [1, 6, 7, 8, 15, 16, 34]], ["halogen", "Halogens", "#8fa8ff", [9, 17, 35, 53, 85, 117]], ["noble", "Noble gases", "#c9a7ff", [2, 10, 18, 36, 54, 86, 118]],
+    ["lanthanide", "Lanthanides", "#ff9fd8", range(57, 71)], ["actinide", "Actinides", "#ff6f91", range(89, 103)]
+  ];
+  function range(a, b) { const r = []; for (let i = a; i <= b; i++) r.push(i); return r; }
+  const famOf = z => FAM.find(f => f[3].includes(z)) || FAM[5];
+  $("#legend").innerHTML = FAM.map(f => `<button type="button" data-f="${f[0]}" style="--c:${f[2]}"><i></i>${f[1]}</button>`).join("");
+  MA.loadKind("element").then(() => {
+    const byZ = {}; (EDU.element || []).forEach(x => { const z = +x[6]; if (z >= 1 && z <= 118 && (!byZ[z] || byZ[z][5] < x[5])) byZ[z] = x; });
+    let html = `<span class="ptgap" style="grid-row:8;grid-column:1 / -1"></span><span class="ptnote" style="grid-row:6;grid-column:3">57–71</span><span class="ptnote" style="grid-row:7;grid-column:3">89–103</span>`;
+    for (let z = 1; z <= 118; z++) {
+      const [r, c] = pos(z), f = famOf(z), x = byZ[z];
+      const name = x ? x[0].charAt(0).toUpperCase() + x[0].slice(1) : "Element " + z, sym = x ? first(x[10]) : "?";
+      html += `<button type="button" class="el f-${f[0]}" style="grid-row:${r};grid-column:${c};--c:${f[2]}" ${x ? `data-k="element" data-q="${x[1]}"` : ""} title="${esc(name)} (${z})"><small>${z}</small><b>${esc(sym)}</b><span>${esc(name)}</span></button>`;
+    }
+    $("#pt").innerHTML = html;
+  });
+  $("#legend").addEventListener("mouseover", e => { const b = e.target.closest("button"); $("#pt").dataset.hl = b ? b.dataset.f : ""; });
+  $("#legend").addEventListener("mouseleave", () => { $("#pt").dataset.hl = ""; });
+  $("#legend").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $("#pt").dataset.hl = $("#pt").dataset.hl === b.dataset.f && b.classList.contains("on") ? "" : b.dataset.f; document.querySelectorAll("#legend button").forEach(x => x.classList.toggle("on", x === b && $("#pt").dataset.hl)); });
+})();
+</script>
+<script src="chat.js" data-site="World Knowledge Atlas" defer></script>
+</body>
+</html>

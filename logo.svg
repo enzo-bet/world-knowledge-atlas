@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ee0d0"/><stop offset=".55" stop-color="#4f8cff"/><stop offset="1" stop-color="#8f7bff"/></linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#g)"/>
+  <!-- open book -->
+  <path d="M10 40c7-3 14-3 22 1 8-4 15-4 22-1v12c-7-3-14-3-22 1-8-4-15-4-22-1z" fill="#0a0d16" opacity=".9"/>
+  <path d="M32 41v12" stroke="#5ee0d0" stroke-width="1.6"/>
+  <path d="M14 44c5-1.6 10-1.4 14 .6M14 48c5-1.6 10-1.4 14 .6M36 45.2c4-2 9-2.2 14-.6M36 49.2c4-2 9-2.2 14-.6" stroke="#5ee0d0" stroke-width="1.4" fill="none" opacity=".8" stroke-linecap="round"/>
+  <!-- graduation cap -->
+  <path d="M32 9 8 19l24 10 24-10z" fill="#0a0d16"/>
+  <path d="M18 24v7c0 4 6.3 7 14 7s14-3 14-7v-7l-14 6z" fill="#0a0d16" opacity=".85"/>
+  <path d="M53 20v10" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/><circle cx="53" cy="32" r="2.6" fill="#ffd166"/>
+</svg>

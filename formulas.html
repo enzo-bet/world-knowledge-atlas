@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formula sheet · World Knowledge Atlas</title>
+<meta name="description" content="Theorems, laws of physics, equations and constants with their formulas: Pythagoras, Euler, Newton, Einstein, Maxwell, Schrödinger and hundreds more.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="google-adsense-account" content="ca-pub-4542412548451450">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4542412548451450" crossorigin="anonymous"></script>
+</head>
+<body data-page="formulas">
+<main>
+  <section class="hero">
+    <p class="kicker">Learn</p>
+    <h1>Formula <span class="grad">sheet</span></h1>
+    <p class="lead" id="lead">Theorems, laws, equations and constants of maths and science, each with its formula. Click one for an explanation.</p>
+  </section>
+  <div class="toolbar">
+    <input id="fq" type="search" placeholder="Search a formula, field or person…" aria-label="Search formulas">
+    <select id="fk" aria-label="Kind"><option value="">Everything</option></select>
+  </div>
+  <div class="fields" id="fields"></div>
+  <p class="count" id="fcount">Loading…</p>
+  <div class="fsheet" id="sheet"></div>
+  <p style="text-align:center;margin-top:18px"><button type="button" class="btn" id="fmore" hidden>Show more</button></p>
+  <p class="muted" style="font-size:12.5px;margin-top:20px">Formulas come from Wikidata's "defining formula" and are drawn by your browser (MathML). Letters are explained in each entry's article.</p>
+</main>
+<script src="data-index.js"></script>
+<script src="common.js"></script>
+<script src="lang.js"></script>
+<script>
+(function () {
+  "use strict";
+  const { KINDS, esc, mathHtml, isMath, first } = MA, $ = s => document.querySelector(s);
+  const KS = ["theorem", "law", "mathconcept", "problem", "algorithm"].filter(k => EDU_TYPES[k]);
+  let all = [], field = "", limit = 80;
+  KS.forEach(k => $("#fk").insertAdjacentHTML("beforeend", `<option value="${k}">${KINDS[k][1]} ${esc(EDU_TYPES[k].n)}</option>`));
+  Promise.all(KS.map(MA.loadKind)).then(() => {
+    KS.forEach(k => (EDU[k] || []).forEach(x => { if (isMath(x[6])) all.push([k, x]); }));
+    all.sort((a, b) => b[1][5] - a[1][5]);
+    $("#lead").textContent = `${all.length.toLocaleString("en")} theorems, laws, equations and constants of maths and science, each with its formula. Click one for an explanation.`;
+    const tally = {}; all.forEach(([, x]) => (x[9] || "").split("|").filter(Boolean).forEach(f => tally[f] = (tally[f] || 0) + 1));
+    $("#fields").innerHTML = `<button type="button" data-f="" class="on">All fields</button>` + Object.entries(tally).sort((a, b) => b[1] - a[1]).slice(0, 24).map(([f, n]) => `<button type="button" data-f="${esc(f)}">${esc(f)} <small>${n}</small></button>`).join("");
+    render();
+  });
+  function render() {
+    const q = $("#fq").value.trim().toLowerCase(), k0 = $("#fk").value;
+    const L = all.filter(([k, x]) => (!k0 || k === k0) && (!field || (x[9] || "").split("|").includes(field)) && (!q || [x[0], x[9], ...x.slice(10)].join(" ").toLowerCase().includes(q)));
+    $("#fcount").textContent = `${L.length.toLocaleString("en")} formulas` + (L.length > limit ? `, showing ${limit}` : "");
+    $("#sheet").innerHTML = L.slice(0, limit).map(([k, x]) => `<article class="frow" data-k="${k}" data-q="${x[1]}" tabindex="0" role="button" aria-label="${esc(x[0])}: more details">
+      <div class="fmath">${mathHtml(x[6], true)}</div><div class="ftext"><h3>${esc(x[0])}</h3><p class="meta">${KINDS[k][1]} ${esc([first(x[9]), first(x[10]), first(x[11])].filter(Boolean).slice(0, 2).join(" · ") || KINDS[k][0])}</p></div></article>`).join("") || `<p class="muted">No formula matches.</p>`;
+    $("#fmore").hidden = L.length <= limit;
+  }
+  $("#fq").addEventListener("input", () => { limit = 80; render(); });
+  $("#fk").addEventListener("change", () => { limit = 80; render(); });
+  $("#fields").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; field = b.dataset.f; document.querySelectorAll("#fields button").forEach(x => x.classList.toggle("on", x === b)); limit = 80; render(); });
+  $("#fmore").addEventListener("click", () => { limit += 80; render(); });
+})();
+</script>
+<script src="chat.js" data-site="World Knowledge Atlas" defer></script>
+</body>
+</html>
