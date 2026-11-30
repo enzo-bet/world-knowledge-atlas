@@ -16,7 +16,7 @@
     civilization: "Civilizations and ancient cultures.", period: "Historical periods and eras.", treaty: "Treaties and peace agreements.",
     language: "Languages of the world, living and extinct, with speaker numbers where known.", family: "Language families and branches.", script: "Writing systems and alphabets.",
     mathematician: "Mathematicians through history.", scientist: "Physicists, chemists, biologists, astronomers and other scientists.", philosopher: "Philosophers through history.",
-    historian: "Historians.", inventor: "Inventors.", linguist: "Linguists.", artmovement: "Art movements and styles.", holiday: "Holidays and festivals around the world."
+    historian: "Historians.", inventor: "Inventors.", linguist: "Linguists.", artmovement: "Art movements and styles.", tool: "Hand tools, power tools and other tools people use.", machine: "Machines, engines and mechanical devices.", instrument: "Scientific and measuring instruments, from the thermometer to the telescope.", musicinstrument: "Musical instruments from around the world.", resource: "Educational websites, online encyclopedias and dictionaries, digital libraries and learning software, with links to visit them.", university: "The world's best-known universities.", museum: "The world's best-known museums.", library: "Famous libraries and national libraries.", journal: "Scientific and academic journals.", holiday: "Holidays and festivals around the world."
   };
   document.body.dataset.page = kind;
   document.title = T.n + " · World Knowledge Atlas";

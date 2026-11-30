@@ -14,10 +14,12 @@
     language: ["Languages", "🗣️", "#ff6fae", "Languages"], family: ["Language families", "🌳", "#ff8fc0", "Languages"], script: ["Writing systems", "✍️", "#ffa3d0", "Languages"],
     mathematician: ["Mathematicians", "🧮", "#6bb6ff", "Thinkers"], scientist: ["Scientists", "🧑‍🔬", "#46e08a", "Thinkers"], philosopher: ["Philosophers", "🤔", "#c9a7ff", "Thinkers"],
     historian: ["Historians", "📚", "#ffb36b", "Thinkers"], inventor: ["Inventors", "🛠️", "#ffd166", "Thinkers"], linguist: ["Linguists", "🔤", "#ff6fae", "Thinkers"],
+    tool: ["Tools", "🔨", "#ffb36b", "Machines"], machine: ["Machines and engines", "⚙️", "#ff9466", "Machines"], instrument: ["Scientific instruments", "🔭", "#ffd166", "Machines"], musicinstrument: ["Musical instruments", "🎻", "#ff9fd8", "Machines"],
+    resource: ["Learning websites", "🌐", "#5ee0d0", "Learning"], university: ["Universities", "🏫", "#6bb6ff", "Learning"], museum: ["Museums", "🏛️", "#c9a7ff", "Learning"], library: ["Libraries", "📚", "#ffd166", "Learning"], journal: ["Academic journals", "📰", "#9be3a0", "Learning"],
     artmovement: ["Art movements", "🎨", "#ff9fd8", "Culture"], holiday: ["Holidays and festivals", "🎉", "#ffcf5c", "Culture"]
   };
-  const GROUPS = ["Mathematics", "Science", "Philosophy", "History", "Languages", "Thinkers", "Culture"];
-  const GICON = { Mathematics: "📐", Science: "🔬", Philosophy: "🏛️", History: "📜", Languages: "🗣️", Thinkers: "🧠", Culture: "🎨" };
+  const GROUPS = ["Mathematics", "Science", "Machines", "Philosophy", "History", "Languages", "Thinkers", "Learning", "Culture"];
+  const GICON = { Mathematics: "📐", Science: "🔬", Philosophy: "🏛️", History: "📜", Languages: "🗣️", Thinkers: "🧠", Culture: "🎨", Machines: "⚙️", Learning: "🎓" };
   const commons = (f, w) => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(String(f).replace(/^~/, "")) + "?width=" + (w || 360);
   const fmtN = n => n >= 1e9 ? (n / 1e9).toFixed(1).replace(/\.0$/, "") + " billion" : n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + " million" : n >= 1e3 ? Math.round(n / 1e3) + " thousand" : String(n);
   const yearTxt = y => y < 0 ? -y + " BC" : String(y);
@@ -44,6 +46,8 @@
     if (g === "History" || k === "historian" || k === "inventor" || k === "scientist" || k === "invention" || k === "artmovement" || k === "religion") L.push(["https://www.britannica.com/search?query=" + q, "🅱️ Britannica"]);
     if (k === "element" && x[6]) { L.push(["https://pubchem.ncbi.nlm.nih.gov/element/" + encodeURIComponent(x[6]), "🧪 PubChem"]); L.push(["https://www.rsc.org/periodic-table/element/" + encodeURIComponent(x[6]) + "/" + encodeURIComponent(x[0].toLowerCase()), "⚗️ Royal Society of Chemistry"]); }
     if (k === "language" && x[6]) { L.push(["https://www.ethnologue.com/language/" + encodeURIComponent(x[6]) + "/", "🌐 Ethnologue"]); L.push(["https://glottolog.org/glottolog?iso=" + encodeURIComponent(x[6]), "🌳 Glottolog"]); }
+    if (/^https?:\/\//.test(x[6] || "")) L.unshift([x[6], "🌐 Official website"]);
+    if (KINDS[k] && KINDS[k][3] === "Machines") L.push(["https://www.britannica.com/search?query=" + q, "🅱️ Britannica"]);
     if (k === "language" || k === "script" || k === "family") L.push(["https://www.omniglot.com/search.php?q=" + q, "✍️ Omniglot"]);
     if (g === "Science" && k !== "element") L.push(["https://www.khanacademy.org/search?page_search_query=" + q, "🎓 Khan Academy"]);
     return [...new Map(L.map(l => [l[1], l])).values()].map(([u, t]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("");
@@ -116,7 +120,7 @@
   window.MA = { clean, esc, hue, KINDS, GROUPS, GICON, card, detail, commons, fmtN, first, yearTxt, open, loadKind, surprise, mathHtml, isMath };
 
   const page = document.body.dataset.page;
-  const EXTRA = [["formulas.html", "∑ Formula sheet", "formulas"], ["elements.html", "🧪 Periodic table", "elements"], ["timeline.html", "⏳ History timeline", "timeline"], ["quiz.html", "❓ Quizzes", "quiz"]];
+  const EXTRA = [["learn-online.html", "🌐 Learn online", "online"], ["formulas.html", "∑ Formula sheet", "formulas"], ["elements.html", "🧪 Periodic table", "elements"], ["timeline.html", "⏳ History timeline", "timeline"], ["quiz.html", "❓ Quizzes", "quiz"]];
   document.body.insertAdjacentHTML("afterbegin", `<header class="site"><a class="logo" href="index.html"><img src="logo.svg" alt="" width="40" height="40"> WORLD KNOWLEDGE <b>ATLAS</b></a>
     <nav>${["Home", ...GROUPS].map(g => g === "Home" ? `<a class="nav-link${page === "home" ? " on" : ""}" href="index.html">Home</a>` :
       `<span class="nav-g"><a class="nav-link${KINDS[page] && KINDS[page][3] === g ? " on" : ""}" href="index.html#g-${g}">${g}</a><span class="nav-menu">${Object.entries(KINDS).filter(([, v]) => v[3] === g).map(([k, v]) => `<a href="browse.html?kind=${k}">${v[1]} ${v[0]}</a>`).join("")}</span></span>`).join("")}
@@ -125,8 +129,8 @@
     <button type="button" class="surprise" data-surprise title="Open a random entry">🎲 <span>Surprise me</span></button></header>`);
   document.body.insertAdjacentHTML("beforeend", `<footer class="site"><div class="fgrid">
     <div><a class="logo" href="index.html"><img src="logo.svg" alt="" width="40" height="40"> WORLD KNOWLEDGE <b>ATLAS</b></a><p>A free guide to the world's theorems, laws, elements, ideas, languages, history and the people behind them.</p></div>
-    ${["Mathematics", "Science", "Philosophy", "History"].map(g => `<div><h4>${g}</h4>${Object.entries(KINDS).filter(([, v]) => v[3] === g).map(([k, v]) => `<a href="browse.html?kind=${k}">${v[0]}</a>`).join("")}</div>`).join("")}
-    <div><h4>Languages and thinkers</h4>${Object.entries(KINDS).filter(([, v]) => ["Languages", "Thinkers", "Culture"].includes(v[3])).map(([k, v]) => `<a href="browse.html?kind=${k}">${v[0]}</a>`).join("")}</div>
+    ${["Mathematics", "Science", "Machines", "History"].map(g => `<div><h4>${g}</h4>${Object.entries(KINDS).filter(([, v]) => v[3] === g).map(([k, v]) => `<a href="browse.html?kind=${k}">${v[0]}</a>`).join("")}</div>`).join("")}
+    <div><h4>Ideas, languages, people and learning</h4>${Object.entries(KINDS).filter(([, v]) => ["Philosophy", "Languages", "Thinkers", "Learning", "Culture"].includes(v[3])).map(([k, v]) => `<a href="browse.html?kind=${k}">${v[0]}</a>`).join("")}</div>
     <div><h4>Learn</h4>${EXTRA.map(e => `<a href="${e[0]}">${e[1].replace(/^\S+ /, "")}</a>`).join("")}<a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="https://world-media-atlas.vercel.app" target="_blank" rel="noopener">World Media Atlas</a><a href="https://world-car-atlas.vercel.app" target="_blank" rel="noopener">World Car Atlas</a><a href="https://www.worldmoneyatlas.com" target="_blank" rel="noopener">World Money Atlas</a></div></div>
     <p class="legal">Facts from Wikidata (CC0); short explanations from Wikipedia (CC BY-SA). Pictures from Wikimedia Commons under their authors' free licences. This site may contain mistakes: check anything important in the linked sources.</p></footer>`);
 })();

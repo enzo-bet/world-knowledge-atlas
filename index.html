@@ -21,6 +21,7 @@
     <div class="hsearch"><input type="search" id="hq" placeholder="Search theorems, elements, ideas, wars, languages, people…" aria-label="Search the whole atlas" autocomplete="off"><div class="hres" id="hres" hidden></div></div>
     <div class="stats" id="stats"></div>
     <nav class="discover" aria-label="Learn">
+      <a href="learn-online.html" style="--c:#5ee0d0"><span>🌐</span><b>Learn online</b><small>The best free courses, textbooks, tools and video channels on the internet</small></a>
       <a href="formulas.html" style="--c:#6bb6ff"><span>∑</span><b>Formula sheet</b><small>Theorems, laws and equations of maths and science, with their formulas</small></a>
       <a href="elements.html" style="--c:#46e08a"><span>🧪</span><b>Periodic table</b><small>Every chemical element, coloured by family. Click one to learn about it</small></a>
       <a href="timeline.html" style="--c:#ffb36b"><span>⏳</span><b>History timeline</b><small>Empires, wars, revolutions and ideas, century by century</small></a>
@@ -41,7 +42,7 @@
   const total = kinds.reduce((s, k) => s + EDU_TYPES[k].count, 0);
   const n = k => EDU_TYPES[k] ? EDU_TYPES[k].count.toLocaleString("en") : "0";
   $("#stats").innerHTML = `<div><b>${total.toLocaleString("en")}</b><span>entries</span></div><div><b>${kinds.length}</b><span>kinds of knowledge</span></div><div><b>${n("theorem")}</b><span>theorems</span></div><div><b>${n("language")}</b><span>languages</span></div><div><b>${n("battle")}</b><span>battles</span></div>`;
-  $("#lead").textContent = "Theorems and formulas, laws of science, the chemical elements, philosophical ideas, wars and empires, the world's languages and the people who shaped them. Click anything for a short explanation and the best places to learn more.";
+  $("#lead").textContent = "Theorems and formulas, laws of science, the chemical elements, machines and tools, philosophical ideas, wars and empires, the world's languages, the people who shaped them, and the best places to keep learning. Click anything for a short explanation and the best places to learn more.";
   $("#groups").innerHTML = GROUPS.map(g => {
     const ks = kinds.filter(k => KINDS[k][3] === g); if (!ks.length) return "";
     return `<section class="hgroup" id="g-${g}"><div class="hgh"><h2>${GICON[g]} ${g}</h2><p class="muted">${ks.map(k => EDU_TYPES[k].n).join(" · ")}</p></div>

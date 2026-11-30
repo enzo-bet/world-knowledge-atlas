@@ -10,5 +10,13 @@ const EDU_TYPES = {
   experiment: { n: "Famous experiments", count: 131, min: 3, person: 0, f: ["Field", "Performed by"] },
   invention: { n: "Inventions", count: 65, min: 3, person: 0, f: ["Inventor"] },
   unit: { n: "Units of measurement", count: 49, min: 10, person: 0, f: ["Measures", "System"] },
-  disease: { n: "Diseases", count: 31, min: 20, person: 0, f: ["Specialty", "Symptoms"] }
+  disease: { n: "Diseases", count: 31, min: 20, person: 0, f: ["Specialty", "Symptoms"] },
+  discipline: { n: "Academic subjects", count: 1102, min: 15, person: 0, f: ["Part of"] },
+  school: { n: "Philosophical schools, movements and theories", count: 444, min: 5, person: 0, f: ["Founded by", "Influenced by", "Field"] },
+  concept: { n: "Philosophical ideas, paradoxes and biases", count: 553, min: 5, person: 0, f: ["Field", "Named after", "Proposed by"] },
+  ideology: { n: "Ideologies", count: 501, min: 12, person: 0, f: ["Founded by", "Influenced by"] },
+  religion: { n: "Religions", count: 156, min: 5, person: 0, f: ["Founder", "Origin"] },
+  war: { n: "Wars", count: 647, min: 10, person: 0, f: ["Part of", "Location", "Participants"] },
+  battle: { n: "Battles", count: 2012, min: 12, person: 0, f: ["Part of", "Location", "Participants"] },
+  revolution: { n: "Revolutions", count: 134, min: 3, person: 0, f: ["Location", "Part of"] }
 };

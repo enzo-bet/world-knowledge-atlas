@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn online · World Knowledge Atlas</title>
+<meta name="description" content="The best places to learn on the internet, mostly free: online courses, textbooks, encyclopedias, maths and science tools, language apps, history archives, research libraries and educational video channels.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="google-adsense-account" content="ca-pub-4542412548451450">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4542412548451450" crossorigin="anonymous"></script>
+</head>
+<body data-page="online">
+<main>
+  <section class="hero">
+    <p class="kicker">Learn</p>
+    <h1>Learn <span class="grad">online</span></h1>
+    <p class="lead" id="lead">For thousands more, see the <a href="browse.html?kind=resource">learning websites</a>, <a href="browse.html?kind=university">universities</a>, <a href="browse.html?kind=museum">museums</a> and <a href="browse.html?kind=library">libraries</a> lists.</p>
+  </section>
+  <div class="toolbar">
+    <input id="oq" type="search" placeholder="Search a site or subject…" aria-label="Search learning sites">
+    <label class="chk"><input type="checkbox" id="free"> Only free</label>
+  </div>
+  <div class="fields" id="cats"></div>
+  <div id="out"></div>
+  <p class="muted" style="font-size:12.5px;margin-top:24px">"Free" means the main learning material can be used without paying; some sites also sell certificates or extras. This site isn't connected to any of them. Know a great site that's missing? Tell us on the <a href="contact.html">contact page</a>.</p>
+</main>
+<script src="data-index.js"></script>
+<script src="common.js"></script>
+<script src="lang.js"></script>
+<script>
+(function () {
+  "use strict";
+  const { esc } = MA, $ = s => document.querySelector(s);
+  // [name, address, what it is, free (1) or partly paid (0)]
+  const SITES = {
+    "🎓 Courses": [
+      ["Khan Academy", "https://www.khanacademy.org", "Free lessons and practice in maths, science, computing, economics and history, from early school to university.", 1],
+      ["MIT OpenCourseWare", "https://ocw.mit.edu", "Lecture notes, exams and videos from thousands of real MIT courses.", 1],
+      ["Coursera", "https://www.coursera.org", "University courses from around the world; most can be audited for free.", 0],
+      ["edX", "https://www.edx.org", "Courses from Harvard, MIT and other universities; free to audit.", 0],
+      ["OpenLearn (The Open University)", "https://www.open.edu/openlearn", "Hundreds of free short courses on almost every subject.", 1],
+      ["FutureLearn", "https://www.futurelearn.com", "Short online courses from universities and cultural institutions.", 0],
+      ["Saylor Academy", "https://learn.saylor.org", "Free self-paced college courses.", 1],
+      ["Harvard CS50", "https://cs50.harvard.edu", "Harvard's famous introduction to computer science, free online.", 1],
+      ["Yale Open Courses", "https://oyc.yale.edu", "Complete recorded Yale lecture courses.", 1],
+      ["Stanford Online", "https://online.stanford.edu/free-courses", "Free courses from Stanford University.", 1],
+      ["Brilliant", "https://brilliant.org", "Interactive problem-solving lessons in maths, science and computing.", 0],
+      ["Alison", "https://alison.com", "Free courses in many practical and academic subjects.", 1]
+    ],
+    "📖 Books and textbooks": [
+      ["OpenStax", "https://openstax.org", "Free, peer-reviewed university and school textbooks.", 1],
+      ["LibreTexts", "https://libretexts.org", "A huge library of free textbooks in every subject.", 1],
+      ["Open Textbook Library", "https://open.umn.edu/opentextbooks", "Hundreds of free, openly licensed textbooks.", 1],
+      ["Wikibooks", "https://www.wikibooks.org", "Free textbooks anyone can edit.", 1],
+      ["Project Gutenberg", "https://www.gutenberg.org", "Over 70,000 free ebooks of classic books.", 1],
+      ["Standard Ebooks", "https://standardebooks.org", "Beautifully formatted free classics.", 1],
+      ["Internet Archive", "https://archive.org", "Millions of free books, films, recordings and old web pages.", 1],
+      ["Open Library", "https://openlibrary.org", "Borrow millions of books online for free.", 1],
+      ["HathiTrust", "https://www.hathitrust.org", "Digitised books from research libraries.", 1]
+    ],
+    "🔎 Encyclopedias and reference": [
+      ["Wikipedia", "https://www.wikipedia.org", "The free encyclopedia, in more than 300 languages.", 1],
+      ["Encyclopaedia Britannica", "https://www.britannica.com", "Expert-written encyclopedia articles.", 0],
+      ["Stanford Encyclopedia of Philosophy", "https://plato.stanford.edu", "Authoritative, free articles on every area of philosophy.", 1],
+      ["Internet Encyclopedia of Philosophy", "https://iep.utm.edu", "Free peer-reviewed philosophy encyclopedia.", 1],
+      ["Scholarpedia", "https://www.scholarpedia.org", "Peer-reviewed encyclopedia written by scholars.", 1],
+      ["World History Encyclopedia", "https://www.worldhistory.org", "Free articles, maps and timelines on world history.", 1],
+      ["Wiktionary", "https://www.wiktionary.org", "A free dictionary of all words in all languages.", 1],
+      ["Wikidata", "https://www.wikidata.org", "The free knowledge base this site is built on.", 1],
+      ["Our World in Data", "https://ourworldindata.org", "Research and charts on the world's biggest problems.", 1],
+      ["CIA World Factbook", "https://www.cia.gov/the-world-factbook/", "Facts and figures about every country.", 1]
+    ],
+    "📐 Mathematics": [
+      ["Wolfram|Alpha", "https://www.wolframalpha.com", "Computes answers to maths and science questions, step by step.", 0],
+      ["Desmos", "https://www.desmos.com/calculator", "A free graphing calculator in your browser.", 1],
+      ["GeoGebra", "https://www.geogebra.org", "Free tools for geometry, algebra, graphs and 3D.", 1],
+      ["Wolfram MathWorld", "https://mathworld.wolfram.com", "An encyclopedia of mathematics.", 1],
+      ["ProofWiki", "https://proofwiki.org", "Thousands of mathematical proofs.", 1],
+      ["Art of Problem Solving", "https://artofproblemsolving.com", "Problems, forums and courses for keen young mathematicians.", 0],
+      ["Project Euler", "https://projecteuler.net", "Maths and programming puzzles.", 1],
+      ["OEIS", "https://oeis.org", "The On-Line Encyclopedia of Integer Sequences.", 1],
+      ["Encyclopedia of Mathematics", "https://encyclopediaofmath.org", "A detailed reference for professional mathematics.", 1],
+      ["MacTutor History of Mathematics", "https://mathshistory.st-andrews.ac.uk", "Biographies of mathematicians and the history of maths.", 1],
+      ["Paul's Online Math Notes", "https://tutorial.math.lamar.edu", "Clear notes on algebra, calculus and differential equations.", 1]
+    ],
+    "🔬 Science": [
+      ["PhET Interactive Simulations", "https://phet.colorado.edu", "Free science and maths simulations from the University of Colorado.", 1],
+      ["NASA Science", "https://science.nasa.gov", "Space and Earth science from NASA.", 1],
+      ["HHMI BioInteractive", "https://www.biointeractive.org", "Free biology videos, animations and activities.", 1],
+      ["The Physics Classroom", "https://www.physicsclassroom.com", "Physics tutorials and practice for students.", 1],
+      ["Ptable", "https://ptable.com", "An interactive periodic table.", 1],
+      ["PubChem", "https://pubchem.ncbi.nlm.nih.gov", "Free facts about millions of chemicals.", 1],
+      ["Smithsonian Learning Lab", "https://learninglab.si.edu", "Millions of Smithsonian resources for learning.", 1],
+      ["Exploratorium", "https://www.exploratorium.edu", "Hands-on science activities from San Francisco's science museum.", 1],
+      ["iNaturalist", "https://www.inaturalist.org", "Identify plants and animals and share sightings.", 1],
+      ["Zooniverse", "https://www.zooniverse.org", "Help real scientists with research from home.", 1]
+    ],
+    "💻 Computing and coding": [
+      ["freeCodeCamp", "https://www.freecodecamp.org", "Learn to code for free, with certifications.", 1],
+      ["MDN Web Docs", "https://developer.mozilla.org", "The reference for HTML, CSS and JavaScript.", 1],
+      ["The Odin Project", "https://www.theodinproject.com", "A free full-stack web development course.", 1],
+      ["Codecademy", "https://www.codecademy.com", "Interactive coding lessons.", 0],
+      ["Scratch", "https://scratch.mit.edu", "Make games and animations with blocks; great for beginners.", 1],
+      ["Exercism", "https://exercism.org", "Practice dozens of programming languages with mentoring.", 1],
+      ["Python Tutorial", "https://docs.python.org/3/tutorial/", "The official introduction to Python.", 1],
+      ["CS Unplugged", "https://www.csunplugged.org", "Computer science activities without a computer.", 1]
+    ],
+    "🗣️ Languages": [
+      ["Duolingo", "https://www.duolingo.com", "Free game-like lessons in over 40 languages.", 1],
+      ["Tatoeba", "https://tatoeba.org", "Millions of example sentences with translations.", 1],
+      ["Forvo", "https://forvo.com", "Hear how words are pronounced by native speakers.", 1],
+      ["Omniglot", "https://www.omniglot.com", "An encyclopedia of writing systems and languages.", 1],
+      ["Language Transfer", "https://www.languagetransfer.org", "Free audio courses that teach you to think in a language.", 1],
+      ["Clozemaster", "https://www.clozemaster.com", "Learn vocabulary in context with sentences.", 0],
+      ["Ethnologue", "https://www.ethnologue.com", "Facts about the world's 7,000+ languages.", 0],
+      ["Glottolog", "https://glottolog.org", "A catalogue of the world's languages and families.", 1]
+    ],
+    "📜 History and culture": [
+      ["Smarthistory", "https://smarthistory.org", "Free art history essays and videos.", 1],
+      ["Library of Congress", "https://www.loc.gov", "Millions of historical documents, photos and maps.", 1],
+      ["Europeana", "https://www.europeana.eu", "Millions of artworks, books and films from European museums.", 1],
+      ["Google Arts & Culture", "https://artsandculture.google.com", "Virtual museum tours and artworks in high resolution.", 1],
+      ["The British Museum Collection", "https://www.britishmuseum.org/collection", "Search millions of objects from world history.", 1],
+      ["The Met Collection", "https://www.metmuseum.org/art/collection", "Hundreds of thousands of artworks, many free to download.", 1],
+      ["Perseus Digital Library", "https://www.perseus.tufts.edu", "Ancient Greek and Latin texts with translations.", 1],
+      ["Avalon Project", "https://avalon.law.yale.edu", "Key documents in law, history and diplomacy.", 1],
+      ["David Rumsey Map Collection", "https://www.davidrumsey.com", "Over 100,000 historical maps online.", 1]
+    ],
+    "🏛️ Philosophy and ideas": [
+      ["PhilPapers", "https://philpapers.org", "An index of philosophy research.", 1],
+      ["Philosophy Bites", "https://philosophybites.com", "Short interviews with top philosophers (podcast).", 1],
+      ["1000-Word Philosophy", "https://1000wordphilosophy.com", "Short introductions to philosophical ideas.", 1],
+      ["Early Modern Texts", "https://www.earlymoderntexts.com", "Classic philosophy books in readable modern English.", 1],
+      ["Big Think", "https://bigthink.com", "Ideas from leading thinkers.", 1]
+    ],
+    "🧪 Research and papers": [
+      ["Google Scholar", "https://scholar.google.com", "Search academic papers and books.", 1],
+      ["arXiv", "https://arxiv.org", "Free preprints in physics, maths, computer science and more.", 1],
+      ["PubMed", "https://pubmed.ncbi.nlm.nih.gov", "Search biomedical and life-science research.", 1],
+      ["Semantic Scholar", "https://www.semanticscholar.org", "AI-powered search of scientific papers.", 1],
+      ["DOAJ", "https://doaj.org", "The Directory of Open Access Journals.", 1],
+      ["CORE", "https://core.ac.uk", "Millions of free research papers.", 1],
+      ["JSTOR", "https://www.jstor.org", "Journals and books; many free to read.", 0],
+      ["Zotero", "https://www.zotero.org", "A free tool to collect and cite your sources.", 1]
+    ],
+    "▶️ Video channels": [
+      ["Crash Course", "https://www.youtube.com/@crashcourse", "Fast, fun video courses on history, science and more.", 1],
+      ["TED-Ed", "https://www.youtube.com/@TEDEd", "Animated lessons on everything.", 1],
+      ["3Blue1Brown", "https://www.youtube.com/@3blue1brown", "Beautifully animated maths.", 1],
+      ["Kurzgesagt – In a Nutshell", "https://www.youtube.com/@kurzgesagt", "Science explained with animation.", 1],
+      ["Veritasium", "https://www.youtube.com/@veritasium", "Science and engineering videos.", 1],
+      ["Numberphile", "https://www.youtube.com/@numberphile", "Videos about numbers and maths.", 1],
+      ["MinutePhysics", "https://www.youtube.com/@MinutePhysics", "Physics in a few minutes.", 1],
+      ["SciShow", "https://www.youtube.com/@SciShow", "Science news and explanations.", 1],
+      ["Khan Academy on YouTube", "https://www.youtube.com/@khanacademy", "Thousands of free lesson videos.", 1],
+      ["CGP Grey", "https://www.youtube.com/@CGPGrey", "Explainers on history, politics and geography.", 1],
+      ["Professor Dave Explains", "https://www.youtube.com/@ProfessorDaveExplains", "Clear lessons in chemistry, physics, biology and maths.", 1]
+    ],
+    "🧠 Study tools": [
+      ["Anki", "https://apps.ankiweb.net", "Free flashcards that use spaced repetition.", 1],
+      ["Quizlet", "https://quizlet.com", "Flashcards and study games.", 0],
+      ["Wolfram|Alpha", "https://www.wolframalpha.com", "An answer engine for maths and facts.", 0],
+      ["Obsidian", "https://obsidian.md", "Take linked notes as you learn.", 1],
+      ["Pomofocus", "https://pomofocus.io", "A Pomodoro timer for focused study.", 1]
+    ]
+  };
+  const total = Object.values(SITES).reduce((s, L) => s + L.length, 0);
+  $("#lead").insertAdjacentHTML("afterbegin", `${total} of the best places to learn on the internet, picked by subject. Most are free. `);
+  let cat = "";
+  $("#cats").innerHTML = `<button type="button" data-c="" class="on">Everything</button>` + Object.keys(SITES).map(c => `<button type="button" data-c="${esc(c)}">${esc(c)} <small>${SITES[c].length}</small></button>`).join("");
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
+  function render() {
+    const q = $("#oq").value.trim().toLowerCase(), free = $("#free").checked;
+    $("#out").innerHTML = Object.entries(SITES).filter(([c]) => !cat || c === cat).map(([c, L]) => {
+      const M = L.filter(s => (!free || s[3]) && (!q || (s[0] + " " + s[2] + " " + c).toLowerCase().includes(q)));
+      return M.length ? `<div class="ysec"><h2>${esc(c)}</h2></div><div class="osites">${M.map(s => `<a class="osite" href="${s[1]}" target="_blank" rel="noopener">
+        <img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(host(s[1]))}&sz=64" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">
+        <div><b>${esc(s[0])}</b><p>${esc(s[2])}</p><small>${esc(host(s[1]))} · ${s[3] ? "Free" : "Free and paid"}</small></div></a>`).join("")}</div>` : "";
+    }).join("") || `<p class="muted">Nothing matches.</p>`;
+  }
+  $("#oq").addEventListener("input", render); $("#free").addEventListener("change", render);
+  $("#cats").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; cat = b.dataset.c; document.querySelectorAll("#cats button").forEach(x => x.classList.toggle("on", x === b)); render(); });
+  render();
+})();
+</script>
+<script src="chat.js" data-site="World Knowledge Atlas" defer></script>
+</body>
+</html>
