@@ -131,7 +131,7 @@
   window.MA = { NUM, numTxt, flag, clean, esc, hue, KINDS, GROUPS, GICON, card, detail, commons, fmtN, first, yearTxt, open, loadKind, surprise, mathHtml, isMath };
 
   const page = document.body.dataset.page;
-  const EXTRA = [["learn-online.html", "🌐 Learn online", "online"], ["formulas.html", "∑ Formula sheet", "formulas"], ["elements.html", "🧪 Periodic table", "elements"], ["timeline.html", "⏳ History timeline", "timeline"], ["quiz.html", "❓ Quizzes", "quiz"]];
+  const EXTRA = [["globe.html", "🌍 World explorer", "globe"], ["learn-online.html", "🌐 Learn online", "online"], ["formulas.html", "∑ Formula sheet", "formulas"], ["elements.html", "🧪 Periodic table", "elements"], ["timeline.html", "⏳ History timeline", "timeline"], ["quiz.html", "❓ Quizzes", "quiz"]];
   document.body.insertAdjacentHTML("afterbegin", `<header class="site"><a class="logo" href="index.html"><img src="logo.svg" alt="" width="40" height="40"> WORLD KNOWLEDGE <b>ATLAS</b></a>
     <nav><a class="nav-link${page === "home" ? " on" : ""}" href="index.html">Home</a>
       <span class="nav-g"><a class="nav-link${KINDS[page] ? " on" : ""}" href="index.html#groups">📚 Subjects</a><span class="nav-menu mega">${GROUPS.map(g => `<div><a class="mg" href="index.html#g-${g}">${GICON[g]} ${g}</a>${Object.entries(KINDS).filter(([, v]) => v[3] === g).map(([k, v]) => `<a href="browse.html?kind=${k}">${v[0]}</a>`).join("")}</div>`).join("")}</span></span>

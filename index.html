@@ -12,22 +12,33 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4542412548451450" crossorigin="anonymous"></script>
 </head>
 <body data-page="home">
-<div class="mosaic" id="mosaic" aria-hidden="true"></div>
 <main>
-  <section class="hero home-hero">
-    <p class="kicker">Learn</p>
-    <h1>Everything worth <span class="grad">knowing</span>, in one place</h1>
-    <p class="lead" id="lead"></p>
-    <div class="hsearch"><input type="search" id="hq" placeholder="Search theorems, elements, ideas, wars, languages, people…" aria-label="Search the whole atlas" autocomplete="off"><div class="hres" id="hres" hidden></div></div>
-    <div class="stats" id="stats"></div>
-    <nav class="discover" aria-label="Learn">
-      <a href="learn-online.html" style="--c:#5ee0d0"><span>🌐</span><b>Learn online</b><small>The best free courses, textbooks, tools and video channels on the internet</small></a>
-      <a href="formulas.html" style="--c:#6bb6ff"><span>∑</span><b>Formula sheet</b><small>Theorems, laws and equations of maths and science, with their formulas</small></a>
-      <a href="elements.html" style="--c:#46e08a"><span>🧪</span><b>Periodic table</b><small>Every chemical element, coloured by family. Click one to learn about it</small></a>
-      <a href="timeline.html" style="--c:#ffb36b"><span>⏳</span><b>History timeline</b><small>Empires, wars, revolutions and ideas, century by century</small></a>
-      <a href="quiz.html" style="--c:#ff6fae"><span>❓</span><b>Quizzes</b><small>Element symbols, which came first, and who said what</small></a>
-    </nav>
+  <section class="khero">
+    <div class="khero-text">
+      <p class="kicker">Free · No sign-up · 40+ subjects</p>
+      <h1>Everything worth <span class="grad">knowing</span>, in one place</h1>
+      <p class="lead">Theorems and formulas, the laws of science, the elements, machines, ideas, history, languages, nature and space. Click anything for a clear explanation and the best places to learn more.</p>
+      <div class="hsearch"><input type="search" id="hq" placeholder="Search theorems, elements, ideas, wars, languages, people…" aria-label="Search the whole atlas" autocomplete="off"><div class="hres" id="hres" hidden></div></div>
+      <div class="qchips" id="qchips" aria-label="Search ideas"></div>
+    </div>
+    <div class="orbit" aria-hidden="true">
+      <div class="ring r1"><span>📐</span><span>🧪</span><span>⚛️</span><span>🧬</span></div>
+      <div class="ring r2"><span>🏛️</span><span>📜</span><span>🗣️</span><span>🪐</span><span>🌋</span><span>⚙️</span></div>
+      <div class="core">🧠</div>
+    </div>
   </section>
+  <div class="kstats" id="stats"></div>
+  <section class="ksec"><div class="ksech"><h2>Pick a subject</h2><p class="muted">Twelve areas of knowledge, each with its own lists to browse.</p></div><div class="subjects" id="subjects"></div></section>
+  <section class="ksec"><div class="ksech"><h2>Today's picks</h2><p class="muted" id="today"></p></div><div class="picks3" id="picks"></div></section>
+  <section class="ksec"><div class="ksech"><h2>Learn and practise</h2></div>
+    <nav class="discover" aria-label="Learn">
+      <a href="globe.html" style="--c:#4f8cff"><span>🌍</span><b>World explorer</b><small>Spin the globe and click any country to see everything about it</small></a>
+      <a href="learn-online.html" style="--c:#5ee0d0"><span>🌐</span><b>Learn online</b><small>The best free courses, textbooks, tools and video channels on the internet</small></a>
+      <a href="formulas.html" style="--c:#6bb6ff"><span>∑</span><b>Formula sheet</b><small>Theorems, laws and equations, each with its formula</small></a>
+      <a href="elements.html" style="--c:#46e08a"><span>🧪</span><b>Periodic table</b><small>Every element, coloured by family</small></a>
+      <a href="timeline.html" style="--c:#ffb36b"><span>⏳</span><b>History timeline</b><small>Empires, wars, inventions and ideas, century by century</small></a>
+      <a href="quiz.html" style="--c:#ff6fae"><span>❓</span><b>Quizzes</b><small>Element symbols, which came first, name the formula</small></a>
+    </nav></section>
   <div id="groups"></div>
 </main>
 <script src="data-index.js"></script>
@@ -37,28 +48,39 @@
 <script>
 (function () {
   "use strict";
-  const { KINDS, GROUPS, GICON, card, esc, commons } = MA, $ = s => document.querySelector(s);
-  const kinds = Object.keys(KINDS).filter(k => EDU_TYPES[k]);
+  const { KINDS, GROUPS, GICON, card, esc, commons, first, mathHtml, isMath } = MA, $ = s => document.querySelector(s);
+  const kinds = Object.keys(KINDS).filter(k => EDU_TYPES[k] && EDU_TYPES[k].count);
   const total = kinds.reduce((s, k) => s + EDU_TYPES[k].count, 0);
-  const n = k => EDU_TYPES[k] ? EDU_TYPES[k].count.toLocaleString("en") : "0";
-  $("#stats").innerHTML = `<div><b>${total.toLocaleString("en")}</b><span>entries</span></div><div><b>${kinds.length}</b><span>kinds of knowledge</span></div><div><b>${n("theorem")}</b><span>theorems</span></div><div><b>${n("language")}</b><span>languages</span></div><div><b>${n("battle")}</b><span>battles</span></div>`;
-  $("#lead").textContent = "Theorems and formulas, laws of science, the chemical elements, machines and tools, philosophical ideas, wars and empires, the world's languages, the people who shaped them, and the best places to keep learning. Click anything for a short explanation and the best places to learn more.";
-  $("#groups").innerHTML = GROUPS.map(g => {
-    const ks = kinds.filter(k => KINDS[k][3] === g); if (!ks.length) return "";
-    return `<section class="hgroup" id="g-${g}"><div class="hgh"><h2>${GICON[g]} ${g}</h2><p class="muted">${ks.map(k => EDU_TYPES[k].n).join(" · ")}</p></div>
-      <nav class="kinds">${ks.map(k => `<a href="browse.html?kind=${k}" style="--c:${KINDS[k][2]}"><span>${KINDS[k][1]}</span><b>${esc(EDU_TYPES[k].n)}</b><small>${n(k)} entries${(EDU_TYPES[k].f || []).length ? " · by " + EDU_TYPES[k].f.slice(0, 2).map(f => f.toLowerCase()).join(", ") : ""}</small></a>`).join("")}</nav>
-      ${ks.map(k => `<div class="rowh"><h3>${KINDS[k][1]} Best-known ${esc(EDU_TYPES[k].n.toLowerCase())}</h3><a href="browse.html?kind=${k}">See all →</a></div><div class="row" id="row-${k}"></div>`).join("")}</section>`;
-  }).join("");
-  const pics = [];
-  (async () => {
-    for (const k of kinds) { await new Promise(r => setTimeout(r, 0));
-      const list = (window.EDU_TOP || {})[k] || []; (window.EDU = window.EDU || {})[k] = (window.EDU[k] || list);
-      document.getElementById("row-" + k).innerHTML = list.slice(0, 14).map((x, i) => card(k, x, i + 1)).join("");
-      list.filter(x => x[3] && !/\.svg$/i.test(x[3])).slice(0, 3).forEach(x => pics.push(x[3]));
-      if (pics.length >= 24 && !$("#mosaic").children.length) $("#mosaic").innerHTML = pics.slice(0, 32).map(p => `<img src="${commons(p, 240)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`).join("");
-    }
-  })();
-  // search everything: the index (data-search.js) loads the first time someone types
+  const cnt = k => EDU_TYPES[k] && EDU_TYPES[k].count ? EDU_TYPES[k].count : 0;
+  const stat = (v, l) => v ? `<div><b>${v.toLocaleString("en")}</b><span>${l}</span></div>` : "";
+  $("#stats").innerHTML = stat(total, "entries") + stat(kinds.length, "kinds of knowledge") + stat(cnt("theorem"), "theorems") + stat(cnt("battle") + cnt("war"), "wars and battles") + stat(cnt("language"), "languages") + stat(cnt("species"), "animals and plants");
+  const CH = ["Pythagorean theorem", "Gold", "Roman Empire", "Plato", "Latin", "Black hole", "Photosynthesis", "Mount Everest", "Calculus", "French Revolution"];
+  $("#qchips").innerHTML = "<span>Try:</span>" + CH.map(c => `<button type="button">${esc(c)}</button>`).join("");
+  $("#qchips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $("#hq").value = b.textContent; $("#hq").focus(); $("#hq").dispatchEvent(new Event("input")); });
+  // one colourful card per subject group, with its lists
+  const GCOL = { Mathematics: "#6bb6ff", Science: "#46e08a", Machines: "#ff9466", Nature: "#9be36b", Space: "#b28bff", Geography: "#5ee0d0", History: "#ffb36b", Philosophy: "#c9a7ff", Languages: "#ff6fae", Thinkers: "#ffd166", Learning: "#5ec8ff", Culture: "#ff9fd8" };
+  $("#subjects").innerHTML = GROUPS.map(g => { const ks = kinds.filter(k => KINDS[k][3] === g); if (!ks.length) return "";
+    const n = ks.reduce((s, k) => s + cnt(k), 0);
+    return `<div class="subj" style="--c:${GCOL[g]}"><a class="subj-h" href="#g-${g}"><span class="si">${GICON[g]}</span><b>${g}</b><small>${n.toLocaleString("en")} entries</small></a><div class="subj-k">${ks.map(k => `<a href="browse.html?kind=${k}">${KINDS[k][1]} ${esc(KINDS[k][0])}</a>`).join("")}</div></div>`; }).join("");
+  // today's picks: the same for everyone on a given day
+  const day = Math.floor(Date.now() / 864e5), pickOf = L => L.length ? L[day % L.length] : null;
+  const T = window.EDU_TOP || {};
+  const P = [["∑ Formula of the day", ["theorem", "law"].flatMap(k => (T[k] || []).filter(x => isMath(x[6])).map(x => [k, x]))],
+    ["🧪 Element of the day", (T.element || []).map(x => ["element", x])],
+    ["🧠 Thinker of the day", ["philosopher", "scientist", "mathematician", "inventor"].flatMap(k => (T[k] || []).map(x => [k, x]))]].map(([t, L]) => [t, pickOf(L)]).filter(p => p[1]);
+  $("#today").textContent = new Date().toLocaleDateString("en", { weekday: "long", day: "numeric", month: "long" }) + ": a new set every day.";
+  $("#picks").innerHTML = P.map(([t, [k, x]], i) => `<article class="pick" data-k="${k}" data-q="${x[1]}" tabindex="0" role="button" style="--c:${KINDS[k][2]}">
+      <p class="pk">${t}</p><div class="pv">${isMath(x[6]) ? `<div class="pf">${mathHtml(x[6], true)}</div>` : k === "element" ? `<div class="pel"><small>${esc(x[6])}</small><b>${esc(first(x[10]))}</b></div>` : x[3] ? `<img src="${commons(x[3], 240)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : `<div class="pel"><b>${KINDS[k][1]}</b></div>`}</div>
+      <h3>${esc(x[0].charAt(0).toUpperCase() + x[0].slice(1))}</h3><p class="pt" id="pt${i}">${esc(first(x[9]) || KINDS[k][0])}</p></article>`).join("");
+  P.forEach(([, [, x]], i) => { if (!x[4]) return; fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(x[4].replace(/ /g, "_"))).then(r => r.ok ? r.json() : null).catch(() => null)
+    .then(s => { if (s && s.extract) { const el = document.getElementById("pt" + i); el.textContent = s.extract.length > 220 ? s.extract.slice(0, 217).replace(/\s+\S*$/, "") + "…" : s.extract; } }); });
+  // a shorter set of rows: the best-known entries of the main lists, plus a link to every group
+  const ROWS = ["theorem", "element", "law", "invention", "machine", "planet", "species", "country", "empire", "war", "philosopher", "scientist", "language", "artmovement"].filter(k => kinds.includes(k) && (T[k] || []).length);
+  $("#groups").innerHTML = GROUPS.map(g => { const ks = ROWS.filter(k => KINDS[k][3] === g), all = kinds.filter(k => KINDS[k][3] === g); if (!all.length) return "";
+    return `<section class="hgroup" id="g-${g}" style="--c:${GCOL[g]}"><div class="hgh"><h2>${GICON[g]} ${g}</h2><div class="hgk">${all.map(k => `<a href="browse.html?kind=${k}">${esc(KINDS[k][0])} <small>${cnt(k).toLocaleString("en")}</small></a>`).join("")}</div></div>
+      ${ks.map(k => `<div class="rowh"><h3>${KINDS[k][1]} Best-known ${esc(EDU_TYPES[k].n.toLowerCase())}</h3><a href="browse.html?kind=${k}">See all ${cnt(k).toLocaleString("en")} →</a></div><div class="row" id="row-${k}"></div>`).join("")}</section>`; }).join("");
+  ROWS.forEach(k => { const list = T[k] || []; (window.EDU = window.EDU || {})[k] = (window.EDU[k] || list); document.getElementById("row-" + k).innerHTML = list.slice(0, 14).map((x, i) => card(k, x, i + 1)).join(""); });
+  kinds.forEach(k => { (window.EDU = window.EDU || {})[k] = window.EDU[k] || T[k] || []; });  // search everything: the index (data-search.js) loads the first time someone types
   let S = null, sel = -1, hits = [];
   const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   const getIndex = () => S || (S = new Promise(ok => { const s = document.createElement("script"); s.src = "data-search.js"; s.onload = () => { const out = [];

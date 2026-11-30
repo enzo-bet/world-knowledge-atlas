@@ -32,5 +32,6 @@ const EDU_TYPES = {
   university: { n: "Universities", count: 225, min: 40, person: 0, f: ["City", "Founded by"] },
   museum: { n: "Museums", count: 237, min: 30, person: 0, f: ["City"] },
   library: { n: "Libraries", count: 163, min: 15, person: 0, f: ["City"] },
-  journal: { n: "Academic journals", count: 144, min: 12, person: 0, f: ["Publisher", "Subject"] }
+  journal: { n: "Academic journals", count: 144, min: 12, person: 0, f: ["Publisher", "Subject"] },
+  country: { n: "Countries", count: 201, min: 30, person: 0, f: ["Capital", "Official language", "Currency"] }
 };

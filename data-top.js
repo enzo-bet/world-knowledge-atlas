@@ -528,5 +528,21 @@ window.EDU_TOP = {
 ["Le Monde diplomatique",858121,1954,"Logo Le Monde diplomatique.svg","Le Monde diplomatique",34,"https://www.monde-diplomatique.fr/",0,"France","newspaper|trade magazine|scientific journal","Le Monde Diplomatique SA" ,"information|analysis|international relations"],
 ["The BMJ",546003,1840,"TheBMJcover.jpg","The BMJ",34,"https://www.bmj.com/",0,"United Kingdom","open-access journal|scientific journal|medical journal","BMJ" ,"medicine"],
 ["Philosophical Transactions",913162,1665,"1665 phil trans vol i title.png","Philosophical Transactions of the Royal Society",33,"https://royalsocietypublishing.org/journal/rstl",0,"United Kingdom","scientific journal","The Royal Society|Royal Society of London" ,"interdisciplinarity"]
+  ],
+  "country": [
+["Turkey",43,1923,"Turkey (orthographic projection).svg","Turkey",434,"TR",85372377,"Europe|Asia","unitary state|presidential system","Ankara" ,"Turkish" ,"Turkish lira"],
+["France",142,1792,"Logo - République française.svg","France",428,"FR",68605616,"Europe","semi-presidential system","Paris" ,"French" ,"euro|CFP Franc"],
+["United States",30,1784,"","United States",427,"US",340110988,"North America","constitutional republic|democratic republic","Washington, D.C." ,"Carolinian|Hawaiian|Chamorro|Samoan|Spanish" ,"United States dollar"],
+["Russia",159,1263,"LocationRussia.svg","Russia",421,"RU",146119928,"Europe|Asia|Eurasia","super-presidential republic","Moscow" ,"Russian" ,"Russian ruble"],
+["Japan",17,1947,"Japan on the globe (de-facto) (Japan centered).svg","Japan",419,"JP",123802000,"Asia","constitutional monarchy","Tokyo" ,"Japanese" ,"yen"],
+["Italy",38,1946,"Italy on the globe (Europe centered).svg","Italy",409,"IT",58850717,"Europe","parliamentary republic","Rome" ,"Italian" ,"euro"],
+["Germany",183,1949,"Germany (orthographic projection).svg","Germany",405,"DE",83467117,"Europe","federal parliamentary republic","Berlin" ,"German" ,"euro"],
+["India",668,1947,"India (orthographic projection).svg","India",404,"IN",1326093247,"Asia","federal republic|constitutional republic|democratic republic|republic","New Delhi" ,"English|Hindi" ,"Indian rupee"],
+["Finland",33,1917,"Finland on the globe (Europe centered).svg","Finland",403,"FI",5652881,"Europe","parliamentary republic","Helsinki" ,"Swedish|Finnish" ,"euro"],
+["Mexico",96,1810,"MEX orthographic.svg","Mexico",402,"MX",132274416,"North America","federal republic|constitutional republic|democratic republic|presidential system|empire","Mexico City" ,"Nahuatl|Yucatec Maya|Spanish" ,"peso"],
+["People's Republic of China",148,1949,"CHN orthographic.svg","China",401,"CN",1404890000,"Asia","people's republic","Beijing" ,"Putonghua" ,"renminbi"],
+["Australia",408,1901,"AUS orthographic.svg","Australia",400,"AU",27614411,"Oceania","representative democracy|federation|constitutional monarchy","Canberra" ,"English" ,"Australian dollar"],
+["Canada",16,1867,"CAN orthographic.svg","Canada",398,"CA",36991981,"North America","parliamentary system|federation|constitutional monarchy","Ottawa" ,"English|French" ,"Canadian dollar"],
+["Spain",29,1516,"Spain on the globe (Europe centered).svg","Spain",397,"ES",48592909,"Europe","parliamentary monarchy","Madrid" ,"Spanish" ,"euro"]
   ]
 };

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World explorer · World Knowledge Atlas</title>
+<meta name="description" content="Spin the globe and click any country to see its flag, capital, languages, currency and population, plus its cities, mountains, rivers, history, thinkers, food and more.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="google-adsense-account" content="ca-pub-4542412548451450">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4542412548451450" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+</head>
+<body data-page="globe">
+<main>
+  <section class="hero gx-hero">
+    <p class="kicker">Learn · Interactive</p>
+    <h1>World <span class="grad">explorer</span></h1>
+    <p class="lead">Spin the globe and click any country to see everything the atlas knows about it: its flag, capital, languages and money, its cities, mountains and rivers, its wars and treaties, the thinkers born there, its food, holidays and more.</p>
+  </section>
+  <div class="gx">
+    <div class="gx-stage">
+      <div class="gx-tools">
+        <input type="search" id="gxq" list="gxlist" placeholder="Find a country…" aria-label="Find a country"><datalist id="gxlist"></datalist>
+        <div class="seg" id="gxmode" role="group" aria-label="Colour the globe by"><button type="button" data-m="continent" class="on">Continent</button><button type="button" data-m="pop">Population</button><button type="button" data-m="known">How much we know</button></div>
+        <button type="button" class="btn" id="gxrand">🎲 Random country</button>
+      </div>
+      <div class="gx-wrap" id="gxwrap"><canvas id="gxc" aria-label="Interactive globe: drag to turn, scroll to zoom, click a country"></canvas><div class="gx-tip" id="gxtip" hidden></div>
+        <div class="gx-hint">Drag to turn · scroll or pinch to zoom · click a country</div></div>
+      <div class="gx-legend" id="gxlegend"></div>
+    </div>
+    <aside class="gx-panel" id="gxpanel" aria-live="polite">
+      <div class="gx-empty"><span>🌍</span><h2>Pick a country</h2><p class="muted">Click it on the globe, search for it above, or try a random one.</p></div>
+    </aside>
+  </div>
+  <p class="muted" style="font-size:12.5px;margin-top:18px">Country facts and the lists come from Wikidata; borders from Natural Earth (via world-atlas). Some lists only count entries whose country is recorded. Borders are simplified and do not take a position on disputed territories.</p>
+</main>
+<script src="data-index.js"></script>
+<script src="common.js"></script>
+<script src="lang.js"></script>
+<script>
+(function () {
+  "use strict";
+  const { KINDS, esc, commons, fmtN, first, flag, hue } = MA, $ = s => document.querySelector(s);
+  // map names (Natural Earth) that differ from Wikidata's English names
+  const ALIAS = { "United States of America": "United States", "China": "People's Republic of China", "Dem. Rep. Congo": "Democratic Republic of the Congo", "Congo": "Republic of the Congo",
+    "Central African Rep.": "Central African Republic", "S. Sudan": "South Sudan", "Bosnia and Herz.": "Bosnia and Herzegovina", "Dominican Rep.": "Dominican Republic", "Eq. Guinea": "Equatorial Guinea",
+    "Côte d'Ivoire": "Ivory Coast", "eSwatini": "Eswatini", "Solomon Is.": "Solomon Islands", "Czechia": "Czech Republic", "Macedonia": "North Macedonia", "North Macedonia": "North Macedonia",
+    "Timor-Leste": "East Timor", "Netherlands": "Kingdom of the Netherlands", "Denmark": "Kingdom of Denmark", "Palestine": "State of Palestine", "Gambia": "The Gambia", "Bahamas": "The Bahamas",
+    "Micronesia": "Federated States of Micronesia", "Marshall Is.": "Marshall Islands", "St. Vin. and Gren.": "Saint Vincent and the Grenadines", "St. Kitts and Nevis": "Saint Kitts and Nevis",
+    "Antigua and Barb.": "Antigua and Barbuda", "São Tomé and Principe": "São Tomé and Príncipe", "Cabo Verde": "Cape Verde", "Vatican": "Vatican City", "Brunei": "Brunei", "Myanmar": "Myanmar",
+    "Laos": "Laos", "North Korea": "North Korea", "South Korea": "South Korea", "Ireland": "Ireland", "Georgia": "Georgia", "Taiwan": "Taiwan" };
+  const C = (window.EDU || {}), byName = {};
+  let countries = [], features = [], borders = null, sel = null, hover = null, mode = "continent", known = {};
+  const CONT = { "Europe": "#6bb6ff", "Asia": "#ffb36b", "Africa": "#ffd166", "North America": "#ff7a8a", "South America": "#46e08a", "Oceania": "#5ee0d0", "Australian continent": "#5ee0d0", "Insular Oceania": "#5ee0d0", "Antarctica": "#cfd8ea" };
+  // lists shown for a country: [kind, heading]; matched on the entry's country or place
+  const REL = [["city", "Cities"], ["language", "Languages"], ["mountain", "Mountains"], ["volcano", "Volcanoes"], ["river", "Rivers"], ["lake", "Lakes"], ["island", "Islands"], ["park", "National parks"], ["natural", "Natural wonders"],
+    ["war", "Wars"], ["battle", "Battles"], ["revolution", "Revolutions"], ["treaty", "Treaties"], ["dynasty", "Dynasties"],
+    ["philosopher", "Philosophers"], ["scientist", "Scientists"], ["mathematician", "Mathematicians"], ["inventor", "Inventors"], ["historian", "Historians"], ["linguist", "Linguists"],
+    ["invention", "Inventions"], ["university", "Universities"], ["museum", "Museums"], ["library", "Libraries"], ["artmovement", "Art movements"], ["holiday", "Holidays"], ["dish", "Dishes"], ["drink", "Drinks"], ["sport", "Sports"]].filter(r => EDU_TYPES[r[0]] && EDU_TYPES[r[0]].count);
+  const canvas = $("#gxc"), ctx = canvas.getContext("2d"), wrap = $("#gxwrap"), tip = $("#gxtip");
+  const proj = d3.geoOrthographic().clipAngle(90).precision(.4).rotate([-10, -25]), path = d3.geoPath(proj, ctx), grat = d3.geoGraticule10();
+  let W = 0, H = 0, dpr = 1, base = 1, zoom = 1, spin = true;
+  function size() { dpr = Math.min(2, window.devicePixelRatio || 1); W = wrap.clientWidth; H = Math.min(W, 620); canvas.width = W * dpr; canvas.height = H * dpr; canvas.style.width = W + "px"; canvas.style.height = H + "px";
+    base = Math.min(W, H) / 2 - 12; proj.translate([W / 2, H / 2]).scale(base * zoom); draw(); }
+  const countryOf = f => f.properties.k;
+  const popCol = p => !p ? "#3a4258" : d3.interpolateYlGnBu(Math.min(1, Math.log10(p) / 9.2) * .85 + .1);
+  function fill(f) {
+    const c = countryOf(f); if (!c) return "#2a3147";
+    if (mode === "pop") return popCol(c[7]);
+    if (mode === "known") { const n = known[c[0]]; return n == null ? "#3a4258" : d3.interpolatePlasma(Math.min(1, Math.log10(n + 1) / 3) * .85 + .1); }
+    return CONT[first(c[8])] || "#8090b0";
+  }
+  function draw() {
+    if (!W) return; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.beginPath(); path({ type: "Sphere" }); const g = ctx.createRadialGradient(W / 2 - base * .3, H / 2 - base * .35, base * .1, W / 2, H / 2, base * zoom); g.addColorStop(0, "#1d3157"); g.addColorStop(1, "#0b1324"); ctx.fillStyle = g; ctx.fill();
+    ctx.beginPath(); path(grat); ctx.strokeStyle = "rgba(120,150,220,.12)"; ctx.lineWidth = .6; ctx.stroke();
+    features.forEach(f => { ctx.beginPath(); path(f); ctx.fillStyle = fill(f); ctx.globalAlpha = f === sel ? 1 : f === hover ? .95 : .82; ctx.fill(); });
+    ctx.globalAlpha = 1; if (borders) { ctx.beginPath(); path(borders); ctx.strokeStyle = "rgba(10,13,22,.75)"; ctx.lineWidth = .6; ctx.stroke(); }
+    if (sel) { ctx.beginPath(); path(sel); ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke(); }
+    ctx.beginPath(); path({ type: "Sphere" }); ctx.strokeStyle = "rgba(94,224,208,.35)"; ctx.lineWidth = 1.2; ctx.stroke();
+  }
+  function at(x, y) { const ll = proj.invert([x, y]); if (!ll) return null; const r = proj.rotate(); if (d3.geoDistance(ll, [-r[0], -r[1]]) > Math.PI / 2) return null; return features.find(f => d3.geoContains(f, ll)) || null; }
+  function legend() {
+    if (mode === "continent") $("#gxlegend").innerHTML = ["Europe", "Asia", "Africa", "North America", "South America", "Oceania"].map(c => `<span><i style="background:${CONT[c]}"></i>${c}</span>`).join("");
+    else if (mode === "pop") $("#gxlegend").innerHTML = [[1e5, "100 thousand"], [1e7, "10 million"], [1e8, "100 million"], [1e9, "1 billion"]].map(([p, l]) => `<span><i style="background:${popCol(p)}"></i>${l}</span>`).join("") + "<span><i style='background:#3a4258'></i>No data</span>";
+    else $("#gxlegend").innerHTML = [[1, "A few"], [10, "10"], [100, "100"], [1000, "1,000+"]].map(([n, l]) => `<span><i style="background:${d3.interpolatePlasma(Math.min(1, Math.log10(n + 1) / 3) * .85 + .1)}"></i>${l} entries</span>`).join("") + (Object.keys(known).length ? "" : "<span class='muted'>Counting…</span>");
+  }
+  // load every related list once, then count how much the atlas knows about each country
+  let relReady = null;
+  function loadRel() { return relReady || (relReady = Promise.all(REL.map(r => MA.loadKind(r[0]))).then(() => {
+    known = {}; REL.forEach(([k]) => (EDU[k] || []).forEach(x => (x[8] || "").split("|").forEach(c => { if (byName[c]) known[c] = (known[c] || 0) + 1; })));
+    if (mode === "known") { legend(); draw(); } })); }
+  function related(c) {
+    return REL.map(([k, h]) => [k, h, (EDU[k] || []).filter(x => (x[8] || "").split("|").includes(c[0]))]).filter(r => r[2].length);
+  }
+  function show(f) {
+    sel = f; const c = f && countryOf(f); draw();
+    if (!f) return;
+    const name = c ? c[0] : f.properties.name;
+    if (c) { const ct = d3.geoCentroid(f); rotateTo([-ct[0], -ct[1]]); }
+    $("#gxpanel").innerHTML = !c ? `<div class="gx-empty"><span>🗺️</span><h2>${esc(name)}</h2><p class="muted">This territory isn't one of the sovereign countries in the atlas.</p><a href="https://en.wikipedia.org/wiki/${encodeURIComponent(name)}" target="_blank" rel="noopener">Read about it on Wikipedia →</a></div>` :
+      `<div class="gx-top"><span class="gx-flag">${flag(c[6]) || "🏳️"}</span><div><p class="kicker">${esc(first(c[8]) || "Country")}</p><h2>${esc(name)}</h2></div></div>
+      <div class="gx-facts">${[["Capital", c[10]], ["Population", c[7] ? fmtN(c[7]) : ""], ["Languages", c[11]], ["Currency", c[12]], ["Government", c[9]], ["Since", c[2] ? MA.yearTxt(c[2]) : ""]].filter(r => r[1]).map(([l, v]) => `<div><span>${l}</span><b>${esc(String(v).split("|").slice(0, 4).join(", "))}</b></div>`).join("")}</div>
+      <p class="gx-about" id="gxabout">${c[4] ? "Loading a short explanation…" : ""}</p>
+      <div class="gx-actions"><button type="button" class="btn" data-k="country" data-q="${c[1]}">More about ${esc(name)}</button>${c[4] ? `<a class="btn" href="https://en.wikipedia.org/wiki/${encodeURIComponent(c[4].replace(/ /g, "_"))}" target="_blank" rel="noopener">📖 Wikipedia</a>` : ""}</div>
+      <div id="gxrel"><p class="muted">Gathering its cities, history, people and more…</p></div>`;
+    if (c && c[4]) fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(c[4].replace(/ /g, "_"))).then(r => r.ok ? r.json() : null).catch(() => null).then(s => { const el = $("#gxabout"); if (el && sel === f) el.textContent = s && s.extract ? s.extract : ""; });
+    if (c) loadRel().then(() => { if (sel !== f) return; const R = related(c);
+      $("#gxrel").innerHTML = R.length ? `<p class="gx-sum">${R.reduce((s, r) => s + r[2].length, 0).toLocaleString("en")} entries about ${esc(name)} in ${R.length} lists</p>` + R.map(([k, h, L]) => `<section class="gx-rel"><h3>${KINDS[k][1]} ${h} <small>${L.length}</small></h3><div>${L.slice(0, 8).map(x => `<button type="button" data-k="${k}" data-q="${x[1]}">${esc(x[0].charAt(0).toUpperCase() + x[0].slice(1))}</button>`).join("")}${L.length > 8 ? `<a href="browse.html?kind=${k}&by=Place&v=${encodeURIComponent(c[0])}">All ${L.length} →</a>` : ""}</div></section>`).join("") : `<p class="muted">No other entries are linked to ${esc(name)} yet.</p>`; });
+  }
+  let anim = null;
+  function rotateTo(target) { spin = false; const from = proj.rotate(), it = d3.interpolate(from, [target[0], Math.max(-70, Math.min(70, target[1])), 0]); const t0 = performance.now(); cancelAnimationFrame(anim);
+    (function step(t) { const k = Math.min(1, (t - t0) / 900), e = d3.easeCubicInOut(k); proj.rotate(it(e)); draw(); if (k < 1) anim = requestAnimationFrame(step); })(t0); }
+  // drag, zoom, hover, click
+  let drag = null, moved = false;
+  canvas.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, r: proj.rotate() }; moved = false; spin = false; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener("pointermove", e => { const b = canvas.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+    if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) moved = true; const k = 75 / (base * zoom); proj.rotate([drag.r[0] + dx * k * 3.2, Math.max(-85, Math.min(85, drag.r[1] - dy * k * 3.2)), 0]); draw(); return; }
+    const f = at(x, y); if (f !== hover) { hover = f; draw(); }
+    if (f) { const c = countryOf(f); tip.hidden = false; tip.style.left = x + 14 + "px"; tip.style.top = y + 10 + "px"; tip.innerHTML = `<b>${c ? (flag(c[6]) + " ") : ""}${esc(c ? c[0] : f.properties.name)}</b>${c && c[7] ? `<br>${fmtN(c[7])} people` : ""}${c && known[c[0]] ? `<br>${known[c[0]]} entries in the atlas` : ""}`; } else tip.hidden = true; });
+  canvas.addEventListener("pointerup", e => { const b = canvas.getBoundingClientRect(); if (drag && !moved) { const f = at(e.clientX - b.left, e.clientY - b.top); if (f) show(f); } drag = null; });
+  canvas.addEventListener("pointerleave", () => { hover = null; tip.hidden = true; draw(); });
+  canvas.addEventListener("wheel", e => { e.preventDefault(); zoom = Math.max(.8, Math.min(8, zoom * (e.deltaY < 0 ? 1.15 : 1 / 1.15))); proj.scale(base * zoom); draw(); }, { passive: false });
+  $("#gxpanel").addEventListener("click", e => { const b = e.target.closest("[data-q][data-k]"); if (b) { e.stopPropagation(); MA.open(b.dataset.k, b.dataset.q); } }, true);
+  $("#gxmode").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; mode = b.dataset.m; document.querySelectorAll("#gxmode button").forEach(x => x.classList.toggle("on", x === b)); if (mode === "known") loadRel(); legend(); draw(); });
+  $("#gxrand").onclick = () => { const L = features.filter(countryOf); show(L[Math.floor(Math.random() * L.length)]); };
+  $("#gxq").addEventListener("change", e => { const v = e.target.value.trim().toLowerCase(); const f = features.find(f => countryOf(f) && countryOf(f)[0].toLowerCase() === v) || features.find(f => (countryOf(f) ? countryOf(f)[0] : f.properties.name).toLowerCase().startsWith(v)); if (f) show(f); });
+  window.addEventListener("resize", size);
+  (function loop() { if (spin && !drag) { const r = proj.rotate(); proj.rotate([r[0] + .12, r[1], 0]); draw(); } requestAnimationFrame(loop); })();
+  Promise.all([MA.loadKind("country"), fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json").then(r => r.json())]).then(([, topo]) => {
+    countries = EDU.country || []; countries.forEach(c => byName[c[0]] = c);
+    features = topojson.feature(topo, topo.objects.countries).features; borders = topojson.mesh(topo, topo.objects.countries, (a, b) => a !== b);
+    features.forEach(f => { const n = f.properties.name; f.properties.k = byName[ALIAS[n] || n] || byName[n] || null; });
+    $("#gxlist").innerHTML = countries.map(c => `<option value="${esc(c[0])}">`).join("");
+    size(); legend();
+    const want = new URLSearchParams(location.search).get("c"); if (want) { const f = features.find(f => countryOf(f) && countryOf(f)[0] === want); if (f) show(f); }
+    setTimeout(loadRel, 1500);
+  }).catch(() => { $("#gxpanel").innerHTML = "<p class='muted'>The map could not load. Check your connection and refresh the page.</p>"; });
+})();
+</script>
+<script src="chat.js" data-site="World Knowledge Atlas" data-repo="enzo-bet/world-knowledge-atlas" data-repo-id="R_kgDOWCCmEA" data-category="General" data-category-id="DIC_kwDOWCCmEM4DMWbV" defer></script>
+<script src="atlas-links.js" data-site="know" defer></script>
+</body>
+</html>
