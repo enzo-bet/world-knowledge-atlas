@@ -381,7 +381,7 @@
 ["apple sauce",618345,0,"Apple-sauce-544676.jpg","Apple sauce",36,"",0,"","purée|dish|mash","apple" ,""],
 ["chebureki",1455040,0,"Burek.jpg","Chebureki",36,"",0,"Crimea","fast food|stuffed pasta","" ,"Crimean Tatar cuisine"],
 ["fajita",871272,0,"Flickr elisart 324248450--Beef and chicken fajitas.jpg","Fajita",36,"",0,"Mexico","dish","wheat tortilla|meat|Capsicum annuum" ,"Mexican cuisine"],
-["national dish",1391582,0,"","National dish",36,"",0,"","dish","" ,""],
+["national dish",1391582,0,"Traditional pizza from Napoli.jpg","National dish",36,"",0,"","dish","" ,""],
 ["croque-monsieur",738,1910,"Grilled ham and cheese 014.JPG","Croque monsieur",36,"",0,"France","meat pastry|ham and cheese sandwich","Emmental|pan loaf|ham" ,""],
 ["Swiss roll",320657,0,"Kääretorttu.jpg","Swiss roll",36,"",0,"","roll|sponge cake","flour" ,""],
 ["dorayaki",1051482,0,"Dorayaki 001 (3).jpg","Dorayaki",36,"",0,"Japan","wagashi|pancake","red bean paste|castella" ,""],

@@ -5,5 +5,5 @@
 ["Van Maanen's star",868692,1917,"Van Maanen's star.gif","Van Maanen 2",30,"",0,"Pisces","near-infrared source|star|white dwarf","Pisces"],
 ["2M1207",222075,2005,"Primera foto planeta extrasolar ESO.jpg","2M1207",26,"",0,"Centaurus","low-mass star|brown dwarf","Centaurus"],
 ["PSO J318.5-22",15057245,2018,"PSO J318.5-22 image from the Pan-STARRS1 telescope.png","PSO J318.5−22",23,"",0,"Capricornus","brown dwarf","Capricornus"],
-["BPM 37093",692608,0,"","BPM 37093",21,"",0,"Centaurus","pulsating white dwarf|star|white dwarf","Centaurus"]
+["BPM 37093",692608,0,"V886CenLightCurve.png","BPM 37093",21,"",0,"Centaurus","pulsating white dwarf|star|white dwarf","Centaurus"]
 ];

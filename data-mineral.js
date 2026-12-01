@@ -274,7 +274,7 @@
 ["powellite",2106979,0,"Powellite-23107.jpg","Powellite",22,"",0,"","mineral species","John Wesley Powell (1834-1902)|John Wesley Powell" ,"CaMoO₄"],
 ["lawsonite",424354,0,"Lawsonite-169898.jpg","Lawsonite",22,"",0,"","mineral species","Andrew Lawson" ,"CaAl₂Si₂O₇(OH)₂·H₂O"],
 ["tugtupite",415135,0,"Tugtupite-Quartz-49226.jpg","Tugtupite",22,"",0,"","mineral species","Tugtup Agtakôrfia" ,"Na₄BeAlSi₄O₁₂Cl"],
-["greigite",426234,0,"","Greigite",21,"",0,"","mineral species","Joseph W. Greig" ,"Fe²⁺Fe³⁺₂S₄"],
+["greigite",426234,0,"Greigite structure 110 SFe4 tetrahedra.png","Greigite",21,"",0,"","mineral species","Joseph W. Greig" ,"Fe²⁺Fe³⁺₂S₄"],
 ["abhurite",320694,0,"Abhurite - Shipwreck Hydra, South coast of Norway.jpg","Abhurite",21,"",0,"","mineral species","Obhur Creek" ,"Sn²⁺₂₁O₆(OH)₁₄Cl₁₆"],
 ["saponite",421003,0,"Chamosite, Saponite, Copper-188771.jpg","Saponite",21,"",0,"","mineral species","soap" ,"Ca₀.₂₅(Mg,Fe)₃((Si,Al)₄O₁₀)(OH)₂ * nH₂O"],
 ["linarite",417269,0,"Linarite-269083.jpg","Linarite",21,"",0,"","mineral species","Linares" ,"PbCuSO₄(OH)₂"],

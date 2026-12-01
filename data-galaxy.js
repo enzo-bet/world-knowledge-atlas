@@ -149,7 +149,7 @@
 ["The Western Veil",1148792,1784,"WestVeilHunterWilson.jpg","NGC 6960",21,"",0,"Cygnus","interstellar medium|nebula","Cygnus" ,"William Herschel"],
 ["NGC 1973",1046285,1862,"NGC 1973.jpg","",20,"",0,"Orion","nebula","Orion" ,"Heinrich Louis d'Arrest"],
 ["NGC 1652",645184,1834,"NGC 1652 HST 9891 45 ACS R814 G B555.png","",20,"",0,"Dorado","globular cluster","Dorado" ,"John Frederick William Herschel"],
-["Willman 1",32882,2004,"","Willman 1",19,"",0,"Ursa Major|Ursa Maior","globular cluster|dwarf galaxy","Ursa Maior|Ursa Major" ,""],
+["Willman 1",32882,2004,"Willman 1 area.jpg","Willman 1",19,"",0,"Ursa Major|Ursa Maior","globular cluster|dwarf galaxy","Ursa Maior|Ursa Major" ,""],
 ["NGC 2246",1047680,1885,"NGC 2237 Rosette DSS.jpg","",19,"",0,"Monoceros","nebula","Monoceros" ,"Lewis A. Swift"],
 ["Palomar 12",1684102,1953,"Palomar 12 Hubble.jpg","Palomar 12",18,"",0,"Capricornus","globular cluster","Capricornus" ,"Fritz Zwicky|Robert G. Harrington"],
 ["Mayall II",1535451,1953,"Mayall II (HST-Judy Schmidt-JPG).jpg","Mayall II",17,"",0,"Andromeda","globular cluster","Andromeda" ,"Olin J. Eggen|Nicholas Mayall"],

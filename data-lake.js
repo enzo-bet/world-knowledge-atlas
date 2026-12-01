@@ -118,7 +118,7 @@
 ["Lake Trichonida",1422965,0,"Thea-limni-trihonida-aitwloakarnania.jpg","Lake Trichonida",39,"",99,"Greece","Natura 2000 site|lake","Greece"],
 ["Wörthersee",546146,0,"Aerial image of Wörthersee (view from the southeast).jpg","Wörthersee",39,"",19,"Austria","lake","Austria"],
 ["Lake Bogoria",890651,0,"Lake bogoria view.jpg","Lake Bogoria",39,"",10700,"Kenya","meromictic lake|lake","Kenya"],
-["Hornindalsvatnet",200003,0,"","Hornindalsvatnet",39,"",51,"Norway","lake","Norway"],
+["Hornindalsvatnet",200003,0,"Hornindalsvatnet.jpg","Hornindalsvatnet",39,"",51,"Norway","lake","Norway"],
 ["Moraine Lake",1072342,0,"Moraine Lake 17092005.jpg","Moraine Lake",38,"",0,"Canada","glacial lake|lake","Canada"],
 ["Lake Moeris",1330952,0,"Lago Karun es.png","Lake Moeris",38,"",600,"Egypt","lake",""],
 ["Beloye Lake",953140,0,"Белое озеро Вологодская область.jpg","Lake Beloye (Vologda Oblast)",38,"",1130,"Russia","lake","Russia"],
