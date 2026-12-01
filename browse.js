@@ -24,10 +24,14 @@
   $("#bkick").textContent = K[1] + " " + K[3]; $("#btitle").textContent = T.n; $("#blead").textContent = LEADS[kind] || "";
   $("#ktabs").innerHTML = Object.entries(KINDS).filter(([k, v]) => v[3] === K[3] && EDU_TYPES[k]).map(([k, v]) => `<a href="browse.html?kind=${k}" class="${k === kind ? "on" : ""}">${v[1]} ${esc(EDU_TYPES[k].n)} <small>${EDU_TYPES[k].count.toLocaleString("en")}</small></a>`).join("");
   $("#bnote").innerHTML = `Every ${esc(T.n.toLowerCase())} entry on <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> with Wikipedia articles in at least ${T.min} languages, ordered by how many languages cover it. Click any card for a short explanation and links to learn more. Pictures are freely licensed files from Wikimedia Commons.`;
+  // navigation: breadcrumb, every group (opens its first list), and an A to Z filter
+  const firstOf = g => Object.keys(KINDS).find(k => KINDS[k][3] === g && EDU_TYPES[k]);
+  $("#crumb").innerHTML = `<a href="index.html">Home</a><span>›</span><a href="index.html#g-${K[3]}">${esc((MA.GNAME || {})[K[3]] || K[3])}</a><span>›</span><b>${esc(T.n)}</b>`;
+  $("#gnav").innerHTML = MA.GROUPS.filter(firstOf).map(g => `<a href="browse.html?kind=${firstOf(g)}" class="${g === K[3] ? "on" : ""}">${(MA.GICON || {})[g] || ""} ${esc((MA.GNAME || {})[g] || g)}</a>`).join("");
   if (!MA.NUM[kind]) $("#sort").querySelector('option[value="f"]').remove(); else $("#sort").querySelector('option[value="f"]').textContent = "Most " + MA.NUM[kind][0].toLowerCase() + " first";
   const BY = [...(T.f || []).map((f, i) => [f, x => x[10 + i]]), ...((T.f || []).includes("Field") ? [] : [["Field", x => x[9]]]), ["Place", x => x[8]], ["Century", x => x[2] ? String(Math.floor(x[2] / 100) * 100) : ""]];
   const byName = n => BY.find(b => b[0] === n);
-  const st = { q: "", sort: P.get("sort") || "s", pics: false, limit: 60, by: byName(P.get("by")) ? P.get("by") : BY[0][0], filters: [], gq: "" };
+  const st = { letter: "", q: "", sort: P.get("sort") || "s", pics: false, limit: 60, by: byName(P.get("by")) ? P.get("by") : BY[0][0], filters: [], gq: "" };
   if (P.get("by") && P.get("v") && byName(P.get("by"))) st.filters.push([P.get("by"), P.get("v")]);
   $("#sort").value = st.sort;
   // centuries are stored as floor(year / 100) * 100: -500 is the 5th century BC (500 to 401 BC), 1900 is the 20th century
@@ -51,7 +55,9 @@
   function render() {
     const all = EDU[kind]; if (!all) return;
     const q = st.q.toLowerCase();
-    let list = all.map((x, i) => [x, i + 1]).filter(([x]) => (!st.pics || x[3]) && matches(x) && (!q || x.slice(8).concat(x[0]).join(" ").toLowerCase().includes(q)));
+    const L0 = x => ((MA.nm ? MA.nm(x) : x[0]).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/^(the|a|an) /i, "").charAt(0) || "").toUpperCase();
+    $("#letters").innerHTML = `<button type="button" data-l="" class="${st.letter ? "" : "on"}">All</button>` + "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(c => `<button type="button" data-l="${c}" class="${st.letter === c ? "on" : ""}">${c}</button>`).join("");
+    let list = all.map((x, i) => [x, i + 1]).filter(([x]) => (!st.letter || L0(x) === st.letter) && (!st.pics || x[3]) && matches(x) && (!q || x.slice(8).concat(x[0]).join(" ").toLowerCase().includes(q)));
     if (st.sort === "n") list.sort((a, b) => a[0][0].localeCompare(b[0][0], "en", { numeric: true, sensitivity: "base" }));
     else if (st.sort === "y") list = list.filter(([x]) => x[2]).sort((a, b) => a[0][2] - b[0][2]);
     else if (st.sort === "-y") list = list.filter(([x]) => x[2]).sort((a, b) => b[0][2] - a[0][2]);
@@ -72,4 +78,5 @@
   $("#sort").addEventListener("change", e => { st.sort = e.target.value; st.limit = 60; render(); });
   $("#pics").addEventListener("change", e => { st.pics = e.target.checked; st.limit = 60; render(); });
   $("#more").addEventListener("click", () => { st.limit += 60; render(); });
+  $("#letters").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; st.letter = b.dataset.l; st.limit = 60; render(); });
 })();
