@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metric system · World Knowledge Atlas</title>
+<meta name="description" content="The metric system (SI): the seven base units, the prefixes from pico to tera, common conversions, and a converter.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="google-adsense-account" content="ca-pub-4542412548451450">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4542412548451450" crossorigin="anonymous"></script>
+</head>
+<body data-page="metric">
+<main class="tool">
+  <section class="hero" style="text-align:center"><p class="kicker">Science reference</p><h1>The <span class="grad">metric system</span></h1><p class="lead" style="margin:0 auto">The International System of Units (SI): seven base units and a set of prefixes that scale them by powers of ten.</p></section>
+  <div class="tpanel"><h2>The seven base units</h2><div style="overflow-x:auto"><table class="htable" id="base"><thead><tr><th>Quantity</th><th>Unit</th><th>Symbol</th></tr></thead><tbody></tbody></table></div></div>
+  <div class="tpanel"><h2>Prefixes</h2><div style="overflow-x:auto"><table class="htable" id="pre"><thead><tr><th>Prefix</th><th>Symbol</th><th>Factor</th><th>Example</th></tr></thead><tbody></tbody></table></div></div>
+  <div class="tpanel"><h2>Converter</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input type="number" id="v" value="1" step="any" style="width:130px;padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:600 15px var(--sans)">
+      <select id="from" style="padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:600 15px var(--sans)"></select><span>in</span>
+      <select id="unit" style="padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:600 15px var(--sans)"><option value="m">metres</option><option value="g">grams</option><option value="L">litres</option><option value="s">seconds</option></select></div>
+    <div style="overflow-x:auto"><table class="htable" style="margin-top:12px"><tbody id="conv"></tbody></table></div></div>
+  <div class="tpanel"><h2>Common conversions</h2><ul id="cc"></ul></div>
+  <p class="muted" style="font-size:13px">A short educational summary from the Public-Domain Knowledge Collection, written for free reuse. For the official definitions, see the <a href="https://www.bipm.org/en/publications/si-brochure" target="_blank" rel="noopener">SI Brochure from the BIPM</a>. See also the <a href="elements.html">periodic table</a> and the <a href="formulas.html">formula sheet</a>.</p>
+</main>
+<script src="data-index.js"></script>
+<script src="common.js"></script>
+<script src="lang.js"></script>
+<script>
+(function () {
+  "use strict";
+  const $ = s => document.querySelector(s), esc = MA.esc;
+  const BASE = [["Length", "metre", "m"], ["Mass", "kilogram", "kg"], ["Time", "second", "s"], ["Electric current", "ampere", "A"], ["Thermodynamic temperature", "kelvin", "K"], ["Amount of substance", "mole", "mol"], ["Luminous intensity", "candela", "cd"]];
+  const PRE = [["tera", "T", 12], ["giga", "G", 9], ["mega", "M", 6], ["kilo", "k", 3], ["hecto", "h", 2], ["deca", "da", 1], ["", "", 0], ["deci", "d", -1], ["centi", "c", -2], ["milli", "m", -3], ["micro", "µ", -6], ["nano", "n", -9], ["pico", "p", -12]];
+  const CC = ["1 kilometre = 1,000 metres", "1 metre = 100 centimetres", "1 kilogram = 1,000 grams", "1 litre = 1,000 millilitres", "1 hour = 3,600 seconds"];
+  const pow = e => e === 0 ? "1" : `10<sup>${e}</sup>`;
+  $("#base tbody").innerHTML = BASE.map(b => `<tr><td>${esc(b[0])}</td><td><b>${esc(b[1])}</b></td><td>${esc(b[2])}</td></tr>`).join("");
+  $("#pre tbody").innerHTML = PRE.filter(p => p[0]).map(p => `<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td>${pow(p[2])}</td><td>1 ${p[0]}metre = ${p[2] > 0 ? (10 ** p[2]).toLocaleString("en") : "0." + "0".repeat(-p[2] - 1) + "1"} m</td></tr>`).join("");
+  $("#cc").innerHTML = CC.map(c => `<li>${esc(c)}</li>`).join("");
+  $("#from").innerHTML = PRE.map((p, i) => `<option value="${i}"${p[2] === 3 ? " selected" : ""}>${p[0] || "(no prefix)"}</option>`).join("");
+  const fmt = n => n === 0 ? "0" : Math.abs(n) >= 1e15 || Math.abs(n) < 1e-9 ? n.toExponential(3) : (+n.toPrecision(10)).toLocaleString("en", { maximumFractionDigits: 12 });
+  function conv() {
+    const v = +$("#v").value || 0, from = PRE[+$("#from").value], u = $("#unit").value, base = v * 10 ** from[2];
+    const names = { m: "metre", g: "gram", L: "litre", s: "second" };
+    $("#conv").innerHTML = PRE.map(p => `<tr><td>${p[0]}${names[u]}s</td><td class="n"><b>${fmt(base / 10 ** p[2])}</b> ${p[1]}${u}</td></tr>`).join("");
+  }
+  ["v", "from", "unit"].forEach(id => $("#" + id).addEventListener("input", conv)); conv();
+})();
+</script><script src="chat.js" data-site="World Knowledge Atlas" data-repo="enzo-bet/world-knowledge-atlas" data-repo-id="R_kgDOWCCmEA" data-category="General" data-category-id="DIC_kwDOWCCmEM4DMWbV" defer></script>
+<script src="atlas-links.js" data-site="know" defer></script>
+</body>
+</html>

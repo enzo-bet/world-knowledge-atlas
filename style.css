@@ -461,3 +461,6 @@ main { overflow-x: clip; }
 .totop { position: fixed; right: 18px; bottom: 80px; z-index: 90; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 20px; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
 .totop:hover { border-color: var(--accent2); }
 
+
+.tpanel { margin-top: 16px; padding: 18px 20px; border-radius: 20px; background: linear-gradient(180deg, var(--surface), var(--bg2)); border: 1px solid var(--border-soft); } .tool { max-width: 1000px; margin: 0 auto; } .htable { width: 100%; border-collapse: collapse; } .htable td, .htable th { padding: 9px 8px; border-bottom: 1px solid var(--border-soft); text-align: left; } .htable th { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); } .htable td.n { font-variant-numeric: tabular-nums; }
+

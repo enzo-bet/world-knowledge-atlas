@@ -26,7 +26,7 @@
 ["potassium",703,1807,"Kalium.jpg","Potassium",178,"19",0,"","","K" ,"Humphry Davy" ,"potash"],
 ["phosphorus",674,1669,"Phosphor.JPG","Phosphorus",177,"15",0,"","","P" ,"Hennig Brand" ,"Phosphorus|Eosphoros"],
 ["uranium",1098,1789,"Uranium2.jpg","Uranium",177,"92",0,"","","U" ,"Eugène-Melchior Péligot" ,"Uranus"],
-["F",650,1810,"Liquid fluorine tighter crop.jpg","Fluorine",177,"9",0,"","","F" ,"Henri Moissan|André-Marie Ampère" ,"hydrofluoric acid"],
+["fluorine",650,1810,"Liquid fluorine tighter crop.jpg","Fluorine",177,"9",0,"","","F" ,"Henri Moissan|André-Marie Ampère" ,"hydrofluoric acid"],
 ["chlorine",688,1774,"Chlorine liquid in an ampoule.jpg","Chlorine",176,"17",0,"","","Cl" ,"Carl Wilhelm Scheele" ,"green"],
 ["boron",618,1892,"Boron.jpg","Boron",174,"5",0,"","","B" ,"Humphry Davy" ,"borax"],
 ["argon",696,1894,"ArTube.jpg","Argon",169,"18",0,"","","Ar" ,"William Ramsay|John William Strutt" ,"laziness"],
