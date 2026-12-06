@@ -1,0 +1,104 @@
+For many paramagnetic materials, the magnetization of the material is directly proportional to an applied magnetic field, for sufficiently high temperatures and small fields. However, if the material is heated, this proportionality is reduced. For a fixed value of the field, the magnetic susceptibility is inversely proportional to temperature, that is 
+
+M=χH,χ=CT,
+where
+
+χ>0 is the (volume) magnetic susceptibility,
+M is the magnitude of the resulting magnetization (A/m),
+H is the magnitude of the applied magnetic field (A/m),
+T is absolute temperature (K),
+C is a material-specific Curie constant (K).
+Pierre Curie discovered this relation, now known as Curie's law, by fitting data from experiment. It only holds for high temperatures and weak magnetic fields. As the derivations below show, the magnetization saturates in the opposite limit of low temperatures and strong fields. If the Curie constant is null, other magnetic effects dominate, like Langevin diamagnetism or Van Vleck paramagnetism.
+
+
+== Derivation with quantum mechanics ==
+
+A simple model of a paramagnet concentrates on the particles which compose it which do not interact with each other. Each particle has a magnetic moment given by μ→. The energy of a magnetic moment in a magnetic field is given by
+
+E=−𝝁⋅𝐁,
+where 𝐁=μ0(𝐇+𝐌) is the magnetic field density, measured in teslas (T).
+
+
+=== Two-state (spin-1/2) particles ===
+To simplify the calculation, we are going to work with a 2-state particle: it may either align its magnetic moment with the magnetic field or against it. So the only possible values of magnetic moment are then μ and −μ. If so, then such a particle has only two possible energies, −μB when it is aligned with the field and +μB when it is oriented opposite to the field.
+The extent to which the magnetic moments are aligned with the field can be calculated from the partition function. For a single particle, this is
+
+Z1=∑n=0,1e−Enβ=eμBβ+e−μBβ=2cosh⁡(μBβ).
+The partition function for a set of N such particles, if they do not interact with each other, is
+
+Z=Z1N,
+and the free energy is therefore 
+
+G=−1βlog⁡Z=−NkBTlog⁡Z1.
+The magnetization is the negative derivative of the free energy with respect to the applied field, and so the magnetization per unit volume is
+
+M=nμtanh⁡μBkBT,
+where n is the number density of magnetic moments. The formula above is known as the Langevin paramagnetic equation.
+Pierre Curie found an approximation to this law that applies to the relatively high temperatures and low magnetic fields used in his experiments. As temperature increases and magnetic field decreases, the argument of the hyperbolic tangent decreases. In the Curie regime,
+
+μBkBT≪1.
+Moreover, if |x|≪1, then
+
+tanh⁡x≈x,
+so the magnetization is small, and we can write B≈μ0H, and thus
+
+M≈μ0μ2nkBHT.
+In this regime, the magnetic susceptibility given by
+
+χ=∂M∂H≈MH
+yields
+
+χ(T→∞)=CT,
+with a Curie constant given by C=μ0nμ2/kB, in kelvins (K).
+In the regime of low temperatures or high fields, M tends to a maximum value of nμ, corresponding to all the particles being completely aligned with the field. Since this calculation doesn't describe the electrons embedded deep within the Fermi surface, forbidden by the Pauli exclusion principle to flip their spins, it does not exemplify the quantum statistics of the problem at low temperatures. Using the Fermi–Dirac distribution, one will find that at low temperatures M is linearly dependent on the magnetic field, so that the magnetic susceptibility saturates to a constant.
+
+
+=== General case ===
+When the particles have an arbitrary spin (any number of spin states), the formula is a bit more complicated.
+At low magnetic fields or high temperature, the spin follows Curie's law, with
+
+C=μ0μB23kBng2J(J+1),
+where J is the total angular momentum quantum number, and g is the g-factor (such that μ=gJμB is the magnetic moment). For a two-level system with magnetic moment μ, the formula reduces to
+C=1kBnμ0μ2,
+as above, while the corresponding expressions in Gaussian units are
+C=μB23kBng2J(J+1),
+C=1kBnμ2.
+For this more general formula and its derivation (including high field, low temperature) see the article Brillouin function.
+As the spin approaches infinity, the formula for the magnetization approaches the classical value derived in the following section.
+
+
+== Derivation with classical statistical mechanics ==
+An alternative treatment applies when the paramagnets are imagined to be classical, freely-rotating magnetic moments. In this case, their position will be determined by their angles in spherical coordinates, and the energy for one of them will be:
+
+E=−μBcos⁡θ,
+where θ is the angle between the magnetic moment and
+the magnetic field (which we take to be pointing in the z
+coordinate.) The corresponding partition function is
+
+Z=∫02πdϕ∫0πdθsin⁡θexp⁡(μBβcos⁡θ).
+We see there is no dependence on the ϕ angle, and also we can
+change variables to y=cos⁡θ to obtain
+
+Z=2π∫−11dyexp⁡(μBβy)=2πexp⁡(μBβ)−exp⁡(−μBβ)μBβ=4πsinh⁡(μBβ)μBβ.
+Now, the expected value of the z component of the magnetization (the other two are seen to be null (due to integration over ϕ), as they should) will be given by
+
+⟨μz⟩=1Z∫02πdϕ∫0πdθsin⁡θexp⁡(μBβcos⁡θ)[μcos⁡θ].
+To simplify the calculation, we see this can be written as a differentiation of Z:
+
+⟨μz⟩=1Zβ∂Z∂B=1β∂ln⁡Z∂B
+(This approach can also be used for the model above, but the calculation was so simple this
+is not so helpful.)
+Carrying out the derivation we find
+
+M=n⟨μz⟩=nμL(μBβ),
+where L is the Langevin function:
+
+L(x)=coth⁡x−1x.
+This function would appear to be singular for small x, but it is not, 
+since the two singular terms cancel each other. In fact, its behavior for small arguments is
+L(x)≈x/3, so the Curie limit also applies, but with a Curie constant
+three times smaller in this case. Similarly, the function saturates at 1 for large values of its argument, and the opposite limit is likewise recovered.
+
+
+== History ==
+Pierre Curie observed in 1895 that the magnetic susceptibility of oxygen is inversely proportional to temperature. Paul Langevin presented a classical derivation of this relationship ten years later.

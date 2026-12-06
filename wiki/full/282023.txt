@@ -1,0 +1,125 @@
+In mathematics, the Euler–Maclaurin formula is a formula for the difference between an integral and a closely related sum.  It can be used to approximate integrals by finite sums, or conversely to evaluate finite sums and infinite series using integrals and the machinery of calculus. For example, many asymptotic expansions are derived from the formula. Faulhaber's formula for the sum of powers is an immediate consequence.
+The formula was discovered independently by Leonhard Euler and Colin Maclaurin around 1735.  Euler needed it to compute slowly converging infinite series while Maclaurin used it to calculate integrals.  It was later generalized to Darboux's formula.
+
+
+== The formula ==
+If m and n are natural numbers and f(x) is a real or complex valued continuous function for real numbers x in the interval [m,n], then the integral
+I=∫mnf(x)dx
+can be approximated by the sum (or vice versa)
+S=f(m+1)+⋯+f(n−1)+f(n)
+(see rectangle method). The Euler–Maclaurin formula provides expressions for the difference between the sum and the integral in terms of the higher derivatives f(k)(x) evaluated at the endpoints of the interval, that is to say x = m and x = n.
+Explicitly, for p a positive integer and a function f(x) that is p times continuously differentiable on the interval [m,n], we have
+S−I=∑k=1pBkk!(f(k−1)(n)−f(k−1)(m))+Rp,
+where Bk is the kth Bernoulli number (with B1 = ⁠1/2⁠) and Rp is an error term which depends on n, m, p, and f and is usually small for suitable values of p.
+The formula is often written with the subscript taking only even values, since the odd Bernoulli numbers are zero except for B1.  In this case we have
+∑i=mnf(i)=∫mnf(x)dx+f(n)+f(m)2+∑k=1⌊p2⌋B2k(2k)!(f(2k−1)(n)−f(2k−1)(m))+Rp,
+or alternatively
+∑i=m+1nf(i)=∫mnf(x)dx+f(n)−f(m)2+∑k=1⌊p2⌋B2k(2k)!(f(2k−1)(n)−f(2k−1)(m))+Rp.
+
+
+=== The remainder term ===
+
+The remainder term arises because the integral is usually not exactly equal to the sum.  The formula may be derived by applying repeated integration by parts to successive intervals [r, r + 1] for r = m, m + 1, …, n − 1.  The boundary terms in these integrations lead to the main terms of the formula, and the leftover integrals form the remainder term.
+The remainder term has an exact expression in terms of the periodized Bernoulli functions Pk(x).  The Bernoulli polynomials may be defined recursively by B0(x) = 1 and, for k ≥ 1,
+Bk′(x)=kBk−1(x),∫01Bk(x)dx=0.
+The periodized Bernoulli functions are defined as
+Pk(x)=Bk(x−⌊x⌋),
+where ⌊x⌋ denotes the largest integer less than or equal to x, so that x − ⌊x⌋ always lies in the interval [0,1).
+With this notation, the remainder term Rp equals
+Rp=(−1)p+1∫mnf(p)(x)Pp(x)p!dx.
+When k > 1, it can be shown that for 0 ≤ x ≤ 1,
+|Bk(x)|≤2⋅k!(2π)kζ(k),
+where ζ  denotes the Riemann zeta function; one approach to prove this inequality is to obtain the Fourier series for the polynomials Bk(x). The bound is achieved for even k when x is zero.  The term ζ(k) may be omitted for odd k but the proof in this case is more complex (see Lehmer). Using this inequality, the size of the remainder term can be estimated as
+|Rp|≤2ζ(p)(2π)p∫mn|f(p)(x)|dx.
+
+
+=== Low-order cases ===
+The Bernoulli numbers from B1 to B7 are ⁠1/2⁠, ⁠1/6⁠, 0, −⁠1/30⁠, 0, ⁠1/42⁠, 0. Therefore, the low-order cases of the Euler–Maclaurin formula are:
+∑i=mnf(i)−∫mnf(x)dx=f(m)+f(n)2+∫mnf′(x)P1(x)dx=f(m)+f(n)2+16f′(n)−f′(m)2!−∫mnf″(x)P2(x)2!dx=f(m)+f(n)2+16f′(n)−f′(m)2!+∫mnf‴(x)P3(x)3!dx=f(m)+f(n)2+16f′(n)−f′(m)2!−130f‴(n)−f‴(m)4!−∫mnf(4)(x)P4(x)4!dx=f(m)+f(n)2+16f′(n)−f′(m)2!−130f‴(n)−f‴(m)4!+∫mnf(5)(x)P5(x)5!dx=f(m)+f(n)2+16f′(n)−f′(m)2!−130f‴(n)−f‴(m)4!+142f(5)(n)−f(5)(m)6!−∫mnf(6)(x)P6(x)6!dx=f(m)+f(n)2+16f′(n)−f′(m)2!−130f‴(n)−f‴(m)4!+142f(5)(n)−f(5)(m)6!+∫mnf(7)(x)P7(x)7!dx.
+
+
+== Applications ==
+
+
+=== The Basel problem ===
+The Basel problem is to determine the sum
+1+14+19+116+125+⋯=∑n=1∞1n2.
+Euler computed this sum to 20 decimal places with only a few terms of the Euler–Maclaurin formula in 1735. This probably convinced him that the sum equals ⁠π2/6⁠, which he proved in the same year.
+
+
+=== Sums involving a polynomial ===
+
+If f is a polynomial and p is big enough, then the remainder term vanishes.  For instance, if f(x) = x3, we can choose p = 2 to obtain, after simplification,
+∑i=0ni3=(n(n+1)2)2.
+
+
+=== Approximation of integrals ===
+The formula provides a means of approximating a finite integral.  Let a < b be the endpoints of the interval of integration.  Fix N, the number of points to use in the approximation, and denote the corresponding step size by h = ⁠b − a/N − 1⁠.  Set xi = a + (i − 1)h, so that x1 = a and xN = b.  Then:
+I=∫abf(x)dx∼h(f(x1)2+f(x2)+⋯+f(xN−1)+f(xN)2)+h212[f′(x1)−f′(xN)]−h4720[f‴(x1)−f‴(xN)]+⋯
+This may be viewed as an extension of the trapezoid rule by the inclusion of correction terms.  Note that this asymptotic expansion is usually not convergent; there is some p, depending upon f and h, such that the terms past order p increase rapidly.  Thus, the remainder term generally demands close attention.
+The Euler–Maclaurin formula is also used for detailed error analysis in numerical quadrature. It explains the superior performance of the trapezoidal rule on smooth periodic functions and is used in certain extrapolation methods. Clenshaw–Curtis quadrature is essentially a change of variables to cast an arbitrary integral in terms of integrals of periodic functions where the Euler–Maclaurin approach is very accurate (in that particular case the Euler–Maclaurin formula takes the form of a discrete cosine transform). This technique is known as a periodizing transformation.
+
+
+=== Asymptotic expansion of sums ===
+In the context of computing asymptotic expansions of sums and series, usually the most useful form of the Euler–Maclaurin formula is
+∑n=abf(n)∼∫abf(x)dx+f(b)+f(a)2+∑k=1∞B2k(2k)!(f(2k−1)(b)−f(2k−1)(a)),
+where a and b are integers. Often the expansion remains valid even after taking the limits a → −∞ or b → +∞ or both.  In many cases the integral on the right-hand side can be evaluated in closed form in terms of elementary functions even though the sum on the left-hand side cannot. Then all the terms in the asymptotic series can be expressed in terms of elementary functions.  For example,
+∑k=0∞1(z+k)2∼∫0∞1(z+k)2dk⏟=1z+12z2+∑t=1∞B2tz2t+1.
+Here the left-hand side is equal to ψ(1)(z), namely the first-order polygamma function defined by
+
+ψ(1)(z)=d2dz2ln⁡Γ(z);
+the gamma function Γ(z) is equal to (z − 1)! when z is a positive integer. This results in an asymptotic expansion for ψ(1)(z).  That expansion, in turn, serves as the starting point for one of the derivations of precise error estimates for Stirling's approximation of the factorial function.
+
+
+==== Examples ====
+If s is an integer greater than 1 then we have the following asymptotic expansions as n→∞, using the Riemann zeta function ζ(s):
+∑k=1n1ks=∑k=1∞1ks−∑k=n+1∞1ks=ζ(s)−∑k=n+1∞1ks≈ζ(s)−∫n∞dkks+12ns−∑i=1B2i(2i)!(s+2i−2)!(s−1)!ns+2i−1∼ζ(s)−1(s−1)ns−1+12ns−∑i=1B2i(2i)!(s+2i−2)!(s−1)!ns+2i−1.
+For s equal to 2 this simplifies to
+∑k=1n1k2∼ζ(2)−1n+12n2−∑i=1∞B2in2i+1,
+or
+∑k=1n1k2∼π26−1n+12n2−16n3+130n5−142n7+⋯.
+This is related to the trigamma function:
+∑k=1n1k2=π26−ψ(1)(n+1)
+When s = 1, the sum and the integral go to infinity but the difference between them goes to a limit, the Euler–Mascheroni constant, γ ≈ 0.5772... This gives:
+∫1n(1⌊x⌋−1x)dx=∫1∞(1⌊x⌋−1x)dx−∫n∞(1⌊x⌋−1x)dx=γ−∫n∞(1⌊x⌋−1x)dx≈γ−12n−∑k=1B2k2kn2k
+from which we have the asymptotic expansion:
+∑k=1n1k∼ln⁡n+γ+12n−∑k=1B2k2kn2k,
+These harmonic numbers are related to the digamma function:
+∑k=1n1k=γ+ψ(n+1)
+More generally,
+∑k=1n1ks=1ns−1+s∫1nx−⌊x⌋xs+1dxwith s>1
+
+
+== Proofs ==
+
+
+=== Derivation by mathematical induction ===
+We outline the argument given in Apostol.
+The Bernoulli polynomials Bn(x) and the periodic Bernoulli functions Pn(x) for n = 0, 1, 2, ... were introduced above.
+The first several Bernoulli polynomials are
+B0(x)=1,B1(x)=x−12,B2(x)=x2−x+16,B3(x)=x3−32x2+12x,B4(x)=x4−2x3+x2−130,⋮
+The values Bn(1) are the Bernoulli numbers Bn.  Notice that for n ≠ 1 we have
+Bn=Bn(1)=Bn(0),
+and for n = 1,
+B1=B1(1)=−B1(0).
+The functions Pn agree with the Bernoulli polynomials on the interval [0, 1]  and are periodic with period 1.  Furthermore, except when n = 1, they are also continuous. Thus,
+Pn(0)=Pn(1)=Bnfor n≠1.
+Let k be an integer, and consider the integral
+∫kk+1f(x)dx=∫kk+1udv,
+where
+u=f(x),du=f′(x)dx,dv=P0(x)dxsince P0(x)=1,v=P1(x).
+Integrating by parts, we get
+∫kk+1f(x)dx=[uv]kk+1−∫kk+1vdu=[f(x)P1(x)]kk+1−∫kk+1f′(x)P1(x)dx=B1(1)f(k+1)−B1(0)f(k)−∫kk+1f′(x)P1(x)dx.
+Using B1(0) = −⁠1/2⁠, B1(1) = ⁠1/2⁠, and summing the above from k = 0 to k = n − 1, we get
+∫0nf(x)dx=∫01f(x)dx+⋯+∫n−1nf(x)dx=f(0)2+f(1)+⋯+f(n−1)+f(n)2−∫0nf′(x)P1(x)dx.
+Adding ⁠f(n) − f(0)/2⁠ to both sides and rearranging, we have
+∑k=1nf(k)=∫0nf(x)dx+f(n)−f(0)2+∫0nf′(x)P1(x)dx.
+This is the p = 1 case of the summation formula.  To continue the induction, we apply integration by parts to the error term:
+∫kk+1f′(x)P1(x)dx=∫kk+1udv,
+where
+u=f′(x),du=f″(x)dx,dv=P1(x)dx,v=12P2(x).
+The result of integrating by parts is
+[uv]kk+1−∫kk+1vdu=[f′(x)P2(x)2]kk+1−12∫kk+1f″(x)P2(x)dx=B22(f′(k+1)−f′(k))−12∫kk+1f″(x)P2(x)dx.
+Summing from k = 0 to k = n − 1 and substituting this for the lower order error term results in the p = 2 case of the formula,
+∑k=1nf(k)=∫0nf(x)dx+f(n)−f(0)2+B22(f′(n)−f′(0))−12∫0nf″(x)P2(x)dx.
+This process can be iterated.  In this way we get a proof of the Euler–Maclaurin summation formula which can be formalized by mathematical induction, in which the induction step relies on integration by parts and on identities for periodic Bernoulli functions.

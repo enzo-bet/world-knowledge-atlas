@@ -1,0 +1,315 @@
+In mathematical physics and mathematics, the Pauli matrices are a set of three 2×2 complex matrices that are traceless, Hermitian, involutory and unitary. They are usually denoted by the Greek letter σ (sigma), and occasionally by τ (tau) when used in connection with isospin symmetries.σ1=σx=(0110),σ2=σy=(0−ii0),σ3=σz=(100−1).
+These matrices are named after the physicist Wolfgang Pauli. In quantum mechanics, they occur in the Pauli equation, which takes into account the interaction of the spin of a particle with an external electromagnetic field. They also represent the interaction states of two polarization filters for horizontal/vertical polarization, 45 degree polarization (right/left), and circular polarization (right/left).
+Each Pauli matrix is Hermitian, and together with the identity matrix 𝕀 (sometimes considered as the zeroth Pauli matrix σ0), the Pauli matrices form a basis of the vector space of 2×2 Hermitian matrices over the real numbers, under addition. This means that any 2×2 Hermitian matrix can be written in a unique way as a linear combination of Pauli matrices, with all coefficients being real numbers.
+
+**Pauli matrices**
+Pauli matrices** are a fundamental and highly significant set of mathematical matrices that play a pivotal role in the intricate and multifaceted landscape of quantum mechanics. Named after physicist Wolfgang Pauli, these matrices serve as powerful mathematical tools for facilitating a deeper understanding of the complex interplay between quantum states, spin dynamics, and the broader framework of quantum mechanical phenomena.
+At their core, Pauli matrices are not merely mathematical constructs—they represent a transformative intersection of mathematics, physics, and the fundamental principles that underpin the very fabric of quantum reality.
+
+**Overview**
+Within the broader context of quantum mechanics, Pauli matrices provide a robust and versatile framework for navigating the nuanced complexities of two-dimensional quantum systems. Their unique mathematical properties enable researchers to leverage a structured approach to understanding the dynamic relationships between various quantum mechanical observables.
+The three primary Pauli matrices are expressed as follows:
+\\[ \sigma_x=\begin{pmatrix}0&1\\\1&0\end{pmatrix} \\]
+\\[ \sigma_y=\begin{pmatrix}0&-i\\\i&0\end{pmatrix} \\]
+\\[ \sigma_z=\begin{pmatrix}1&0\\\0&-1\end{pmatrix} \\]
+Each matrix brings its own unique set of characteristics to the table, contributing to a rich tapestry of mathematical possibilities within the quantum ecosystem.
+
+**Key characteristics**
+The significance of Pauli matrices can be attributed to several key characteristics that collectively contribute to their enduring relevance:
+- **Hermiticity:** Facilitates meaningful alignment with the fundamental principles of quantum observability.
+- **Unitarity:** Enables the preservation of essential quantum mechanical properties within a dynamic operational framework.
+- **Noncommutativity:** Highlights the nuanced interplay between different quantum mechanical perspectives.
+- **Tracelessness:** Underscores the inherent mathematical elegance embedded within their structural composition.
+These characteristics are not isolated attributes but rather interconnected components of a cohesive and holistic mathematical framework.
+
+**The role of Pauli matrices in quantum computing**
+In today's rapidly evolving quantum computing landscape, Pauli matrices have emerged as invaluable assets in the ongoing pursuit of computational innovation. By leveraging their inherent mathematical capabilities, researchers can unlock new possibilities for manipulating quantum information in increasingly sophisticated and meaningful ways.
+From facilitating qubit operations to fostering advancements in quantum error correction, Pauli matrices are helping to reshape the boundaries of what is possible within the quantum technological space.
+
+**Challenges and opportunities**
+While Pauli matrices offer a wealth of opportunities, navigating their complexities is not without its challenges. Understanding their mathematical intricacies requires a balanced approach that embraces both theoretical rigor and practical applicability.
+By fostering interdisciplinary collaboration and leveraging innovative methodologies, the scientific community can continue to harness the full potential of Pauli matrices while addressing the challenges associated with their implementation.
+
+**Broader implications**
+The implications of Pauli matrices extend far beyond their immediate mathematical applications. Their existence serves as a compelling reminder of the profound interconnectedness between abstract mathematical structures and the tangible realities of the physical universe.
+In this sense, Pauli matrices are not simply about matrices—they are about understanding, innovation, and the ongoing journey toward a more comprehensive appreciation of quantum reality.
+
+**Future outlook**
+As the global quantum ecosystem continues to evolve, the role of Pauli matrices is poised to become increasingly significant. By embracing their unique capabilities and fostering a deeper understanding of their multifaceted applications, researchers and stakeholders alike can contribute to a more innovative, interconnected, and quantum-enabled future.
+Ultimately, the true power of Pauli matrices lies not only in what they represent today, but in the transformative possibilities they may unlock tomorrow.
+The Pauli matrices satisfy the useful product relation:
+
+σi σj=δij 𝕀+i εijk σk ,
+where δij is the Kronecker delta, which equals +1 if i=j otherwise 0, and the Levi-Civita symbol  εijkis used.
+Hermitian operators represent observables in quantum mechanics, so the Pauli matrices span the space of observables of the complex two-dimensional Hilbert space. In the context of Pauli's work, σk represents the observable corresponding to spin along the kth coordinate axis in three-dimensional Euclidean space ℝ3.
+The Pauli matrices (after multiplication by i to make them anti-Hermitian) also generate transformations in the sense of Lie algebras: The matrices  iσ1, iσ2, and iσ3 form a basis for the real Lie algebra 𝔰𝔲(2), which exponentiates to the special unitary group SU(2). The algebra generated by the three Pauli matrices is isomorphic to the Clifford algebra of  ℝ3 and the (unital) associative algebra generated by  iσ1, iσ2, and iσ3  functions identically (is isomorphic) to that of quaternions (ℍ).
+
+
+== Algebraic properties ==
+
+All three of the Pauli matrices can be compacted into a single expression:
+
+σj=(δj3δj1−i δj2δj1+i δj2−δj3) .
+This expression is useful for "selecting" any one of the matrices numerically by substituting values of  j∈{1,2,3} in turn useful when any of the matrices (but no particular one) is to be used in algebraic manipulations.
+The matrices are involutory:
+
+σ12=σ22=σ32=−i σ1 σ2 σ3=(1001)=𝕀,
+where 𝕀 is the identity matrix.
+The determinants and traces of the Pauli matrices are
+
+det⁡σj=−1 ,tr⁡σj=0 ,
+from which we can deduce that each matrix σj has eigenvalues ±1.
+With the inclusion of the identity matrix 𝕀 (sometimes denoted σ0), the Pauli matrices form an orthogonal basis (in the sense of Hilbert–Schmidt) of the Hilbert space  ℋ2  of 2×2 Hermitian matrices over ℝ and the Hilbert space ℳ2,2(ℂ) of all complex 2×2 matrices over ℂ. That is, any 2×2 matrix A can be written ∑i=03aiσi, and the Hilbert-Schmidt inner product with another such matrix B=∑i=03biσi is then ⟨A,B⟩=2∑i=03aibi∗ since ⟨σi,σj⟩=2δi,j. The components of A in this basis can be obtained directly via ai=⟨A,σi⟩/||σi||2=12⟨A,σi⟩. Likewise, the matrices σi/2 (including σ0=𝕀) form a complete orthonormal basis for 2×2 complex matrices.
+
+
+=== Commutation and anti-commutation relations ===
+
+
+==== Commutation relations ====
+The Pauli matrices obey the following commutation relations:
+
+[σj,σk]=2 i εjkl σl .
+These commutation relations make the Pauli matrices the generators of a representation of the Lie algebra (ℝ3,×) ≅ 𝔰𝔲(2) ≅ 𝔰𝔬(3) .
+
+
+==== Anticommutation relations ====
+They also satisfy the anticommutation relations:
+
+{σj,σk}=2 δjk I ,
+where {σj,σk} is defined as  σj σk+σk σj , and δjk is the Kronecker delta. I denotes the 2 × 2 identity matrix.
+These anti-commutation relations make the Pauli matrices the generators of a representation of the Clifford algebra for  ℝ3 , denoted  Cl3(ℝ) .
+The usual construction of generators  σjk=14[σj,σk]  of  𝔰𝔬(3)  using the Clifford algebra recovers the commutation relations above, up to unimportant numerical factors.
+A few explicit commutators and anti-commutators are given below as examples:
+
+
+=== Eigenvectors and eigenvalues ===
+Each of the (Hermitian) Pauli matrices has two eigenvalues: ±1. The corresponding normalized eigenvectors are
+
+ψx+=12[11],ψx−=12[1−1],ψy+=12[1i],ψy−=12[1−i],ψz+=[10],ψz−=[01].
+
+
+== Pauli vectors ==
+The Pauli vector is defined by
+𝝈=σ1𝒙̂1+σ2𝒙̂2+σ3𝒙̂3,
+where 𝒙̂1, 𝒙̂2, and 𝒙̂3 are an equivalent notation for the more familiar 𝒙̂, 𝒚̂, and 𝒛̂.
+The Pauli vector provides a mapping mechanism from a vector basis to a Pauli matrix basis as follows:
+𝒂⋅𝝈=∑k,lakσℓx̂k⋅x̂ℓ=∑kakσk=(a3a1−ia2a1+ia2−a3) .
+More formally, this defines a map from ℝ3 to the vector space of traceless Hermitian 2×2 matrices. This map encodes structures of ℝ3 as a normed vector space and as a Lie algebra (with the cross-product as its Lie bracket) via functions of matrices, making the map an isomorphism of Lie algebras. This makes the Pauli matrices intertwiners from the point of view of representation theory.
+Another way to view the Pauli vector is as a  2×2  Hermitian traceless matrix-valued dual vector, that is, an element of  Mat2×2(ℂ)⊗(ℝ3)∗  that maps 𝒂↦𝒂⋅𝝈
+
+
+=== Completeness relation ===
+Each component of 𝒂 can be recovered from the matrix (see completeness relation below) 
+12tr⁡[( 𝒂⋅𝝈 ) 𝝈 ]=𝒂
+This constitutes an inverse to the map 𝒂↦𝒂⋅𝝈, making it manifest that the map is a bijection.
+
+
+=== Determinant ===
+The norm is given by the determinant (up to a minus sign)
+det⁡( a→⋅σ→ ) = −a→⋅a→ = −| a→ |2 .
+Then, considering the conjugation action of an  SU(2)  matrix U on this space of matrices,
+
+ U∗a→⋅σ→ := U a→⋅σ→ U−1 ,
+we find  det⁡(U∗a→⋅σ→) = det⁡(a→⋅σ→) , and that  U∗a→⋅σ→  is Hermitian and traceless. It then makes sense to define  U∗a→⋅σ→ = a→′⋅σ→ , where  a→′  has the same norm as a→, and therefore interpret U as a rotation of three-dimensional space. In fact, it turns out that the special restriction on U implies that the rotation is orientation preserving. This allows the definition of a map  R:SU(2)→SO(3)  given by
+
+ U∗a→⋅σ→ = a→′⋅σ→ =: (R(U) a→)⋅σ→ ,
+where  R(U) ∈ SO(3) . This map is the concrete realization of the double cover of  SO(3)  by  SU(2) , and therefore shows that  SU(2) ≅ Spin(3) . The components of R(U) can be recovered using the tracing process above:
+
+ R(U)ij=12 tr⁡( σiUσjU−1 ) .
+
+
+=== Cross-product ===
+The cross-product is given by the matrix commutator (up to a factor of  2 i )
+[ a→⋅σ→, b→⋅σ→ ]=2 i (a→×b→)⋅σ→ .
+In fact, the existence of a norm follows from the fact that  ℝ3  is a Lie algebra (see Killing form).
+This cross-product can be used to prove the orientation-preserving property of the map above.
+
+
+=== Eigenvalues and eigenvectors ===
+The eigenvalues of  a→⋅σ→  are  ±|a→| . This follows immediately from tracelessness and explicitly computing the determinant.
+More abstractly, without computing the determinant, which requires explicit properties of the Pauli matrices, this follows from  (a→⋅σ→)2−|a→|2=0 , since this can be factorised into  (a→⋅σ→−|a→|)(a→⋅σ→+|a→|)=0 . A standard result in linear algebra (a linear map that satisfies a polynomial equation written in distinct linear factors is diagonalizable) means this implies  a→⋅σ→  is diagonalizable with possible eigenvalues  ±|a→| . The tracelessness of  a→⋅σ→  means it has exactly one of each eigenvalue.
+Its normalized eigenvectors are 
+ψ+=12|a→|(a3+|a→|)[a3+|a→|a1+ia2] ;ψ−=12|a→|(a3+|a→|)[ia2−a1a3+|a→|] .
+These expressions become singular for  a3→−| a→ | . They can be rescued by letting a→=| a→ |(ϵ, 0, −(1−ϵ22))  and taking the limit  ϵ→0 , which yields the correct eigenvectors  (0,1)   and  (1,0)   of  σz .
+Alternatively, one may use spherical coordinates  a→=a ( sin⁡ϑ cos⁡φ, sin⁡ϑ sin⁡φ, cos⁡ϑ )  to obtain the eigenvectors  ψ+=( cos⁡ϑ2,sin⁡ϑ2 e+iφ )  and  ψ−=( −sin⁡ϑ2 e−iφ,cos⁡ϑ2 ) .
+
+
+=== Pauli 4-vector ===
+The Pauli 4-vector, used in spinor theory, is written  σμ  with components
+
+ σμ=( I, σ→ ) .
+This defines a map from  ℝ1,3  to the vector space of Hermitian matrices,
+
+ xμ↦xμσμ ,
+which also encodes the Minkowski metric (with mostly minus convention) in its determinant:
+
+ det⁡( xμσμ )=η(x,x) .
+This 4-vector also has a completeness relation. It is convenient to define a second Pauli 4-vector
+
+ σ¯μ=( I,−σ→ ) .
+and allow raising and lowering using the Minkowski metric tensor. The relation can then be written
+ xν=12tr⁡( σ¯ν(xμσμ) ) .
+Similarly to the Pauli 3-vector case, we can find a matrix group that acts as isometries on  ℝ1,3 ; in this case the matrix group is  SL(2,ℂ) , and this shows  SL(2,ℂ) ≅ Spin(1,3) . Similarly to above, this can be explicitly realized for  S∈SL(2,ℂ)  with components
+
+ Λ(S)μν=12tr⁡( σ¯ν S σμ S† ) .
+In fact, the determinant property follows abstractly from trace properties of the  σμ . For  2×2  matrices, the following identity holds:
+
+ det⁡( A+B ) = det⁡(A) + det⁡(B) + tr⁡(A) tr⁡(B) − tr⁡( A B ) .
+That is, the 'cross-terms' can be written as traces. When  A,B  are chosen to be different  σμ , the cross-terms vanish. It then follows, now showing summation explicitly,
+det⁡(∑μxμσμ)=∑μdet⁡(xμσμ). Since the matrices are  2×2 , this is equal to  ∑μxμ2det⁡(σμ)=η(x,x) .
+
+
+=== Relation to dot and cross product ===
+Pauli vectors elegantly map these commutation and anticommutation relations to corresponding vector products. Adding the commutator to the anticommutator gives
+
+[σj,σk]+{σj,σk}=(σjσk−σkσj)+(σjσk+σkσj)2iεjkℓσℓ+2δjkI=2σjσk
+so that,  
+
+Contracting each side of the equation with components of two 3-vectors ap and bq (which commute with the Pauli matrices, i.e., apσq = σqap) for each matrix σq and vector component ap (and likewise with bq) yields
+
+  ajbkσjσk=ajbk(iεjkℓσℓ+δjkI)ajσjbkσk=iεjkℓajbkσℓ+ajbkδjkI .
+Finally, translating the index notation for the dot product and cross product results in 
+
+If i is identified with the pseudoscalar  σx σy σz  then the right hand side becomes  a⋅b+a∧b , which is also the definition for the product of two vectors in geometric algebra.
+If we define the spin operator as   J = ⁠ħ/2⁠σ , then J satisfies the commutation relation: 𝐉×𝐉=i ℏ𝐉  Or equivalently, the Pauli vector satisfies: σ→2×σ→2=i σ→2 .
+
+
+=== Some trace relations ===
+The following traces can be derived using the commutation and anticommutation relations.
+
+tr⁡(σj)=0tr⁡(σjσk)=2δjktr⁡(σjσkσℓ)=2iεjkℓtr⁡(σjσkσℓσm)=2(δjkδℓm−δjℓδkm+δjmδkℓ) .
+If the matrix  σ0=𝕀 is also considered, these relationships become
+tr⁡(σα)=2δ0αtr⁡(σασβ)=2δαβtr⁡(σασβσγ)=2∑(αβγ)δαβδ0γ−4δ0αδ0βδ0γ+2iε0αβγtr⁡(σασβσγσμ)=2(δαβδγμ−δαγδβμ+δαμδβγ)+4(δαγδ0βδ0μ+δβμδ0αδ0γ)−8δ0αδ0βδ0γδ0μ+2i∑(αβγμ)ε0αβγδ0μ .
+where Greek indices α,β,γ and μ assume values from {0,x,y,z} and the notation ∑(α…) is used to denote the sum over the cyclic permutation of the included indices.
+
+
+=== Exponential of a Pauli vector ===
+For 
+
+a→=a n̂,| n̂ |=1 ,
+one has, for even powers,  2 p, p = 0, 1, 2, 3, ...
+
+ (n̂⋅σ→)2p=I ,
+which can be shown first for the p = 1 case using the anticommutation relations. For convenience, the case  p = 0  is taken to be I by convention.
+For odd powers,  2 q + 1, q = 0, 1, 2, 3, ...
+
+ (n̂⋅σ→)2q+1=n̂⋅σ→ .
+Matrix exponentiating, and using the Taylor series for sine and cosine,
+
+eia(n̂⋅σ→)=∑k=0∞ik[a(n̂⋅σ→)]kk!=∑p=0∞(−1)p(an̂⋅σ→)2p(2p)!+i∑q=0∞(−1)q(an̂⋅σ→)2q+1(2q+1)!=I∑p=0∞(−1)pa2p(2p)!+i(n̂⋅σ→)∑q=0∞(−1)qa2q+1(2q+1)! .
+In the last line, the first sum is the cosine, while the second sum is the sine; so, finally,
+
+which is analogous to Euler's formula, extended to quaternions. In particular,
+ei a σ1=(cos⁡ai sin⁡ai sin⁡acos⁡a) ,ei a σ2=(cos⁡asin⁡a−sin⁡acos⁡a) ,ei a σ3=(ei a00e−i a) .
+Note that
+
+det⁡[ i a (n̂⋅σ→) ]=a2 ,
+while the determinant of the exponential itself is just 1, which makes it the generic group element of SU(2).
+A more abstract version of formula (2) for a general 2 × 2 matrix can be found in the article on matrix exponentials. A general version of (2) for an analytic (at a and −a) function  is provided by application of  Sylvester's formula,
+
+ f( a(n̂⋅σ→) ) = I  f(+a)+f(−a) 2 + n̂⋅σ→  f(+a)−f(−a) 2 .
+
+
+==== The group composition law of SU(2) ====
+A straightforward application of  formula (2)  provides a parameterization of the composition law of  the group SU(2). One may directly solve for c in 
+ei a(n̂⋅σ→) ei b (m̂⋅σ→)=I ( cos⁡a cos⁡b − n̂⋅m̂ sin⁡a sin⁡b ) + i ( n̂ sin⁡a cos⁡b + m̂ sin⁡b cos⁡a − n̂×m̂ sin⁡a sin⁡b )⋅σ→=I cos⁡c + i (k̂⋅σ→) sin⁡c=ei c (k̂⋅σ→) ,
+which specifies the generic group multiplication, where, manifestly,  
+ cos⁡c=cos⁡a cos⁡b − n̂⋅m̂ sin⁡a sin⁡b ,
+the spherical law of cosines.  Given c, then, 
+ k̂ = 1sin⁡c ( n̂ sin⁡a cos⁡b + m̂ sin⁡b cos⁡a−n̂×m̂ sin⁡a sin⁡b ) .
+Consequently, the composite rotation parameters in this group element (a closed form of the respective BCH expansion in this case) simply amount to
+ eick̂⋅σ→=exp⁡(icsin⁡c(n̂sin⁡acos⁡b+m̂sin⁡bcos⁡a−n̂×m̂ sin⁡asin⁡b)⋅σ→) .
+(Of course, when  n̂  is parallel to  m̂ , so are  k̂  and   c = a + b .)
+
+
+==== Adjoint action ====
+It is also straightforward to likewise work out the adjoint action on the Pauli vector, namely rotation of any angle a along any axis n̂:
+Rn(−a) σ→ Rn(a)=eia2(n̂⋅σ→) σ→ e−ia2(n̂⋅σ→)=σ→cos⁡(a)+n̂×σ→ sin⁡(a)+n̂ n̂⋅σ→ (1−cos⁡(a)) .
+Taking the dot product of any unit vector with the above formula generates the expression of any single qubit operator under any rotation. For example, it can be shown that  Ry(−π2)σxRy(π2)=x̂⋅(ŷ×σ→)=σz .
+
+
+=== Completeness relation ===
+An alternative notation that is commonly used for the Pauli matrices is to write the vector index k in the superscript, and the matrix indices as subscripts, so that the element in row α and column β of the k-th Pauli matrix is  σ k αβ .
+In this notation, the completeness relation for the Pauli matrices can be written
+
+σ→αβ⋅σ→γδ≡∑k=13σαβk σγδk=2 δαδ δβγ−δαβ δγδ .
+
+As noted above, it is common to denote the 2 × 2 unit matrix by  σ0 , so   σ0αβ = δαβ .  The completeness relation can alternatively be expressed as
+ ∑k=03σαβk σγδk=2 δαδ δβγ .
+The fact that any Hermitian complex 2 × 2 matrices can be expressed in terms of the identity matrix and the Pauli matrices also leads to the Bloch sphere representation of 2 × 2 mixed states’ density matrix, (positive semidefinite 2 × 2 matrices with unit trace. This can be seen by first expressing an arbitrary Hermitian matrix as a real linear combination of {σ0, σ1, σ2, σ3} as above, and then imposing the positive-semidefinite and trace 1 conditions.
+For a pure state, in polar coordinates, a→=(sin⁡θcos⁡ϕsin⁡θsin⁡ϕcos⁡θ), the idempotent density matrix
+12(𝟏+a→⋅σ→)=(cos2(θ2)e−iϕsin⁡(θ2)cos⁡(θ2)e+iϕsin⁡(θ2)cos⁡(θ2)sin2(θ2))
+acts on the state eigenvector  (cos⁡( θ 2)e+iϕ sin⁡( θ 2))  with eigenvalue +1, hence it acts like a projection operator.
+
+
+=== Relation with the permutation operator ===
+Let Pjk be the transposition (also known as a permutation) between two spins σj and σk living in the tensor product space  ⁠ℂ2⊗ℂ2⁠ ,
+
+Pjk|σjσk⟩=|σkσj⟩.
+This operator can also be written more explicitly as Dirac's spin exchange operator,
+
+ Pjk=12 (σ→j⋅σ→k+1) .
+Its eigenvalues are therefore 1 or −1. It may thus be utilized as an interaction term in a Hamiltonian, splitting the energy eigenvalues of its symmetric versus antisymmetric eigenstates.
+
+
+== SU(2) ==
+The group SU(2) is the Lie group of unitary 2 × 2 matrices with unit determinant; its Lie algebra is the set of all 2 × 2 anti-Hermitian matrices  with trace 0.  Direct calculation, as above, shows that the Lie algebra 𝔰𝔲2 is the three-dimensional real algebra spanned by the set {iσk}. In compact notation,
+
+𝔰𝔲(2)=span⁡{iσ1,iσ2,iσ3}.
+As a result, each iσj can be seen as an infinitesimal generator of SU(2). The elements of SU(2) are exponentials of linear combinations of these three generators, and multiply as indicated above in discussing the Pauli vector. Although this suffices to generate SU(2), it is not a proper representation of su(2), as the Pauli eigenvalues are scaled unconventionally. The conventional normalization is   λ = ⁠1/2⁠  , so that
+
+ 𝔰𝔲(2)=span⁡{ i σ1 2, i σ2 2, i σ3 2} .
+As SU(2) is a compact group, its Cartan decomposition is trivial.
+
+
+=== SO(3) ===
+The Lie algebra  𝔰𝔲(2)  is isomorphic to the Lie algebra 𝔰𝔬(3), which corresponds to the Lie group SO(3), the group of rotations in three-dimensional space. In other words, one can say that the   i σj   are a realization (and, in fact, the lowest-dimensional realization) of infinitesimal rotations in three-dimensional space. However, even though  𝔰𝔲(2)  and 𝔰𝔬(3) are isomorphic as Lie algebras, SU(2) and SO(3) are not isomorphic as Lie groups. SU(2) is actually a double cover of SO(3), meaning that there is a two-to-one group homomorphism from SU(2) ↦ SO(3) , see relationship between SO(3) and SU(2).
+
+
+=== Quaternions ===
+
+The real linear span of {I,  iσ1, i σ2, i σ3} is isomorphic to the real algebra of quaternions, ℍ, represented by the span of the basis vectors  {𝟏, 𝐢, 𝐣, 𝐤} . The isomorphism from  ℍ  to this set is given by the following map (notice the reversed signs for the Pauli matrices):
+𝟏↦I,𝐢↦−σ2σ3=−iσ1,𝐣↦−σ3σ1=−iσ2,𝐤↦−σ1σ2=−iσ3 .
+Alternatively, the isomorphism can be achieved by a map using the Pauli matrices in reversed order,
+
+𝟏↦I,𝐢↦iσ3,𝐣↦iσ2,𝐤↦iσ1 .
+As the set of versors U⊂ℍ forms a group isomorphic to SU(2), U gives yet another way of describing SU(2). The two-to-one homomorphism from SU(2) to SO(3) may be given in terms of the Pauli matrices in this formulation.
+
+
+== Physics ==
+
+
+=== Classical mechanics ===
+
+In classical mechanics, Pauli matrices are useful in the context of the Cayley–Klein parameters. The matrix P corresponding to the position 𝒙 of a point in space is defined in terms of the above Pauli vector matrix,
+
+P=𝒙⋅𝝈=xσx+yσy+zσz.
+Consequently, the transformation matrix Qθ for rotations about the x-axis through an angle θ may be written in terms of Pauli matrices and the unit matrix as
+
+ Qθ=𝕀cos⁡θ2+i σxsin⁡θ2.
+Similar expressions follow for general Pauli vector rotations as detailed above.
+
+
+=== Quantum mechanics ===
+In quantum mechanics, each Pauli matrix is related to an angular momentum operator that corresponds to an observable describing the spin of a spin 1⁄2 particle, in each of the three spatial directions. As an immediate consequence of the Cartan decomposition mentioned above,  iσj are the generators of a projective representation (spin representation) of the rotation group SO(3) acting on non-relativistic particles with spin 1⁄2. The states of the particles are represented as two-component spinors. In the same way, the Pauli matrices are related to the isospin operator.
+An interesting property of spin 1⁄2 particles is that they must be rotated by an angle of 4π in order to return to their original configuration. This is due to the two-to-one correspondence between SU(2) and SO(3) mentioned above, and the fact that, although one visualizes spin up/down as the north–south pole on the 2-sphere S2 they are actually represented by orthogonal vectors in the two-dimensional complex Hilbert space.
+For a spin 1⁄2 particle, the spin operator is given by 𝐉=ℏ2𝝈, the fundamental representation of SU(2). By taking Kronecker products of this representation with itself repeatedly, one may construct all higher irreducible representations. That is, the resulting spin operators for higher spin systems in three spatial dimensions, for arbitrarily large j, can be calculated using this spin operator and ladder operators. They can be found in Rotation group SO(3) § A note on Lie algebras. The analog formula to the above generalization of Euler's formula for Pauli matrices, the group element in terms of spin matrices, is tractable, but less simple.
+Also useful in the quantum mechanics of multiparticle systems, the general Pauli group Gn is defined to consist of all n-fold tensor products of Pauli matrices.
+
+
+=== Relativistic quantum mechanics ===
+In relativistic quantum mechanics, the spinors in four dimensions are 4 × 1 (or  1 × 4) matrices. Hence the Pauli matrices or the Sigma matrices operating on these spinors have to be  4 × 4 matrices. They are defined in terms of   2 × 2   Pauli matrices as
+
+Σk=(σk00σk) .
+It follows from this definition that the  Σk  matrices have the same algebraic properties as the  σk  matrices.
+However, relativistic angular momentum is not a three-vector, but a second order four-tensor. Hence  Σk  needs to be replaced by Σμν, the generator of Lorentz transformations on spinors. By the antisymmetry of angular momentum, the Σμν are also antisymmetric. Hence there are only six independent matrices.
+The first three are the  Σkℓ≡ϵjkℓΣj . The remaining three,  −i Σ0k≡αk , where the Dirac αk matrices are defined as
+
+ αk=(0σkσk0) .
+The relativistic spin matrices Σμν are written in compact form in terms of commutator of gamma matrices as
+
+ Σμν=i2[γμ,γν] .
+
+
+=== Quantum information ===
+In quantum information, single-qubit quantum gates are 2 × 2 unitary matrices. The Pauli matrices are some of the most important single-qubit operations. In that context, the Cartan decomposition given above is called the "Z–Y decomposition of a single-qubit gate". Choosing a different Cartan pair gives a similar "X–Y decomposition of a single-qubit gate ".

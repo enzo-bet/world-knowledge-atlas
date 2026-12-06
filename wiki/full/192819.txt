@@ -1,0 +1,20 @@
+In physical chemistry, the Faraday constant (symbol F, sometimes stylized as ℱ) is a physical constant defined as the quotient of the total electric charge (q) by the amount (n) of elementary charge carriers in any given sample of matter: F = q/n; it is expressed in units of coulombs per mole (C/mol). 
+As such, it represents the "molar elementary charge",  that is, the electric charge of one mole of elementary carriers (e.g., protons).  It is named after the English scientist Michael Faraday. Since the 2019 revision of the SI, the Faraday constant has an exactly defined value, the product of the elementary charge (e, in coulombs) and the Avogadro constant (NA, in reciprocal moles):
+
+F = eNA = 9.64853321233100184×104 C/mol.
+
+
+== Derivation ==
+The Faraday constant can be thought of as the proportionality factor between the charge in coulombs (used in physics and in practical electrical measurements) and the amount of substance in moles (used in chemistry), and is therefore of particular use in electrochemistry, particularly in electrolysis calculations. Because the elementary charge is exactly 1.602176634×10−19 C, and there are exactly NA = 6.02214076×1023 entities per mole, the Faraday constant is given by the product of these two quantities:
+
+F = eNA
+  = 1.602176634×10−19 C × 6.02214076×1023 mol−1
+  = 9.64853321233100184×104 C/mol.
+The value of F was first determined in the 1800s by weighing the amount of silver deposited in an electrochemical reaction, in which a measured current was passed for a measured time, and using Faraday's law of electrolysis. Until about 1970, the most reliable value of the Faraday constant was determined by a related method of electro-dissolving silver metal in perchloric acid.
+
+
+== Unit of charge ==
+Related to the Faraday constant is the faraday, a unit of electrical charge. One faraday is the amount of charge in one mole of electrons:
+
+Where N0 is the Avogadro number.
+A faraday will electrodeposit one mole of silver metal atoms.

@@ -1,0 +1,65 @@
+Burnside's lemma, sometimes also called Burnside's counting theorem, the Cauchy–Frobenius lemma, or the orbit-counting theorem, is a result in group theory that is often useful in taking account of symmetry when counting mathematical objects. It was discovered by Augustin Louis Cauchy and Ferdinand Georg Frobenius, and became well known after William Burnside quoted it. The result enumerates orbits of a symmetry group acting on some objects: that is, it counts distinct objects, considering objects symmetric to each other as the same; or counting distinct objects up to a symmetry equivalence relation; or counting only objects in canonical form. For example, in describing possible organic compounds of certain type, one considers them up to spatial rotation symmetry: different rotated drawings of a given molecule are chemically identical (whereas a mirror reflection might give a different compound).
+
+
+== Statement ==
+Let G be a finite group that acts on a set X. For each g in G, let Xg denote the set of elements in X that are fixed by g (left invariant by g): that is, Xg={x∈X:g⋅x=x}.  Burnside's lemma asserts the following formula for the number of orbits, denoted |X/G|:
+|X/G|=1|G|∑g∈G|Xg|.
+Thus the number of orbits (a natural number or +∞) is equal to the average number of points fixed by an element of G. For an infinite group G, there is still a bijection:
+G×X/G ⟷ ∐g∈GXg.
+
+
+== Examples ==
+
+
+=== Necklaces ===
+There are 8 possible bit strings of length 3, but tying together the string ends gives only four distinct 2-colored necklaces of length 3, given by the canonical forms 000, 001, 011, 111: the other strings 100 and 010 are equivalent to 001 by rotation, while 110 and 101 are equivalent to 011.  That is, rotation equivalence partitions the set X of strings into four equivalence classes, aka orbits: X={000}∪{001,010,100}∪{011,101,110}∪{111}.The Burnside formula uses the number of rotations, which is 3 including the null rotation, and the number of bit strings left unchanged by each rotation. All eight bit strings are unchanged by the null rotation, and two (000 and 111) are unchanged by the other two rotations. Thus the number of orbits is:
+4=13(8+2+2).
+For length 4, there are 16 possible bit strings; 4 rotations; the null rotation leaves all 16 strings unchanged; the 1-rotation and 3-rotation each leave two strings unchanged (0000 and 1111); the 2-rotation leaves 4 bit strings unchanged (0000, 0101, 1010, 1111). The number of distinct necklaces is thus: 6=14(16+2+4+2), represented by the canonical forms 0000, 0001, 0011, 0101, 0111, 1111.
+The general case of n bits and k colors is given by a necklace polynomial.
+
+
+=== Colorings of a cube ===
+Burnside's lemma can compute the number of rotationally distinct colourings of the faces of a cube using three colours.
+Let X be the set of 36 possible face color combinations that can be applied to a fixed cube, and let the rotation group G of the cube act on X by moving the colored faces: two colorings in X belong to the same orbit precisely when one is a rotation of the other. Rotationally distinct colorings correspond to group orbits, and can be found by counting the sizes of the fixed sets for the 24 elements of G, the colorings left unchanged by each rotation:
+
+the identity element fixes all 36 colorings
+six 90-degree face rotations each fix 33 colorings
+three 180-degree face rotations each fix 34 colorings
+eight 120-degree vertex rotations each fix 32 colorings
+six 180-degree edge rotations each fix 33 colorings.
+A detailed examination may be found
+here.
+The average fixed-set size is thus:
+
+|X/G|=124(36+6⋅33+3⋅34+8⋅32+6⋅33)=57.
+There are 57 rotationally distinct colourings of the faces of a cube in three colours. In general, the number of rotationally distinct colorings of the faces of a cube in n colors is:
+
+124(n6+3n4+12n3+8n2).
+
+
+=== Conjugacy classes ===
+Let G be a finite group. Consider the group action of G on itself given by the conjugation map g↦ϕg where ϕg(h)=ghg−1. The orbits are the conjugacy classes of G and the set of fixed points of an element g is the centralizer CG(g). Thus, by Burnside's lemma, the number of conjugacy classes of G is equal to 1|G|∑g|CG(g)|, that is, the average size of the centralizer.
+
+
+== Proof ==
+In the proof of Burnside's lemma, the first step is to re-express the sum over the group elements g ∈ G as an equivalent sum over the set of elements x ∈ X:
+
+∑g∈G|Xg|=#{(g,x)∈G×X∣g⋅x=x}=∑x∈X|Gx|.
+Here Xg={x∈X:g⋅x=x} is the set of points of X fixed by the element g of G, whereas Gx={g∈G:g⋅x=x} is the stabilizer subgroup of G, consisting of those symmetries that fix the point x∈X.
+The orbit-stabilizer theorem says that for each x∈X there is a natural bijection between the orbit G⋅x={g⋅x:g∈G} and the set of left cosets G/Gx.  Lagrange's theorem implies that
+|G⋅x|=[G:Gx]=|G|/|Gx|.
+The sum may therefore be rewritten as
+∑x∈X|Gx|=∑x∈X|G||G⋅x|=|G|∑x∈X1|G⋅x|.
+Writing X as the disjoint union of its orbits in X/G gives
+|G|∑x∈X1|G⋅x|=|G|∑A∈X/G∑x∈A1|A|=|G|∑A∈X/G1=|G|⋅|X/G|.
+Putting everything together gives the desired result:
+∑g∈G|Xg|=|G|⋅|X/G|.
+This is similar to the proof of the conjugacy class equation, which considers the conjugation action of G on itself, that is, it is the case X=G and g⋅x=gxg−1, so that the stabilizer of x is the centralizer Gx=ZG(x).
+
+
+== Enumeration vs. generation ==
+Burnside's lemma counts distinct objects, but it does not construct them. In general, combinatorial generation with isomorph rejection considers the symmetries of g on objects x. But instead of checking that g⋅x=x, it checks that g⋅x has not already been generated.  One way to accomplish this is by checking that g⋅x is not lexicographically less than x, using the lexicographically least member of each equivalence class as the canonical form of the class. Counting the objects generated with such a technique can verify that Burnside's lemma was correctly applied.
+
+
+== History: the lemma that is not Burnside's ==
+William Burnside stated and proved this lemma in his 1897 book on finite groups, attributing it to Frobenius 1887. But even prior to Frobenius, the formula was known to Cauchy in 1845. Consequently, this lemma is sometimes referred to as the lemma that is not Burnside's. The attribution of the lemma to someone other than its original discoverer is an example of Stigler's law of eponymy.

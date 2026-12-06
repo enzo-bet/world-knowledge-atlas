@@ -1,0 +1,28 @@
+In number theory, Szpiro's conjecture relates the conductor of an elliptic curve to its discriminant. In a slightly modified form, it is equivalent to the well-known abc conjecture. It is named for Lucien Szpiro, who formulated it in the 1980s. 
+Szpiro's conjecture and its equivalent forms have been described as "the most important unsolved problem in Diophantine analysis", in part due to its large number of consequences in number theory including Roth's theorem, Faltings' theorem, the Fermat–Catalan conjecture, and Brocard's problem.
+
+
+== Original statement ==
+The conjecture states that given ε>0, there exists a constant C(ε) such that for any elliptic curve E defined over ℚ with minimal discriminant Δ and conductor f,
+
+|Δ|≤C(ε)⋅f6+ε.
+
+
+== Modified Szpiro conjecture ==
+The modified Szpiro conjecture states that: given ε>0, there exists a constant  C(ε) such that for any elliptic curve E defined over ℚ with invariants c4, c6 and conductor f (using notation from Tate's algorithm),
+
+max⁡{|c4|3,|c6|2}≤C(ε)⋅f6+ε.
+
+
+=== abc conjecture ===
+The abc conjecture originated as the outcome of attempts by Joseph Oesterlé and David Masser to understand Szpiro's conjecture, and was then shown to be equivalent to the modified Szpiro's conjecture.
+
+
+== Consequences ==
+
+Szpiro's conjecture and its modified form are known to imply several important mathematical results and conjectures, including Roth's theorem, Faltings' theorem, the Fermat–Catalan conjecture, and a negative solution to the Erdős–Ulam problem.
+
+
+== Claimed proofs ==
+
+In August 2012, Shinichi Mochizuki claimed a proof of Szpiro's conjecture by developing a new theory called inter-universal Teichmüller theory (IUTT). However, the papers have not been accepted by the mathematical community as providing a proof of the conjecture, with Peter Scholze and Jakob Stix concluding in March 2018 that they had issues "so severe that … small modifications will not rescue the proof strategy".

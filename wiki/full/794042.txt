@@ -1,0 +1,45 @@
+In mathematics, especially functional analysis, Bessel's inequality is a statement about the coefficients of an element x in a Hilbert space with respect to an orthonormal sequence. The inequality is named for F. W. Bessel, who derived a special case of it in 1828.
+Conceptually, the inequality is a generalization of the Pythagorean theorem to infinite-dimensional spaces. It states that the "energy" of a vector x, given by ‖x‖2, is greater than or equal to the sum of the energies of its projections onto a set of perpendicular basis directions. The value |⟨x,ek⟩|2 represents the energy contribution along a specific direction ek, and the inequality guarantees that the sum of these contributions cannot exceed the total energy of x.
+When the orthonormal sequence forms a complete orthonormal basis, Bessel's inequality becomes an equality known as Parseval's identity. The inequality is a crucial tool for establishing the convergence of Fourier series and other series expansions in Hilbert spaces.
+
+
+== Statement of the inequality ==
+Let H be a Hilbert space and let e1,e2,… be an orthonormal sequence in H. Then for any vector x in H, Bessel's inequality states:
+
+∑k=1∞|⟨x,ek⟩|2≤‖x‖2
+where ⟨·,·⟩ denotes the inner product in the Hilbert space H, and ‖⋅‖ denotes the norm induced by the inner product.
+The terms ⟨x,ek⟩ are the Fourier coefficients of x with respect to the sequence (ek). The inequality implies that the series of the squared magnitudes of these coefficients converges. This allows for the definition of the vector x′, which is the projection of x onto the subspace spanned by the orthonormal sequence:
+
+x′=∑k=1∞⟨x,ek⟩ek
+Bessel's inequality guarantees that this series converges. If the sequence (ek) is a complete orthonormal basis, then x′=x, and the inequality becomes an equality known as Parseval's identity.
+
+
+=== Proof ===
+The inequality follows from the non-negativity of the norm of a vector. For any natural number n, let
+
+xn=∑k=1n⟨x,ek⟩ek
+This vector xn is the projection of x onto the subspace spanned by the first n basis vectors. The vector x−xn is orthogonal to this subspace, and thus orthogonal to xn itself. By the Pythagorean theorem for inner product spaces, we have ‖x‖2=‖xn‖2+‖x−xn‖2. The proof proceeds by computing ‖x−xn‖2:
+
+0≤‖x−∑k=1n⟨x,ek⟩ek‖2=⟨x−∑k=1n⟨x,ek⟩ek,x−∑j=1n⟨x,ej⟩ej⟩=‖x‖2−∑k=1n⟨x,ek⟩‾⟨x,ek⟩−∑j=1n⟨x,ej⟩‾⟨ej,x⟩+∑k=1n∑j=1n⟨x,ek⟩‾⟨x,ej⟩⟨ek,ej⟩=‖x‖2−∑k=1n|⟨x,ek⟩|2−∑j=1n|⟨x,ej⟩|2+∑k=1n|⟨x,ek⟩|2=‖x‖2−∑k=1n|⟨x,ek⟩|2
+This holds for any n≥1. Since the partial sums are non-negative and bounded above by ‖x‖2, the series ∑k=1∞|⟨x,ek⟩|2 converges and its sum is less than or equal to ‖x‖2.
+
+
+== Fourier series ==
+In the theory of Fourier series, in the particular case of the Fourier orthonormal system, we get if f:ℝ→ℂ has period T,
+
+∑k∈ℤ|∫0Te−2πikt/Tf(t)dt|2≤T∫0T|f(t)|2dt.
+In the particular case where f:ℝ→ℝ, one has then 
+
+|∫0Tf(t)dt|2+2∑n=1∞|∫0Tcos⁡(2πkt/T)f(t)dt|2+2∑n=1∞|∫0Tsin⁡(2πkt/T)f(t)dt|2≤T∫0T|f(t)|2dt.
+
+
+== Non countable case ==
+More generally, if H is a pre-Hilbert space and (eα)α∈A is an orthonormal system, then for every x∈H
+
+∑α∈A|⟨x,eα⟩|2≤‖x‖2
+This is proved by noting that if F⊆A is finite, then 
+
+∑α∈F|⟨x,eα⟩|2≤‖x‖2
+and then by definition of infinite sum  
+
+∑α∈A|⟨x,eα⟩|2=sup⁡{∑α∈F|⟨x,eα⟩|2:F⊆A is finite}≤‖x‖2.

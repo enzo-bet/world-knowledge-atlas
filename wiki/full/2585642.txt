@@ -1,0 +1,163 @@
+In optimization theory, maximum flow problems involve finding a feasible flow through a flow network that obtains the maximum possible flow rate.
+The maximum flow problem can be seen as a special case of more complex network flow problems, such as the circulation problem. The maximum value of an s-t flow (i.e., flow from source s to sink t) is equal to the minimum capacity of an s-t cut (i.e., cut severing s from t) in the network, as stated in the max-flow min-cut theorem.
+
+
+== History ==
+The maximum flow problem was first formulated in 1954 by T. E. Harris and F. S. Ross as a simplified model of Soviet railway traffic flow.
+
+In 1955, Lester R. Ford, Jr. and Delbert R. Fulkerson created the first known algorithm, the Ford–Fulkerson algorithm. In their 1955 paper, Ford and Fulkerson wrote that the problem of Harris and Ross is formulated as follows (see p. 5):Consider a rail network connecting two cities by way of a number of intermediate cities, where each link of the network has a number assigned to it representing its capacity. Assuming a steady state condition, find a maximal flow from one given city to the other.In their book Flows in Networks, in 1962, Ford and Fulkerson wrote:It was posed to the authors in the spring of 1955 by T. E. Harris, who, in conjunction with General F. S. Ross (Ret.), had formulated a simplified model of railway traffic flow, and pinpointed this particular problem as the central one suggested by the model [11].where [11] refers to the 1955 secret report Fundamentals of a Method for Evaluating Rail net Capacities by Harris and Ross (see p. 5).
+Over the years, various improved solutions to the maximum flow problem were discovered, notably the shortest augmenting path algorithm of Edmonds and Karp and independently Dinitz; the blocking flow algorithm of Dinitz; the push-relabel algorithm of Goldberg and Tarjan; and the binary blocking flow algorithm of Goldberg and Rao. The algorithms of Sherman and Kelner, Lee, Orecchia and Sidford, respectively, find an approximately optimal maximum flow but only work in undirected graphs.
+In 2013 James B. Orlin published a paper describing an O(|V||E|) algorithm.
+In 2022 Li Chen, Rasmus Kyng, Yang P. Liu, Richard Peng, Maximilian Probst Gutenberg, and Sushant Sachdeva published an almost-linear time algorithm running in O(|E|1+o(1)) for the minimum-cost flow problem of which the maximum flow problem is a particular case. For the single-source shortest path (SSSP) problem with negative weights – another particular case of a minimum-cost flow problem – an algorithm running in almost-linear time has also been reported. Both algorithms were deemed best papers at the 2022 Symposium on Foundations of Computer Science. A derandomized version of the 2022 algorithm by Chen et al was presented at the 2023 Symposium on Foundations of Computer Science, establishing that minimum-cost flow could be solved deterministically in almost-linear time.
+
+
+== Definition ==
+
+First we establish some notation:
+
+Let N=(V,E) be a flow network with s,t∈V being the source and the sink of N respectively.
+If g is a function on the edges of N then its value on (u,v)∈E is denoted by guv or g(u,v).
+Definition. The capacity of an edge is the maximum amount of flow that can pass through an edge. Formally it is a map c:E→ℝ+.
+Definition. A flow is a map f:E→ℝ that satisfies the following:
+
+Capacity constraint. The flow of an edge cannot exceed its capacity, in other words: fuv≤cuv for all (u,v)∈E.
+Conservation of flows. The sum of the flows entering a node must equal the sum of the flows exiting that node, except for the source and the sink. Or:
+∀v∈V∖{s,t}:∑u:(u,v)∈E,fuv>0fuv=∑u:(v,u)∈E,fvu>0fvu.
+Remark. Flows are skew symmetric: fuv=−fvu for all (u,v)∈E.
+Definition. The value of flow is the amount of flow passing from the source to the sink. Formally for a flow f:E→ℝ+ it is given by:
+
+|f|=∑v: (s,v)∈Efsv=∑u: (u,t)∈Efut.
+Definition. The maximum flow problem is to route as much flow as possible from the source to the sink, in other words find the flow fmax with maximum value.
+Note that several maximum flows may exist, and if arbitrary real (or even arbitrary rational) values of flow are permitted (instead of just integers), there is either exactly one maximum flow, or infinitely many, since there are infinitely many linear combinations of the base maximum flows. In other words, if we send x units of flow on edge u in one maximum flow, and y>x units of flow on u in another maximum flow, then for each Δ∈[0,y−x] we can send x+Δ units on u and route the flow on remaining edges accordingly, to obtain another maximum flow. If flow values can be any real or rational numbers, then there are infinitely many such Δ values for each pair x,y.
+
+
+== Algorithms ==
+The following tables show the historical development of algorithms for solving the maximum flow problem. Many of the listed publications include similar tables comparing their results to earlier works.
+
+
+=== Strongly polynomial ===
+A strongly-polynomial time algorithm has polynomial time bounds that depend only on the number of inputs, but do not depend on the magnitude of these numbers. Here, the inputs are the vertices (numbered below as V) and edges (numbered as E). The complexity of each algorithm is stated using big O notation.
+
+
+=== Pseudo-polynomial and weakly polynomial ===
+In parallel to the development of strongly-polynomial flow algorithms, there has been a long line of pseudo-polynomial and weakly polynomial time bounds, whose running time depends on the magnitude of the input capacities. Here, the value U refers to the largest edge capacity after rescaling all capacities to integer values. (If the network contains irrational capacities, this rescaling may not be possible and these algorithms may not produce exact solutions or may fail to converge even to an approximate solution). If some edges have infinite capacities, then U can be taken as the largest finite capacity (more generally, U is the largest capacity of an edge that can become saturated). The difference between pseudo-polynomial and weakly polynomial is that a pseudo-polynomial bound may be polynomial in  U, but for a weakly polynomial bound it can be polynomial only in log⁡U.
+
+
+== Integral flow theorem ==
+The integral flow theorem states that
+
+If each edge in a flow network has integral capacity, then there exists an integral maximal flow.
+The claim is not only that the value of the flow is an integer, which follows directly from the max-flow min-cut theorem, but that the flow on every edge is integral. This is crucial for many combinatorial applications (see below), where the flow across an edge may encode whether the item corresponding to that edge is to be included in the set sought or not.
+
+
+== Application ==
+
+
+=== Multi-source multi-sink maximum flow problem ===
+
+Given a network N=(V,E) with a set of sources S={s1,…,sn} and a set of sinks T={t1,…,tm} instead of only one source and one sink, we are to find the maximum flow across N. We can transform the multi-source multi-sink problem into a maximum flow problem by adding a consolidated source connecting to each vertex in S and a consolidated sink connected by each vertex in T (also known as supersource and supersink) with infinite capacity on each edge (See Fig. 4.1.1.).
+
+
+=== Maximum cardinality bipartite matching ===
+
+Given a bipartite graph G=(X∪Y,E), we are to find a maximum cardinality matching in G, that is a matching that contains the largest possible number of edges. This problem can be transformed into a maximum flow problem by constructing a network N=(X∪Y∪{s,t},E′), where
+
+E′ contains the edges in G directed from X to Y.
+(s,x)∈E′ for each x∈X and (y,t)∈E′ for each y∈Y.
+c(e)=1 for each e∈E′ (See Fig. 4.3.1).
+Then the value of the maximum flow in N is equal to the size of the maximum matching in G, and a maximum cardinality matching can be found by taking those edges that have flow 1 in an integral max-flow.
+
+
+=== Minimum path cover in directed acyclic graph ===
+Given a directed acyclic graph G=(V,E), we are to find the minimum number of vertex-disjoint paths to cover each vertex in V. We can construct a bipartite graph G′=(Vout∪Vin,E′) from G, where
+
+Vout={vout∣v∈V∧v has outgoing edge(s)}
+Vin={vin∣v∈V∧v has incoming edge(s)}
+E′={(uout,vin)∈Vout×Vin∣(u,v)∈E}.
+Then it can be shown that G′ has a matching M of size m if and only if G has a vertex-disjoint path cover C containing m edges and n−m paths, where n is the number of vertices in G. Therefore, the problem can be solved by finding the maximum cardinality matching in G′ instead.
+Assume we have found a matching M of G′, and constructed the cover C from it. Intuitively, if two vertices uout,vin are matched in M, then the edge (u,v) is contained in C. Clearly the number of edges in C is m. To see that C is vertex-disjoint, consider the following:
+
+Each vertex vout in G′ can either be non-matched in M, in which case there are no edges leaving v in C; or it can be matched, in which case there is exactly one edge leaving v in C. In either case, no more than one edge leaves any vertex v in C.
+Similarly for each vertex vin in G′ – if it is matched, there is a single incoming edge into v in C; otherwise v has no incoming edges in C.
+Thus no vertex has two incoming or two outgoing edges in C, which means all paths in C are vertex-disjoint.
+To show that the cover C has size n−m, we start with an empty cover and build it incrementally. To add a vertex u to the cover, we can either add it to an existing path, or create a new path of length zero starting at that vertex. The former case is applicable whenever either (u,v)∈E and some path in the cover starts at v, or (v,u)∈E and some path ends at v. The latter case is always applicable. In the former case, the total number of edges in the cover is increased by 1 and the number of paths stays the same; in the latter case the number of paths is increased and the number of edges stays the same. It is now clear that after covering all n vertices, the sum of the number of paths and edges in the cover is n. Therefore, if the number of edges in the cover is m, the number of paths is n−m.
+
+
+=== Maximum flow with vertex capacities ===
+
+Let N=(V,E) be a network. Suppose there is capacity at each node in addition to edge capacity, that is, a mapping c:V→ℝ+, such that the flow f has to satisfy not only the capacity constraint and the conservation of flows, but also the vertex capacity constraint
+
+∑i∈Vfiv≤c(v)∀v∈V∖{s,t}.
+In other words, the amount of flow passing through a vertex cannot exceed its capacity. To find the maximum flow across N, we can transform the problem into the maximum flow problem in the original sense by expanding N. First, each v∈V is replaced by vin and vout, where vin is connected by edges going into v and vout is connected to edges coming out from v, then assign capacity c(v) to the edge connecting vin and vout (see Fig. 4.4.1). In this expanded network, the vertex capacity constraint is removed and therefore the problem can be treated as the original maximum flow problem.
+
+
+=== Maximum number of paths from s to t ===
+Given a directed graph G=(V,E) and two vertices s and t, we are to find the maximum number of paths from s to t. This problem has several variants:
+1. The paths must be edge-disjoint. This problem can be transformed to a maximum flow problem by constructing a network N=(V,E) from G, with s and t being the source and the sink of N respectively, and assigning each edge a capacity of 1. In this network, the maximum flow is k iff there are k edge-disjoint paths.
+2. The paths must be independent, i.e., vertex-disjoint (except for s and t). We can construct a network N=(V,E) from G with vertex capacities, where the capacities of all vertices and all edges are 1. Then the value of the maximum flow is equal to the maximum number of independent paths from s to t.
+3. In addition to the paths being edge-disjoint and/or vertex disjoint, the paths also have a length constraint: we count only paths whose length is exactly k, or at most k. Most variants of this problem are NP-complete, except for small values of k.
+
+
+=== Closure problem ===
+
+A closure of a directed graph is a set of vertices C, such that no edges leave C. The closure problem is the task of finding the maximum-weight or minimum-weight closure in a vertex-weighted directed graph. It may be solved in polynomial time using a reduction to the maximum flow problem.
+
+
+== Real world applications ==
+
+
+=== Baseball elimination ===
+
+In the baseball elimination problem there are n teams competing in a league. At a specific stage of the league season, wi is the number of wins and ri is the number of games left to play for team i and rij is the number of games left against team j. A team is eliminated if it has no chance to finish the season in the first place. The task of the baseball elimination problem is to determine which teams are eliminated at each point during the season. Schwartz proposed a method which reduces this problem to maximum network flow. In this method a network is created to determine whether team k is eliminated.
+Let G = (V, E) be a network with s,t ∈ V being the source and the sink respectively. One adds a game nodeij – which represents the number of plays between these two teams. We also add a team node for each team and connect each game node {i, j} with i < j to V, and connects each of them from s by an edge with capacity rij – which represents the number of plays between these two teams. We also add a team node for each team and connect each game node {i, j} with two team nodes i and j to ensure one of them wins. One does not need to restrict the flow value on these edges. Finally, edges are made from team node i to the sink node t and the capacity of wk + rk – wi is set to prevent team i from winning more than wk + rk.
+Let S be the set of all teams participating in the league and let 
+
+r(S−{k})=∑i,j∈{S−{k}}i<jrij.
+In this method it is claimed team k is not eliminated if and only if a flow value of size r(S − {k}) exists in network G. In the mentioned article it is proved that this flow value is the maximum flow value from s to t.
+
+
+=== Airline scheduling ===
+In the airline industry a major problem is the scheduling of the flight crews. The airline scheduling problem can be considered as an application of extended maximum network flow. The input of this problem is a set of flights F which contains the information about where and when each flight departs and arrives. In one version of airline scheduling the goal is to produce a feasible schedule with at most k crews.
+To solve this problem one uses a variation of the circulation problem called bounded circulation which is the generalization of network flow problems, with the added constraint of a lower bound on edge flows.
+Let G = (V, E) be a network with s,t ∈ V as the source and the sink nodes. For the source and destination of every flight i, one adds two nodes to V, node si as the source and node di as the destination node of flight i. One also adds the following edges to E:
+
+An edge with capacity [0, 1] between s and each si.
+An edge with capacity [0, 1] between each di and t.
+An edge with capacity [1, 1] between each pair of si and di.
+An edge with capacity [0, 1] between each di and sj, if source sj is reachable with a reasonable amount of time and cost from the destination of flight i.
+An edge with capacity [0, ∞] between s and t.
+In the mentioned method, it is claimed and proved that finding a flow value of k in G between s and t is equal to finding a feasible schedule for flight set F with at most k crews.
+Another version of airline scheduling is finding the minimum needed crews to perform all the flights. To find an answer to this problem, a bipartite graph G' = (A ∪ B, E) is created where each flight has a copy in set A and set B. If the same plane can perform flight j after flight i, i∈A is connected to j∈B. A matching in G' induces a schedule for F and obviously maximum bipartite matching in this graph produces an airline schedule with minimum number of crews. As it is mentioned in the Application part of this article, the maximum cardinality bipartite matching is an application of maximum flow problem.
+
+
+=== Circulation–demand problem ===
+There are some factories that produce goods and some villages where the goods have to be delivered. They are connected by a networks of roads with each road having a capacity c for maximum goods that can flow through it. The problem is to find if there is a circulation that satisfies the demand.
+This problem can be transformed into a maximum-flow problem.
+
+Add a source node s and add edges from it to every factory node fi with capacity pi where pi is the production rate of factory fi.
+Add a sink node t and add edges from all villages vi to t with capacity di where di is the demand rate of village vi.
+Let G = (V, E) be this new network. There exists a circulation that satisfies the demand if and only if :
+
+Maximum flow value(G) =∑i∈vdi.
+If there exists a circulation, looking at the max-flow solution would give the answer as to how much goods have to be sent on a particular road for satisfying the demands.
+The problem can be extended by adding a lower bound on the flow on some edges.
+
+
+=== Image segmentation ===
+
+In their book, Kleinberg and Tardos present an algorithm for segmenting an image. They present an algorithm to find the background and the foreground in an image. More precisely, the algorithm takes a bitmap as an input modelled as follows: ai ≥ 0 is the likelihood that pixel i belongs to the foreground, bi ≥ 0 in the likelihood that pixel i belongs to the background, and pij is the penalty if two adjacent pixels i and j are placed one in the foreground and the other in the background. The goal is to find a partition (A, B) of the set of pixels that maximize the following quantity
+
+q(A,B)=∑i∈Aai+∑i∈Bbi−∑i,j adjacent|A∩{i,j}|=1pij,
+Indeed, for pixels in A (considered as the foreground), we gain ai; for all pixels in B (considered as the background), we gain bi. On the border, between two adjacent pixels i and j, we loose pij. It is equivalent to minimize the quantity
+
+q′(A,B)=∑i∈Abi+∑i∈Bai+∑i,j adjacent|A∩{i,j}|=1pij
+because
+
+q(A,B)=∑i∈A∪Bai+∑i∈A∪Bbi−q′(A,B).
+
+We now construct the network whose nodes are the pixel, plus a source and a sink, see Figure on the right. We connect the source to pixel i by an edge of weight ai.  We connect the pixel i to the sink by an edge of weight bi. We connect pixel i to pixel j with weight pij. Now, it remains to compute a minimum cut in that network (or equivalently a maximum flow). The last figure shows a minimum cut.
+
+
+== Extensions ==
+1. In the minimum-cost flow problem, each edge (u,v) also has a cost-coefficient auv in addition to its capacity. If the flow through the edge is fuv, then the total cost is auvfuv.  It is required to find a flow of a given size d, with the smallest cost. In most variants, the cost-coefficients may be either positive or negative. There are various polynomial-time algorithms for this problem.
+2. The maximum-flow problem can be augmented by disjunctive constraints: a negative disjunctive constraint says that a certain pair of edges cannot simultaneously have a nonzero flow; a positive disjunctive constraints says that, in a certain pair of edges, at least one must have a nonzero flow. With negative constraints, the problem becomes strongly NP-hard even for simple networks. With positive constraints, the problem is polynomial if fractional flows are allowed, but may be strongly NP-hard when the flows must be integral.

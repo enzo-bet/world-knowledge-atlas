@@ -1,0 +1,33 @@
+In numerical methods, the Gauss–Newton algorithm is an iterative algorithm to solve non-linear least squares problems. It is an extension of Newton's method for finding a minimum of a sum of squared functions. Since a sum of squares must be nonnegative, the algorithm can be viewed as using Newton's method to iteratively approximate zeroes of the components of the sum, and thus minimizing the sum. In this sense, the algorithm is also an effective method for solving overdetermined systems of equations. It has the advantage that second derivatives, which can be challenging to compute, are not required.
+Non-linear least squares problems arise, for instance, in non-linear regression, where parameters in a model are sought such that the model is in good agreement with available observations.
+The method is named after the mathematicians Carl Friedrich Gauss and Isaac Newton, and first appeared in Gauss's 1809 work Theoria motus corporum coelestium in sectionibus conicis solem ambientum.
+
+
+== Description ==
+
+
+=== Motivation ===
+In 1801, a new solar system body was discovered, later named Ceres. Its position in the sky was measured over time, resulting in a sequence of observed locations y1,y2,… taken at times x1,x2,…. Given the 6 orbital elements of Ceres β1,…,β6, the observed location y at any time x can be predicted as y=f(x|β). Gauss considered the problem of solving for the orbital elements, by solving for β that minimizes the sum of squares ∑i‖yi−f(xi|β)‖2.
+
+
+=== In general ===
+Consider m functions 𝐫=(r1,…,rm), often called residuals, of n variables 𝜷=(β1,…βn), with m≥n, the Gauss–Newton algorithm iteratively finds the value of β that minimize the sum of squares
+S(𝜷)=∑i=1mri(𝜷)2.
+Starting with an initial guess 𝜷(0) for the minimum, the method proceeds by the iterations
+𝜷(s+1)=𝜷(s)−(𝐉𝐫T𝐉𝐫)−1𝐉𝐫T𝐫(𝜷(s)),
+where, if r and β are column vectors, the entries of the Jacobian matrix are
+(𝐉𝐫)ij=∂ri(𝜷(s))∂βj,
+and the symbol T denotes the matrix transpose.
+At each iteration, the update Δ=𝜷(s+1)−𝜷(s) can be found by rearranging the previous equation in the following two steps:
+
+Δ=−(𝐉𝐫T𝐉𝐫)−1𝐉𝐫T𝐫(𝜷(s))
+𝐉𝐫T𝐉𝐫Δ=−𝐉𝐫T𝐫(𝜷(s))
+With substitutions A=𝐉𝐫T𝐉𝐫, 𝐛=−𝐉𝐫T𝐫(𝜷(s)), and 𝐱=Δ, this turns into the conventional matrix equation of form A𝐱=𝐛, which can then be solved in a variety of methods (see Notes).
+If m = n, the iteration simplifies to
+𝜷(s+1)=𝜷(s)−(𝐉𝐫)−1𝐫(𝜷(s)),
+which is a direct generalization of Newton's method in one dimension.
+In data fitting, where the goal is to find the parameters 𝜷 such that a given model function 𝐟(𝐱,𝜷) best fits some data points (xi,yi), the functions riare the residuals:
+ri(𝜷)=yi−f(xi,𝜷).
+Then, the Gauss–Newton method can be expressed in terms of the Jacobian 𝐉𝐟=−𝐉𝐫 of the function 𝐟 as
+𝜷(s+1)=𝜷(s)+(𝐉𝐟T𝐉𝐟)−1𝐉𝐟T𝐫(𝜷(s)).
+Note that (𝐉𝐟T𝐉𝐟)−1𝐉𝐟T is the left pseudoinverse of 𝐉𝐟.

@@ -1,0 +1,122 @@
+In engineering, applied mathematics, and physics, the Buckingham π theorem is a key theorem in dimensional analysis.  It is a formalisation of Rayleigh's method of dimensional analysis. Loosely, the theorem states that if there is a physically meaningful equation involving a certain number n of physical variables, then the original equation can be rewritten in terms of a set of p = n − k dimensionless parameters π1, π2, ..., πp constructed from the original variables, where k is the number of physical dimensions involved; it is obtained as the rank of a particular matrix.
+The theorem provides a method for computing sets of dimensionless parameters from the given variables, or nondimensionalization, even if the form of the equation is still unknown.
+The Buckingham π theorem indicates that validity of the laws of physics does not depend on a specific unit system. A statement of this theorem is that any physical law can be expressed as an identity involving only dimensionless combinations (ratios or products) of the variables linked by the law (for example, pressure and volume are linked by Boyle's law – they are inversely proportional). If the dimensionless combinations' values changed with the systems of units, then the equation would not be an identity, and the theorem would not hold.
+
+
+== History ==
+Leonhard Euler was the first to write extensively about dimensional analysis for physical relations in 1765. Joseph Fourier also wrote about the principle of dimensional homogeneity in 1822, and Lord Rayleigh proposed, in 1877, a "method of dimensions" for analyzing physical systems. Edgar Buckingham, a physicist at the American National Bureau of Standards, formally outlined the π theorem for an arbitrary number of quantities. Buckingham's article introduced the use of the symbol "πi" for the dimensionless variables (or parameters), and this is the source of the theorem's name. However, a French scientist, A. Vaschy, had previously outlined a similar theorem in 1878, as had Dimitri Riabouchinsky in 1911.
+Although named for Edgar Buckingham, the π theorem was first proved by the French mathematician Joseph Bertrand in 1878. Bertrand considered only special cases of problems from electrodynamics and heat conduction, but his article contains, in distinct terms, all the basic ideas of the modern proof of the theorem and clearly indicates the theorem's utility for modelling physical phenomena. The technique of using the theorem ("the method of dimensions") became widely known due to the works of Rayleigh. The first application of the π theorem in the general case to the dependence of pressure drop in a pipe upon governing parameters probably dates back to 1892, a heuristic proof with the use of series expansions, to 1894.
+Formal generalization of the π theorem for the case of arbitrarily many quantities was given first by A. Vaschy in 1892, then in 1911—apparently independently—by both A. Federman and D. Riabouchinsky, and again in 1914 by Buckingham.
+
+
+== Statement ==
+More formally, the number p of dimensionless terms that can be formed is equal to the nullity of the dimensional matrix, and k is the rank. For experimental purposes, different systems that share the same description in terms of these dimensionless numbers are equivalent.
+In mathematical terms, if we have a physically meaningful equation such as
+f(q1,q2,…,qn)=0,
+where q1,…,qn are any n physical variables, and there is a maximal dimensionally independent subset of size k, then the above equation can be restated as
+F(π1,π2,…,πp)=0,
+where π1,…,πp are dimensionless parameters constructed from the qi by p=n−k dimensionless equations — the so-called Pi groups — of the form
+πi=q1a1q2a2⋯qnan,
+where the exponents ai are rational numbers. (They can always be taken to be integers by redefining πi as being raised to a power that clears all denominators.) If there are ℓ fundamental units in play, then p≥n−ℓ.
+
+
+== Significance ==
+The Buckingham π theorem provides a method for computing sets of dimensionless parameters from given variables, even if the form of the equation remains unknown. However, the choice of dimensionless parameters is not unique; Buckingham's theorem only provides a way of generating sets of dimensionless parameters and does not indicate the most "physically meaningful".
+Two systems for which these parameters coincide are called similar (as with similar triangles, they differ only in scale); they are equivalent for the purposes of the equation, and the experimentalist who wants to determine the form of the equation can choose the most convenient one. Most importantly, Buckingham's theorem describes the relation between the number of variables and fundamental dimensions.
+
+
+== Similarity theory ==
+The Buckingham pi theorem is fundamental to similarity theory, an empirical procedure for establishing relationships between variables in a physical system that reflect characteristics observed in related systems. For example, experiments measuring buoyancy flux  in an atmosphere model may show a series of similar curves, but the physical origin of the similarity may not be known. The procedure of similarity theory guides the selection of a formula for reproducing the curves even absent the physical model.
+Similarity theory is used fluid dynamics, with specific classes of similarity such as Monin-Obukhov similarity theory for surface layers or Rossby number similarity for analyzing atmospheric phenomena like tornadoes.
+
+
+== Proof ==
+For simplicity, it will be assumed that the space of fundamental and derived physical units forms a vector space over the real numbers, with the fundamental units as basis vectors, and with multiplication of physical units as the "vector addition" operation, and raising to powers as the "scalar multiplication" operation:
+represent a dimensional variable as the set of exponents needed for the fundamental units (with a power of zero if the particular fundamental unit is not present). For instance, the standard gravity g has units of 𝖫/𝖳2=𝖫1𝖳−2 (length over time squared), so it is represented as the vector (1,−2) with respect to the basis of fundamental units (length, time). We could also require that exponents of the fundamental units be rational numbers and modify the proof accordingly, in which case the exponents in the pi groups can always be taken as rational numbers or integers.
+
+
+=== Rescaling units ===
+Suppose we have quantities q1,q2,…,qn, where the units of qi contain length raised to the power ci. If we originally measure length in meters but later switch to centimeters, then the numerical value of qi would be rescaled by a factor of 100ci. Any physically meaningful law should be invariant under an arbitrary rescaling of every fundamental unit; this is the fact that the pi theorem hinges on.
+
+
+=== Formal proof ===
+Given a system of n dimensional variables q1,…,qn in ℓ fundamental (basis) dimensions, the dimensional matrix is the ℓ×n matrix M whose ℓ rows correspond to the fundamental dimensions and whose n columns are the dimensions of the variables: the (i,j)th entry (where 1≤i≤ℓ and 1≤j≤n) is the power of the ith fundamental dimension in the jth variable. 
+The matrix can be interpreted as taking in a combination of the variable quantities and giving out the dimensions of the combination in terms of the fundamental dimensions. So the ℓ×1 (column) vector that results from the multiplication
+M[a1⋮an]
+consists of the units of
+q1a1q2a2⋯qnan
+in terms of the ℓ fundamental independent (basis) units.
+If we rescale the ith fundamental unit by a factor of αi, then qj gets rescaled by α1−m1jα2−m2j⋯αℓ−mℓj, where mij is the (i,j)th entry of the dimensional matrix. In order to convert this into a linear algebra problem, we take logarithms (the base is irrelevant), yielding [log⁡q1⋮log⁡qn]↦[log⁡q1⋮log⁡qn]−MT[log⁡α1⋮log⁡αℓ], which is an action of ℝℓ on ℝn. We define a physical law to be an arbitrary function f:(ℝ+)n→ℝ such that (q1,q2,…,qn) is a permissible set of values for the physical system when f(q1,q2,…,qn)=0. We further require f to be invariant under this action. Hence it descends to a function F:ℝn/im⁡MT→ℝ. All that remains is to exhibit an isomorphism between ℝn/im⁡MT and ℝp, the (log) space of pi groups (log⁡π1,log⁡π2,…,log⁡πp).
+We construct an n×p matrix K whose columns are a basis for ker⁡M. It tells us how to embed ℝp into ℝn as the kernel of M. That is, we have an exact sequence
+
+0→ℝp→ K ℝn→ M ℝℓ.
+Taking tranposes yields another exact sequence
+
+ℝℓ→ MT ℝn→ KT ℝp→0.
+The first isomorphism theorem produces the desired isomorphism, which sends the coset v+MTℝℓ to KTv. This corresponds to rewriting the tuple (log⁡q1,log⁡q2,…,log⁡qn) into the pi groups (log⁡π1,log⁡π2,…,log⁡πp) coming from the columns of K.
+The International System of Units defines seven base units, which are the ampere, kelvin, second, metre, kilogram, candela and mole. It is sometimes advantageous to introduce additional base units and techniques to refine the technique of dimensional analysis. (See orientational analysis and reference.)
+
+
+== Examples ==
+
+
+=== Speed ===
+This example is elementary but serves to demonstrate the procedure.
+Suppose a car is driving at 100 km/h; how long does it take to go 200 km?
+This question considers n=3 dimensioned variables: distance d, time t, and speed v, and we are seeking some law of the form t=Duration⁡(v,d). Any two of these variables are dimensionally independent, but the three taken together are not. Thus there is p=n−k=3−2=1 dimensionless quantity.
+The dimensional matrix is
+M=[10101−1]
+in which the rows correspond to the basis dimensions 𝖫 and 𝖳, and the columns to the considered dimensions 𝖫, 𝖳, and 𝖵, where the latter stands for the speed dimension. The elements of the matrix correspond to the powers to which the respective dimensions are to be raised. For instance, the third column (1,−1), states that 𝖵=𝖫0𝖳0𝖵1, represented by the column vector 𝐯=[0,0,1], is expressible in terms of the basis dimensions as 𝖵=𝖫1𝖳−1=𝖫/𝖳, since M𝐯=[1,−1].
+For a dimensionless constant π=𝖫a1𝖳a2𝖵a3, we are looking for vectors 𝐚=[a1,a2,a3] such that the matrix-vector product M𝐚 equals the zero vector [0,0]. In linear algebra, the set of vectors with this property is known as the kernel (or nullspace) of the dimensional matrix. In this particular case its kernel is one-dimensional. The dimensional matrix as written above is in reduced row echelon form, so one can read off a non-zero kernel vector to within a multiplicative constant:
+𝐚=[−111].
+If the dimensional matrix were not already reduced, one could perform Gauss–Jordan elimination on the dimensional matrix to more easily determine the kernel. It follows that the dimensionless constant, replacing the dimensions by the corresponding dimensioned variables, may be written:
+π=d−1t1v1=tv/d.
+Since the kernel is only defined to within a multiplicative constant, the above dimensionless constant raised to any arbitrary power yields another (equivalent) dimensionless constant.
+Dimensional analysis has thus provided a general equation relating the three physical variables:
+F(π)=0,
+or, letting C denote a zero of function F,
+π=C,
+which can be written in the desired form (which recall was t=Duration⁡(v,d)) as
+t=Cdv.
+The actual relationship between the three variables is simply d=vt. In other words, in this case F has one physically relevant root, and it is unity. The fact that only a single value of C will do and that it is equal to 1 is not revealed by the technique of dimensional analysis.
+
+
+=== The simple pendulum ===
+We wish to determine the period τ of small oscillations in a simple pendulum. It will be assumed that it is a function of the length ℓ, the mass m, and the acceleration due to gravity on the surface of the Earth g, which has dimensions of length divided by time squared. The model is of the form
+f(τ,m,ℓ,g)=0.
+(Note that it is written as a relation, not as a function: τ is not written here as a function of m, ℓ, and g.)
+Period, mass, and length are dimensionally independent, but acceleration can be expressed in terms of time and length, which means the four variables taken together are not dimensionally independent. Thus we need only p=n−k=4−3=1 dimensionless parameter, denoted by π, and the model can be re-expressed as
+F(π)=0,
+where π is given by
+π=τa1ma2ℓa3ga4
+for some values of a1,a2,a3,a4.
+The dimensions of the dimensional quantities are:
+τ=𝖳,m=𝖬,ℓ=𝖫,g=𝖫/𝖳2.
+The dimensional matrix is:
+𝐌=[100−201000011].
+(The rows correspond to the dimensions 𝖳, 𝖬 and 𝖫, and the columns to the dimensional variables τ, m, ℓ, and g. For instance, the 4th column, (−2,0,1), states that the g variable has dimensions of 𝖳−2𝖬0𝖫1.)
+We are looking for a kernel vector a=[a1,a2,a3,a4] such that the matrix product of 𝐌 on a yields the zero vector [0,0,0]. The dimensional matrix as written above is in reduced row echelon form, so one can read off a kernel vector within a multiplicative constant:
+a=[20−11].
+Were it not already reduced, one could perform Gauss–Jordan elimination on the dimensional matrix to more easily determine the kernel. It follows that the dimensionless constant may be written:
+π=τ2m0ℓ−1g1=gτ2/ℓ.
+In fundamental terms:
+π=(𝖳)2(𝖬)0(𝖫)−1(𝖫/𝖳2)1=1,
+which is dimensionless. Since the kernel is only defined to within a multiplicative constant, if the above dimensionless constant is raised to any arbitrary power, it will yield another equivalent dimensionless constant.
+In this example, three of the four dimensional quantities are fundamental units, so the last (which is g) must be a combination of the previous. 
+Note that if a2 (the coefficient of m) had been non-zero then there would be no way to cancel the m value; therefore a2 must be zero. Dimensional analysis has allowed us to conclude that the period of the pendulum is not a function of its mass m. (In the 3D space of powers of mass, time, and distance, we can say that the vector for mass is linearly independent from the vectors for the three other variables. Up to a scaling factor, g→+2τ→−ℓ→ is the only nontrivial way to construct a vector of a dimensionless parameter.)
+The model can now be expressed as:
+F(gτ2/ℓ)=0.
+Then this implies that gτ2/ℓ=Ci for some zero Ci of the function F. If there is only one zero, call it C, then gτ2/ℓ=C. It requires more physical insight or an experiment to show that there is indeed only one zero and that the constant is in fact given by C=4π2.
+For large oscillations of a pendulum, the analysis is complicated by an additional dimensionless parameter, the maximum swing angle. The above analysis is a good approximation as the angle approaches zero.
+
+
+=== Electric power ===
+To demonstrate the application of the π theorem, consider the power consumption of a stirrer with a given shape.
+The power, P, in dimensions [M · L2/T3], is a function of the density, ρ [M/L3], and the viscosity of the fluid to be stirred, μ [M/(L · T)], as well as the size of the stirrer given by its diameter, D [L], and the angular speed of the stirrer, ω [1/T]. Therefore, we have a total of n = 5 variables representing our example.  Those n = 5 variables are built up from k = 3 independent dimensions, e.g., length: L (SI units: m), time: T (s), and mass: M (kg).
+According to the π-theorem, the n = 5 variables can be reduced by the k = 3 dimensions to form p = n − k = 5 − 3 = 2 independent dimensionless numbers. Usually, these quantities are chosen as Re=ρωD2μ, commonly named the Reynolds number which describes the fluid flow regime, and Np=Pρω3D5, the power number, which is the dimensionless description of the stirrer.
+Note that the two dimensionless quantities are not unique and depend on which of the n = 5 variables are chosen as the k = 3 dimensionally independent basis variables, which, in this example, appear in both dimensionless quantities. The Reynolds number and power number fall from the above analysis if ρ, n, and D are chosen to be the basis variables. If, instead, μ, n, and D are selected, the Reynolds number is recovered while the second dimensionless quantity becomes NRep=PμD3ω2. We note that NRep is the product of the Reynolds number and the power number.
+
+
+=== Other examples ===
+An example of dimensional analysis can be found for the case of the mechanics of a thin, solid and parallel-sided rotating disc.  There are five variables involved which reduce to two non-dimensional groups. The relationship between these can be determined by numerical experiment using, for example, the finite element method.
+The theorem has also been used in fields other than physics, for instance in sports science.

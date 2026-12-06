@@ -1,0 +1,52 @@
+In astrodynamics, the vis-viva equation is one of the equations that model the motion of orbiting bodies. It is the direct result of the principle of conservation of mechanical energy which applies when the only force acting on an object is its own weight which is the gravitational force determined by the product of the mass of the object and the strength of the surrounding gravitational field.
+Vis viva (Latin for "living force") is a term from the history of mechanics and the name given to the orbital equation originally derived by Isaac Newton. It represents the principle that the difference between the total work of the accelerating forces of a system and that of the retarding forces is equal to one half the vis viva accumulated or lost in the system while the work is being done.
+
+
+== Formulation ==
+For any Keplerian orbit (elliptic, parabolic, hyperbolic, or radial),  the vis-viva equation is as follows:
+v2=GM(2r−1a)
+where:
+
+v is the relative speed of the two bodies
+r is the distance between the two bodies' centers of mass
+a is the length of the semi-major axis (a>0 for ellipses, a=∞ or 1/a=0 for parabolas, and a<0 for hyperbolas)
+G is the gravitational constant
+M is the mass of the central body
+The product of GM can also be expressed as the standard gravitational parameter using the Greek letter μ.
+
+
+== Practical applications ==
+Given the total mass and the scalars r and v at a single point of the orbit, one can compute:
+
+r and v at any other point in the orbit; and
+the specific orbital energy ε, allowing an object orbiting a larger object to be classified as having not enough energy to remain in orbit, hence being "suborbital" (a ballistic missile, for example), having enough energy to be "orbital", but without the possibility to complete a full orbit anyway because it eventually collides with the other body, or having enough energy to come from and/or go to infinity (as a meteor, for example).
+The formula for escape velocity can be obtained from the Vis-viva equation by taking the limit as a approaches ∞:
+ve2=GM(2r−0)→ve=2GMr
+For a given orbital radius, the escape velocity will be 2 times the orbital velocity.
+
+
+== Derivation for elliptic orbits (0 ≤ eccentricity < 1) ==
+
+Specific total energy, ε=v22−GMr is constant throughout the orbit.  Using the subscripts a for apoapsis (apogee) and p for periapsis (perigee), the constant energy at two points gives:
+va22−GMra=vp22−GMrp
+Rearranging,
+va22−vp22=GMra−GMrp
+Recalling that for an elliptical orbit (and hence also a circular orbit) the velocity and radius vectors are perpendicular at apoapsis and periapsis, conservation of angular momentum requires specific angular momentum h=rpvp=rava=constant, thus vp=rarpva:
+12(1−ra2rp2)va2=GMra−GMrp
+12(rp2−ra2rp2)va2=GMra−GMrp
+Isolating the kinetic energy at apoapsis and simplifying,
+12va2=(GMra−GMrp)⋅rp2rp2−ra212va2=GM(rp−rararp)rp2rp2−ra212va2=GMrpra(rp+ra)
+From the geometry of an ellipse, 2a=rp+ra where a is the length of the semimajor axis.  Thus,
+12va2=GM2a−rara(2a)=GM(1ra−12a)=GMra−GM2a
+Substituting this into our original expression for specific orbital energy,
+ε=v22−GMr=vp22−GMrp=va22−GMra=−GM2a
+Thus, ε=−GM2a and the vis-viva equation may be written
+v22−GMr=−GM2a
+or
+v2=GM(2r−1a)
+Therefore, the conserved angular momentum L=mh can be derived using ra+rp=2a and rarp=b2, where a is semi-major axis and b is semi-minor axis of the elliptical orbit, as follows:
+va2=GM(2ra−1a)=GMa(2a−rara)=GMa(rpra)=GMa(bra)2
+and alternately,
+vp2=GM(2rp−1a)=GMa(2a−rprp)=GMa(rarp)=GMa(brp)2
+Therefore, specific angular momentum h=rpvp=rava=bGMa, and
+Total angular momentum L=mh=mbGMa

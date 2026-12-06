@@ -1,0 +1,235 @@
+In Euclidean geometry, Ptolemy's theorem is a relation between the four sides and two diagonals of a cyclic quadrilateral (a quadrilateral whose vertices lie on a common circle). The theorem is named after the Greek astronomer and mathematician Ptolemy (Claudius Ptolemaeus). Ptolemy used the theorem as an aid to creating his table of chords, a trigonometric table that he applied to astronomy.
+If the vertices of the cyclic quadrilateral are A, B, C, and D in order, then the theorem states that:
+
+AC⋅BD=AB⋅CD+BC⋅AD
+This relation may be verbally expressed as follows:
+
+If a quadrilateral is cyclic then the product of the lengths of its diagonals is equal to the sum of the products of the lengths of the pairs of opposite sides.
+Moreover, the converse of Ptolemy's theorem is also true:
+
+In a quadrilateral, if the sum of the products of the lengths of its two pairs of opposite sides is equal to the product of the lengths of its diagonals, then the quadrilateral can be inscribed in a circle i.e. it is a cyclic quadrilateral.
+To appreciate the utility and general significance of Ptolemy’s Theorem, it is especially useful to study its main corollaries.
+
+
+== Corollaries on inscribed polygons ==
+
+
+=== Equilateral triangle ===
+
+Ptolemy's Theorem yields as a corollary a theorem regarding an equilateral triangle inscribed in a circle.
+Given An equilateral triangle inscribed on a circle, and a point on the circle.
+The distance from the point to the most distant vertex of the triangle is the sum of the distances from the point to the two nearer vertices.
+Proof: Follows immediately from Ptolemy's theorem:
+
+qs=ps+rs⇒q=p+r.
+This corollary has as an application an algorithm for computing minimal Steiner trees whose topology is fixed, by repeatedly replacing pairs of leaves of the tree A, B that should be connected to a Steiner point, by the third point C of their equilateral triangle. The unknown Steiner point must lie on arc AB of the circle, and this replacement ensures that, no matter where it is placed, the length of the tree remains unchanged.
+
+
+=== Square ===
+Any square can be inscribed in a circle whose center is the center of the square. If the common length of its four sides is equal to a then the length of the diagonal (the diameter of the circle) is equal to a2 according to the Pythagorean theorem. Ptolemy's relation holds: ⁠(2a)2=a2+a2⁠.
+
+
+=== Rectangle ===
+
+More generally, if the quadrilateral is a rectangle with sides a and b and diagonal d then Ptolemy's theorem reduces to the Pythagorean theorem. In this case the center of the circle coincides with the point of intersection of the diagonals. The product of the diagonals is then d2; the right hand side of Ptolemy's relation is the sum a2 + b2.
+Copernicus – who used Ptolemy's theorem extensively in his trigonometrical work – refers to this result as a 'Porism' or self-evident corollary:
+
+Furthermore it is clear (manifestum est) that when the chord subtending an arc has been given, that chord too can be found which subtends the rest of the semicircle.
+
+
+=== Pentagon ===
+
+A more interesting example is the relation between the length a of the side and the length b of the diagonal in a regular pentagon. By Ptolemy's theorem,
+b⋅b=a⋅a+a⋅b.
+By dividing by ⁠a2⁠ this can be rewritten as a quadratic equation in terms of ⁠b/a⁠:
+(ba)2=1+ba.
+This quadratic equation has two solutions,
+ba=1±52
+The positive solution is the golden ratio: ⁠b/a=φ=12(1+5 )⁠.
+
+
+=== Side of decagon ===
+
+If now diameter AF is drawn bisecting DC so that DF and CF are sides c of an inscribed decagon, Ptolemy's Theorem can again be applied – this time to cyclic quadrilateral ADFC with diameter d as one of its diagonals:
+
+ad=2bc
+⇒ad=2φac where φ is the golden ratio.
+⇒c=d2φ.
+whence the side of the inscribed decagon is obtained in terms of the circle diameter. Pythagoras's theorem applied to right triangle AFD then yields "b" in terms of the diameter and "a" the side of the pentagon is thereafter calculated as
+
+a=bφ=b(φ−1).
+As Copernicus (following Ptolemy) wrote,
+
+"The diameter of a circle being given, the sides of the triangle, tetragon, pentagon, hexagon and decagon, which the same circle circumscribes, are also given."
+
+
+== Proofs ==
+
+
+=== Visual proof ===
+
+The animation here shows a visual demonstration of Ptolemy's theorem, based on Derrick & Herstein (2012).
+
+
+=== Proof by similarity of triangles ===
+
+Let ABCD be a cyclic quadrilateral.
+On the chord BC, the inscribed angles ∠BAC = ∠BDC, and on AB, ∠ADB = ∠ACB.
+Construct K on AC such that ∠ABK = ∠CBD; since ∠ABK + ∠CBK = ∠ABC = ∠CBD + ∠ABD, ∠CBK = ∠ABD.
+Now, by common angles, △ABK is similar to △DBC, and likewise △ABD is similar to △KBC.
+Thus AK/AB = CD/BD, and CK/BC = DA/BD;
+equivalently, AK⋅BD = AB⋅CD, and CK⋅BD = BC⋅DA.
+By adding two equalities, we have AK⋅BD + CK⋅BD = AB⋅CD + BC⋅DA, and factorizing this gives (AK+CK)·BD = AB⋅CD + BC⋅DA.
+But AK+CK = AC, so AC⋅BD = AB⋅CD + BC⋅DA, Q.E.D.
+The proof as written is only valid for simple cyclic quadrilaterals. If the quadrilateral is self-crossing, then K will be located outside the line segment AC. But in this case, AK−CK = ±AC, giving the expected result.
+
+
+=== Proof by the Simson line ===
+We first use the Theorem stating that for distances AD,BD,CD from a fixed point D to the vertices of △ABC, and perpendiculars DA1,DB1,DC1 dropped to the three sides BC,AC,AB, where the feet of these perpendiculars are the vertices of a triangle A1B1C1, the sides of △A1B1C1 are
+
+B1C1=BC⋅AD2R, C1A1=AC⋅BD2R, A1B1=AB⋅CD2R,(1)
+where R is the radius of the triangle ABC circumcircle. To prove this, we apply the Law of Sines to the triangles AC1B1, BA1C1, CB1A1, and also to △ABC itself.
+In the sequel, we place the point D on the circumcircle to obtain the cyclic quadrilateral ABCD. Now, the feet A1,B1,C1 are colinear, and form the Simsone line. Thus, A1C1=A1B1+B1C1, and using (1) yields Ptolemy's theorem.
+
+
+=== Proof by trigonometric identities ===
+Let the inscribed angles subtended by AB, BC and CD be, respectively, α, β and γ, and the radius of the circle be R, then we have AB=2Rsin⁡α, BC=2Rsin⁡β, CD=2Rsin⁡γ, AD=2Rsin⁡(180∘−(α+β+γ)), AC=2Rsin⁡(α+β) and BD=2Rsin⁡(β+γ), and the original equality to be proved is transformed to
+
+sin⁡(α+β)sin⁡(β+γ)=sin⁡αsin⁡γ+sin⁡βsin⁡(α+β+γ)
+from which the factor 4R2 has disappeared by dividing both sides of the equation by it.
+Now by using the angle sum formulae, sin⁡(x+y)=sin⁡xcos⁡y+cos⁡xsin⁡y and cos⁡(x+y)=cos⁡xcos⁡y−sin⁡xsin⁡y, it is trivial to show that both sides of the above equation are equal to
+
+sin⁡αsin⁡βcos⁡βcos⁡γ+sin⁡αcos2βsin⁡γ+cos⁡αsin2βcos⁡γ+cos⁡αsin⁡βcos⁡βsin⁡γ.
+Q.E.D.
+Here is another, perhaps more transparent, proof using rudimentary trigonometry.
+Define a new quadrilateral ABCD′ inscribed in the same circle, where A,B,C are the same
+as in ABCD, and D′ located at a new point on the same circle, defined by |AD′‾|=|CD‾|, 
+|CD′‾|=|AD‾|.  (Picture triangle ACD flipped, so that vertex C moves to vertex A and vertex A moves to vertex C.  Vertex D will now be located at a new point D’ on the circle.)
+Then, ABCD′ has the same lengths of edges, and consequently the same inscribed angles subtended by 
+the corresponding edges, as ABCD, only in a different order. That is, α, β and γ, for,  respectively, AB,BC and AD′.
+Also, ABCD and ABCD′ have the same area. Then,
+
+Area(ABCD)=12AC⋅BD⋅sin⁡(α+γ);Area(ABCD′)=12AB⋅AD′⋅sin⁡(180∘−α−γ)+12BC⋅CD′⋅sin⁡(α+γ)=12(AB⋅CD+BC⋅AD)⋅sin⁡(α+γ).
+Q.E.D.
+
+
+=== Proof by inversion ===
+
+Choose an auxiliary circle Γ of radius r centered at D with respect to which the circumcircle of ABCD is inverted into a line (see figure).
+Then
+A′B′+B′C′=A′C′.
+Then A′B′,B′C′ and A′C′ can be expressed as 
+AB⋅DB′DA, BC⋅DB′DC and AC⋅DC′DA respectively. Multiplying each term by DA⋅DCDB′ and using DC′DB′=DBDC yields Ptolemy's equality.
+Q.E.D.
+Note that if the quadrilateral is not cyclic then A', B' and C' form a triangle and hence A'B'+B'C' > A'C', giving us a very simple proof of Ptolemy's Inequality which is presented below.
+
+
+=== Proof using complex numbers ===
+Embed ABCD in the complex plane ℂ by identifying A↦zA,…,D↦zD as four distinct complex numbers zA,…,zD∈ℂ. Define the cross-ratio
+
+ζ:=(zA−zB)(zC−zD)(zA−zD)(zB−zC)∈ℂ≠0.
+Then 
+
+AB‾⋅CD‾+AD‾⋅BC‾=|zA−zB||zC−zD|+|zA−zD||zB−zC|=|(zA−zB)(zC−zD)|+|(zA−zD)(zB−zC)|=(|(zA−zB)(zC−zD)(zA−zD)(zB−zC)|+1)|(zA−zD)(zB−zC)|=(|ζ|+1)|(zA−zD)(zB−zC)|≥|(ζ+1)(zA−zD)(zB−zC)|=|(zA−zB)(zC−zD)+(zA−zD)(zB−zC)|=|(zA−zC)(zB−zD)|=|zA−zC||zB−zD|=AC‾⋅BD‾
+with equality if and only if the cross-ratio ζ is a positive real number.  This proves Ptolemy's inequality generally, as it remains only to show that zA,…,zD lie consecutively arranged
+on a circle (possibly of infinite radius, i.e. a line) in ℂ if and only if ζ∈ℝ>0.
+From the polar form of a complex number z=|z|eiarg⁡(z), it follows
+
+arg⁡(ζ)=arg⁡(zA−zB)(zC−zD)(zA−zD)(zB−zC)=arg⁡(zA−zB)+arg⁡(zC−zD)−arg⁡(zA−zD)−arg⁡(zB−zC)(mod2π)=arg⁡(zA−zB)+arg⁡(zC−zD)−arg⁡(zA−zD)−arg⁡(zC−zB)−arg⁡(−1)(mod2π)=−[arg⁡(zC−zB)−arg⁡(zA−zB)]−[arg⁡(zA−zD)−arg⁡(zC−zD)]−arg⁡(−1)(mod2π)=−∠ABC−∠CDA−π(mod2π)=0
+with the last equality holding if and only if ABCD is cyclic, since a quadrilateral is cyclic if and only if opposite angles sum to π.
+Q.E.D.
+Note that this proof is equivalently made by observing that the cyclicity of ABCD, i.e. the supplementarity ∠ABC and ∠CDA, is equivalent to the condition
+
+arg⁡[(zA−zB)(zC−zD)]=arg⁡[(zA−zD)(zB−zC)]=arg⁡[(zA−zC)(zB−zD)](mod2π);
+in particular there is a rotation of ℂ in which this arg is 0 (i.e. all three products are positive real numbers), and by which Ptolemy's theorem 
+
+AB‾⋅CD‾+AD‾⋅BC‾=AC‾⋅BD‾
+is then directly established from the simple algebraic identity
+
+(zA−zB)(zC−zD)+(zA−zD)(zB−zC)=(zA−zC)(zB−zD).
+
+
+== Corollaries ==
+
+In the case of a circle of unit diameter the sides S1,S2,S3,S4 of any cyclic quadrilateral ABCD are numerically equal to the sines of the angles θ1,θ2,θ3 and θ4 which they subtend (see Law of sines). Similarly the diagonals are equal to the sine of the sum of whichever pair of angles they subtend. We may then write Ptolemy's Theorem in the following trigonometric form:
+
+sin⁡θ1sin⁡θ3+sin⁡θ2sin⁡θ4=sin⁡(θ1+θ2)sin⁡(θ1+θ4)
+Applying certain conditions to the subtended angles θ1,θ2,θ3 and θ4 it is possible to derive a number of important corollaries using the above as our starting point. In what follows it is important to bear in mind that the sum of angles θ1+θ2+θ3+θ4=180∘.
+
+
+=== Corollary 1. Pythagoras's theorem ===
+Let θ1=θ3 and θ2=θ4. Then θ1+θ2=θ3+θ4=90∘
+(since opposite angles of a cyclic quadrilateral are supplementary). Then:
+
+sin⁡θ1sin⁡θ3+sin⁡θ2sin⁡θ4=sin⁡(θ1+θ2)sin⁡(θ1+θ4)
+sin2θ1+sin2θ2=sin2(θ1+θ2)
+sin2θ1+cos2θ1=1
+
+
+=== Corollary 2. The law of cosines ===
+
+Let θ2=θ4. The rectangle of corollary 1 is now a symmetrical trapezium with equal diagonals and a pair of equal sides. The parallel sides differ in length by 2x units where:
+
+x=S2cos⁡(θ2+θ3)
+It will be easier in this case to revert to the standard statement of Ptolemy's theorem:
+
+S1S3+S2S4=AC‾⋅BD‾⇒S1S3+S22=AC‾2⇒S1[S1−2S2cos⁡(θ2+θ3)]+S22=AC‾2⇒S12+S22−2S1S2cos⁡(θ2+θ3)=AC‾2
+The cosine rule for triangle ABC.
+
+
+=== Corollary 3. Compound angle sine (+) ===
+Let
+
+θ1+θ2=θ3+θ4=90∘.
+Then
+
+sin⁡θ1sin⁡θ3+sin⁡θ2sin⁡θ4=sin⁡(θ3+θ2)sin⁡(θ3+θ4)
+Therefore,
+
+cos⁡θ2sin⁡θ3+sin⁡θ2cos⁡θ3=sin⁡(θ3+θ2)×1
+Formula for compound angle sine (+).
+
+
+=== Corollary 4. Compound angle sine (−) ===
+Let θ1=90∘. Then θ2+(θ3+θ4)=90∘. Hence,
+
+sin⁡θ1sin⁡θ3+sin⁡θ2sin⁡θ4=sin⁡(θ3+θ2)sin⁡(θ3+θ4)
+sin⁡θ3+sin⁡θ2cos⁡(θ2+θ3)=sin⁡(θ3+θ2)cos⁡θ2
+sin⁡θ3=sin⁡(θ3+θ2)cos⁡θ2−cos⁡(θ2+θ3)sin⁡θ2
+Formula for compound angle sine (−).
+This derivation corresponds to the Third Theorem
+as chronicled by Copernicus following Ptolemy in Almagest. In particular if the sides of a pentagon (subtending 36° at the circumference) and of a hexagon (subtending 30° at the circumference) are given, a chord subtending 6° may be calculated. This was a critical step in the ancient method of calculating tables of chords.
+
+
+=== Corollary 5. Compound angle cosine (+) ===
+This corollary is the core of the Fifth Theorem as chronicled by Copernicus following Ptolemy in Almagest.
+Let θ3=90∘. Then θ1+(θ2+θ4)=90∘. Hence
+
+sin⁡θ1sin⁡θ3+sin⁡θ2sin⁡θ4=sin⁡(θ3+θ2)sin⁡(θ3+θ4)
+cos⁡(θ2+θ4)+sin⁡θ2sin⁡θ4=cos⁡θ2cos⁡θ4
+cos⁡(θ2+θ4)=cos⁡θ2cos⁡θ4−sin⁡θ2sin⁡θ4
+Formula for compound angle cosine (+)
+Despite lacking the dexterity of our modern trigonometric notation, it should be clear from the above corollaries that in Ptolemy's theorem (or more simply the Second Theorem) the ancient world had at its disposal an extremely flexible and powerful trigonometric tool which enabled the cognoscenti of those times to draw up accurate tables of chords (corresponding to tables of sines) and to use these in their attempts to understand and map the cosmos as they saw it. Since tables of chords were drawn up by Hipparchus three centuries before Ptolemy, we must assume he knew of the 'Second Theorem' and its derivatives. Following the trail of ancient astronomers, history records the star catalogue of Timocharis of Alexandria. If, as seems likely, the compilation of such catalogues required an understanding of the 'Second Theorem', then the true origins of the latter disappear thereafter into the mists of antiquity; but it cannot be unreasonable to presume that the astronomers, architects and construction engineers of ancient Egypt may have had some knowledge of it.
+
+
+== Ptolemy's inequality ==
+
+The equation in Ptolemy's theorem is never true with non-cyclic quadrilaterals. Ptolemy's inequality is an extension of this fact, and it is a more general form of Ptolemy's theorem. It states that, given a quadrilateral ABCD, then
+
+AB‾⋅CD‾+BC‾⋅DA‾≥AC‾⋅BD‾
+where equality holds if and only if the quadrilateral is cyclic. This special case is equivalent to Ptolemy's theorem.
+
+
+== Related theorem about the ratio of the diagonals ==
+Ptolemy's theorem gives the product of the diagonals (of a cyclic quadrilateral) knowing the sides. The following theorem yields the same for the ratio of the diagonals.
+
+ACBD=AB⋅DA+BC⋅CDAB⋅BC+DA⋅CD
+Proof: It is known that the area of a triangle ABC inscribed in a circle of radius R is: 𝒜=AB⋅BC⋅CA4R
+Writing the area of the quadrilateral as sum of two triangles sharing the same circumscribing circle, we obtain two relations for each decomposition.
+
+𝒜tot=AB⋅BC⋅CA4R+CD⋅DA⋅AC4R=AC⋅(AB⋅BC+CD⋅DA)4R
+𝒜tot=AB⋅BD⋅DA4R+BC⋅CD⋅DB4R=BD⋅(AB⋅DA+BC⋅CD)4R
+Equating, we obtain the announced formula.
+Consequence: Knowing both the product and the ratio of the diagonals, we deduce their immediate expressions:
+
+AC2=AC⋅BD⋅ACBD=(AB⋅CD+BC⋅DA)AB⋅DA+BC⋅CDAB⋅BC+DA⋅CDBD2=AC⋅BDACBD=(AB⋅CD+BC⋅DA)AB⋅BC+DA⋅CDAB⋅DA+BC⋅CD

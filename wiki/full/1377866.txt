@@ -1,0 +1,34 @@
+Osmanya (Farta Cismaanya, 𐒍𐒖𐒇𐒂𐒖 𐒋𐒘𐒈𐒑𐒛𐒒𐒕𐒖), known in Somali as Far Soomaali (𐒍𐒖𐒇 𐒈𐒝𐒑𐒛𐒐𐒘, "Somali writing") and in Arabic as al-kitābah al-ʿuthmāniyyat (الْكِتَابَة الْعُثْمَانِيَّة; "Osman writing"), is an alphabetic script created to transcribe the Somali language. It was invented by Osman Yusuf Kenadid, the son of Sultan Yusuf Ali Kenadid and brother of Sultan Ali Yusuf Kenadid of the Sultanate of Hobyo. Material written in the script is 'almost non-existent,' so it is difficult to describe its use with certainty.
+
+
+== History ==
+
+While Osmanya gained reasonable acceptance for correspondence and bookkeeping at the local level, it met fierce resistance as a national script for several reasons: it was identified with the Majeerteen clan, who supported the Italian colonial government, rather than with the Somali nation as a whole (a view that has changed somewhat in the 21st century), there was opposition to making Somali rather than Arabic the official language of the country, and in addition there was opposition to using any indigenous script rather than either the Arabic script, long used for writing Arabic in Somalia, or the Latin script. 
+After independence a governmental commission was set up to decide on an official writing system for Somali. It favored Kaddare script, but judged it to be impractical for a developing nation. In October 1972 the Somali Latin alphabet was adopted as the official writing system for Somali because of its simplicity, ability to cope with all of the sounds in the language, and the widespread existence of machines and typewriters designed for the Latin script. The administration of President Mohamed Siad Barre subsequently launched a massive literacy campaign designed to ensure its adoption, which led to a sharp decline in use of Osmanya.
+
+
+== Description ==
+
+The direction of reading and writing in Osmanya is from left to right, as in Latin script. Capitalization is sporadic. 
+Long vowels were originally written either double or with consonants, as in Arabic, but later ligatures were developed from the double vowels.
+
+Neither the tones nor the ATR/RTR distinction are marked in vowels, except occasionally in the 21st century with a diaeresis for ATR vowels, as is occasionally done also in Latin script.
+The article and determiner suffixes are written separately from the noun, which retains its underlying form. Assimilation is however shown on the article/determiner itself [feminine -ta, masculine -ka]. Thus hooyada 'the mother' is written ⟨hooyo da⟩; hasha 'the she-camel' is written ⟨hal sha⟩. When the k of -ka elides, it is marked with an apostrophe, which was borrowed from Latin script. Thus dhinaca 'the side' is written ⟨dhinac'a⟩.    
+
+
+=== Letters ===
+The order of the alphabet is not completely fixed, as only letters that correspond to Arabic script are consistently written in that order. The letter 𐒀 alef, which had been used to mark long vowels as well as glottal stop, was dropped around the time letters were added for aa, ee, oo, and w, y came to be used for uu, ii. The order below is -- apart from the anachronistic retention of the letter alef -- as written by the inventor's son Yaasiin, though various other orders are attested.
+
+*alef, which was used for both glottal stop and long aa, has been dropped from the alphabet
+
+
+=== Digits ===
+The system is decimal:
+
+Although some of these digits may look identical to various letters, this is not true for all fonts. These digits are written in the same direction as Arabic numerals.
+
+
+== Unicode ==
+
+Osmanya was added to the Unicode Standard in April 2003 with the release of version 4.0. Capitalization is not supported.
+The Unicode block for Osmanya is U+10480–U+104AF:

@@ -1,0 +1,58 @@
+In trigonometry, the law of cotangents is a relationship among the lengths of the sides of a triangle and the cotangents of the halves of the three angles.
+Just as three quantities whose equality is expressed by the law of sines are equal to the diameter of the circumscribed circle of the triangle (or to its reciprocal, depending on how the law is expressed), so also the law of cotangents relates the radius of the inscribed circle of a triangle (the inradius) to its sides and angles.
+
+
+== Statement ==
+Using the usual notations for a triangle (see the figure at the upper right), where a, b, c are the lengths of the three sides, A, B, C are the vertices opposite those three respective sides, α, β, γ are the corresponding angles at those vertices, s is the semiperimeter, that is, s = ⁠a + b + c/2⁠, and r is the radius of the inscribed circle, the law of cotangents states that
+cot⁡12αs−a=cot⁡12βs−b=cot⁡12γs−c=1r,
+and furthermore that the inradius is given by
+r=(s−a)(s−b)(s−c)s.
+
+
+== Proof ==
+In the upper figure, the points of tangency of the incircle with the sides of the triangle break the perimeter into 6 segments, in 3 pairs. In each pair the segments are of equal length. For example, the 2 segments adjacent to vertex A are equal. If we pick one segment from each pair, their sum will be the semiperimeter s. An example of this is the segments shown in color in the figure. The two segments making up the red line add up to a, so the blue segment must be of length s − a. Obviously, the other five segments must also have lengths s − a, s − b, or s − c, as shown in the lower figure.
+By inspection of the figure, using the definition of the cotangent function, we have
+cot⁡α2=s−ar
+and similarly for the other two angles, proving the first assertion.
+For the second one—the inradius formula—we start from the general addition formula:
+cot⁡(u+v+w)=cot⁡u+cot⁡v+cot⁡w−cot⁡ucot⁡vcot⁡w1−cot⁡ucot⁡v−cot⁡vcot⁡w−cot⁡wcot⁡u.
+Applying to cot⁡(12α+12β+12γ)=cot⁡π2=0, we obtain:
+cot⁡α2cot⁡β2cot⁡γ2=cot⁡α2+cot⁡β2+cot⁡γ2.
+(This is also the triple cotangent identity.)
+Substituting the values obtained in the first part, we get:
+(s−a)r(s−b)r(s−c)r=s−ar+s−br+s−cr=3s−2sr=sr
+Multiplying through by ⁠r3/s⁠ gives the value of r2, proving the second assertion.
+
+
+== Some proofs using the law of cotangents ==
+A number of other results can be derived from the law of cotangents.
+
+Heron's formula. Note that the area of  triangle ABC is also divided into 6 smaller triangles, also in 3 pairs, with the triangles in each pair having the same area.  For example, the two triangles near vertex A, being right triangles of width s − a and height r, each have an area of ⁠1/2⁠r(s − a).  So those two triangles together have an area of r(s − a), and the area S of the whole triangle is therefore S=r(s−a)+r(s−b)+r(s−c)=r(3s−(a+b+c))=r(3s−2s)=rs This gives the result S=s(s−a)(s−b)(s−c) as required.
+Mollweide's first formula. From the addition formula and the law of cotangents we have sin⁡12(α−β)sin⁡12(α+β)=cot⁡12β−cot⁡12αcot⁡12β+cot⁡12α=a−b2s−a−b. This gives the result a−bc=sin⁡12(α−β)cos⁡12γ as required.
+Mollweide's second formula. From the addition formula and the law of cotangents we have cos⁡12(α−β)cos⁡12(α+β)=cot⁡12αcot⁡12β+1cot⁡12αcot⁡12β−1=cot⁡12α+cot⁡12β+2cot⁡12γcot⁡12α+cot⁡12β=4s−a−b−2c2s−a−b. Here, an extra step is required to transform a product into a sum, according to the sum/product formula.  This gives the result b+ac=cos⁡12(α−β)sin⁡12γ as required.
+The law of tangents can also be derived from this (Silvester 2001, p. 99).
+
+
+== Generalization to cyclic quadrilaterals ==
+For a cyclic quadrilateral ABCD, let
+a=|AB|,b=|BC|,c=|CD|,d=|DA|,s=a+b+c+d2,
+and define
+α=∠BAD,
+β=∠ABC,
+γ=∠BCD, and
+δ=∠CDA.
+If Δ denotes the area of the quadrilateral, then
+cot⁡α2(s−b)(s−c)=cot⁡β2(s−c)(s−d)=cot⁡γ2(s−d)(s−a)=cot⁡δ2(s−a)(s−b)=1Δ.
+
+The identity follows from the half-angle formulas for a cyclic quadrilateral together with Brahmagupta's formula. In the degenerate case d=0, the quadrilateral reduces to a triangle and the identity gives the classical law of cotangents.
+
+
+== Other identities called the "law of cotangents" ==
+The law of cotangents is not as common or well established in trigonometry as the laws of sines, cosines, or tangents, so the same name is sometimes applied to other triangle identities involving cotangents. For example:
+The sum of the cotangents of two angles equals the ratio of the side between them to the altitude through the third vertex:
+cot⁡α+cot⁡β=chc.
+The law of cosines can be expressed in terms of the cotangent instead of the cosine, which brings the triangle's area S into the identity:
+c2=a2+b2−4Scot⁡γ.
+Because the three angles of a triangle sum to π, the sum of the pairwise products of their cotangents is one:
+cot⁡αcot⁡β+cot⁡αcot⁡γ+cot⁡βcot⁡γ=1.
+The law of cotangents may also refer to the cotangent rule in spherical trigonometry.

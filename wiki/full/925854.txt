@@ -1,0 +1,105 @@
+In geometry, the angle bisector theorem is concerned with the relative lengths of the two segments that a triangle's side is divided into by a line that bisects the opposite angle. It equates their relative lengths to the relative lengths of the other two sides of the triangle.
+
+
+== Theorem ==
+Consider a triangle △ABC. Let the angle bisector of angle ∠ A intersect side BC at a point D between B and C. The angle bisector theorem states that the ratio of the length of the line segment BD to the length of segment CD is equal to the ratio of the length of side AB to the length of side AC:
+
+|BD||CD|=|AB||AC|,
+and conversely, if a point D on the side BC of △ABC divides BC in the same ratio as the sides AB and AC, then AD is the angle bisector of angle ∠ A.
+The generalized angle bisector theorem (which is not necessarily an angle bisector theorem, since the angle ∠ A is not necessarily bisected into equal parts) states that if D lies on the line BC, then
+
+|BD||CD|=|AB|sin⁡∠DAB|AC|sin⁡∠DAC.
+This reduces to the previous version if AD is the bisector of ∠ BAC. When D is external to the segment BC, directed line segments and directed angles must be used in the calculation.
+The angle bisector theorem is commonly used when the angle bisectors and side lengths are known. It can be used in a calculation or in a proof.
+An immediate consequence of the theorem is that the angle bisector of the vertex angle of an isosceles triangle will also bisect the opposite side.
+
+
+== Proofs ==
+There exist many different ways of proving the angle bisector theorem. A few of them are shown below. 
+
+
+=== Proof using similar triangles ===
+
+As shown in the accompanying animation, the theorem can be proved using similar triangles. In the version illustrated here, the triangle △ABC gets reflected across a line that is perpendicular to the angle bisector AD, resulting in the triangle △AB2C2 with bisector AD2. The fact that the bisection-produced angles ∠BAD and ∠CAD are equal means that BAC2 and CAB2 are straight lines. This allows the construction of triangle △C2BC that is similar to △ABD. Because the ratios between corresponding sides of similar triangles are all equal, it follows that |AB|/|AC2|=|BD|/|CD|. However, AC2 was constructed as a reflection of the line AC, and so those two lines are of equal length. Therefore, |AB|/|AC|=|BD|/|CD|, yielding the result stated by the theorem.
+
+
+=== Proof using law of sines ===
+In the above diagram, use the law of sines on triangles △ABD and △ACD:
+
+Angles ∠ ADB and ∠ ADC form a linear pair, that is, they are adjacent supplementary angles.  Since supplementary angles have equal sines,
+
+sin⁡∠ADB=sin⁡∠ADC.
+Angles ∠ DAB and ∠ DAC are equal. Therefore, the right hand sides of equations (1) and (2) are equal, so their left hand sides must also be equal.
+
+|BD||CD|=|AB||AC|,
+which is the angle bisector theorem.
+If angles ∠ DAB, ∠ DAC are unequal, equations (1) and (2) can be re-written as:
+
+|AB||BD|sin⁡∠DAB=sin⁡∠ADB,
+|AC||CD|sin⁡∠DAC=sin⁡∠ADC.
+Angles ∠ ADB, ∠ ADC are still supplementary, so the right hand sides of these equations are still equal, so we obtain:
+
+|AB||BD|sin⁡∠DAB=|AC||CD|sin⁡∠DAC,
+which rearranges to the "generalized" version of the theorem.
+
+
+=== Proof using triangle altitudes ===
+
+Let D be a point on the line BC, not equal to B or C and such that AD is not an altitude of triangle △ABC.
+Let B1 be the base (foot) of the altitude in the triangle △ABD through B and let C1 be the base of the altitude in the triangle △ACD through C. Then, if D is strictly between B and C, one and only one of B1 or C1 lies inside △ABC and it can be assumed without loss of generality that B1 does. This case is depicted in the adjacent diagram. If D lies outside of segment BC, then neither B1 nor C1 lies inside the triangle.
+∠ DB1B, ∠ DC1C are right angles, while the angles ∠ B1DB, ∠ C1DC are congruent if D lies on the segment BC (that is, between B and C) and they are  identical in the other cases being considered, so the triangles △DB1B, △DC1C are similar (AAA), which implies that:
+
+|BD||CD|=|BB1||CC1|=|AB|sin⁡∠BAD|AC|sin⁡∠CAD.
+If D is the foot of an altitude, then,
+
+|BD||AB|=sin⁡∠ BAD and |CD||AC|=sin⁡∠ DAC,
+and the generalized form follows.
+
+
+=== Proof using isosceles triangles ===
+Construct point D′ on the bisector such that △ABD∼△ACD′. We aim to show that |CD|=|CD′|.
+In the case where D′ lies on AD‾, we have that ∠CD′D=180∘−∠CD′A=180∘−∠BDA=∠CDD′,and in the case where D′ does not lie on AD‾, we have that ∠CD′D=∠CD′A=∠BDA=∠CDD′.Either way, △CDD′ is isosceles, implying that |CD|=|CD′|. Therefore, |AB||AC|=|BD||CD′|=|BD||CD|,which was the desired result.
+
+
+=== Proof using triangle areas ===
+
+A quick proof can be obtained by looking at the ratio of the areas of the two triangles △BAD, △CAD, which are created by the angle bisector in A. Computing those areas twice using different formulas, that is 12gh with base g and altitude h and 12absin⁡(γ) with sides a, b and their enclosed angle γ, will yield the desired result.
+Let h denote the height of the triangles on base BC and α be half of the angle in A. Then
+
+|△ABD||△ACD|=12|BD|h12|CD|h=|BD||CD|
+and
+
+|△ABD||△ACD|=12|AB||AD|sin⁡(α)12|AC||AD|sin⁡(α)=|AB||AC|
+yields
+
+|BD||CD|=|AB||AC|.
+
+
+== Length of the angle bisector ==
+
+The length of the angle bisector d can be found by d2=bc−mn=mn(k2−1)=bc(1−1k2),
+where k=bn=cm=b+ca is the constant of proportionality from the angle bisector theorem.
+Proof: By Stewart's theorem (which is more general than Apollonius's theorem), we have
+b2m+c2n=a(d2+mn)(kn)2m+(km)2n=a(d2+mn)k2(m+n)mn=(m+n)(d2+mn)k2mn=d2+mn(k2−1)mn=d2
+
+
+== Exterior angle bisectors ==
+
+For the exterior angle bisectors in a non-equilateral triangle there exist similar equations for the ratios of the lengths of triangle sides. More precisely if the exterior angle bisector in A intersects the extended side BC in E,  the exterior angle bisector in B intersects the extended side AC in D and the exterior angle bisector in C intersects the extended side AB in F, then the following equations hold:
+
+|EB||EC|=|AB||AC|, |FB||FA|=|CB||CA|, |DA||DC|=|BA||BC|
+The three points of intersection between the exterior angle bisectors and the extended triangle sides D, E, F are collinear, that is they lie on a common line.
+
+
+== History ==
+The angle bisector theorem appears as Proposition 3 of Book VI in Euclid's Elements. According to Heath (1956, p. 197 (vol. 2)), the corresponding statement for an external angle bisector was given by Robert Simson who noted that Pappus assumed this result without proof. Heath goes on to say that Augustus De Morgan proposed that the two statements should be combined as follows:
+
+If an angle of a triangle is bisected internally or externally by a straight line which cuts the opposite side or the opposite side produced, the segments of that side will have the same ratio as the other sides of the triangle; and, if a side of a triangle be divided internally or externally so that its segments have the same ratio as the other sides of the triangle, the straight line drawn from the point of section to the angular point which is opposite to the first mentioned side will bisect the interior or exterior angle at that angular point.
+
+
+== Applications ==
+
+This theorem has been used to prove the following theorems/results:
+
+Coordinates of the incenter of a triangle
+Circles of Apollonius

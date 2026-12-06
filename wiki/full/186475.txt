@@ -1,0 +1,162 @@
+In mathematics, a partial derivative of a function of several variables is its derivative with respect to one of those variables, with the others held constant (as opposed to the total derivative, in which all variables are allowed to vary). Partial derivatives are used in vector calculus and differential geometry.
+The partial derivative of a function f(x,y,…) with respect to the variable x (analogously for any other variable) is variously denoted by
+
+It is the rate of change of the function in the x-direction.
+Sometimes, for z=f(x,y,…), the partial derivative of z with respect to x is denoted as ∂z∂x. Since a partial derivative generally has the same arguments as the original function, its functional dependence is sometimes explicitly signified by the notation, such as in:
+f'x(x,y,…),∂f∂x(x,y,…).
+The symbol used to denote partial derivatives is ∂. One of the first known uses of this symbol in mathematics is by Marquis de Condorcet from 1770, who used it for partial differences. The modern partial derivative notation was created by Adrien-Marie Legendre (1786), although he later abandoned it; Carl Gustav Jacob Jacobi reintroduced the symbol in 1841.
+
+
+== Definition ==
+Like ordinary derivatives, the partial derivative is defined as a limit. Let U be an open subset of ℝn and f:U→ℝ a function. The partial derivative of f at the point 𝐚=(a1,…,an)∈U with respect to the i-th variable xi is defined as
+∂∂xif(𝐚)=limh→0f(a1,…,ai−1,ai+h,ai+1…,an) −f(a1,…,ai,…,an)h=limh→0f(𝐚+h𝐞i)−f(𝐚)h
+where 𝐞𝐢 is the unit vector of i-th variable xi. In fact, the last equality shows that the partial derivative is just the directional derivative where the direction is the i-th standard basis vector.
+Even if all partial derivatives ∂f/∂xi(a) exist at a given point a, the function need not be continuous there. However, if all partial derivatives exist in a neighborhood of a and are continuous there, then f is totally differentiable in that neighborhood and the total derivative is continuous. In this case, it is said that f is a C1 function. This can be used to generalize for vector valued functions, f:U→ℝm, by carefully using a component-wise argument.
+The partial derivative ∂f∂x is itself a function defined on U and can be partially-differentiated again. If the direction of derivative is not repeated, it is called a mixed partial derivative. If all mixed second order partial derivatives are continuous at a point (or on a set), f is termed a C2 function at that point (or on that set); in this case, the partial derivatives can be exchanged by Clairaut's theorem:
+∂2f∂xi∂xj=∂2f∂xj∂xi.
+
+
+== Notation ==
+
+For the following examples, let f be a function in x, y, and z.
+First-order partial derivatives:
+∂f∂x=f'x=∂xf.
+Second-order partial derivatives:
+∂2f∂x2=f′'xx=∂xxf=∂x2f.
+Second-order mixed derivatives:
+∂2f∂y∂x=∂∂y(∂f∂x)=(f'x)'y=f′'xy=∂yxf=∂y∂xf.
+Higher-order partial and mixed derivatives:
+∂i+j+kf∂xi∂yj∂zk=f(i,j,k)=∂xi∂yj∂zkf.
+When dealing with functions of multiple variables, some of these variables may be related to each other, thus it may be necessary to specify explicitly which variables are being held constant to avoid ambiguity. In fields such as statistical mechanics, the partial derivative of f with respect to x, holding y and z constant, is often expressed as
+(∂f∂x)y,z.
+Conventionally, for clarity and simplicity of notation, the partial derivative function and the value of the function at a specific point are conflated by including the function arguments when the partial derivative symbol (Leibniz notation) is used. Thus, an expression like 
+∂f(x,y,z)∂x 
+is used for the function, while 
+∂f(u,v,w)∂u 
+might be used for the value of the function at the point (x,y,z)=(u,v,w). However, this convention breaks down when we want to evaluate the partial derivative at a point like (x,y,z)=(17,u+v,v2). In such a case, evaluation of the function must be expressed in an unwieldy manner as 
+∂f(x,y,z)∂x(17,u+v,v2) 
+or 
+∂f(x,y,z)∂x|(x,y,z)=(17,u+v,v2) 
+in order to use the Leibniz notation. Thus, in these cases, it may be preferable to use the Euler differential operator notation with Di as the partial derivative symbol with respect to the i-th variable. For instance, one would write D1f(17,u+v,v2) for the example described above, while the expression D1f represents the partial derivative function with respect to the first variable.
+For higher order partial derivatives, the partial derivative (function) of Dif with respect to the j-th variable is denoted Dj(Dif)=Di,jf. That is, Dj∘Di=Di,j, so that the variables are listed in the order in which the derivatives are taken, and thus, in reverse order of how the composition of operators is usually notated. Of course, Clairaut's theorem implies that Di,j=Dj,i as long as comparatively mild regularity conditions on f are satisfied.
+
+
+== Coordinate systems ==
+For a coordinate system (x,U) on a manifold M with coordinate functions (x1,…,xn), the partial derivative of a function f:M→ℝ with respect to xi at a point p∈U is defined as
+∂f∂xi(p):=Di(f∘x−1)(x(p)),
+where Di is the ordinary partial derivative on ℝn.
+Applying the chain rule to polar coordinates having x−1(r,θ)=(rcos⁡θ,rsin⁡θ) gives
+∂f∂r(p)=D1(f∘x−1)(x(p))=D1f(p)⋅D1(x−1)1(x(p))+D2f(p)⋅D1(x−1)2(x(p))=∂f∂xcos⁡θ+∂f∂ysin⁡θ.
+Note that partial derivative depends on an entire coordinate system (x,U), rather than a single coordinate function xi.
+
+
+== Gradient ==
+
+An important example of a function of several variables is the case of a scalar-valued function f(x1,…,xn) on a domain in Euclidean space ℝn (e.g., on ℝ2 or ℝ3). In this case f has a partial derivative ∂f/∂xj with respect to each variable xj. At the point a, these partial derivatives define the vector
+∇f(a)=(∂f∂x1(a),…,∂f∂xn(a)).
+This vector is called the gradient of f at a. If f is differentiable at every point in some domain, then the gradient is a vector-valued function ∇f which takes the point a to the vector ∇f(a). Consequently, the gradient produces a vector field.
+A common abuse of notation is to define the del operator (∇) as follows in three-dimensional Euclidean space ℝ3 with unit vectors 𝐢̂,𝐣̂,𝐤̂:
+∇=[∂∂x]𝐢̂+[∂∂y]𝐣̂+[∂∂z]𝐤̂
+Or, more generally, for n-dimensional Euclidean space ℝn with coordinates x1,…,xn and unit vectors 𝐞̂1,…,𝐞̂n:
+∇=∑j=1n[∂∂xj]𝐞̂j=[∂∂x1]𝐞̂1+[∂∂x2]𝐞̂2+⋯+[∂∂xn]𝐞̂n
+
+
+== Directional derivative ==
+
+
+== Example ==
+Suppose that f is a function of more than one variable. For instance,
+z=f(x,y)=x2+xy+y2.
+
+The graph of this function defines a surface in Euclidean space. To every point on this surface, there are an infinite number of tangent lines. Partial differentiation is the act of choosing one of these lines and finding its slope. Usually, the lines of most interest are those that are parallel to the xz-plane, and those that are parallel to the yz-plane (which result from holding either y or x constant, respectively).
+To find the slope of the line tangent to the function at P(1, 1) and parallel to the xz-plane, we treat y as a constant. The graph and this plane are shown on the right. Below, we see how the function looks on the plane y = 1. By finding the derivative of the equation while assuming that y is a constant, we find that the slope of f at the point (x, y) is:
+∂z∂x=2x+y.
+So at (1, 1), by substitution, the slope is 3. Therefore,
+∂z∂x=3
+at the point (1, 1). That is, the partial derivative of z with respect to x at (1, 1) is 3, as shown in the graph.
+The function f can be reinterpreted as a family of functions of one variable indexed by the other variables:
+f(x,y)=fy(x)=x2+xy+y2.
+In other words, every value of y defines a function, denoted fy, which is a function of one variable x. That is,
+fy(x)=x2+xy+y2.
+In this section the subscript notation fy denotes a function contingent on a fixed value of y, and not a partial derivative.
+Once a value of y is chosen, say a, then f(x,y) determines a function fa which traces a curve x2 + ax + a2 on the xz-plane:
+fa(x)=x2+ax+a2.
+In this expression, a is a constant, not a variable, so fa is a function of only one real variable, that being x. Consequently, the definition of the derivative for a function of one variable applies:
+fa′(x)=2x+a.
+The above procedure can be performed for any choice of a. Assembling the derivatives together into a function gives a function which describes the variation of f in the x direction:
+∂f∂x(x,y)=2x+y.
+This is the partial derivative of f with respect to x. Here '∂' is a rounded 'd' called the partial derivative symbol; to distinguish it from the letter 'd', '∂' is sometimes pronounced "partial".
+
+
+== Higher order partial derivatives ==
+Second and higher order partial derivatives are defined analogously to the higher order derivatives of univariate functions. For the function f(x,y,...) the "own" second partial derivative with respect to x is simply the partial derivative of the partial derivative (both with respect to x):
+∂2f∂x2≡∂∂f/∂x∂x≡∂fx∂x≡fxx.
+The cross partial derivative with respect to x and y is obtained by taking the partial derivative of f with respect to x, and then taking the partial derivative of the result with respect to y, to obtain
+∂2f∂y∂x≡∂∂f/∂x∂y≡∂fx∂y≡fxy.
+Schwarz's theorem states that if the second derivatives are continuous, the expression for the cross partial derivative is unaffected by which variable the partial derivative is taken with respect to first and which is taken second. That is,
+∂2f∂x∂y=∂2f∂y∂x
+or equivalently fyx=fxy.
+Own and cross partial derivatives appear in the Hessian matrix which is used in the second order conditions in optimization problems.
+The higher order partial derivatives can be obtained by successive differentiation.
+
+
+== Antiderivative analogue ==
+There is a concept for partial derivatives that is analogous to antiderivatives for regular derivatives. Given a partial derivative, it allows for the partial recovery of the original function.
+Consider the example of 
+∂z∂x=2x+y.
+The so-called partial integral can be taken with respect to x (treating y as constant, in a similar manner to partial differentiation):
+z=∫∂z∂xdx=x2+xy+g(y).
+Here, the constant of integration is no longer a constant, but instead a function of all the variables of the original function except x. The reason for this is that all the other variables are treated as constant when taking the partial derivative, so any function which does not involve x will disappear when taking the partial derivative, and we have to account for this when we take the antiderivative. The most general way to represent this is to have the constant represent an unknown function of all the other variables.
+Thus the set of functions x2+xy+g(y), where g is any one-argument function, represents the entire set of functions in variables x, y that could have produced the x-partial derivative 2x+y.
+If all the partial derivatives of a function are known (for example, with the gradient), then the antiderivatives can be matched via the above process to reconstruct the original function up to a constant. Unlike in the single-variable case, however, not every set of functions can be the set of all (first) partial derivatives of a single function. In other words, not every vector field is conservative.
+
+
+== Applications ==
+
+
+=== Geometry ===
+
+The volume V of a cone depends on the cone's height h and its radius r according to the formula
+V(r,h)=πr2h3.
+The partial derivative of V with respect to r is
+∂V∂r=2πrh3,
+which represents the rate with which a cone's volume changes if its radius is varied and its height is kept constant. The partial derivative with respect to h equals 13πr2, which represents the rate with which the volume changes if its height is varied and its radius is kept constant.
+By contrast, the total derivative of V with respect to r and h are respectively
+dVdr=2πrh3⏞∂V∂r+πr23⏞∂V∂hdhdr,dVdh=πr23⏞∂V∂h+2πrh3⏞∂V∂rdrdh.
+The difference between the total and partial derivative is the elimination of indirect dependencies between variables in partial derivatives.
+If (for some arbitrary reason) the cone's proportions have to stay the same, and the height and radius are in a fixed ratio k,
+k=hr=dhdr.
+This gives the total derivative with respect to r,
+dVdr=2πrh3+πr23k,
+which simplifies to
+dVdr=kπr2,
+Similarly, the total derivative with respect to h is
+dVdh=πr2.
+The total derivative with respect to both r and h of the volume intended as scalar function of these two variables is given by the gradient vector 
+∇V=(∂V∂r,∂V∂h)=(23πrh,13πr2).
+
+
+=== Optimization ===
+Partial derivatives appear in any calculus-based optimization problem with more than one choice variable. For example, in economics a firm may wish to maximize profit π(x, y) with respect to the choice of the quantities x and y of two different types of output. The first order conditions for this optimization are πx = 0 = πy. Since both partial derivatives πx and πy will generally themselves be functions of both arguments x and y, these two first order conditions form a system of two equations in two unknowns.
+
+
+=== Thermodynamics, quantum mechanics and mathematical physics ===
+Partial derivatives appear in thermodynamic equations like Gibbs-Duhem equation, in quantum mechanics as in Schrödinger wave equation, as well as in other equations from mathematical physics. The variables being held constant in partial derivatives here can be ratios of simple variables like mole fractions xi in the following example involving the Gibbs energies in a ternary mixture system:
+G2¯=G+(1−x2)(∂G∂x2)x1x3
+Express mole fractions of a component as functions of other components' mole fraction and binary mole ratios:
+x1=1−x21+x3x1x3=1−x21+x1x3
+Differential quotients can be formed at constant ratios like those above:
+(∂x1∂x2)x1x3=−x11−x2(∂x3∂x2)x1x3=−x31−x2
+Ratios X, Y, Z of mole fractions can be written for ternary and multicomponent systems:
+X=x3x1+x3Y=x3x2+x3Z=x2x1+x2
+which can be used for solving partial differential equations like:
+(∂μ2∂n1)n2,n3=(∂μ1∂n2)n1,n3
+This equality can be rearranged to have differential quotient of mole fractions on one side.
+
+
+=== Image resizing ===
+Partial derivatives are key to target-aware image resizing algorithms. Widely known as seam carving, these algorithms require each pixel in an image to be assigned a numerical 'energy' to describe their dissimilarity against orthogonal adjacent pixels. The algorithm then progressively removes rows or columns with the lowest energy. The formula established to determine a pixel's energy (magnitude of gradient at a pixel) depends heavily on the constructs of partial derivatives.
+
+
+=== Economics ===
+Partial derivatives play a prominent role in economics, in which most functions describing economic behaviour posit that the behaviour depends on more than one variable. For example, a societal consumption function may describe the amount spent on consumer goods as depending on both income and wealth; the marginal propensity to consume is then the partial derivative of the consumption function with respect to income.

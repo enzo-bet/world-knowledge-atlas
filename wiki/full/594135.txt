@@ -1,0 +1,84 @@
+A Lissajous curve , also known as Lissajous figure or Bowditch curve , is the graph of a system of parametric equations
+
+x=Asin⁡(at+δ),y=Bsin⁡(bt),
+which describe the superposition of two perpendicular oscillations in x and y directions of different angular frequency (a and b). 
+
+The resulting family of curves was investigated by Nathaniel Bowditch  in 1815, and later in more detail in 1857 by Jules Antoine Lissajous (for whom it has been named). Such motions may be considered as a particular kind of complex harmonic motion.
+The appearance of the figure is sensitive to the ratio ⁠a/b⁠. For a ratio of 1, when the frequencies match a=b, the figure is an ellipse, with special cases including circles (A = B, δ = ⁠π/2⁠) and lines (the phase shift must be any multiple of ⁠π⁠ radians: ⁠δ=nπ (n∈ℕ)⁠). A small change to one of the frequencies will mean the x oscillation after one cycle will be slightly out of synchronization with the y motion and so the ellipse will fail to close and trace a curve slightly adjacent during the next orbit showing as a precession of the ellipse. The pattern closes if the frequencies are whole number ratios i.e. ⁠a/b⁠ is rational.
+Another simple Lissajous figure is the parabola (⁠b/a⁠ = 2, δ = ⁠π/4⁠). Again a small shift of one frequency from the ratio 2 will result in the trace not closing but performing multiple loops successively shifted only closing if the ratio is rational as before. A complex dense pattern may form see below.
+The visual form of such curves is often suggestive of a three-dimensional knot, and indeed many kinds of knots, including those known as Lissajous knots, project to the plane as Lissajous figures.
+Visually, the ratio ⁠a/b⁠ determines the number of "lobes" of the figure. For example, a ratio of ⁠3/1⁠ or ⁠1/3⁠ produces a figure with three major lobes (see image). Similarly, a ratio of ⁠5/4⁠ produces a figure with five horizontal lobes and four vertical lobes. Rational ratios produce closed (connected) or "still" figures, while irrational ratios produce figures that appear to rotate. The ratio ⁠A/B⁠ determines the relative width-to-height ratio of the curve. For example, a ratio of ⁠2/1⁠ produces a figure that is twice as wide as it is high. Finally, the value of δ determines the apparent "rotation" angle of the figure, viewed as if it were actually a three-dimensional curve. For example, δ = 0 produces x and y components that are exactly in phase, so the resulting figure appears as an apparent three-dimensional figure viewed from straight on (0°). In contrast, any non-zero δ produces a figure that appears to be rotated, either as a left–right or an up–down rotation (depending on the ratio ⁠a/b⁠).
+
+Lissajous figures where a = 1, b = N (N is a natural number) and
+
+δ=N−1Nπ2
+are Chebyshev polynomials of the first kind of degree N. This property is exploited to produce a set of points, called Padua points, at which a function may be sampled in order to compute either a bivariate interpolation or quadrature of the function over the domain [−1,1] × [−1,1].
+The relation of some Lissajous curves to Chebyshev polynomials is clearer to understand if the Lissajous curve which generates each of them is expressed using cosine functions rather than sine functions.
+
+x=cos⁡(t),y=cos⁡(Nt)
+
+
+== Examples ==
+
+The animation shows the curve adaptation with continuously increasing ⁠a/b⁠ fraction from 0 to 1 in steps of 0.01 (δ = 0).
+Below are examples of Lissajous figures with an odd natural number a, an even natural number b, and |a − b| = 1.
+
+
+== Generation ==
+Prior to modern electronic equipment, Lissajous curves could be generated mechanically by means of a harmonograph.
+
+
+=== Acoustics ===
+John Tyndall produced Lissajous curves by attaching a small mirror to a tuning fork, and shining a bright light on the mirror. This produced a vertically oscillating bright dot. He then applied a rotating mirror to reflect the dot, producing a spread out curve. He used this technique as an analog oscilloscope to observe and quantify the oscillation patterns of a tuning fork. Later, Helmholtz produced a Lissajous curve as follows. He made an "oscillation microscope" by attaching one lens of a microscope to a tuning fork, so that it oscillated in one direction. He attached a bright dot of paint on a violin string. Then he viewed the dot through the microscope while the string vibrated in the other direction, and saw a Lissajous curve. This is called the "Helmholtz motion".
+
+
+=== Practical application ===
+Lissajous curves can also be generated using an oscilloscope (as illustrated). An octopus circuit can be used to demonstrate the waveform images on an oscilloscope. Two phase-shifted sinusoid inputs are applied to the oscilloscope in X-Y mode and the phase relationship between the signals is presented as a Lissajous figure.
+In the professional audio world, this method is used for realtime analysis of the phase relationship between the left and right channels of a stereo audio signal. On larger, more sophisticated audio mixing consoles an oscilloscope may be built-in for this purpose.
+On an oscilloscope, we suppose x is CH1 and y is CH2, A is the amplitude of CH1 and B is the amplitude of CH2, a is the frequency of CH1 and b is the frequency of CH2, so ⁠a/b⁠ is the ratio of frequencies of the two channels, and δ is the phase shift of CH1.
+A purely mechanical application of a Lissajous curve with a = 1, b = 2 is in the driving mechanism of the Mars Light type of oscillating beam lamps popular with railroads in the mid-1900s. The beam in some versions traces out a lopsided figure-8 pattern on its side.
+
+
+== Application for the case of a = b ==
+
+When the input to a Linear time-invariant (LTI) system is sinusoidal, the output is sinusoidal with the same frequency, but it may have a different amplitude and some phase shift. Using an oscilloscope that can plot one signal against another (as opposed to one signal against time) to plot the output of an LTI system against the input to the LTI system produces an ellipse that is a Lissajous figure for the special case of a = b.
+The figure below summarizes how the Lissajous figure changes over different phase shifts for the special case that the output amplitude equals the input amplitude. The phase shifts are representated as negative quantities so that they can be associated with positive (i.e. physical) delay lengths (where the delay length =−cf⋅phase shift360∘, c is the speed of light, and f is the frequency of the input sinusoidal signal, which is the same as the symbols a and b that define Lissajous curves). The arrows show the direction of rotation of the Lissajous figure.
+If the phase shift is 0° or -180°, the resulting Lissajous curve is a line with the slope of the line defined as the ratio of the output amplitude to the input amplitude. If the phase shift is -90° or -270° and the output amplitude equals the input amplitude, the resulting Lissajous curve is a perfect circle.
+
+
+== In engineering ==
+A Lissajous curve is used in experimental tests to determine if a device may be properly categorized as a memristor. It is also used to compare two different electrical signals: a known reference signal and a signal to be tested.
+
+
+== In popular culture ==
+
+
+=== In motion pictures ===
+
+Lissajous figures were sometimes displayed on oscilloscopes meant to simulate high-tech equipment in science-fiction TV shows and movies in the 1960s and 1970s.
+The title sequence by John Whitney for Alfred Hitchcock's 1958 feature film Vertigo is based on Lissajous figures.
+
+
+=== Company logos ===
+Lissajous figures are sometimes used in graphic design as logos. Examples of non-trivial (i.e. a≠0, b≠0, and a≠b) use of Lissajous curves in logos include:
+
+The Australian Broadcasting Corporation (a = 1, b = 3, δ = ⁠π/2⁠)
+The Lincoln Laboratory at MIT (a = 3, b = 4, δ = ⁠π/2⁠)
+The open air club Else in Berlin (a = 3, b = 2, δ = ⁠π/2⁠)
+The University of Electro-Communications, Japan (a = 5, b = 6, δ = ⁠π/2⁠).
+Disney's Movies Anywhere streaming video application uses a stylized version of the curve
+Facebook's rebrand into Meta Platforms is also a Lissajous Curve, echoing the shape of a capital letter M (a = 1, b = -2, δ = ⁠π/20⁠).
+Home State Brewing co. Used as their logo and signifying a single moment as well as the passage of time— Ichi-go ichi-e
+
+
+=== In modern art ===
+
+The Dadaist artist Max Ernst painted Lissajous figures directly by swinging a punctured bucket of paint over a canvas.
+
+
+=== In literature ===
+Lissajous figures are displayed on a neon sign outside The Scope, a bar in the fictional California town of San Narciso in which much of Thomas Pynchon's 1966 novel The Crying of Lot 49 is set. Electronic music only is played inside.
+
+
+=== In music education ===
+Lissajous curves have been used in the past to graphically represent musical intervals through the use of the Harmonograph, a device that consists of pendulums oscillating at different frequency ratios. Because different tuning systems employ different frequency ratios to define intervals, these can be compared using Lissajous curves to observe their differences. Therefore, Lissajous curves have applications in music education by graphically representing differences between intervals and among tuning systems.

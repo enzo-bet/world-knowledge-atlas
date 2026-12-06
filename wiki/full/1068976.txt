@@ -1,0 +1,133 @@
+In mathematics, Hilbert's Nullstellensatz (German for "theorem of zeros" or, more literally, "zero-locus-theorem") is a theorem that establishes a fundamental relationship between geometry and algebra. It was proven by David Hilbert in his second major paper on invariant theory in 1893 (following his seminal 1890 paper in which he proved Hilbert's basis theorem) and became a foundational result of algebraic geometry.
+There are several formulations of the Nullstellensatz, the most elementary of which deal with conditions for the existence of solutions to systems of multivariate polynomial equations over an algebraically closed field (such as the complex numbers ℂ).  The weak Nullstellensatz is a corollary (or a lemma, depending which is proved first) of the Nullstellensatz which can be stated as follows. Consider a system of polynomial equations
+{f1(x1,…,xn)=0⋮fm(x1,…,xn)=0
+in the variables x1,…,xn∈K, where f1,…,fm∈K[X1,…,Xn] are multivariate polynomials over an algebraically closed field K. If the system does not have a solution (a1,…,an)∈Kn, then there is an "algebraic reason" for this situation: namely, this occurs precisely when there exist polynomials g1,…,gm∈K[X1,…,Xn] such that
+g1f1+⋯+gmfm=1.
+Since the expression on the left-hand side must evaluate to 0 at any (a1,…,an) that solves the system of equations, it is obvious from the inconsistency that no solution can exist if this condition holds.  Informally, the (weak) Nullstellensatz asserts that in the absence of such an inconsistency, a solution to the system of equations must exist.
+The full Nullstellensatz is the following refinement: If f∈K[X1,…,Xn] is a polynomial such that every solution of the system of equations is also a solution of
+f(x1,…,xn)=0,
+then there is a similar type of "algebraic reason" for this occurrence: this occurs precisely when there exist a natural number r and polynomials g1,…,gm such that
+fr=g1f1+⋯+gmfm.
+
+
+== Formulations ==
+Let k be a field (such as the rational numbers) and K be an algebraically closed field extension of k (such as the complex numbers). Consider the polynomial ring k[X1,…,Xn] and let J be an ideal in this ring. The algebraic set V(J) defined by this ideal consists of all n-tuples a=(a1,…,an) in Kn such that f(a)=0 for all f∈J. Hilbert's Nullstellensatz states that if p is a polynomial in k[X1,…,Xn] that vanishes on the algebraic set V(J), i.e., p(a)=0 for all a∈V(J), then there exists a natural number r such that pr∈J.
+With the notation common in algebraic geometry, the Nullstellensatz can be formulated as
+
+I(V(J))=J
+for every ideal J in K[X1,...,Xn] with K algebraically closed. Here, J denotes the radical of J (p∈J if and only if ∃r∈ℕ, pr∈J), I(U) is the vanishing ideal of U (the set of polynomials that vanish at the points in U), and V(J) is the zero locus of J (the set of points at which the polynomials in J vanish).  The assertion that I(V(J))⊆J is equivalent to the first formulation above with k=K algebraically closed, while the opposite inclusion is a straightforward consequence of the definitions.
+An immediate corollary is the weak Nullstellensatz: If J is a proper ideal in k[X1,…,Xn], then V(J) is nonempty, i.e., for every algebraically closed extension K⊇k, there exists a common zero in Kn for all the polynomials in the ideal J.  This is the reason for the name of the theorem, the full version of which can be proved easily from the 'weak' form using the Rabinowitsch trick. The assumption of considering common zeros in an algebraically closed field is essential here; for example, the elements of the proper ideal (X2+1) in ℝ[X] do not have a common zero in ℝ.
+Specializing to the case of a single polynomial when K=ℂ and n=1, one immediately recovers a restatement of the fundamental theorem of algebra: A polynomial P in ℂ[X] has a root in ℂ if and only if deg⁡P≠0.  For this reason, the (weak) Nullstellensatz applied to K=ℂ can be thought of as a generalization of the fundamental theorem of algebra to systems of multivariable polynomial equations.
+Taking K to be algebraically closed, the Nullstellensatz establishes an order-reversing bijective correspondence between the algebraic sets in Kn and the radical ideals of K[X1,…,Xn]. In fact, more generally, one has a Galois connection between subsets of the space and subsets of the algebra, where "Zariski closure" and "radical of the ideal generated" are the closure operators.
+As a particular example, consider an algebraic set consisting of a single point a=(a1,…,an)∈Kn. Then I({a})=(X1−a1,…,Xn−an) is a maximal ideal. Conversely, every maximal ideal of the polynomial ring K[X1,…,Xn] (note that K is algebraically closed) is of the form (X1−a1,…,Xn−an) for some a1,…,an∈K.  This characterization of maximal ideals of polynomial rings over algebraically closed fields is another common formulation of the weak Nullstellensatz.  As another example of this correspondence and a consequence of the Nullstellensatz, one can show that an algebraic subset W in Kn is irreducible (in the Zariski topology) if and only if I(W) is a prime ideal.
+More generally, for any ideal J in K[X1,...,Xn],  
+
+J=⋂𝔪⊇J𝔪=⋂(a1,…,an)∈V(J)(X1−a1,…,Xn−an),
+where the first intersection is taken over maximal ideals 𝔪⊊K[X1,...,Xn].  This relationship is yet another common formulation of the Nullstellensatz.  (The first equality actually holds for ideals in any Jacobson ring, including any finitely generated algebra over a field, while the second equality holds for algebraically closed K.)
+
+
+== Proofs ==
+There are many known proofs of the theorem. Some are non-constructive, such as the first one. Others are constructive, as based on algorithms for expressing 1 or pr as a linear combination of the generators of the ideal.
+
+
+=== Using Zariski's lemma ===
+Zariski's lemma asserts that if a field is finitely generated as an associative algebra over a field K, then it is a finite field extension of K (that is, it is also finitely generated as a vector space).  If K is an algebraically closed field and 𝔪 is a maximal ideal of the ring of polynomials K[X1,…,Xn], then Zariski's lemma implies that K[X1,…,Xn]/𝔪 is a finite field extension of K, and thus, by algebraic closure, must be K.  From this, it follows that there is an a=(a1,…,an)∈Kn such that Xi−ai∈𝔪 for i=1,…,n.  In other words, 
+
+𝔪⊇𝔪a=(X1−a1,…,Xn−an)
+for some a=(a1,…,an)∈Kn.  But 𝔪a is clearly maximal, so 𝔪=𝔪a.  This is the weak Nullstellensatz: every maximal ideal of K[X1,…,Xn] for algebraically closed K is of the form 𝔪a=(X1−a1,…,Xn−an) for some a=(a1,…,an)∈Kn.  Because of this close relationship, some texts refer to Zariski's lemma as the weak Nullstellensatz or as the 'algebraic version' of the weak Nullstellensatz. 
+The full Nullstellensatz can also be proved directly from Zariski's lemma without employing the Rabinowitsch trick. Here is a sketch of a proof using this lemma.
+Let A=K[X1,…,Xn] for algebraically closed field K, and let J be an ideal of A and V=V(J) be the common zeros of J in Kn. Recall that I(V) is radical, and therefore J⊆I(V), where I(V) is the ideal of polynomials in A vanishing on V. To show the opposite inclusion, let f∉J. Then f∉𝔭 for some prime ideal 𝔭⊇J in A. Let R=(A/𝔭)[1/f¯], where f¯is the image of f under the natural map A→A/𝔭, and 𝔪 be a maximal ideal in R. By Zariski's lemma, R/𝔪 is a finite extension of K, and thus, is K since K is algebraically closed. Let xi be the images of Xi under the natural map A→A/𝔭→R→R/𝔪≅K. It follows that, by construction, x=(x1,…,xn)∈V but f(x)≠0, so f∉I(V).
+
+
+=== Using resultants ===
+The following constructive proof of the weak form is one of the oldest proofs (the strong form results from the Rabinowitsch trick, which is also constructive).
+The resultant of two polynomials depending on a variable x and other variables is a polynomial in the other variables that is in the ideal generated by the two polynomials, and has the following properties: if one of the polynomials is monic in x, every zero (in the other variables) of the resultant may be extended into a common zero of the two polynomials.
+The proof is as follows.
+If the ideal is principal, generated by a non-constant polynomial p that depends on x, one chooses arbitrary values for the other variables. The fundamental theorem of algebra asserts that this choice can be extended to a zero of p.
+In the case of several polynomials p1,…,pn, a linear change of variables  allows to suppose that p1 is monic in the first variable x. Then, one introduces n−1 new variables u2,…,un, and one considers the resultant
+
+R=Resx(p1,u2p2+⋯+unpn).
+As R is in the ideal generated by p1,…,pn, the same is true for  the coefficients in R of the monomials in u2,…,un. So, if 1 is in the ideal generated by these coefficients, it is also in the ideal generated by p1,…,pn. On the other hand, if these coefficients have a common zero, this zero can be extended to a common zero of p1,…,pn, by the above property of the resultant.
+This proves the weak Nullstellensatz by induction on the number of variables.
+
+
+=== Using Gröbner bases ===
+A Gröbner basis is an algorithmic concept that was introduced in 1973 by Bruno Buchberger. It is presently fundamental in computational geometry. A Gröbner basis is a special generating set of an ideal from which most properties of the ideal can easily be extracted. Those that are related to the Nullstellensatz are the following:
+
+An ideal contains 1 if and only if its reduced Gröbner basis (for any monomial ordering) is 1.
+The number of the common zeros of the polynomials in a Gröbner basis is strongly related to the number of monomials that are irreducibles by the basis. Namely, the number of common zeros is infinite if and only if the same is true for the irreducible monomials; if the two numbers are finite, the number of irreducible monomials equals the numbers of zeros (in an algebraically closed field), counted with multiplicities.
+With a lexicographic monomial order, the common zeros can be computed by solving iteratively univariate polynomials (this is not used in practice since one knows better algorithms).
+Strong Nullstellensatz: a power of p belongs to an ideal I if and only the saturation of I by p produces the Gröbner basis 1. Thus, the strong Nullstellensatz results almost immediately from the definition of the saturation.
+
+
+== Generalizations ==
+The Nullstellensatz is subsumed by a systematic development of the theory of Jacobson rings, which are those rings in which every radical ideal is an intersection of maximal ideals. Given Zariski's lemma, proving the Nullstellensatz amounts to showing that if k is a field, then every finitely generated k-algebra R (necessarily of the form R=k[t1,⋯,tn]/I) is Jacobson. More generally, one has the following theorem:
+
+Let R be a Jacobson ring. If S is a finitely generated R-algebra, then S is a Jacobson ring. Furthermore, if 𝔫⊆S is a maximal ideal, then 𝔪:=𝔫∩R is a maximal ideal of R, and S/𝔫 is a finite extension of R/𝔪.
+Other generalizations proceed from viewing the Nullstellensatz in scheme-theoretic terms as saying that for any field k and nonzero finitely generated k-algebra R, the morphism SpecR→Speck admits a section étale-locally (equivalently, after base change along SpecL→Speck for some finite field extension L/k). In this vein, one has the following theorem:
+
+Any faithfully flat morphism of schemes f:Y→X locally of finite presentation admits a quasi-section, in the sense that there exists a faithfully flat and locally quasi-finite morphism g:X′→X locally of finite presentation such that the base change f′:Y×XX′→X′ of f along g admits a section. Moreover, if X is quasi-compact (resp. quasi-compact and quasi-separated), then one may take X′ to be affine (resp. X′ affine and g quasi-finite), and if f is smooth surjective, then one may take g to be étale.
+Serge Lang gave an extension of the Nullstellensatz to the case of infinitely many generators:
+
+Let κ be an infinite cardinal and let K be an algebraically closed field whose transcendence degree over its prime subfield is strictly greater than κ. Then for any set S of cardinality κ, the polynomial ring A=K[xi]i∈S satisfies the Nullstellensatz, i.e., for any ideal J⊂A we have that J=I(V(J)).
+
+
+== Effective Nullstellensatz ==
+In all of its variants, Hilbert's Nullstellensatz asserts that some polynomial g belongs or not to an ideal generated, say, by f1, ..., fk; we have g = f r in the strong version, g = 1 in the weak form. This means the existence or the non-existence of polynomials g1, ..., gk such that g = f1g1 + ... + fkgk. The usual proofs of the Nullstellensatz are not constructive, non-effective, in the sense that they do not give any way to compute the gi.
+It is thus a rather natural question to ask if there is an effective way to compute the gi (and the exponent r in the strong form) or to prove that they do not exist. To solve this problem, it suffices to provide an upper bound on the total degree of the gi: such a bound reduces the problem to a finite system of linear equations that may be solved by usual linear algebra techniques. Any such upper bound is called an effective Nullstellensatz.
+A related problem is the ideal membership problem, which consists in testing if a polynomial belongs to an ideal. For this problem also, a solution is provided by an upper bound on the degree of the gi. A general solution of the ideal membership problem provides an effective Nullstellensatz, at least for the weak form.
+In 1925, Grete Hermann gave an upper bound for ideal membership problem that is doubly exponential in the number of variables. In 1982 Mayr and Meyer gave an example where the gi have a degree that is at least double exponential, showing that every general upper bound for the ideal membership problem is doubly exponential in the number of variables.
+Since most mathematicians at the time assumed the effective Nullstellensatz was at least as hard as ideal membership, few mathematicians sought a bound better than double-exponential.  In 1987, however, W. Dale Brownawell gave an upper bound for the effective Nullstellensatz that is simply exponential in the number of variables.  Brownawell's proof relied on analytic techniques valid only in characteristic 0, but, one year later, János Kollár gave a purely algebraic proof, valid in any characteristic, of a slightly better bound.
+In the case of the weak Nullstellensatz, Kollár's bound is the following:
+
+Let f1, ..., fs be polynomials in n ≥ 2 variables, of total degree d1 ≥ ... ≥ ds. If there exist polynomials gi such that f1g1 + ... + fsgs = 1, then they can be chosen such that
+deg⁡(figi)≤max⁡(ds,3)∏j=1min⁡(n,s)−1max⁡(dj,3).
+This bound is optimal if all the degrees are greater than 2.
+If d is the maximum of the degrees of the fi, this bound may be simplified to 
+
+max⁡(3,d)min⁡(n,s).
+An improvement due to M. Sombra is
+
+deg⁡(figi)≤2ds∏j=1min⁡(n,s)−1dj.
+His bound improves Kollár's as soon as at least two of the degrees that are involved are lower than 3.
+
+
+== Projective Nullstellensatz ==
+We can formulate a certain correspondence between homogeneous ideals of polynomials and algebraic subsets of a projective space, called the projective Nullstellensatz, that is analogous to the affine one. To do that, we introduce some notations. Let R=k[t0,…,tn]. The homogeneous ideal,
+
+R+=⨁d⩾1Rd
+is called the maximal homogeneous ideal (see also irrelevant ideal). As in the affine case, we let: for a subset S⊆ℙn and a homogeneous ideal I of R,
+
+Iℙn(S)={f∈R+∣f=0 on S},Vℙn(I)={x∈ℙn∣f(x)=0 for all f∈I}.
+By f=0 on S we mean: for every homogeneous coordinates (a0:⋯:an) of a point of S we have f(a0,…,an)=0. This implies that the homogeneous components of f are also zero on S and thus that Iℙn(S) is a homogeneous ideal. Equivalently, Iℙn(S) is the homogeneous ideal generated by homogeneous polynomials f that vanish on S. Now, for any homogeneous ideal I⊆R+, by the usual Nullstellensatz, we have:
+
+I=Iℙn(Vℙn(I)),
+and so, like in the affine case, we have:
+
+There exists an order-reversing one-to-one correspondence between proper homogeneous radical ideals of R and subsets of ℙn of the form Vℙn(I). The correspondence is given by Iℙn and Vℙn.
+
+
+== Analytic Nullstellensatz (Rückert’s Nullstellensatz) ==
+The Nullstellensatz also holds for the germs of holomorphic functions at a point of complex n-space ℂn. Precisely, for each open subset U⊆ℂn, let 𝒪ℂn(U) denote the ring of holomorphic functions on U; then 𝒪ℂn is a sheaf on ℂn. The stalk 𝒪ℂn,0 at, say, the origin can be shown to be a Noetherian local ring that is a unique factorization domain.
+If f∈𝒪ℂn,0 is a germ represented by a holomorphic function f~:U→ℂ, then let V0(f) be the equivalence class of the set
+
+{z∈U∣f~(z)=0},
+where two subsets X,Y⊆ℂn are considered equivalent if X∩U=Y∩U for some neighborhood U of 0. Note V0(f) is independent of a choice of the representative f~. For each ideal I⊆𝒪ℂn,0, let V0(I) denote V0(f1)∩⋯∩V0(fr) for some generators f1,…,fr of I. It is well-defined; i.e., is independent of a choice of the generators.
+For each subset X⊆ℂn, let
+
+I0(X)={f∈𝒪ℂn,0∣V0(f)⊃X}.
+It is easy to see that I0(X) is an ideal of 𝒪ℂn,0 and that I0(X)=I0(Y) if X∼Y in the sense discussed above.
+The analytic Nullstellensatz then states: for each ideal I⊆𝒪ℂn,0,
+
+I=I0(V0(I))
+where the left-hand side is the radical of I.
+
+
+== Formal Nullstellensatz ==
+In classical algebraic geometry, the zero locus ('variety') operation (V) is applied to subsets of the ring of polynomials over an algebraically closed field, while the vanishing ideal operation (I) is applied to subsets of affine n-space, whose points are in one-to-one correspondence with the maximal ideals of the polynomial ring by the weak Nullstellensatz (see above).  In scheme theory, V and I are generalized and redefined so that they could be applied to subsets of arbitrary commutative (unital) rings and their prime spectra, respectively.  In particular, for any commutative ring A, its set of prime ideals (prime spectrum) Spec A, and subsets S⊂A and X⊂Spec A, we set
+
+𝕍(S)={𝔭∈Spec A∣𝔭⊃S} and 𝕀(X)=⋂𝔭∈X𝔭.
+Then for any ideal J◃A, a formal analogue of Hilbert's Nullstellensatz holds:
+
+𝕀(𝕍(J))=⋂𝔭∈𝕍(J)𝔭=⋂𝔭∈Spec A, 𝔭⊃J𝔭=J,
+where the last equality follows from a standard property of prime ideals from commutative algebra.  In analogy to zero loci in the classical theory, the 𝕍(S) are used to define the closed sets in the Zariski topology of Spec A.

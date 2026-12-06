@@ -1,0 +1,53 @@
+In geometry, the kissing number of a mathematical space is defined as the greatest number of non-overlapping unit spheres (i.e., of radius 1) that can be arranged in that space such that they each touch a common unit sphere. For a given sphere packing (arrangement of spheres) in a given space, a kissing number can also be defined for each individual sphere as the number of spheres it touches. For a lattice packing, the kissing number is the same for every sphere; but for an arbitrary sphere packing, the kissing number may vary from one sphere to another.
+Other names for kissing number that have been used are Newton number (after the originator of the problem), and contact number.
+In general, the kissing number problem seeks the maximum possible kissing number for n-dimensional spheres in (n + 1)-dimensional Euclidean space. Ordinary spheres correspond to two-dimensional closed surfaces in three-dimensional space.
+Finding the kissing number when centers of spheres are confined to a line (the one-dimensional case) or a plane (two-dimensional case) is trivial. Proving a solution to the three-dimensional case, despite being easy to conceptualise and model in the physical world, eluded mathematicians until the mid-20th century. Solutions in higher dimensions are considerably more challenging, and only a handful of cases have been solved exactly. For others, investigations have determined upper and lower bounds based on the sum of squares hierarchy of semidefinite programs, but not exact solutions.
+
+
+== Known greatest kissing numbers ==
+
+
+=== One dimension ===
+In one dimension, the kissing number is 2:
+
+
+=== Two dimensions ===
+In two dimensions, the kissing number is 6:
+
+Proof: Consider a circle with center C that is touched by circles with centers C1, C2, ... Consider the rays CCi. These rays all emanate from the same center C, so the sum of angles between adjacent rays is 360°.
+Assume by contradiction that there are more than six touching circles. Then at least two adjacent rays, say CC1 and CC2, are separated by an angle of less than 60°. The segments CCi have the same length – 2r – for all i. Therefore, the triangle △CC1C2 is isosceles, and its third side – C1C2 – has a side length of less than 2r. Therefore, the circles 1 and 2 intersect – a contradiction.
+
+
+=== Three dimensions ===
+
+In three dimensions, the kissing number is 12, but the correct value was much more difficult to establish than in dimensions one and two. It is easy to arrange 12 spheres so that each touches a central sphere, with a lot of space left over, and it is not obvious that there is no way to pack in a 13th sphere. (In fact, there is so much extra space that any two of the 12 outer spheres can exchange places through a continuous movement without any of the outer spheres losing contact with the center one.) This was the subject of a famous disagreement between mathematicians Isaac Newton and David Gregory. Newton correctly thought that the limit was 12; Gregory thought that a 13th could fit. Some incomplete proofs that Newton was correct were offered in the 19th century, most notably one by Reinhold Hoppe, but the first correct proof (according to Brass, Moser, and Pach) did not appear until 1953 by Schütte and van der Waerden.
+The twelve neighbors of the central sphere correspond to the maximum bulk coordination number of an atom in a crystal lattice in which all atoms have the same size (as in a chemical element). A coordination number of 12 is found in a cubic close-packed or a hexagonal close-packed structure.
+
+
+=== Larger dimensions ===
+In four dimensions, the kissing number is 24. This was proven in 2003 by Oleg Musin. Previously, the answer was thought to be either 24 or 25: it is straightforward to produce a packing of 24 spheres around a central sphere (one can place the spheres at the vertices of a suitably scaled 24-cell centered at the origin), but, as in the three-dimensional case, there is a lot of space left over — even more, in fact, than for n = 3 — so the situation was even less clear.
+The existence of the highly symmetrical E8 lattice and Leech lattice has allowed to determine the kissing number for n = 8 (namely, 240) and for n = 24 (namely, 196,560). The kissing number in n dimensions is unknown for other values of n.
+If arrangements are restricted to lattice arrangements, in which the centres of the spheres all lie on points in a lattice, then this restricted kissing number is known for n = 1 to 9 and n = 24 dimensions. For 5, 6, and 7 dimensions, the arrangement with the highest known kissing number found so far is the optimal lattice arrangement, but the existence of a non-lattice arrangement with a higher kissing number has not been excluded.
+
+
+== Some known bounds ==
+The following table lists some known bounds on the kissing number in various dimensions. The dimensions in which the kissing number is known are listed in boldface.
+
+
+== Generalization ==
+The kissing number problem can be generalized to the problem of finding the maximum number of non-overlapping congruent copies of any convex body that touch a given copy of the body. There are different versions of the problem, depending on whether the copies are only required to be congruent to the original body, translates of the original body, or translated by a lattice. For example, for the regular tetrahedron, it is known that both the lattice kissing number and the translative kissing number are equal to 18, whereas the congruent kissing number is at least 56.
+
+
+== Algorithms ==
+There are several approximation algorithms on intersection graphs where the approximation ratio depends on the kissing number. For example, there is a polynomial-time 10-approximation algorithm to find a maximum non-intersecting subset of a set of rotated unit squares.
+The construction of kissing configurations can be formulated as a discrete Gram-matrix completion problem with prescribed inner products. Given a dimension n and a finite set of allowed inner products 𝒞⊆[−1,1/2], the objective is to maximize the order N of a real symmetric matrix G satisfying G⪰0, Gii=1, rank⁡(G)≤n, and Gij∈𝒞 for i≠j. Matrices are extended by adding rows and columns subject to these constraints, with each feasible matrix establishing K(n)≥N. The formulation provides a general framework for the kissing number problem, allowing different algorithms to be developed and refined within the same formulation .
+
+
+== Mathematical statement ==
+The kissing number problem can be stated as the existence of a solution to a set of inequalities. Let xn be a set of N D-dimensional position vectors of sphere centres. The condition that this set of spheres can lie round the central sphere without overlapping is:
+∃x {∀n{xn𝖳xn=1}∧∀m,n:m≠n{(xn−xm)𝖳(xn−xm)≥1}}.
+Thus the problem for each dimension can be expressed in the existential theory of the reals. However, general methods of solving problems in this form take at least exponential time; that is why this problem has only been solved up to four dimensions. By using additional variables ynm, this can be converted to a single quartic equation in N(N−1)/2+DN variables:
+∃xy {∑n(xn𝖳xn−1)2+∑m,n:m<n((xn−xm)𝖳(xn−xm)−1−(ynm)2)2=0}.
+Therefore, to solve the case in D = 5 dimensions and N = 40 + 1 vectors would be equivalent to determining the existence of real solutions to a quartic polynomial in 1025 variables. For the D = 24 dimensions and N = 196560 + 1, the quartic would have 19,322,732,544 variables. An alternative statement in terms of distance geometry is given by the squared distances Rmn between the m-th and n-th sphere centers:
+∃R {∀n{R0n=1}∧∀m,n:m<n{Rmn≥1}}.
+This must be supplemented with the condition that the Cayley–Menger determinant is zero for any set of points which forms a (D + 1)-simplex in D dimensions, since that volume must be zero. Setting Rmn=1+ymn2 gives a set of simultaneous polynomial equations in just y which must be solved for real values only. The two methods, being entirely equivalent, have various different uses. For example, in the second case, one can randomly alter the values of the y by small amounts to try to minimise the polynomial in terms of the y.

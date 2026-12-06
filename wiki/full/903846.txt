@@ -1,0 +1,144 @@
+In electrochemistry, the Butler–Volmer equation (named after John Alfred Valentine Butler and Max Volmer), also known as Erdey-Grúz–Volmer equation (after Tibor Erdey-Grúz), is one of the most fundamental relationships in electrochemical kinetics. It describes how the electrical current through an electrode depends on the voltage difference between the electrode and the bulk electrolyte for a simple, unimolecular redox reaction, considering that both a cathodic and an anodic reaction occur on the same electrode:
+
+
+== Butler–Volmer equation ==
+
+The Butler–Volmer equation is:
+
+j=j0⋅{exp⁡[αazFRT(E−Eeq)]−exp⁡[−αczFRT(E−Eeq)]}
+or in a more compact form:
+
+j=j0⋅{exp⁡[αazFηRT]−exp⁡[−αczFηRT]}
+where:
+
+j: electrode current density, A/m2 (defined as j=I/S)
+j0: exchange current density, A/m2
+E: electrode potential, V
+Eeq: equilibrium potential, V
+T: absolute temperature, K
+z: number of electrons involved in the electrode reaction
+F: Faraday constant
+R: universal gas constant
+αc: so-called cathodic charge transfer coefficient, dimensionless
+αa: so-called anodic charge transfer coefficient, dimensionless
+η: activation overpotential (defined as η=E−Eeq).
+The right hand figure shows plots valid for αa=1−αc.
+
+
+=== Limiting cases ===
+There are two limiting cases of the Butler–Volmer equation:
+
+the low overpotential region (called "polarization resistance", i.e., when E ≈ Eeq), where the Butler–Volmer equation simplifies to:
+j=j0zFRT(E−Eeq);
+the high overpotential region, where the Butler–Volmer equation simplifies to the Tafel equation. When (E−Eeq)>>0, the first term dominates, and when (E−Eeq)<<0, the second term dominates.
+E−Eeq=ac−bclog⁡j for a cathodic reaction, when E << Eeq, or
+E−Eeq=aa+balog⁡j for an anodic reaction, when E >> Eeq
+where a and b are constants (for a given reaction and temperature) and are called the Tafel equation constants. The theoretical values of the Tafel equation constants are different for the cathodic and anodic processes. However, the Tafel slope b can be defined as:
+
+b=(∂E∂ln⁡|IF|)ci,T,p
+where IF is the faradaic current, expressed as IF=Ic+Ia, being Ic and Ia the cathodic and anodic partial currents, respectively.
+
+
+== Extended Butler–Volmer equation ==
+The more general form of the Butler–Volmer equation, applicable to the mass transfer-influenced conditions, can be written as:
+
+j=j0{co(0,t)co∗exp⁡[αazFηRT]−cr(0,t)cr∗exp⁡[−αczFηRT]}
+where:
+
+j is the current density, A/m2,
+co and cr refer to the concentration of the species to be oxidized and to be reduced, respectively,
+c(0,t) is the time-dependent concentration at a distance of zero from the surface of the electrode.
+The above form simplifies to the conventional expression (shown at the top of the article) when the concentration of the electroactive species at the surface is equal to that in the bulk. The concentration at the surface of the electrode can differ from the bulk concentration because of the formation of the electrical double layer (EDL) and mass transportation limitations during the reaction.
+The effect of the EDL was first formalized by Alexander N. Frumkin and is incorporated in the Frumkin–Butler-Volmer theory. The variation of the electrochemical potential in the vicinity of the electrode surface modifies the local concentration of ionic species, thereby affecting electrochemical reaction involving them. 
+Mass transportation also influences the reaction rate. There are two rates which determine the current-voltage relationship for an electrode. First is the rate of the chemical reaction at the electrode, which consumes reactants and produces products. This is known as the charge transfer rate. The second is the rate at which reactants are supplied to, and products are removed from, the electrode region via processes such as diffusion, migration, and convection. The latter is known as the mass-transfer rate. These two rates determine the concentrations of the reactants and products at the electrode, which they in turn determine. The slowest of these rates will determine the overall rate of the process.
+The simple Butler–Volmer equation assumes that the concentrations at the electrode are approximately equal to those in the bulk electrolyte, allowing the current to be expressed as a function of potential only. In other words, it assumes that the mass-transfer rate is much greater than the reaction rate and that the slower chemical rate dominates the reaction. Despite this limitation, the utility of the Butler–Volmer equation in electrochemistry is wide, and it is often considered to be "central in the phenomenological electrode kinetics".
+The extended Butler–Volmer equation does not make this assumption; instead, it treats the concentrations at the electrode as given, yielding a relationship in which the current is expressed as a function not only of potential but also of the given concentrations. The mass-transfer rate may be relatively low, but its only effect on the chemical reaction is through the altered (given) concentrations. In effect, the concentrations are also a function of the potential. A full treatment, which yields the current as a function of potential only, will be expressed by the extended Butler–Volmer equation, but will require explicit inclusion of mass-transfer effects to express the concentrations as functions of the potential.
+
+
+=== Derivation ===
+
+
+==== General expression ====
+
+The following derivation of the extended Butler–Volmer equation is adapted from that of Bard and Faulkner and Newman and Thomas-Alyea. For a simple unimolecular, one-step redox reaction of the form:
+
+Oxidant + n  e− → Reductant
+O + n  e− → R
+The forward and backward reaction rates (vf and vb) and, from Faraday's laws of electrolysis, the associated electrical current densities (j),  may be written as:
+
+vf=kfco=jf/nF
+vb=kbcr=jb/nF
+where kf and kb are the reaction rate constants, with units of frequency (1/time) and co and cr are the surface concentrations (mol/area) of the oxidized and reduced molecules, respectively (written as co(0,t) and cr(0,t) in the previous section). The net rate of reaction v and net current density j are then:
+
+v=vb−vf=jb−jfnF=jnF
+The figure above plots various Gibbs energy curves as a function of the reaction coordinate ξ. The reaction coordinate is approximately a measure of distance, with the electrode body on the left and the bulk solution on the right. The blue energy curve shows the increase in Gibbs energy of an oxidized molecule as it moves toward the electrode surface in the absence of an applied potential. The black energy curve shows the increase in Gibbs energy as a reduced molecule moves closer to the electrode. The two energy curves intersect at ΔG∗(0). Applying a potential E to the electrode will move the energy curve downward (to the red curve) by nFE and the intersection point will move to ΔG∗(E). Δ‡Gc and Δ‡Ga are the activation energies (energy barriers) to be overcome by the oxidized and reduced species, respectively, for a general E. In contrast, Δ‡Goc and Δ‡Goa are the activation energies for E = 0. 
+Assume that the rate constants are well approximated by an Arrhenius equation,
+
+kf=Afexp⁡[−Δ‡Gc/RT]
+kb=Abexp⁡[−Δ‡Ga/RT]
+where the Af and Ab are constants such that Af co = Ab cr is the "correctly oriented" O-R collision frequency. The exponential term (Boltzmann factor) is the fraction of those collisions with sufficient energy to overcome the barrier and react.
+Assuming that the energy curves are practically linear in the transition region, they may be represented there by:
+
+The charge transfer coefficient for this simple case is equivalent to the symmetry factor, and can be expressed in terms of the slopes of the energy curves:
+
+α=ScSa+Sc
+It follows that:
+
+Δ‡Gc=Δ‡Goc+αnFE
+Δ‡Ga=Δ‡Goa−(1−α)nFE
+For conciseness, define:
+
+fα=αnF/RT
+fβ=(1−α)nF/RT
+f=fα+fβ=nF/RT
+The rate constants can now be expressed as:
+
+kf=kfoe−fαE
+kb=kboefβE
+where the rate constants at zero potential are:
+
+kfo=Afe−Δ‡Goc/RT
+kbo=Abe−Δ‡Goa/RT
+The current density j as a function of applied potential E may now be written:
+
+j=nF(crkboefβE−cokfoe−fαE)
+
+
+==== Expression in terms of the equilibrium potential ====
+At a certain voltage Ee, equilibrium will be attained and the forward and backward rates (vf and vb) will be equal. The green curve in the above figure represents this. The equilibrium rate constants will be written as kfe and kbe, and the equilibrium concentrations will be written coe and cre. The equilibrium currents (jce and jae) will be equal and are written as jo, which is known as the exchange current density.
+
+vfe=kfecoe=jo/nF
+vbe=kbecre=jo/nF
+Note that the net current density at equilibrium will be zero. The equilibrium rate constants are then:
+
+kfe=kfoe−fαEe
+kbe=kboefβEe
+Solving the above for kfo and kbo in terms of the equilibrium concentrations coe and cre and the exchange current density jo, the current density j as a function of applied potential E may now be written:
+
+j=jo(crcreefβ(E−Ee)−cocoee−fα(E−Ee))
+Assuming that equilibrium holds in the bulk solution, with concentrations co∗ and cr∗, it follows that coe=co∗ and cre=cr∗, and the above expression for the current density j is then the Butler–Volmer equation. Note that E-Ee is also known as η, the activation overpotential.
+
+
+==== Expression in terms of the formal potential ====
+For the simple reaction, the change in Gibbs energy is:
+
+ΔG=ΔGo−ΔGr=(ΔGoo−ΔGro)+RTln⁡(aoeare)
+where aoe and are are the activities at equilibrium. The activities a are related to the concentrations c by a = γc, where γ is the activity coefficient. The equilibrium potential is given by the Nernst equation:
+
+Ee=−ΔGnF=Eo−RTnFln⁡(aoeare)
+where Eo is the standard potential
+
+Eo=−(ΔGoo−ΔGro)/nF
+Defining the formal potential:
+
+Eo′=Eo−RTnFln⁡(γoeγre)
+The equilibrium potential is then:
+
+Ee=Eo′−RTnFln⁡(coecre)
+Substituting this equilibrium potential into the Butler–Volmer equation yields:
+
+j=jocoe1−αcreα(crefβ(E−Eo′)−coe−fα(E−Eo′))
+which may also be written in terms of the standard rate constant ko as:
+
+j=nFko(crefβ(E−Eo′)−coe−fα(E−Eo′))
+The standard rate constant is an essential descriptor of electrode behavior, independent of concentrations. It is a measure of the rate at which the system will approach equilibrium. In the limit as k0→0, the electrode becomes an ideal polarizable electrode and will behave electrically as an open circuit (neglecting capacitance). For nearly ideal electrodes with small ko, large changes in the overpotential are required to generate a significant current. In the limit as k0→∞, the electrode becomes an ideal non-polarizable electrode and will behave as an electrical short. For nearly ideal electrodes with large ko, small changes in the overpotential will generate large changes in current.

@@ -1,0 +1,48 @@
+Hilbert's 16th problem was posed by David Hilbert at the Paris conference of the International Congress of Mathematicians in 1900, as part of his list of 23 problems in mathematics.
+The original problem was posed as the Problem of the topology of algebraic curves and surfaces (Problem der Topologie algebraischer Kurven und Flächen).
+Actually the problem consists of two similar problems in different branches of mathematics:
+
+An investigation of the relative positions of the branches of real algebraic curves of degree n (and similarly for algebraic surfaces).
+The determination of the upper bound for the number of limit cycles in two-dimensional polynomial vector fields of degree n and an investigation of their relative positions.
+The first problem is yet unsolved for n = 8. Therefore, this problem is what usually is meant when talking about Hilbert's sixteenth problem in real algebraic geometry. The second problem also remains unsolved: no upper bound for the number of limit cycles is known for any n > 1, and this is what usually is meant by Hilbert's sixteenth problem in the field of dynamical systems.
+The Spanish Royal Society for Mathematics published an explanation of Hilbert's sixteenth problem.
+
+
+== The first part of Hilbert's 16th problem ==
+In 1876, Harnack investigated algebraic curves in the real projective plane and found that curves of degree n could have no more than
+
+n2−3n+42
+separate connected components. Furthermore, he showed how to construct curves that attained that upper bound, and thus that it was the best possible bound. Curves with that number of components are called M-curves.
+Hilbert had investigated the M-curves of degree 6, and found that the 11 components always were grouped in a certain way. His challenge to the mathematical community now was to completely investigate the possible configurations of the components of the M-curves.
+Furthermore, he requested a generalization of Harnack's curve theorem to algebraic surfaces and a similar investigation of surfaces with the maximum number of components.
+
+
+== The second part of Hilbert's 16th problem ==
+Here we are going to consider polynomial vector fields in the real plane, that is a system of differential equations of the form:
+
+dxdt=P(x,y),dydt=Q(x,y)
+where both P and Q are real polynomials of degree n.
+These polynomial vector fields were studied by Poincaré, who had the idea of abandoning the search for finding exact solutions to the system, and instead attempted to study the qualitative features of the collection of all possible solutions.
+Among many important discoveries, he found that the limit sets of such solutions need not be a stationary point, but could rather be a periodic solution. Such solutions are called limit cycles.
+The second part of Hilbert's 16th problem is to decide an upper bound for the number of limit cycles in polynomial vector fields of degree n and, similar to the first part, investigate their relative positions.
+
+
+=== Results ===
+It was shown in 1991/1992 by Yulii Ilyashenko and Jean Écalle that every polynomial vector field in the plane has only finitely many limit cycles (a 1923 article by Henri Dulac claiming a proof of this statement had been shown to contain a gap in 1981). This statement is not obvious, since it is easy to construct smooth (C∞) vector fields in the plane with infinitely many concentric limit cycles.
+The question whether there exists a finite upper bound H(n) for the number of limit cycles of planar polynomial vector fields of degree n remains unsolved for any n > 1. (H(1) = 0 since linear vector fields do not have limit cycles.) Evgenii Landis and Ivan Petrovsky claimed a solution in the 1950s, but it was shown wrong in the early 1960s. Quadratic plane vector fields with four limit cycles are known. An example of numerical visualization of four limit cycles in a quadratic plane vector field can be found in. In general, the difficulties in estimating the number of limit cycles by numerical integration are due to the nested limit cycles with very narrow regions of attraction, which are hidden attractors, and semi-stable limit cycles.
+
+
+== The original formulation of the problems ==
+In his speech, Hilbert presented the problems as:
+
+The upper bound of closed and separate branches of an algebraic curve of degree n was decided by Harnack (Mathematische Annalen, 10); from this arises the further question as of the relative positions of the branches in the plane.
+As of the curves of degree 6, I have – admittedly in a rather elaborate way – convinced myself that the 11 branches, that they can have according to Harnack, never all can be separate, rather there must exist one branch, which have another branch running in its interior and nine branches running in its exterior, or opposite. It seems to me that a thorough investigation of the relative positions of the upper bound for separate branches is of great interest, and similarly the corresponding investigation of the number, shape and position of the sheets of an algebraic surface in space – it is not yet even known, how many sheets a surface of degree 4 in three-dimensional space can maximally have. (cf. Rohn, Flächen vierter Ordnung, Preissschriften der Fürstlich Jablonowskischen Gesellschaft, Leipzig 1886)
+Hilbert continues:
+
+Following this purely algebraic problem I would like to raise a question that, it seems to me, can be attacked by the same method of continuous coefficient changing, and whose answer is of similar importance to the topology of the families of curves defined by differential equations – that is the question of the upper bound and position of the Poincaré boundary cycles (cycles limites) for a differential equation of first order of the form:
+
+dydx=YX
+where X, Y are integer, rational functions of nth degree in resp. x, y, or written homogeneously:
+
+X(ydzdt−zdydt)+Y(zdxdt−xdzdt)+Z(xdydt−ydxdt)=0
+where X, Y, Z means integral, rational, homogenic functions of nth degree in x, y, z and the latter are to be considered function of the parameter t.

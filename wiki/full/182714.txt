@@ -1,0 +1,115 @@
+In geometry, Heron's formula (or Hero's formula) gives the area of a triangle in terms of the three side lengths ⁠a,⁠ ⁠b,⁠ ⁠c.⁠ Letting ⁠s⁠ be the semiperimeter of the triangle, ⁠s=12(a+b+c)⁠, the area ⁠A⁠ is
+A=s(s−a)(s−b)(s−c).
+It is named after first-century engineer Heron of Alexandria (or Hero) who proved it in his work Metrica, though it was probably known centuries earlier.
+
+
+== Example ==
+
+Let ⁠△ABC⁠ be the triangle with sides ⁠a=4⁠, ⁠b=13⁠, and ⁠c=15⁠.
+This triangle's semiperimeter is s=12(a+b+c)=12(4+13+15)=16 therefore ⁠s−a=12⁠, ⁠s−b=3⁠, ⁠s−c=1⁠, and the area is
+A=s(s−a)(s−b)(s−c)=16⋅12⋅3⋅1)=24.
+In this example, the triangle's side lengths and area are integers, making it a Heronian triangle. However, Heron's formula works equally well when the side lengths are real numbers. As long as they obey the strict triangle inequality, they define a triangle in the Euclidean plane whose area is a positive real number.
+
+
+== Alternative expressions ==
+Heron's formula can also be written in terms of just the side lengths instead of using the semiperimeter, in several ways,
+A=14(a+b+c)(−a+b+c)(a−b+c)(a+b−c)=142(a2b2+a2c2+b2c2)−(a4+b4+c4)=14(a2+b2+c2)x22−2(a4+b4+c4)=144(a2b2+a2c2+b2c2)−(a2+b2+c2)x22=144a2b2−(a2+b2−c2)x22.
+After expansion, the expression under the square root is a quadratic polynomial of the squared side lengths ⁠a2⁠, ⁠b2⁠, ⁠c2⁠.
+The same relation can be expressed using the Cayley–Menger determinant,
+−16A2=|0a2b21a20c21b2c2011110|.
+
+
+== History ==
+The formula is credited to Heron (or Hero) of Alexandria (fl. 60 AD), and a proof can be found in his book Metrica. Mathematical historian Thomas Heath suggested that Archimedes knew the formula over two centuries earlier, and since Metrica is a collection of the mathematical knowledge available in the ancient world, it is possible that the formula predates the reference given in that work.
+A formula equivalent to Heron's was discovered by Chinese mathematician Qin Jiushao:
+A=12a2c2−(a2+c2−b22))2,
+published in Mathematical Treatise in Nine Sections in 1247.
+
+
+== Proofs ==
+There are many ways to prove Heron's formula, for example using trigonometry as below, or the incenter and one excircle of the triangle, or as a special case of De Gua's theorem (for the particular case of acute triangles), or as a special case of Brahmagupta's formula (for the case of a degenerate cyclic quadrilateral).
+
+
+=== Trigonometric proof using the law of cosines ===
+A modern proof, which uses algebra and is quite different from the one provided by Heron, follows.
+Let ⁠a,⁠ ⁠b,⁠ ⁠c⁠ be the sides of the triangle and ⁠α,⁠ ⁠β,⁠ ⁠γ⁠ the angles opposite those sides.
+Applying the law of cosines we get
+cos⁡γ=a2+b2−c22ab
+
+From this proof, we get the algebraic statement that
+sin⁡γ=1−cos2γ=4a2b2−(a2+b2−c2)x222ab.
+The altitude of the triangle on base ⁠a⁠ has length ⁠bsin⁡γ⁠, and it follows
+A=12(base)(altitude)=12absin⁡γ=ab4ab4a2b2−(a2+b2−c2)x22=14−a4−b4−c4+2a2b2+2a2c2+2b2c2=14(a+b+c)(−a+b+c)(a−b+c)(a+b−c)=(a+b+c2)(−a+b+c2)(a−b+c2)(a+b−c2)=s(s−a)(s−b)(s−c).
+
+
+=== Algebraic proof using the Pythagorean theorem ===
+
+The following proof is very similar to one given by Raifaizen.
+By the Pythagorean theorem we have b2=h2+d2 and a2=h2+(c−d)2 according to the figure at the right. Subtracting these yields a2−b2=c2−2cd. This equation allows us to express ⁠d⁠ in terms of the sides of the triangle:
+d=−a2+b2+c22c.
+For the height of the triangle we have that h2=b2−d2. By replacing ⁠d⁠ with the formula given above and applying the difference of squares identity we get
+h2=b2−(−a2+b2+c22c)2=(2bc−a2+b2+c2)(2bc+a2−b2−c2)4c2=((b+c)2−a2)(a2−(b−c)2)4c2=(b+c−a)(b+c+a)(a+b−c)(a−b+c)4c2=2(s−a)⋅2s⋅2(s−c)⋅2(s−b)4c2=4s(s−a)(s−b)(s−c)c2.
+We now apply this result to the formula that calculates the area of a triangle from its height:
+A=ch2=c24⋅4s(s−a)(s−b)(s−c)c2=s(s−a)(s−b)(s−c).
+
+
+=== Trigonometric proof using the law of cotangents ===
+
+If ⁠r⁠ is the radius of the incircle of the triangle, then the triangle can be broken into three triangles of equal altitude ⁠r⁠ and bases ⁠a,⁠ ⁠b,⁠ and ⁠c.⁠ Their combined area is
+A=12ar+12br+12cr=rs,
+where s=12(a+b+c) is the semiperimeter.
+The triangle can alternately be broken into six triangles (in congruent pairs) of altitude ⁠r⁠ and bases ⁠s−a,⁠ ⁠s−b,⁠ and ⁠s−c⁠ of combined area (see law of cotangents)
+A=r(s−a)+r(s−b)+r(s−c)=r2(s−ar+s−br+s−cr)=r2(cot⁡α2+cot⁡β2+cot⁡γ2)=r2(cot⁡α2cot⁡β2cot⁡γ2)=r2(s−ar⋅s−br⋅s−cr)=(s−a)(s−b)(s−c)r.
+The middle step above is cot⁡α2+cot⁡β2+cot⁡γ2=cot⁡α2cot⁡β2cot⁡γ2, the triple cotangent identity, which applies because the sum of half-angles is α2+β2+γ2=π2.
+Combining the two, we get
+A2=s(s−a)(s−b)(s−c),
+from which the result follows.
+
+
+== Numerical stability ==
+Heron's formula as given above is numerically unstable for triangles with a very small angle, causing round-off error when computing with limited precision such as when using floating-point arithmetic. Such triangles have one or two sides whose length is very close to the semiperimeter, leading to catastrophic cancellation. A stable alternative involves arranging the lengths of the sides so that a≥b≥c and computing
+A=14(a+(b+c))(c−(a−b))(c+(a−b))(a+(b−c)).
+The extra parentheses indicate the order of operations required to achieve numerical stability in the evaluation.
+
+
+== Similar triangle-area formulae ==
+Three other formulae for the area of a general triangle have a similar structure as Heron's formula, expressed in terms of different variables.
+First, if ⁠ma,⁠ ⁠mb,⁠ and ⁠mc⁠ are the medians from sides ⁠a,⁠ ⁠b,⁠ and ⁠c⁠ respectively, and their semi-sum is ⁠σ=12(ma+mb+mc)⁠, then
+A=43σ(σ−ma)(σ−mb)(σ−mc).
+Next, if ⁠ha⁠, ⁠hb⁠, and ⁠hc⁠ are the altitudes from sides ⁠a,⁠ ⁠b,⁠ and ⁠c⁠ respectively, and  semi-sum of their reciprocals is ⁠H=12(ha−1+hb−1+hc−1)⁠, then
+A−1=4H(H−ha−1)(H−hb−1)(H−hc−1).
+Finally, if ⁠α,⁠ ⁠β,⁠ and ⁠γ⁠ are the three angle measures of the triangle, and the semi-sum of their sines is ⁠S=12(sin⁡α+sin⁡β+sin⁡γ)⁠, then
+A=D2S(S−sin⁡α)(S−sin⁡β)(S−sin⁡γ)=12D2sin⁡αsin⁡βsin⁡γ,
+where ⁠D⁠ is the diameter of the circumcircle, D=a/sin⁡α=b/sin⁡β=c/sin⁡γ. This last formula coincides with the standard Heron formula when the circumcircle has unit diameter.
+
+
+== Generalizations ==
+Heron's formula is a special case of Brahmagupta's formula for the area of a cyclic quadrilateral. Heron's formula and Brahmagupta's formula are both special cases of Bretschneider's formula for the area of a quadrilateral. Heron's formula can be obtained from Brahmagupta's formula or Bretschneider's formula by setting one of the sides of the quadrilateral to zero.
+Brahmagupta's formula gives the area ⁠K⁠ of a cyclic quadrilateral whose sides have lengths ⁠a,⁠ ⁠b,⁠ ⁠c,⁠ ⁠d⁠ as
+K=(s−a)(s−b)(s−c)(s−d)
+where s=12(a+b+c+d) is the semiperimeter.
+Heron's formula is also a special case of the formula for the area of a trapezoid or trapezium based only on its sides. Heron's formula is obtained by setting the smaller parallel side to zero.
+Expressing Heron's formula with a Cayley–Menger determinant in terms of the squares of the distances between the three given vertices,
+A=14−|0a2b21a20c21b2c2011110|
+illustrates its similarity to Tartaglia's formula for the volume of a three-simplex.
+Another generalization of Heron's formula to pentagons and hexagons inscribed in a circle was discovered by David P. Robbins.
+
+
+=== Degenerate and imaginary triangles ===
+If one of three given lengths is equal to the sum of the other two, the three sides determine a degenerate triangle, a line segment with zero area. In this case, the semiperimeter will equal the longest side, causing Heron's formula to equal zero.
+If one of three given lengths is greater than the sum of the other two, then they violate the triangle inequality and do not describe the sides of a Euclidean triangle. In this case, Heron's formula gives an imaginary result. For example if ⁠a=3⁠ and ⁠b=c=1⁠, then ⁠A=354i⁠. This can be interpreted using a triangle in the complex coordinate plane ⁠ℂ2⁠, where "area" can be a complex-valued quantity, or as a triangle lying in a pseudo-Euclidean plane with one space-like dimension and one time-like dimension.
+
+
+=== Volume of a tetrahedron ===
+If ⁠U,⁠ ⁠V,⁠ ⁠W,⁠ ⁠u,⁠ ⁠v,⁠ ⁠w⁠ are lengths of edges of the tetrahedron (first three form a triangle; ⁠u⁠ opposite to ⁠U⁠ and so on), then
+
+volume=(−a+b+c+d)(a−b+c+d)(a+b−c+d)(a+b+c−d)192uvw
+where
+a=yxYZ,b=XyZ,c=yXYz,d=Xxyz,X=(−U+v+w)(U+v+w),x=(U−v+w)(U+v−w),Y=(−V+w+u)(V+w+u),y=(V−w+u)(V+w−u),Z=(−W+u+v)(W+u+v),z=(W−u+v)(W+u−v).
+
+
+=== Spherical and hyperbolic geometry ===
+L'Huilier's formula relates the area of a triangle in spherical geometry to its side lengths. For a spherical triangle with side lengths ⁠a,⁠ ⁠b,⁠ and ⁠c⁠, semiperimeter ⁠s=12(a+b+c)⁠, and area ⁠S⁠,
+tan2S4=tan⁡s2tan⁡s−a2tan⁡s−b2tan⁡s−c2
+For a triangle in hyperbolic geometry the analogous formula is
+tan2S4=tanh⁡s2tanh⁡s−a2tanh⁡s−b2tanh⁡s−c2.

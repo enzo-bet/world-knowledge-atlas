@@ -1,0 +1,34 @@
+The quadratic assignment problem (QAP) is one of the fundamental combinatorial optimization problems in the branch of optimization or operations research in mathematics, from the category of the facilities location problems. It was originally proposed by Tjalling Koopmans and Martin J. Beckmann.
+The problem models the following real-life problem:
+
+There are a set of n facilities and a set of n locations. For each pair of locations, a distance is specified and for each pair of facilities a weight or flow is specified (e.g., the amount of supplies transported between the two facilities). The problem is to assign all facilities to different locations with the goal of minimizing the sum of the distances multiplied by the corresponding flows.
+The problem statement resembles that of the assignment problem, except that the cost function is expressed in terms of quadratic inequalities, hence the name.
+
+
+== Formal mathematical definition ==
+The formal definition of the quadratic assignment problem is as follows.
+
+Given a positive integer n and n4 cost coefficients {ci,j,p,q}, find the n×n matrix [xij] that minimizes the objective function
+∑i,j∑p,qci,j,p,qxi,jxp,q
+subject to the constraints
+∑jxi,j=∑ixi,j=1,
+xij∈{0,1}
+
+
+== Koopmans-Beckmann formulation ==
+The quadratic assignment problem was originally posed by Tjalling Koopmans and Martin J. Beckmann in the following form.
+
+Given square matrices D and T, find the permutation matrix X that minimizes the double-dot product of T with A=XDX⊺.
+In other words, given D and T, find {xij}1≤i,j≤n so as to
+minimize∑1≤i,j≤naijtijsubject to∑1≤k≤nxik=∑1≤k≤nxjk=1,xij∈{0,1}.
+Using the terminology above, the matrix D tabulates the distance (dij gives the distance from location i to location j) and T the flow (tij gives the quantity of supplies to be transported from facility i to facility j.) The permutation matrix X represents an assignment of facilities to locations (xij is 1 only if facility i is located at location j.)
+Intuitively, the objective function encourages facilities with high flows between each other to be placed close together.
+
+
+== Computational complexity ==
+The problem is NP-hard, so there is no known algorithm for solving this problem in polynomial time, and even small instances may require long computation time. It was also proven that the problem does not have an approximation algorithm running in polynomial time for any (constant) factor,  unless P = NP. The travelling salesman problem (TSP) may be seen as a special case of QAP if one assumes that the flows connect all facilities only along a single ring, all flows have the same non-zero (constant) value and all distances are equal to the respective distances of the TSP instance. Many other problems of standard combinatorial optimization problems may be written in this form.
+
+
+== Applications ==
+In addition to the original plant location formulation, QAP is a mathematical model for the problem of placement of interconnected electronic components onto a printed circuit board or on a microchip, which is part of the place and route stage of computer aided design in the electronics industry.
+The QAP has also been used to model the cost of character placement on a keyboard. In this case, the locations are keys on the keyboard and their pairwise distances correspond to the time required to press a given pair of keys. The facilities are characters and their weights are proportional to how often the given pair of characters occur in a text corpus. This type of QAP model was used in the design of the French keyboard standard (NF Z71-300).

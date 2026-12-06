@@ -1,0 +1,92 @@
+In control theory and stability theory, the Nyquist stability criterion or Strecker–Nyquist stability criterion, independently discovered by the German electrical engineer Felix Strecker at Siemens in 1930 and the Swedish-American electrical engineer Harry Nyquist at Bell Telephone Laboratories in 1932, is a graphical technique for determining the stability of a linear dynamical system. 
+Because it only looks at the Nyquist plot of the open loop systems, it can be applied without explicitly computing the poles and zeros of either the closed-loop or open-loop system (although the number of each type of right-half-plane singularities must be known). As a result, it can be applied to systems defined by non-rational functions, such as systems with delays. In contrast to Bode plots, it can handle transfer functions with right half-plane singularities. In addition, there is a natural generalization to more complex systems with multiple inputs and multiple outputs, such as control systems for airplanes.
+The Nyquist stability criterion is widely used in electronics and control system engineering, as well as other fields, for designing and analyzing systems with feedback. While Nyquist is one of the most general stability tests, it is still restricted to linear time-invariant (LTI) systems. Nevertheless, there are generalizations of the Nyquist criterion (and plot) for non-linear systems, such as the circle criterion and the scaled relative graph of a nonlinear operator. Additionally, other stability criteria like Lyapunov methods can also be applied for non-linear systems.
+Although Nyquist is a graphical technique, it only provides a limited amount of intuition for why a system is stable or unstable, or how to modify an unstable system to be stable. Techniques like Bode plots, while less general, are sometimes a more useful design tool.
+
+
+== Nyquist plot ==
+
+A Nyquist plot is a parametric plot of a frequency response used in automatic control and signal processing.  The most common use of Nyquist plots is for assessing the stability of a system with feedback.  In Cartesian coordinates, the real part of the transfer function is plotted on the X-axis while the imaginary part is plotted on the Y-axis. The frequency is swept as a parameter, resulting in one point per frequency.  The same plot can be described using polar coordinates, where gain of the transfer function is the radial coordinate, and the phase of the transfer function is the corresponding angular coordinate.  The Nyquist plot is named after Harry Nyquist, a former engineer at Bell Laboratories.
+Assessment of the stability of a closed-loop negative feedback system is done by applying the Nyquist stability criterion to the Nyquist plot of the open-loop system (i.e. the same system without its feedback loop). This method is easily applicable even for systems with delays and other non-rational transfer functions, which may appear difficult to analyze with other methods. Stability is determined by looking at the number of encirclements of the point (−1, 0). The range of gains over which the system will be stable can be determined by looking at crossings of the real axis. 
+The Nyquist plot can provide some information about the shape of the transfer function. For instance, the plot provides information on the difference between the number of zeros and poles of the transfer function by the angle at which the curve approaches the origin.
+When drawn by hand, a cartoon version of the Nyquist plot is sometimes used, which shows the linearity of the curve, but where coordinates are distorted to show more detail in regions of interest. When plotted computationally, one needs to be careful to cover all frequencies of interest. This typically means that the parameter is swept logarithmically, in order to cover a wide range of values.
+
+
+== Background ==
+The mathematics uses the Laplace transform, which transforms integrals and derivatives in the time domain to simple multiplication and division in the s domain.
+We consider a system whose transfer function is G(s); when placed in a closed loop with negative feedback H(s), the closed loop transfer function (CLTF) then becomes:
+
+G(s)1+G(s)H(s)
+Stability can be determined by examining the roots of the desensitivity factor polynomial 1+G(s)H(s), e.g. using the Routh array, but this method is somewhat tedious. Conclusions can also be reached by examining the open loop transfer function (OLTF) G(s)H(s), using its Bode plots or, as here, its polar plot using the Nyquist criterion, as follows.
+Any Laplace domain transfer function 𝒯(s) can be expressed as the ratio of two polynomials:
+
+𝒯(s)=N(s)D(s).
+The roots of N(s) are called the zeros of 𝒯(s), and the roots of D(s) are the poles of 𝒯(s). The poles of 𝒯(s) are also said to be the roots of the characteristic equation D(s)=0.
+The stability of 𝒯(s) is determined by the values of its poles: for stability, the real part of every pole must be negative. If 𝒯(s) is formed by closing a negative unity feedback loop around the open-loop transfer function,
+
+G(s)H(s)=A(s)B(s)
+then the roots of the characteristic equation are also the zeros of 1+G(s)H(s), or simply the roots of A(s)+B(s)=0.
+
+
+== Cauchy's argument principle ==
+
+From complex analysis,  a contour Γs drawn in the complex s plane,  encompassing but not passing through any number of zeros and poles of a function F(s), can be mapped to another plane (named F(s) plane) by the function F. Precisely, each complex point s in the contour Γs is mapped to the point  F(s) in the new F(s) plane yielding a new contour. 
+The Nyquist plot of F(s), which is the contour ΓF(s)=F(Γs) will encircle the point s=−1/k+j0 of the F(s) plane N times, where N=P−Z by Cauchy's argument principle. Here Z and P are, respectively, the number of zeros of 1+kF(s) and poles of F(s) inside the contour Γs. Note that we count encirclements in the F(s) plane in the same sense as the contour Γs and that encirclements in the opposite direction are negative encirclements.  That is, we consider clockwise encirclements to be positive and counterclockwise encirclements to be negative.
+Instead of Cauchy's argument principle, the original paper by Harry Nyquist in 1932 uses a less elegant approach. The approach explained here is similar to the approach used by Leroy MacColl (Fundamental theory of servomechanisms 1945) or by Hendrik Bode (Network analysis and feedback amplifier design 1945), both of whom also worked for Bell Laboratories. This approach appears in most modern textbooks on control theory.
+
+
+== Definition ==
+We first construct the Nyquist contour, a contour that encompasses the right-half of the complex plane:
+
+a path traveling up the jω axis, from 0−j∞ to 0+j∞.
+a semicircular arc, with radius r→∞, that starts at 0+j∞ and travels clock-wise to 0−j∞.
+The Nyquist contour mapped through the function 1+G(s) yields a plot of 1+G(s) in the complex plane. By the argument principle, the number of clockwise encirclements of the origin must be the number of zeros of 1+G(s) in the right-half complex plane minus the number of poles of 1+G(s) in the right-half complex plane. If instead, the contour is mapped through the open-loop transfer function G(s), the result is the Nyquist Plot of G(s). By counting the resulting contour's encirclements of −1, we find the difference between the number of poles and zeros in the right-half complex plane of 1+G(s). Recalling that the zeros of 1+G(s) are the poles of the closed-loop system, and noting that the poles of 1+G(s) are same as the poles of G(s), we now state the Nyquist Criterion:Given a Nyquist contour Γs, let P be the number of poles of G(s) encircled by Γs, and Z be the number of zeros of 1+G(s) encircled by Γs.  Alternatively, and more importantly, if Z is the number of poles of the closed loop system in the right half plane, and P is the number of poles of the open-loop transfer function G(s) in the right half plane, the resultant contour in the G(s)-plane, ΓG(s) shall encircle (clockwise) the point (−1+j0) N times such that N=Z−P.If the system is originally open-loop unstable, feedback is necessary to stabilize the system.  Right-half-plane (RHP) poles represent that instability.  For closed-loop stability of a system, the number of closed-loop roots in the right half of the s-plane must be zero. Hence, the number of counter-clockwise encirclements about −1+j0 must be equal to the number of open-loop poles in the RHP.  Any clockwise encirclements of the critical point by the open-loop frequency response (when judged from low frequency to high frequency) would indicate that the feedback control system would be destabilizing if the loop were closed.  (Using RHP zeros to "cancel out" RHP poles does not remove the instability, but rather ensures that the system will remain unstable even in the presence of feedback, since the closed-loop roots travel between open-loop poles and zeros in the presence of feedback. In fact, the RHP zero can make the unstable pole unobservable and therefore not stabilizable through feedback.)
+
+
+== The Nyquist criterion for systems with poles on the imaginary axis ==
+The above consideration was conducted with an assumption that the open-loop transfer function G(s) does not have any pole on the imaginary axis (i.e. poles of the form 0+jω). This results from the requirement of the argument principle that the contour cannot pass through any pole of the mapping function. The most common case are systems with integrators (poles at zero).
+To be able to analyze systems with poles on the imaginary axis, the Nyquist Contour can be modified to avoid passing through the point 0+jω. One way to do it is to construct a semicircular arc with radius r→0 around 0+jω, that starts at 0+j(ω−r) and travels anticlockwise to 0+j(ω+r). Such a modification implies that the phasor G(s) travels along an arc of infinite radius by −lπ, where l is the multiplicity of the pole on the imaginary axis.
+
+
+== Mathematical derivation ==
+
+Our goal is to, through this process, check for the stability of the transfer function of our unity feedback system with gain k, which is given by
+
+T(s)=kG(s)1+kG(s)
+That is, we would like to check whether the characteristic equation of the above transfer function, given by
+
+D(s)=1+kG(s)=0
+has zeros outside the open left-half-plane (commonly initialized as OLHP).
+We suppose that we have a clockwise (i.e. negatively oriented) contour Γs enclosing the right half plane, with indentations as needed to avoid passing through zeros or poles of the function G(s).  Cauchy's argument principle states that 
+
+−12πi∮ΓsD′(s)D(s)ds=N=Z−P
+Where Z denotes the number of zeros of D(s) enclosed by the contour and P denotes the number of poles of D(s) by the same contour.  Rearranging, we have
+Z=N+P, which is to say
+
+Z=−12πi∮ΓsD′(s)D(s)ds+P
+We then note that D(s)=1+kG(s) has exactly the same poles as G(s).  Thus, we may find P by counting the poles of G(s) that appear within the contour, that is, within the open right half plane (ORHP).
+We will now rearrange the above integral via substitution.  That is, setting u(s)=D(s), we have
+
+N=−12πi∮ΓsD′(s)D(s)ds=−12πi∮u(Γs)1udu
+We then make a further substitution, setting v(u)=u−1k.  This gives us
+
+N=−12πi∮u(Γs)1udu=−12πi∮v(u(Γs))1v+1/kdv
+We now note that v(u(Γs))=D(Γs)−1k=G(Γs) gives us the image of our contour under G(s), which is to say our Nyquist plot.  We may further reduce the integral
+
+N=−12πi∮G(Γs))1v+1/kdv
+by applying Cauchy's integral formula.  In fact, we find that the above integral corresponds precisely to the number of times the Nyquist plot encircles the point −1/k clockwise.  Thus, we may finally state that
+
+Z=N+P=(number of times the Nyquist plot encircles −1/k clockwise)+(number of poles of G(s) in ORHP)
+We thus find that T(s) as defined above corresponds to a stable unity-feedback system when Z, as evaluated above, is equal to 0.
+
+
+== Importance ==
+The Nyquist stability criterion is a graphical technique that determines the stability of a dynamical system, such as a feedback control system. It is based on the argument principle and the Nyquist plot of the open-loop transfer function of the system. It can be applied to systems that are not defined by rational functions, such as systems with delays. It can also handle transfer functions with singularities in the right half-plane, unlike Bode plots. The Nyquist stability criterion can also be used to find the phase and gain margins of a system, which are important for frequency domain controller design.
+
+
+== Summary ==
+If the open-loop transfer function G(s) has a zero pole of multiplicity l, then the Nyquist plot has a discontinuity at ω=0. During further analysis it should be assumed that the phasor travels l times clockwise along a semicircle of infinite radius. After applying this rule, the zero poles should be neglected, i.e. if there are no other unstable poles, then the open-loop transfer function G(s) should be considered stable.
+If the open-loop transfer function G(s) is stable, then the closed-loop system is unstable, if and only if, the Nyquist plot encircle the point −1 at least once.
+If the open-loop transfer function G(s) is unstable, then for the closed-loop system to be stable, there must be one counter-clockwise encirclement of −1 for each pole of G(s) in the right-half of the complex plane.
+The number of surplus encirclements (N + P greater than 0) is exactly the number of unstable poles of the closed-loop system.
+However, if the graph happens to pass through the point −1+j0, then deciding upon even the marginal stability of the system becomes difficult and the only conclusion that can be drawn from the graph is that there exist zeros on the jω axis.

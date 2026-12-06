@@ -1,0 +1,43 @@
+In mathematics, the sophomore's dream is the pair of identities (especially the first)
+∫01x−xdx=∑n=1∞n−n∫01xxdx=∑n=1∞(−1)n+1n−n=−∑n=1∞(−n)−n
+discovered in 1697 by Johann Bernoulli.
+The numerical values of these constants are approximately 1.291285997... and 0.7834305107..., respectively.
+The name "sophomore's dream" is in contrast to the name "freshman's dream" which is given to the incorrect identity (x+y)n=xn+yn. The sophomore's dream has a similar too-good-to-be-true feel, but is true.
+
+
+== Proof ==
+
+The proofs of the two identities are completely analogous, so only the proof of the second is presented here.
+The key ingredients of the proof are:
+
+to write xx=exp⁡(xlog⁡x) (using the notation log for the natural logarithm and exp for the exponential function);
+to expand exp⁡(xlog⁡x) using the power series for exp; and
+to integrate termwise, using integration by substitution.
+In detail, xx can be expanded as
+xx=exp⁡(xlog⁡x)=∑n=0∞xn(log⁡x)nn!.
+Therefore,
+∫01xxdx=∫01∑n=0∞xn(log⁡x)nn!dx.
+By uniform convergence of the power series, one may interchange summation and integration to yield
+∫01xxdx=∑n=0∞∫01xn(log⁡x)nn!dx.
+To evaluate the above integrals, one may change the variable in the integral via the substitution x=exp⁡(−un+1).  With this substitution, the bounds of integration are transformed to 0<u<∞, giving the identity
+∫01xn(log⁡x)ndx=(−1)n(n+1)−(n+1)∫0∞une−udu.
+By Euler's integral identity for the Gamma function, one has  
+∫0∞une−udu=n!,
+so that
+∫01xn(log⁡x)nn!dx=(−1)n(n+1)−(n+1).
+Summing these (and changing indexing so it starts at n = 1 instead of n = 0) yields the formula.
+
+
+=== Historical proof ===
+The original proof, given in Bernoulli, and presented in modernized form in Dunham, differs from the one above in how the termwise integral ∫01xn(log⁡x)ndx is computed, but is otherwise the same, omitting technical details to justify steps (such as termwise integration). Rather than integrating by substitution, yielding the Gamma function (which was not yet known), Bernoulli used integration by parts to iteratively compute these terms.
+The integration by parts proceeds as follows, varying the two exponents independently to obtain a recursion. An indefinite integral is computed initially, omitting the constant of integration +C both because this was done historically, and because it drops out when computing the definite integral.
+Integrating ∫xm(log⁡x)ndx by substituting u=(log⁡x)n and dv=xmdx yields:
+∫xm(log⁡x)ndx=xm+1(log⁡x)nm+1−nm+1∫xm+1(log⁡x)n−1xdx(for m≠−1)=xm+1m+1(log⁡x)n−nm+1∫xm(log⁡x)n−1dx(for m≠−1)
+(also in the list of integrals of logarithmic functions). This reduces the power on the logarithm in the integrand by 1 (from n to n−1) and thus one can compute the integral inductively, as
+∫xm(log⁡x)ndx=xm+1m+1⋅∑i=0n(−1)i(n)i(m+1)i(log⁡x)n−i
+where (n)i denotes the falling factorial; there is a finite sum because the induction stops at 0, since n is an integer.
+In this case m=n, and they are integers, so
+∫xn(log⁡x)ndx=xn+1n+1⋅∑i=0n(−1)i(n)i(n+1)i(log⁡x)n−i.
+Integrating from 0 to 1, all the terms vanish except the last term at 1, which yields:
+∫01xn(log⁡x)nn!dx=1n!1n+1n+1(−1)n(n)n(n+1)n=(−1)n(n+1)−(n+1).
+This is equivalent to computing Euler's integral identity Γ(n+1)=n! for the Gamma function on a different domain (corresponding to changing variables by substitution), as Euler's identity itself can also be computed via an analogous integration by parts.

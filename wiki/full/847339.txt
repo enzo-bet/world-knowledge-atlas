@@ -1,0 +1,23 @@
+In optics, Cauchy's transmission equation is an empirical relationship between the refractive index and wavelength of light for a particular transparent material. It is named for the mathematician Augustin-Louis Cauchy, who originally defined it in 1830 in his article "The refraction and reflection of light".
+
+
+== Formulation ==
+The most general form of Cauchy's equation is
+
+n(λ)=A+Bλ2+Cλ4+⋯,
+where n is the refractive index, λ is the wavelength, A, B, C, etc.,  are coefficients that can be determined for a material by fitting the equation to measured refractive indices at known wavelengths. The coefficients are usually quoted for λ as the vacuum wavelength in micrometres.
+Usually, it is sufficient to use a two-term form of the equation:
+
+n(λ)=A+Bλ2,
+where the coefficients A and B are determined specifically for this form of the equation.
+A table of coefficients for common optical materials is shown below:
+
+The theory of light–matter interaction on which Cauchy based this equation was later found to be incorrect. In particular, the equation is only valid for regions of normal dispersion in the visible wavelength region. In the infrared, the equation becomes inaccurate, and it cannot represent regions of anomalous dispersion. Despite this, its mathematical simplicity makes it useful in some applications.
+The Sellmeier equation is a later development of Cauchy's work that handles anomalously dispersive regions, and more accurately models a material's refractive index across the ultraviolet, visible, and infrared spectrum.
+
+
+== Humidity dependence for air ==
+Cauchy's two-term equation for air, expanded by Lorentz to account for humidity, is as follows:
+
+nair(λ,T,v,p)≈1+77.6⋅10−6T(1+7.52⋅10−3λ2)(p+4810vT),
+where p is the air pressure in millibar, T is the temperature in kelvin, and v is the vapor pressure of water in millibar.

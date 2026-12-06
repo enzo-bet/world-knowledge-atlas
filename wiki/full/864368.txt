@@ -1,0 +1,72 @@
+The fundamental accounting equation, also called the balance sheet equation, is the foundation for the double-entry bookkeeping system and the cornerstone of accounting science. Like any equation, each side will always be equal. In the accounting equation, every transaction will have a debit and credit entry, and the total debits (left side) will equal the total credits (right side). In other words, the accounting equation will always be "in balance".
+
+
+== The equation ==
+The equation can take various forms, including:
+
+A=L+E (i.e. Assets=Liabilities+Equity)
+A=OE+L (i.e. Assets=Liabilities+Owner’s Equity)
+A=SE+L (i.e. Assets=Shareholders’ Equity+Liabilities)
+The formula can also be rearranged, e.g.:
+
+A−L=OE (i.e. Assets−Liabilities=Owner’s Equity)
+A−L=SE (i.e. Assets−Liabilities=Shareholders’ Equity)
+According to class 11 NCERT Accountancy books published by the CBSE it is written as: 
+
+Assets=Liabilities+Capital
+For Current Assets as : 
+
+Current Assets=Current Liabilities+Working Capital
+For finding total Assets through the Assets method: 
+
+Total Assets=Equity+Total Liabilities
+For finding total Assets through Assets method:
+
+Total Assets=Current Assets+Non-Current Assets
+To find the Equity of Total Assets:
+
+Equity=Share Capital+Retained Earnings+Reserves−Treasury Stock
+To find out Total liabilities of Total Assets: 
+
+Total Liabilities=Current Liabilities+Non-Current Liabilities
+To find out the Total Assets through Liability method:
+
+Total Assets=Equity+Total Liabilities
+Every accounting transaction affects at least one element of the equation, but always balances. Simple transactions also include:
+
+These are some simple examples, but even the most complicated transactions can be recorded in a similar way. This equation is behind debits, credits, and journal entries.
+This equation is part of the transaction analysis model, for which we also write
+
+Owner's equity = Contributed Capital + Retained Earnings
+Retained Earnings = Net Income − Dividends
+and
+
+Net Income = Revenue − Expenses
+The equation resulting from making these substitutions in the accounting equation may be referred to as the expanded accounting equation, because it yields the breakdown of the equity component of the equation.
+
+Assets = Liabilities + Contributed Capital + Revenue − Expenses − Dividends
+
+
+== Applications ==
+The accounting equation is fundamental to the double-entry bookkeeping practice. Its applications in accountancy and economics are thus diverse.
+
+
+=== Financial statements ===
+A company's quarterly and annual reports are basically derived directly from the accounting equations used in bookkeeping practices. These equations, entered in a business's general ledger, will provide the material that eventually makes up the foundation of a business's financial statements. This includes expense reports, cash flow and salary and company investments.
+
+
+=== Double entry bookkeeping system ===
+The accounting equation plays a significant role as the foundation of the double-entry bookkeeping system. The primary aim of the double-entry system is to keep track of debits and credits and ensure that the sum of these always matches up to the company assets, a calculation carried out by the accounting equation. It is based on the idea that each transaction has an equal effect. It is used to transfer totals from books of prime entry into the nominal ledger. Every transaction is recorded twice so that the debit is balanced by a credit.
+
+
+=== Income and retained earnings ===
+The income and retained earnings of the accounting equation is also an essential component in computing, understanding, and analyzing a firm's income statement. This statement reflects profits and losses that are themselves determined by the calculations that make up the basic accounting equation. In other words, this equation allows businesses to determine revenue as well as prepare a statement of retained earnings. This then allows them to predict future profit trends and adjust business practices accordingly. Thus, the accounting equation is an essential step in determining company profitability.
+
+
+=== Company worth ===
+Since the balance sheet is founded on the principles of the accounting equation, this equation can also be said to be responsible for estimating the net worth of an entire company. The fundamental components of the accounting equation include the calculation of both company holdings and company debts; thus, it allows owners to gauge the total value of a firm's assets.
+However, because accounting is kept on a historical basis, the equity is typically not the net worth of the organization. Often, a company may depreciate capital assets in 5–7 years, meaning that the assets will show on the books as less than their "real" value, or what they would be worth on the secondary market.
+
+
+==== Investments ====
+Due to its role in determining a firm's net worth, the accounting equation is an important tool for investors looking to measure a company's holdings and debts at any particular time, and frequent calculations can indicate how steady or erratic a business's financial dealings might be. This provides valuable information to creditors or banks that might be considering a loan application or investment in the company.

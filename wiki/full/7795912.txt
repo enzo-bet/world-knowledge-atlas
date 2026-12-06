@@ -1,0 +1,102 @@
+The objective of the Thomson problem is to determine the minimum electrostatic potential energy configuration of N electrons constrained to the surface of a unit sphere that repel each other with a force given by Coulomb's law. The physicist J. J. Thomson posed the problem in 1904 after proposing an atomic model, later called the plum pudding model, based on his knowledge of the existence of negatively charged electrons within neutrally-charged atoms.
+Related problems include the study of the geometry of the minimum energy configuration and the study of the large N behavior of the minimum energy.
+
+
+== Mathematical statement ==
+The electrostatic interaction energy occurring between each pair of electrons of equal charges (ei=ej=e, with e the elementary charge of an electron) is given by Coulomb's law,
+
+Uij(N)=eiej4πϵ0rij,
+where ϵ0 is the electric constant and rij=|𝐫i−𝐫j| is the distance between each pair of electrons located at points on the sphere defined by vectors 𝐫i and 𝐫j, respectively.
+Simplified units of e=1 and ke=1/4πϵ0=1 (the Coulomb constant) are used without loss of generality. Then,
+
+Uij(N)=1rij.
+The total electrostatic potential energy of each N-electron configuration may then be expressed as the sum of all pair-wise interaction energies
+
+U(N)=∑i<j1rij.
+The global minimization of U(N) over all possible configurations of N distinct points is typically found by numerical minimization algorithms.
+Thomson's problem is related to the 7th of the eighteen unsolved mathematics problems proposed by the mathematician Steve Smale — "Distribution of points on the 2-sphere". 
+The main difference is that in Smale's problem the function to minimise is not the electrostatic potential 1rij but a logarithmic potential given by −log⁡(rij). A second difference is that Smale's question is about the asymptotic behaviour of the total potential when the number N of points goes to infinity, not for concrete values of N.
+
+
+=== Example ===
+The solution of the Thomson problem for two electrons is obtained when both electrons are as far apart as possible on opposite sides of the origin, rij=2r=2, or
+
+U(2)=12.
+
+
+== Known exact solutions ==
+
+Mathematically exact minimum energy configurations have been rigorously identified in only a handful of cases.
+
+For N = 1, the solution is trivial. The single electron may reside at any point on the surface of the unit sphere. The total energy of the configuration is defined as zero because the charge of the electron is subject to no electric field due to other sources of charge.
+For N = 2, the optimal configuration consists of electrons at antipodal points.
+For N = 3, electrons reside at the vertices of an equilateral triangle about any great circle. The great circle is often considered to define an equator about the sphere and the two points perpendicular to the plane are often considered poles to aid in discussions about the electrostatic configurations of many-N electron solutions.
+For N = 4, electrons reside at the vertices of a regular tetrahedron.
+For N = 5, electrons reside at the vertices of a triangular bipyramid.
+For N = 6, electrons reside at vertices of a regular octahedron. The configuration may also be described as four electrons residing at the corners of a square about the equator and the remaining two residing at the poles.
+For N = 8, electrons reside at the vertices of a square antiprism.
+For N = 12, electrons reside at the vertices of a regular icosahedron.
+The solutions of the Thomson problem for N = 4, 6, and 12 electrons are Platonic solids whose faces are all congruent equilateral triangles. Numerical solutions for N = 8 and 20 are not the regular convex polyhedral configurations of the remaining two Platonic solids (the cube and dodecahedron, respectively).
+For N = 7, computational solutions have long returned a pentagonal bipyramid. In September 2026, Hung Tran, a researcher at AI benchmark company Vals AI, claimed an exact proof of this, accepted by the Lean kernel, found by ten Claude Sonnet 5.5 agents over 15 hours. The proof builds on the N = 8 result of Kryvonos, Liehr, and Taylor, which has also been verfied in Lean.
+
+
+== Generalizations ==
+One can also ask for ground states of particles interacting with arbitrary potentials.
+To be mathematically precise, let f be a decreasing real-valued function, and define the energy functional 
+∑i<jf(|xi−xj|).
+Traditionally, one considers f(x)=x−α also known as Riesz α-kernels. For integrable Riesz kernels see the 1972 work of Landkof. For non-integrable Riesz kernels, the poppy-seed bagel theorem holds, see the 2004 work of Hardin and Saff. Notable cases include:
+
+α = ∞, the Tammes problem (packing);
+α = 1, the Thomson problem;
+α = 0, to maximize the product of distances, latterly known as Whyte's problem;
+α = −1 : maximum average distance problem.
+One may also consider configurations of N points on a sphere of higher dimension. See spherical design.
+
+
+== Solution algorithms ==
+Several algorithms have been applied to this problem. The focus since the millennium has been on local optimization methods applied to the energy function, although random walks have made their appearance:
+
+constrained global optimization (Altschuler et al. 1994),
+steepest descent (Claxton and Benson 1966, Erber and Hockney 1991),
+random walk (Weinrach et al. 1990),
+genetic algorithm (Morris et al. 1996)
+While the objective is to minimize the global electrostatic potential energy of each N-electron case, several algorithmic starting cases are of interest. 
+
+
+=== Continuous spherical shell charge ===
+
+The energy of a continuous spherical shell of charge distributed across its surface is given by 
+
+Ushell(N)=N22
+and is, in general, greater than the energy of every Thomson problem solution. Note: Here N is used as a continuous variable that represents the infinitely divisible charge, Q, distributed across the spherical shell. For example, a spherical shell of N=1 represents the uniform distribution of a single electron's charge, −e, across the entire shell.
+
+
+=== Randomly distributed point charges ===
+The expected global energy of a system of electrons distributed in a purely random manner across the surface of the sphere is given by 
+
+Urand(N)=N(N−1)2
+and is, in general, greater than the energy of every Thomson problem solution. 
+Here, N is a discrete variable that counts the number of electrons in the system. As well, Urand(N)<Ushell(N).
+
+
+=== Charge-centered distribution ===
+For every Nth solution of the Thomson problem there is an (N+1)th configuration that includes an electron at the origin of the sphere whose energy is simply the addition of N to the energy of the Nth solution. That is,
+
+U0(N+1)=UThom(N)+N.
+Thus, if UThom(N) is known exactly, then U0(N+1) is known exactly. 
+In general, U0(N+1) is greater than UThom(N+1), but is remarkably closer to each (N+1)th Thomson solution than Ushell(N+1) and Urand(N+1). Therefore, the charge-centered distribution represents a smaller "energy gap" to cross to arrive at a solution of each Thomson problem than algorithms that begin with the other two charge configurations.
+
+
+== Relations to other scientific problems ==
+The Thomson problem is a natural consequence of J. J. Thomson's plum pudding model in the absence of its uniform positive background charge.
+
+Though experimental evidence led to the abandonment of Thomson's plum pudding model as a complete atomic model, irregularities observed in numerical energy solutions of the Thomson problem have been found to correspond with electron shell-filling in naturally occurring atoms throughout the periodic table of elements.
+The Thomson problem also plays a role in the study of other physical models including multi-electron bubbles and the surface ordering of liquid metal drops confined in Paul traps.
+The generalized Thomson problem arises, for example, in determining arrangements of protein subunits that comprise the shells of spherical viruses. The "particles" in this application are clusters of protein subunits arranged on a shell. Other realizations include regular arrangements of colloid particles in colloidosomes, proposed for encapsulation of active ingredients such as drugs, nutrients or living cells, fullerene patterns of carbon atoms, and VSEPR theory. An example with long-range logarithmic interactions is provided by Abrikosov vortices that form at low temperatures in a superconducting metal shell with a large monopole at its center.
+
+
+== Configurations of smallest known energy ==
+In the following table N is the number of points (charges) in a configuration, UThom is the energy, the symmetry type is given in Schönflies notation (see Point groups in three dimensions), and ri are the positions of the charges. Most symmetry types require the vector sum of the positions (and thus the electric dipole moment) to be zero.
+It is customary to also consider the polyhedron formed by the convex hull of the points. Thus, vi is the number of vertices where the given number of edges meet, e is the total number of edges, f3 is the number of triangular faces, f4 is the number of quadrilateral faces, and θ1 is the smallest angle subtended by vectors associated with the nearest charge pair.  The edge lengths are generally not equal. Thus, except in the cases N = 2, 3, 4, 6, 12, and the geodesic polyhedra, the convex hull is only topologically equivalent to the figure listed in the last column.
+
+According to a conjecture, if P is the polyhedron formed by the convex hull of the solution configuration to the Thomson Problem for m electrons and q is the number of quadrilateral faces of P, then P has f(m)=δ0,m−2+3(m−2)−q edges.

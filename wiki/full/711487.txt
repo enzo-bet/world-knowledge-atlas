@@ -1,0 +1,22 @@
+Kugyŏl (also Romanized as gugyeol or kwukyel, among others) is a family of annotation systems for rendering texts written in Classical Chinese into understandable Korean. Believed to have been developed after the introduction of Chinese Characters during the Three Kingdoms period of Korea, its oldest record is found within Buddhist texts in Chinese from the Goryeo period; reached the height of its use during the Joseon dynasty, when readings of the Chinese classics were of paramount social importance. 
+In kugyŏl, the original text in Classical Chinese was not modified, and the additional markers were simply inserted between words or phrases. Therefore, ignoring the kugyŏl annotations, the text would be readable as regular Classical Chinese. 
+
+
+== Etymology ==
+
+The term kugyŏl (Hanja: 口訣) can be rendered as "phrase parting" and may refer to the separation of one Chinese phrase from another. This name is itself believed to originate from the use of hanja characters to represent the Middle Korean phrase ipgyeot (입겿), with a similar meaning. Kugyŏl is also sometimes referred to as to (토; 吐), or hyeonto (현토; 懸吐), since to is also used to refer to the morphological affixes themselves or as seogui (석의; 釋義), which can be rendered as "interpretation of the classics."
+
+
+== Terminology ==
+Depending on the period, the kugyŏl markings were (sometimes abbreviated) Chinese characters, called jato kugyŏl (자토구결; 字吐口訣). In some cases, they were marked with simple dots and lines, called jeomto kugyŏl (점토구결; 點吐口訣) whose positions and angles relative to the Chinese character encoded its reading. Jeomto kugyŏl is similar to the okototen system in Japanese. After the advent of Hangul in the 15th century, kugyŏl also started to be written using Hangul, called hangul kugyŏl (한글구결).
+The kugyŏl annotations were marked on paper using a stylus with no ink, called gakpil kugyŏl (각필구결; 角筆口訣), or handwritten with ink, or in some cases printed with the Classical Chinese text.
+Some early kugyŏl specify the order in which the Chinese words should be read, effectively reordering the Chinese sentence into Korean word order. This is called yeokdok kugyŏl (역독구결; 逆讀口訣) or seokdok kugyŏl (석독구결; 釋讀口訣), which is comparable to kanbun kundoku in Japanese. On the other hand, the vast majority of later instances of kugyŏl keep the original Chinese word order. This is called sundok kugyŏl (순독구결; 順讀口訣).
+
+
+== History ==
+Kugyŏl is first attested from the 11th century in the early Goryeo dynasty, but evidence indicates it likely dates back to the 7th century or earlier. It is theorized that the system was created after the introduction of Classical Chinese during the Three Kingdoms period, where each kingdom (Goguryeo, Paekche, and Silla) created branches within their governments to better study and popularize the Chinese Characters. Regardless, contemporary evidence indicates that certain hanja characters were used (along with specialized symbols) to represent Korean sounds through their meaning. For example, the syllable '잇' (is) was represented with the hanja character 有 since that character has the Korean meaning '있다.' This technique came to be replaced in the late Goryeo period with using hanja characters according to their sound. The later version of the kugyŏl system was formalized by Chŏng Mong-ju and Kwŏn Kŭn around 1400 in the early Joseon Dynasty, at the behest of King Taejong. Many Confucian classics, including the Classic of Poetry, were rendered into kugyŏl at the time.
+The term kugyŏl is often extended beyond this early system to similar uses of hangul following the introduction of the Hunminjeongeum in the 15th century. In this respect, kugyŏl remains in occasional use in contemporary South Korea, where such techniques are still sometimes used to render the Confucian classics into readable form.
+Kugyŏl should be distinguished from the idu and hyangchal systems, which preceded it. Kugyŏl used specialized markings, together with a subset of hanja, to represent Korean morphological markers as an aid for Korean readers to understand the grammar of Chinese texts. Also, the idu and the hyangchal systems appear to have been used primarily to render Korean into hanja; on the other hand, kugyŏl sought to render Chinese texts into Korean with a minimum of distortion.
+
+
+== Table of Kugyŏl ==

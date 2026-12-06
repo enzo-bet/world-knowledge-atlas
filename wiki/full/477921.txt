@@ -1,0 +1,205 @@
+In physics, Hamiltonian mechanics is a reformulation of Lagrangian mechanics that emerged in 1833. Introduced by Sir William Rowan Hamilton, Hamiltonian mechanics replaces (generalized) velocities q˙i used in Lagrangian mechanics with (generalized) momenta. Both theories provide interpretations of classical mechanics and describe the same physical phenomena.
+Hamiltonian mechanics has a close relationship with geometry (notably, symplectic geometry and Poisson structures) and serves as a link between classical and quantum mechanics.
+
+
+== Overview ==
+
+
+=== Phase space coordinates (p, q) and Hamiltonian H ===
+Let (M,ℒ) be a mechanical system with  configuration space M and smooth Lagrangian ℒ. Select a standard coordinate system (𝒒,𝒒˙) on the tangent bundle TM. The quantities pi(𝒒,𝒒˙,t) =def ∂ℒ/∂q˙i are called momenta. (Also generalized momenta, conjugate momenta, and canonical momenta). For a time instant t, the Legendre transformation of ℒ is defined as the map (𝒒,𝒒˙)→(𝒑,𝒒) which is assumed to have a smooth inverse (𝒑,𝒒)→(𝒒,𝒒˙). For a system with n degrees of freedom, the Lagrangian mechanics defines the energy function
+Eℒ(𝒒,𝒒˙,t)=def∑i=1nq˙i∂ℒ∂q˙i−ℒ.
+The Legendre transform of ℒ turns Eℒ into a function ℋ(𝒑,𝒒,t) known as the Hamiltonian. The Hamiltonian satisfies
+ℋ(∂ℒ∂𝒒˙,𝒒,t)=Eℒ(𝒒,𝒒˙,t)
+which implies that
+ℋ(𝒑,𝒒,t)=∑i=1npiq˙i−ℒ(𝒒,𝒒˙,t),
+where the velocities 𝒒˙=(q˙1,…,q˙n) are found from the (n-dimensional) equation 𝒑=∂ℒ/∂𝒒˙ which, by assumption, is uniquely solvable for ⁠𝒒˙⁠. The (2n-dimensional) pair (𝒑,𝒒) is called phase space coordinates. (Also canonical coordinates).
+
+
+=== From Euler–Lagrange equation to Hamilton's equations ===
+In phase space coordinates ⁠(𝒑,𝒒)⁠, the (n-dimensional) Euler–Lagrange equation
+∂ℒ∂𝒒−ddt∂ℒ∂𝒒˙=0
+becomes Hamilton's equations in 2n dimensions
+
+
+=== From stationary action principle to Hamilton's equations ===
+Let 𝒫(a,b,𝒙a,𝒙b) be the set of smooth paths 𝒒:[a,b]→M for which 𝒒(a)=𝒙a and 𝒒(b)=𝒙b. The action functional 𝒮:𝒫(a,b,𝒙a,𝒙b)→ℝ is defined via
+𝒮[𝒒]=∫abℒ(t,𝒒(t),𝒒˙(t))dt=∫ab(∑i=1npiq˙i−ℋ(𝒑,𝒒,t))dt,
+where ⁠𝒒=𝒒(t)⁠, and 𝒑=∂ℒ/∂𝒒˙ (see above). A path 𝒒∈𝒫(a,b,𝒙a,𝒙b) is a stationary point of 𝒮 (and hence is an equation of motion) if and only if the path (𝒑(t),𝒒(t)) in phase space coordinates obeys the Hamilton equations.
+
+
+=== Basic physical interpretation ===
+A simple interpretation of Hamiltonian mechanics comes from its application on a one-dimensional system consisting of one nonrelativistic particle of mass m. The value H(p,q) of the Hamiltonian is the total energy of the system, in this case the sum of kinetic and potential energy, traditionally denoted T and V, respectively. Here p is the momentum mv and q is the space coordinate. Then
+ℋ=T+V,T=p22m,V=V(q)
+T is a function of p alone, while V is a function of q alone (i.e., T and V are scleronomic).
+In this example, the time derivative of q is the velocity, and so the first Hamilton equation means that the particle's velocity equals the derivative of its kinetic energy with respect to its momentum.  The time derivative of the momentum p equals the Newtonian force, and so the second Hamilton equation means that the force equals the negative gradient of potential energy.
+
+
+== Example ==
+
+A spherical pendulum consists of a mass m moving without friction on the surface of a sphere. The only forces acting on the mass are the reaction from the sphere and gravity. Spherical coordinates are used to describe the position of the mass in terms of (r, θ, φ), where r is fixed, r = ℓ.
+The Lagrangian for this system is
+L=12mℓ2(θ˙2+sin2θ φ˙2)+mgℓcos⁡θ.
+Thus the Hamiltonian is
+H=Pθθ˙+Pφφ˙−L
+where
+Pθ=∂L∂θ˙=mℓ2θ˙
+and
+Pφ=∂L∂φ˙=mℓ2sin2θφ˙.
+In terms of coordinates and momenta, the Hamiltonian reads
+H=[12mℓ2θ˙2+12mℓ2sin2θφ˙2]⏟T+[−mgℓcos⁡θ]⏟V=Pθ22mℓ2+Pφ22mℓ2sin2θ−mgℓcos⁡θ.
+Hamilton's equations give the time evolution of coordinates and conjugate momenta in four first-order differential equations,
+θ˙=Pθmℓ2φ˙=Pφmℓ2sin2θPθ˙=Pφ2mℓ2sin3θcos⁡θ−mgℓsin⁡θPφ˙=0.
+Momentum ⁠Pφ⁠, which corresponds to the vertical component of angular momentum ⁠Lz=ℓsin⁡θ×mℓsin⁡θφ˙⁠, is a constant of motion. That is a consequence of the rotational symmetry of the system around the vertical axis. Being absent from the Hamiltonian, azimuth φ is a cyclic coordinate, which implies conservation of its conjugate momentum.
+
+
+== Deriving Hamilton's equations ==
+Hamilton's equations can be derived by a calculation with the Lagrangian ⁠ℒ⁠, generalized positions qi, and generalized velocities ⋅qi, where ⁠i=1,…,n⁠. Here we work off-shell, meaning ⁠qi⁠, ⁠q˙i⁠, ⁠t⁠ are independent coordinates in phase space, not constrained to follow any equations of motion (in particular, q˙i is not a derivative of ⁠qi⁠). The total differential of the Lagrangian is:
+dℒ=∑i(∂ℒ∂qidqi+∂ℒ∂q˙idq˙i)+∂ℒ∂tdt .
+The generalized momentum coordinates were defined as ⁠pi=∂ℒ/∂q˙i⁠, so we may rewrite the equation as:
+dℒ=∑i(∂ℒ∂qidqi+pidq˙i)+∂ℒ∂tdt=∑i(∂ℒ∂qidqi+d(piq˙i)−q˙idpi)+∂ℒ∂tdt.
+After rearranging, one obtains:
+d(∑ipiq˙i−ℒ)=∑i(−∂ℒ∂qidqi+q˙idpi)−∂ℒ∂tdt .
+The term in parentheses on the left-hand side is just the Hamiltonian ℋ=∑piq˙i−ℒ defined previously, therefore:
+dℋ=∑i(−∂ℒ∂qidqi+q˙idpi)−∂ℒ∂tdt .
+One may also calculate the total differential of the Hamiltonian ℋ with respect to coordinates ⁠qi⁠, ⁠pi⁠, ⁠t⁠ instead of ⁠qi⁠, ⁠q˙i⁠, ⁠t⁠, yielding:
+dℋ=∑i(∂ℋ∂qidqi+∂ℋ∂pidpi)+∂ℋ∂tdt .
+One may now equate these two expressions for ⁠dℋ⁠, one in terms of ⁠ℒ⁠, the other in terms of ⁠ℋ⁠:
+∑i(−∂ℒ∂qidqi+q˙idpi)−∂ℒ∂tdt = ∑i(∂ℋ∂qidqi+∂ℋ∂pidpi)+∂ℋ∂tdt .
+Since these calculations are off-shell, one can equate the respective coefficients of ⁠dqi⁠, ⁠dpi⁠, ⁠dt⁠ on the two sides:
+∂ℋ∂qi=−∂ℒ∂qi,∂ℋ∂pi=q˙i,∂ℋ∂t=−∂ℒ∂t .
+On-shell, one substitutes parametric functions qi=qi(t) which define a trajectory in phase space with velocities ⁠q˙i=ddtqi(t)⁠, obeying Lagrange's equations:
+ddt∂ℒ∂q˙i−∂ℒ∂qi=0 .
+Rearranging and writing in terms of the on-shell pi=pi(t) gives:
+∂ℒ∂qi=p˙i .
+Thus Lagrange's equations are equivalent to Hamilton's equations:
+∂ℋ∂qi=−p˙i,∂ℋ∂pi=q˙i,∂ℋ∂t=−∂ℒ∂t.
+In the case of time-independent ℋ and ⁠ℒ⁠, i.e. ⁠∂ℋ/∂t=−∂ℒ/∂t=0⁠, Hamilton's equations consist of 2n first-order differential equations, while Lagrange's equations consist of n second-order equations. Hamilton's equations usually do not reduce the difficulty of finding explicit solutions, but important theoretical results can be derived from them, because coordinates and momenta are independent variables with nearly symmetric roles.
+Hamilton's equations have another advantage over Lagrange's equations: if a system has a symmetry, so that some coordinate qi does not occur in the Hamiltonian (i.e. a cyclic coordinate), the corresponding momentum coordinate pi is conserved along each trajectory, and that coordinate can be reduced to a constant in the other equations of the set. This effectively reduces the problem from n coordinates to (n − 1) coordinates: this is the basis of symplectic reduction in geometry. In the Lagrangian framework, the conservation of momentum also follows immediately, however all the generalized velocities q˙i still occur in the Lagrangian, and a system of equations in n coordinates still has to be solved.
+The Lagrangian and Hamiltonian approaches provide the groundwork for deeper results in classical mechanics, and suggest analogous formulations in quantum mechanics: the path integral formulation and the Schrödinger equation.
+
+
+== Properties of the Hamiltonian ==
+The value of the Hamiltonian ℋ is the total energy of the system if and only if the energy function Eℒ has the same property. (See definition of ⁠ℋ⁠).
+dℋdt=∂ℋ∂t when ⁠𝐩(t)⁠, ⁠𝐪(t)⁠ form a solution of Hamilton's equations. Indeed, dℋdt=∂ℋ∂𝒑⋅𝒑˙+∂ℋ∂𝒒⋅𝒒˙+∂ℋ∂t, and everything but the final term cancels out.
+ℋ does not change under point transformations, i.e. smooth changes 𝒒↔𝒒′ of space coordinates. (Follows from the invariance of the energy function Eℒ under point transformations. The invariance of Eℒ can be established directly).
+∂ℋ∂t=−∂ℒ∂t. (See § Deriving Hamilton's equations).
+⁠−∂ℋ∂qi=p˙i=∂ℒ∂qi⁠. (Compare Hamilton's and Euler–Lagrange equations or see § Deriving Hamilton's equations).
+∂ℋ∂qi=0 if and only if ⁠∂ℒ∂qi=0⁠.A coordinate for which the last equation holds is called cyclic (or ignorable). Every cyclic coordinate qi reduces the number of degrees of freedom by ⁠1⁠, causes the corresponding momentum pi to be conserved, and makes Hamilton's equations easier to solve.
+
+
+== Hamiltonian as the total system energy ==
+In its application to a given system, the Hamiltonian is often taken to be
+ℋ=T+V
+where T is the kinetic energy and V is the potential energy. Using this relation can be simpler than first calculating the Lagrangian, and then deriving the Hamiltonian from the Lagrangian. However, the relation is not true for all systems.
+The relation holds true for nonrelativistic systems when all of the following conditions are satisfied
+∂V(𝒒,𝒒˙,t)∂q˙i=0,∀i
+∂T(𝒒,𝒒˙,t)∂t=0
+T(𝒒,𝒒˙)=∑i=1n∑j=1n(cij(𝒒)q˙iq˙j)
+where t is time, n is the number of degrees of freedom of the system, and each cij(𝒒) is an arbitrary scalar function of 𝒒.
+In words, this means that the relation ℋ=T+V holds true if T does not contain time as an explicit variable (it is scleronomic), V does not contain generalised velocity as an explicit variable, and each term of T is quadratic in generalised velocity.
+
+
+=== Proof ===
+Preliminary to this proof, it is important to address an ambiguity in the related mathematical notation. While a change of variables can be used to equate
+ℒ(𝒑,𝒒,t)=ℒ(𝒒,𝒒˙,t),
+it is important to note that
+∂ℒ(𝒒,𝒒˙,t)∂q˙i≠∂ℒ(𝒑,𝒒,t)∂q˙i.
+In this case, the right hand side always evaluates to 0. To perform a change of variables inside of a partial derivative, the multivariable chain rule should be used. Hence, to avoid ambiguity, the function arguments of any term inside of a partial derivative should be stated.
+Additionally, this proof uses the notation f(a,b,c)=f(a,b) to imply that ∂f(a,b,c)∂c=0.
+
+
+=== Application to systems of point masses ===
+For a system of point masses, the requirement for T to be quadratic in generalised velocity is always satisfied for the case where T(𝒒,𝒒˙,t)=T(𝒒,𝒒˙), which is a requirement for ℋ=T+V anyway.
+
+
+=== Conservation of energy ===
+If the conditions for ℋ=T+V are satisfied, then conservation of the Hamiltonian implies conservation of energy. This requires the additional condition that V does not contain time as an explicit variable.
+∂V(𝒒,𝒒˙,t)∂t=0
+In summary, the requirements for ℋ=T+V=constant of time to be satisfied for a nonrelativistic system are
+
+V=V(𝒒)
+T=T(𝒒,𝒒˙)
+T is a homogeneous quadratic function in 𝒒˙
+Regarding extensions to the Euler–Lagrange formulation which use dissipation functions (See Lagrangian mechanics § Extensions to include non-conservative forces), e.g. the Rayleigh dissipation function, energy is not conserved when a dissipation function has effect. It is possible to explain the link between this and the former requirements by relating the extended and conventional Euler–Lagrange equations: grouping the extended terms into the potential function produces a velocity dependent potential. Hence, the requirements are not satisfied when a dissipation function has effect.
+
+
+== Hamiltonian of a charged particle in an electromagnetic field ==
+A sufficient illustration of Hamiltonian mechanics is given by the Hamiltonian of a charged particle in an electromagnetic field. In Cartesian coordinates the Lagrangian of a non-relativistic classical particle in an electromagnetic field is (in SI Units):
+ℒ=∑i12mx˙i2+∑iqx˙iAi−qφ,
+where q is the electric charge of the particle, φ is the electric scalar potential, and the Ai are the components of the magnetic vector potential that may all explicitly depend on xi and ⁠t⁠.
+This Lagrangian, combined with Euler–Lagrange equation, produces the Lorentz force law
+m𝐱¨=q𝐄+q𝐱˙×𝐁,
+and is called minimal coupling.
+The canonical momenta are given by:
+pi=∂ℒ∂x˙i=mx˙i+qAi.
+The Hamiltonian, as the Legendre transformation of the Lagrangian, is therefore:
+ℋ=∑ix˙ipi−ℒ=∑i(pi−qAi)22m+qφ.
+This equation is used frequently in quantum mechanics.
+Under gauge transformation:
+𝐀→𝐀+∇f,φ→φ−f˙,
+where f(r, t) is any scalar function of space and time. The aforementioned Lagrangian, the canonical momenta, and the Hamiltonian transform like:
+L→L′=L+qdfdt,𝐩→𝐩′=𝐩+q∇f,H→H′=H−q∂f∂t,
+which still produces the same Hamilton's equation:
+∂H′∂xi|p'i=∂∂xi|p'i(x˙ip'i−L′)=−∂L′∂xi|p'i=−∂L∂xi|p'i−q∂∂xi|p'idfdt=−ddt(∂L∂x˙i|p'i+q∂f∂xi|p'i)=−p˙'i
+In quantum mechanics, the wave function will also undergo a local U(1) group transformation during the Gauge Transformation, which implies that all physical results must be invariant under local U(1) transformations.
+
+
+== From symplectic geometry to Hamilton's equations ==
+
+
+=== Geometry of Hamiltonian systems ===
+The Hamiltonian can induce a symplectic structure on a smooth even-dimensional manifold M2n in several equivalent ways, the best known being the following:
+As a closed nondegenerate symplectic 2-form ω. According to Darboux's theorem, in a small neighbourhood around any point on M there exist suitable local coordinates p1,⋯,pn, q1,⋯,qn (canonical or symplectic coordinates) in which the symplectic form becomes: 
+ω=∑i=1ndpi∧dqi.
+The form ω induces a natural isomorphism of the tangent space with the cotangent space: ⁠TxM≅Tx∗M⁠. This is done by mapping a vector ξ∈TxM to the 1-form ⁠ωξ∈Tx∗M⁠, where ωξ(η)=ω(η,ξ) for all ⁠η∈TxM⁠. Due to the bilinearity and non-degeneracy of ⁠ω⁠, and the fact that ⁠dim⁡TxM=dim⁡Tx∗M⁠, the mapping ξ→ωξ is indeed a linear isomorphism. This isomorphism is natural in that it does not change with change of coordinates on M. Repeating over all ⁠x∈M⁠, we end up with an isomorphism J−1:Vect(M)→Ω1(M) between the infinite-dimensional space of smooth vector fields and that of smooth 1-forms. For every f,g∈C∞(M,ℝ) and ⁠ξ,η∈Vect(M)⁠,
+J−1(fξ+gη)=fJ−1(ξ)+gJ−1(η).
+(In algebraic terms, one would say that the C∞(M,ℝ)-modules Vect(M) and Ω1(M) are isomorphic). If ⁠H∈C∞(M×ℝt,ℝ)⁠, then, for every fixed ⁠t∈ℝt⁠, ⁠dH∈Ω1(M)⁠, and ⁠J(dH)∈Vect(M)⁠. J(dH) is known as a Hamiltonian vector field. The respective differential equation on M
+x˙=J(dH)(x)
+is called Hamilton's equation. Here x=x(t) and J(dH)(x)∈TxM is the (time-dependent) value of the vector field J(dH) at ⁠x∈M⁠.
+A Hamiltonian system may be understood as a fiber bundle E over time R, with the fiber Et being the position space at time t ∈ R. The Lagrangian is thus a function on the jet bundle J over E; taking the fiberwise Legendre transform of the Lagrangian produces a function on the dual bundle over time whose fiber at t is the cotangent space T∗Et, which comes equipped with a natural symplectic form, and this latter function is the Hamiltonian. The correspondence between Lagrangian and Hamiltonian mechanics is achieved with the tautological one-form.
+Any smooth real-valued function H on a symplectic manifold can be used to define a Hamiltonian system. The function H is known as "the Hamiltonian" or "the energy function." The symplectic manifold is then called the phase space. The Hamiltonian induces a special vector field on the symplectic manifold, known as the Hamiltonian vector field.
+The Hamiltonian vector field induces a Hamiltonian flow on the manifold. This is a one-parameter family of transformations of the manifold (the parameter of the curves is commonly called "the time"); in other words, an isotopy of symplectomorphisms, starting with the identity. By Liouville's theorem, each symplectomorphism preserves the volume form on the phase space. The collection of symplectomorphisms induced by the Hamiltonian flow is commonly called "the Hamiltonian mechanics" of the Hamiltonian system.
+The symplectic structure induces a Poisson bracket. The Poisson bracket gives the space of functions on the manifold the structure of a Lie algebra.
+If F and G are smooth functions on M then the smooth function ω(J(dF), J(dG)) is properly defined; it is called a Poisson bracket of functions F and G and is denoted {F, G}. The Poisson bracket has the following properties:
+
+bilinearity
+antisymmetry
+Leibniz rule: {F1⋅F2,G}=F1{F2,G}+F2{F1,G}
+Jacobi identity: {{H,F},G}+{{F,G},H}+{{G,H},F}≡0
+non-degeneracy: if the point x on M is not critical for F then a smooth function G exists such that ⁠{F,G}(x)≠0⁠.
+Given a function f
+ddtf=∂∂tf+{f,ℋ},
+if there is a probability distribution ρ, then (since the phase space velocity (p˙i,q˙i) has zero divergence and probability is conserved) its convective derivative can be shown to be zero and so
+∂∂tρ=−{ρ,ℋ}
+This is called Liouville's theorem. Every smooth function G over the symplectic manifold generates a one-parameter family of symplectomorphisms and if {G, H} = 0, then G is conserved and the symplectomorphisms are symmetry transformations.
+A Hamiltonian may have multiple conserved quantities Gi. If the symplectic manifold has dimension 2n and there are n functionally independent conserved quantities Gi which are in involution (i.e., {Gi, Gj} = 0), then the Hamiltonian is Liouville integrable. The Liouville–Arnold theorem says that, locally, any Liouville integrable Hamiltonian can be transformed via a symplectomorphism into a new Hamiltonian with the conserved quantities Gi as coordinates; the new coordinates are called action–angle coordinates. The transformed Hamiltonian depends only on the Gi, and hence the equations of motion have the simple form
+G˙i=0,φ˙i=Fi(G)
+for some function F. There is an entire field focusing on small deviations from integrable systems governed by the KAM theorem.
+The integrability of Hamiltonian vector fields is an open question. In general, Hamiltonian systems are chaotic; concepts of measure, completeness, integrability and stability are poorly defined.
+
+
+=== Riemannian manifolds ===
+An important special case consists of those Hamiltonians that are quadratic forms, that is, Hamiltonians that can be written as
+ℋ(q,p)=12⟨p,p⟩q
+where ⟨ , ⟩q is a smoothly varying inner product on the fibers T∗qQ, the cotangent space to the point q in the configuration space, sometimes called a cometric. This Hamiltonian consists entirely of the kinetic term.
+If one considers a Riemannian manifold or a pseudo-Riemannian manifold, the Riemannian metric induces a linear isomorphism between the tangent and cotangent bundles. (See Musical isomorphism). Using this isomorphism, one can define a cometric. (In coordinates, the matrix defining the cometric is the inverse of the matrix defining the metric.) The solutions to the Hamilton–Jacobi equations for this Hamiltonian are then the same as the geodesics on the manifold. In particular, the Hamiltonian flow in this case is the same thing as the geodesic flow. The existence of such solutions, and the completeness of the set of solutions, are discussed in detail in the article on geodesics. See also Geodesics as Hamiltonian flows.
+
+
+=== Sub-Riemannian manifolds ===
+When the cometric is degenerate, then it is not invertible. In this case, one does not have a Riemannian manifold, as one does not have a metric. However, the Hamiltonian still exists. In the case where the cometric is degenerate at every point q of the configuration space manifold Q, so that the rank of the cometric is less than the dimension of the manifold Q, one has a sub-Riemannian manifold.
+The Hamiltonian in this case is known as a sub-Riemannian Hamiltonian. Every such Hamiltonian uniquely determines the cometric, and vice versa. This implies that every sub-Riemannian manifold is uniquely determined by its sub-Riemannian Hamiltonian, and that the converse is true: every sub-Riemannian manifold has a unique sub-Riemannian Hamiltonian. The existence of sub-Riemannian geodesics is given by the Chow–Rashevskii theorem.
+The continuous, real-valued Heisenberg group provides a simple example of a sub-Riemannian manifold. For the Heisenberg group, the Hamiltonian is given by
+ℋ(x,y,z,px,py,pz)=12(px2+py2).
+pz is not involved in the Hamiltonian.
+
+
+=== Poisson algebras ===
+Hamiltonian systems can be generalized in various ways. Instead of simply looking at the algebra of smooth functions over a symplectic manifold, Hamiltonian mechanics can be formulated on general commutative unital real Poisson algebras. A state is a continuous linear functional on the Poisson algebra (equipped with some suitable topology) such that for any element A of the algebra, A2 maps to a nonnegative real number.
+A further generalization is given by Nambu dynamics.
+
+
+=== Generalization to quantum mechanics through Poisson bracket ===
+Hamilton's equations above work well for classical mechanics, but not for quantum mechanics, since the differential equations discussed assume that one can specify the exact position and momentum of the particle simultaneously at any point in time. However, the equations can be further generalized to then be extended to apply to quantum mechanics as well as to classical mechanics, through the deformation of the Poisson algebra over p and q to the algebra of Moyal brackets.
+Specifically, the more general form of the Hamilton's equation reads
+dfdt={f,ℋ}+∂f∂t,
+where f is some function of p and q, and H is the Hamiltonian. To find out the rules for evaluating a Poisson bracket without resorting to differential equations, see Lie algebra; a Poisson bracket is the name for the Lie bracket in a Poisson algebra. These Poisson brackets can then be extended to Moyal brackets comporting to an inequivalent Lie algebra, as proven by Hilbrand J. Groenewold, and thereby describe quantum mechanical diffusion in phase space (See Phase space formulation and Wigner–Weyl transform). This more algebraic approach not only permits ultimately extending probability distributions in phase space to Wigner quasi-probability distributions, but, at the mere Poisson bracket classical setting, also provides more power in helping analyze the relevant conserved quantities in a system.

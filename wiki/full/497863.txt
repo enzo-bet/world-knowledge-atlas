@@ -1,0 +1,19 @@
+In computational fluid dynamics (CFD), the SIMPLE algorithm is a widely used numerical procedure to solve the Navier–Stokes equations. SIMPLE is an acronym for Semi-Implicit Method for Pressure Linked Equations.
+The SIMPLE algorithm was developed by Prof. Brian Spalding and his student Suhas Patankar at Imperial College London in the early 1970s. Since then it has been extensively used by many researchers to solve different kinds of fluid flow and heat transfer problems.
+Many popular books on computational fluid dynamics discuss the SIMPLE algorithm in detail. 
+A modified variant is the SIMPLER algorithm (SIMPLE Revised), that was introduced by Patankar in 1979.
+
+
+== Algorithm ==
+The algorithm is iterative. The basic steps in the solution update are as follows:
+
+Set the boundary conditions.
+Compute the gradients of velocity and pressure.
+Solve the discretized momentum equation to compute the intermediate velocity field.
+Compute the uncorrected mass fluxes at faces.
+Solve the pressure correction equation to produce cell values of the pressure correction.
+Update the pressure field: pk+1=pk+urf⋅p′ where  urf is the under-relaxation factor for pressure.
+Update the boundary pressure corrections pb′.
+Correct the face mass fluxes: m˙fk+1=m˙f∗+m˙f′
+Correct the cell velocities: v→k+1=v→∗−Vol ∇p′a→Pv ; where ∇p′  is the gradient of the pressure corrections, a→Pv is the vector of central coefficients for the discretized linear system representing the velocity equation and Vol is the cell volume.
+Update density due to pressure changes.

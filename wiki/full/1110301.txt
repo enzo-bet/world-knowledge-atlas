@@ -1,0 +1,136 @@
+In circuit design, the Y-Δ transform, also written wye-delta and also known by many other names, is a mathematical technique to simplify the analysis of an electrical network. The name derives from the shapes of the circuit diagrams, which look respectively like the letter Y and the Greek capital letter Δ. This circuit transformation theory was published by Arthur Edwin Kennelly in 1899. It is widely used in analysis of three-phase electric power circuits. 
+The Y-Δ transform can be considered a special case of the star-mesh transform for three resistors.  In mathematics, the Y-Δ transform plays an important role in theory of circular planar graphs.
+
+
+== Names ==
+
+The Y-Δ transform is known by a variety of other names, mostly based upon the two shapes involved, listed in either order. The Y, spelled out as wye, can also be called T or star; the Δ, spelled out as delta, can also be called triangle, Π (spelled out as pi), or mesh. Thus, common names for the transformation include wye-delta or delta-wye, star-delta, star-mesh, or T-Π. 
+
+
+== Basic Y-Δ transformation ==
+
+The transformation is used to establish equivalence for networks with three terminals. Where three elements terminate at a common node and none are sources, the node is eliminated by transforming the impedances. For equivalence, the impedance between any pair of terminals must be the same for both networks. The equations given here are valid for complex as well as real impedances. Complex impedance is a quantity measured in ohms which represents resistance as positive real numbers in the usual manner, and also represents reactance as positive and negative imaginary values.
+
+
+=== Equations for the transformation from Δ to Y ===
+The general idea is to compute the impedance RY at a terminal node of the Y circuit with impedances R′, R″ to adjacent nodes in the Δ circuit by
+
+RY=R′R″∑RΔ
+where RΔ are all impedances in the Δ circuit. This yields the specific formula
+
+R1=RbRcRa+Rb+RcR2=RaRcRa+Rb+RcR3=RaRbRa+Rb+Rc
+
+
+=== Equations for the transformation from Y to Δ ===
+The general idea is to compute an impedance RΔ in the Δ circuit by
+
+RΔ=RPRopposite
+where RP=R1R2+R2R3+R3R1 is the sum of the products of all pairs of impedances in the Y circuit and Ropposite is the impedance of the node in the Y circuit which is opposite the edge with RΔ. The formulae for the individual edges are thus
+
+Ra=R1R2+R2R3+R3R1R1=R2+R3+R2R3R1Rb=R1R2+R2R3+R3R1R2=R1+R3+R1R3R2Rc=R1R2+R2R3+R3R1R3=R1+R2+R1R2R3
+Or, if using admittance instead of resistance:
+
+Ya=Y3Y2∑YYYb=Y3Y1∑YYYc=Y1Y2∑YY
+Note that the general formula in Y to Δ using admittance is similar to Δ to Y using resistance.
+
+
+== A proof of the existence and uniqueness of the transformation ==
+The feasibility of the transformation can be shown as a consequence of the superposition theorem for electric circuits. A short proof, rather than one derived as a corollary of the more general star-mesh transform, can be given as follows. The equivalence lies in the statement that for any external voltages (V1,V2 and V3) applying at the three nodes (N1,N2 and N3), the corresponding currents (I1,I2 and I3) are exactly the same for both the Y and Δ circuit, and vice versa. In this proof, we start with given external currents at the nodes. According to the superposition theorem, the voltages can be obtained by studying the superposition of the resulting voltages at the nodes of the following three problems applied at the three nodes with current:
+
+13(I1−I2),−13(I1−I2),0
+0,13(I2−I3),−13(I2−I3) and
+−13(I3−I1),0,13(I3−I1)
+The equivalence can be readily shown by using Kirchhoff's circuit laws that I1+I2+I3=0. Now each problem is relatively simple, since it involves only one single ideal current source. To obtain exactly the same outcome voltages at the nodes for each problem, the equivalent resistances in the two circuits must be the same, this can be easily found by using the basic rules of series and parallel circuits:
+
+R3+R1=(Rc+Ra)RbRa+Rb+Rc,R3R1=RaRc.
+Though usually six equations are more than enough to express three variables (R1,R2,R3) in term of the other three variables(Ra,Rb,Rc), here it is straightforward to show that these equations indeed lead to the above designed expressions.
+In fact, the superposition theorem establishes the relation between the values of the resistances, the uniqueness theorem guarantees the uniqueness of such solution.
+
+
+== Simplification of networks ==
+Resistive networks between two terminals can theoretically be simplified to a single equivalent resistor (more generally, the same is true of impedance). Series and parallel transforms are basic tools for doing so, but for complex networks such as the bridge illustrated here, they do not suffice. 
+The Y-Δ transform can be used to eliminate one node at a time and produce a network that can be further simplified, as shown. 
+
+The reverse transformation, Δ-Y, which adds a node, is often handy to pave the way for further simplification as well.
+
+Every two-terminal network represented by a planar graph can be reduced to a single equivalent resistor by a sequence of series, parallel, Y-Δ, and Δ-Y transformations.  However, there are non-planar networks that cannot be simplified using these transformations, such as a regular square grid wrapped around a torus, or any member of the Petersen family.
+
+
+== Graph theory ==
+In graph theory, the Y-Δ transform means replacing a Y subgraph of a graph with the equivalent Δ subgraph. The transform preserves the number of edges in a graph, but not the number of vertices or the number of cycles. Two graphs are said to be Y-Δ equivalent if one can be obtained from the other by a series of Y-Δ transforms in either direction. For example, the Petersen family is a Y-Δ equivalence class.
+
+
+== Demonstration ==
+
+
+=== Δ-load to Y-load transformation equations ===
+
+To relate {Ra,Rb,Rc} from Δ to {R1,R2,R3} from Y, the impedance between two corresponding nodes is compared.  The impedance in either configuration is determined as if one of the nodes is disconnected from the circuit.
+The impedance between N1 and N2 with N3 disconnected in Δ:
+
+RΔ(N1,N2)=Rc∥(Ra+Rb)=11Rc+1Ra+Rb=Rc(Ra+Rb)Ra+Rb+Rc
+To simplify, let RT be the sum of {Ra,Rb,Rc}.
+
+RT=Ra+Rb+Rc
+Thus,
+
+RΔ(N1,N2)=Rc(Ra+Rb)RT
+The corresponding impedance between N1 and N2 in Y is simple:
+
+RY(N1,N2)=R1+R2
+hence:
+
+R1+R2=Rc(Ra+Rb)RT   (1)
+Repeating for R(N2,N3):
+
+R2+R3=Ra(Rb+Rc)RT   (2)
+and for R(N1,N3):
+
+R1+R3=Rb(Ra+Rc)RT.   (3)
+From here, the values of {R1,R2,R3} can be determined by linear combination (addition and/or subtraction).
+For example, adding (1) and (3), then subtracting (2) yields
+
+R1+R2+R1+R3−R2−R3=Rc(Ra+Rb)RT+Rb(Ra+Rc)RT−Ra(Rb+Rc)RT⇒2R1=2RbRcRT⇒R1=RbRcRT.
+For completeness:
+
+R1=RbRcRT   (4)
+R2=RaRcRT   (5)
+R3=RaRbRT   (6)
+
+
+=== Y-load to Δ-load transformation equations ===
+Let 
+
+RT=Ra+Rb+Rc.
+We can write the Δ to Y equations as
+
+R1=RbRcRT   (1)
+R2=RaRcRT   (2)
+R3=RaRbRT.   (3)
+Multiplying the pairs of equations yields
+
+R1R2=RaRbRc2RT2   (4)
+R1R3=RaRb2RcRT2   (5)
+R2R3=Ra2RbRcRT2   (6)
+and the sum of these equations is
+
+R1R2+R1R3+R2R3=RaRbRc2+RaRb2Rc+Ra2RbRcRT2   (7)
+Factor RaRbRc from the right side, leaving RT in the numerator, canceling with an RT in the denominator.
+
+R1R2+R1R3+R2R3=(RaRbRc)(Ra+Rb+Rc)RT2=RaRbRcRT   (8)
+Note the similarity between (8) and {(1), (2), (3)}
+Divide (8) by (1)
+
+R1R2+R1R3+R2R3R1=RaRbRcRTRTRbRc=Ra,
+which is the equation for Ra. Dividing (8) by (2) or (3) (expressions for R2 or R3) gives the remaining equations.
+
+
+== Δ to Y transformation of a practical generator ==
+During the analysis of balanced three-phase power systems, usually an equivalent per-phase (or single-phase) circuit is analyzed instead due to its simplicity. For that, equivalent wye connections are used for generators, transformers, loads and motors. The stator windings of a practical delta-connected three-phase generator, shown in the following figure, can be converted to an equivalent wye-connected generator, using the six following formulas:
+
+Zs1Y=Zs1Zs3Zs1+Zs2+Zs3Zs2Y=Zs1Zs2Zs1+Zs2+Zs3Zs3Y=Zs2Zs3Zs1+Zs2+Zs3Vs1Y=(Vs1Zs1−Vs3Zs3)Zs1YVs2Y=(Vs2Zs2−Vs1Zs1)Zs2YVs3Y=(Vs3Zs3−Vs2Zs2)Zs3Y
+The resulting network is the following. The neutral node of the equivalent network is fictitious, and so are the line-to-neutral phasor voltages. During the transformation, the line phasor currents and the line (or line-to-line or phase-to-phase) phasor voltages are not altered.
+
+If the actual delta generator is balanced, meaning that the internal phasor voltages have the same magnitude and are phase-shifted by 120° between each other and the three complex impedances are the same, then the previous formulas reduce to the four following:
+ZsY=Zs3Vs1Y=Vs13∠±30∘Vs2Y=Vs23∠±30∘Vs3Y=Vs33∠±30∘
+where for the last three equations, the first sign (+) is used if the phase sequence is positive/abc or the second sign (−) is used if the phase sequence is negative/acb.

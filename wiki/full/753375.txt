@@ -1,0 +1,133 @@
+In mathematics, more specifically complex analysis, the residue of a function at a point of its domain is a complex number proportional to the contour integral of a meromorphic function along a path enclosing one of its singularities. (More generally, residues can be calculated for any function ⁠f:ℂ∖{ak}k→ℂ⁠ that is holomorphic except at the discrete points ⁠{ak}k⁠, which may include essential singularities.) Residues are typically readily computed and, once known, allow the determination of general contour integrals via the residue theorem.
+
+
+== Definition ==
+The residue of a meromorphic function f at an isolated singularity ⁠a⁠, often denoted ⁠Res⁡(f,a)⁠, ⁠Resa(f)⁠, ⁠1⁠ or ⁠resz=af(z)⁠, is the unique value ⁠R⁠ such that ⁠f(z)−R/(z−a)⁠ has an analytic antiderivative in a punctured disk ⁠0<|z−a|<δ⁠.  
+Alternatively, residues can be calculated by finding Laurent series expansions, and one can define the residue as the coefficient ⁠a−1⁠ of a Laurent series.  
+The concept can be used to provide contour integration values of certain contour integral problems considered in the residue theorem. According to the residue theorem, for a meromorphic function ⁠f⁠, the residue at point ⁠ak⁠ is given as: 
+
+Res⁡(f,ak)=12πi∮γf(z)dz.
+where γ is a positively oriented simple closed curve around ⁠ak⁠ and not including any other singularities on or inside the curve.
+The definition of a residue can be generalized to arbitrary Riemann surfaces. Suppose ⁠ω⁠ is a 1-form on a Riemann surface. Let ω be meromorphic at some point ⁠x⁠, so that we may write ⁠ω⁠ in local coordinates as ⁠f(z)dz⁠. Then, the residue of ⁠ω⁠ at ⁠x⁠ is defined to be the residue of ⁠f(z)⁠ at the point corresponding to ⁠x⁠.
+
+
+== Contour integration ==
+
+
+=== Contour integral of a monomial ===
+Computing the residue of a monomial
+
+∮Czkdz
+makes most residue computations easy to do. Since path integral computations are homotopy invariant, we will let C be the circle with radius 1 going counter clockwise. Then, using the change of coordinates z→eiθ we find that
+
+dz→d(eiθ)=ieiθdθ
+hence this integral now reads as
+
+∮Czkdz=∫02πiei(k+1)θdθ={2πiif k=−1,0otherwise.
+Thus, the residue of ⁠zk⁠ is ⁠1⁠ if integer ⁠k=−1⁠ and ⁠0⁠ otherwise.
+
+
+=== Generalization to Laurent series ===
+If a function is expressed as a Laurent series expansion around ⁠c⁠ as follows: f(z)=∑n=−∞∞an(z−c)n. Then, the residue at the point ⁠c⁠ is calculated as: Res⁡(f,c)=12πi∮γf(z)dz=12πi∑n=−∞∞∮γan(z−c)ndz=a−1 using the results from contour integral of a monomial for counter clockwise contour integral ⁠γ⁠ around a point ⁠c⁠. Hence, if a Laurent series representation of a function exists around ⁠c⁠, then its residue around ⁠c⁠ is known by the coefficient of the term ⁠(z−c)−1⁠.
+
+
+=== Application in residue theorem ===
+
+For a meromorphic function ⁠f⁠, with a finite set of singularities within a positively oriented simple closed curve C which does not pass through any singularity, the value of the contour integral is given according to residue theorem, as: ∮Cf(z)dz=2πi∑k=1nI⁡(C,ak)Res⁡(f,ak). where ⁠I⁡(C,ak)⁠, the winding number, is ⁠1⁠ if ⁠ak⁠ is in the interior of ⁠C⁠ and ⁠0⁠ if not, simplifying to: ∮γf(z)dz=2πi∑Res⁡(f,ak) where ⁠ak⁠ are all isolated singularities within the contour ⁠C⁠.
+
+
+== Calculation of residues ==
+Suppose a punctured disk ⁠D={z:0<|z−c|<R}⁠ in the complex plane is given and ⁠f⁠ is a holomorphic function defined (at least) on ⁠D⁠. The residue ⁠Res⁡(f,c)⁠ of ⁠f⁠ at ⁠c⁠ is the coefficient ⁠a−1⁠ of ⁠(z−c)−1⁠ in the Laurent series expansion of ⁠f⁠ around ⁠c⁠. Various methods exist for calculating this value, and the choice of which method to use depends on the function in question, and on the nature of the singularity.
+According to the residue theorem, we have:
+
+Res⁡(f,c)=12πi∮γf(z)dz
+where ⁠γ⁠ traces out a circle around ⁠c⁠ in a counterclockwise manner and does not pass through or contain other singularities within it. We may choose the path ⁠γ⁠ to be a circle of radius ⁠ε⁠ around ⁠c⁠. Since ⁠ε⁠ can be as small as we desire it can be made to contain only the singularity of ⁠c⁠ due to nature of isolated singularities. This may be used for calculation in cases where the integral can be calculated directly, but it is usually the case that residues are used to simplify calculation of integrals, and not the other way around.
+
+
+=== Removable singularities ===
+If the function ⁠f⁠ can be continued to a holomorphic function on the whole disk ⁠|y−c|<R⁠, then ⁠Res⁡(f,c)=0⁠. The converse is not in general true.
+
+
+=== Simple poles ===
+If ⁠c⁠ is a simple pole of ⁠f⁠, the residue of ⁠f⁠ is given by:
+
+Res⁡(f,c)=limz→c(z−c)f(z).
+If that limit does not exist, then ⁠f⁠ instead has an essential singularity at ⁠c⁠. If the limit is ⁠0⁠, then ⁠f⁠ is either analytic at ⁠c⁠ or has a removable singularity there. If the limit is equal to infinity, then the order of the pole is higher than ⁠1⁠.
+It may be that the function ⁠f⁠ can be expressed as a quotient of two functions, ⁠f(z)=g(z)/h(z)⁠, where ⁠g⁠ and ⁠h⁠ are holomorphic functions in a neighbourhood of ⁠c⁠, with ⁠h(c)=0⁠ and ⁠h′(c)≠0⁠. In such a case, L'Hôpital's rule can be used to simplify the above formula to:
+
+Res⁡(f,c)=limz→c(z−c)f(z)=limz→czg(z)−cg(z)h(z)=limz→cg(z)+zg′(z)−cg′(z)h′(z)=g(c)h′(c).
+
+
+=== Limit formula for higher-order poles ===
+More generally, if ⁠c⁠ is a pole of order ⁠p⁠, then the residue of ⁠f⁠ around ⁠z=c⁠ can be found by the formula:
+
+Res⁡(f,c)=1(p−1)!limz→cdp−1dzp−1((z−c)pf(z)).
+This formula can be very useful in determining the residues for low-order poles. For higher-order poles, the calculations can become unmanageable, and series expansion is usually easier. For essential singularities, no such simple formula exists, and residues must usually be taken directly from series expansions.
+
+
+=== Residue at infinity ===
+In general, the residue at infinity is defined as:
+
+Res⁡(f(z),∞)=−Res(1z2f(1z),0).
+If the following condition is met:
+
+lim|z|→∞f(z)=0,
+then the residue at infinity can be computed using the following formula:
+
+Res⁡(f,∞)=−lim|z|→∞zf(z).
+If instead
+
+lim|z|→∞f(z)=c≠0,
+then the residue at infinity is
+
+Res⁡(f,∞)=lim|z|→∞z2f′(z).
+For functions that are meromorphic on the entire complex plane with finitely many singularities, the sum of the residues at the (necessarily) isolated singularities plus the residue at infinity is zero, which gives:
+
+Res⁡(f(z),∞)=−∑kRes⁡(f(z),ak).
+
+
+=== Series methods ===
+If parts or all of a function can be expanded into a Taylor series or Laurent series, which may be possible if the parts or the whole of the function has a standard series expansion, then calculating the residue is significantly simpler than by other methods. The residue of the function is simply given by the coefficient of ⁠(z−c)−1⁠ in the Laurent series expansion of the function.
+
+
+== Examples ==
+
+
+=== Residue from series expansion ===
+
+
+==== Example 1 ====
+As an example, consider the contour integral
+
+∮Cezz5dz
+where ⁠C⁠ is some simple closed curve about ⁠0⁠.
+Let us evaluate this integral using a standard convergence result about integration by series. Substituting the Taylor series for ⁠ez⁠ into the integrand, the integral becomes
+
+∮C1z5(1+z+z22!+z33!+z44!+z55!+z66!+⋯)dz.
+Let us bring the term in ⁠1/z5⁠ into the series. The contour integral of the series then writes
+
+∮C(1z5+zz5+z22!z5+z33!z5+z44!z5+z55!z5+z66!z5+⋯)dz=∮C(1z5+1z4+12!z3+13!z2+14!z+15!+z6!+⋯)dz.
+Since the series converges uniformly on the support of the integration path, we are allowed to exchange integration and summation.  
+The series of the path integrals then collapses to a much simpler form because of the previous computation. So now the integral around ⁠C⁠ of every other term not in the form ⁠cz−1⁠ is zero, and the integral is reduced to
+
+∮C14!zdz=14!∮C1zdz=14!(2πi)=πi12.
+The value 1/4! is the residue of ⁠ez/z5⁠ at ⁠z=0⁠, and is denoted
+
+Res0ezz5, or Resz=0ezz5, or Res⁡(f,0) for f=ezz5.
+
+
+==== Example 2 ====
+As a second example, consider calculating the residues at the singularities of the functionf(z)=sin⁡zz2−zwhich may be used to calculate certain contour integrals. This function appears to have a singularity at ⁠z=0⁠, but if one factorizes the denominator and thus writes the function as f(z)=sin⁡zz(z−1) it is apparent that the singularity at ⁠z=0⁠ is a removable singularity and then the residue at ⁠z=0⁠ is therefore ⁠0⁠.
+The only other singularity is at ⁠z=1⁠. Recall the expression for the Taylor series for a function ⁠g(z)⁠ about ⁠z=a⁠: g(z)=g(a)+g′(a)(z−a)+g″(a)(z−a)22!+g‴(a)(z−a)33!+⋯. So, for ⁠g(z)=sin⁡z⁠ and ⁠a=1⁠ we have sin⁡z=sin⁡1+(cos⁡1)(z−1)+−(sin⁡1)(z−1)22!+−(cos⁡1)(z−1)33!+⋯, and for ⁠g(z)=1/z⁠ and ⁠a=1⁠ we have 1z=1(z−1)+1=1−(z−1)+(z−1)2−(z−1)3+⋯. Multiplying those two series and introducing ⁠1/(z−1)⁠ gives ussin⁡zz(z−1)=sin⁡1z−1+(cos⁡1−sin⁡1)+(z−1)(−sin⁡12!−cos⁡1+sin⁡1)+⋯. So the residue of ⁠f(z)⁠ at ⁠z=1⁠ is ⁠sin⁡1⁠.
+
+
+==== Example 3 ====
+The next example shows that, computing a residue by series expansion, a major role is played by the Lagrange inversion theorem. Let u(z):=∑k≥1ukzk be an entire function, and let v(z):=∑k≥1vkzk with positive radius of convergence, and with ⁠v1≠0⁠. So ⁠v(z)⁠ has a local inverse ⁠V(z)⁠ at ⁠0⁠, and u(1/V(z)) is meromorphic at ⁠0⁠. Then we have: Res0(u(1/V(z)))=∑k=0∞kukvk. Indeed, Res0(u(1/V(z)))=Res0(∑k≥1ukV(z)−k)=∑k≥1ukRes0(V(z)−k)because the first series converges uniformly on any small circle around ⁠0⁠. Using the Lagrange  inversion theorem Res0(V(z)−k)=kvk, and we get the above expression. For example, if u(z)=z+z2 and also ⁠v(z)=z+z2⁠, then V(z)=2z1+1+4z and u(1/V(z))=1+1+4z2z+1+2z+1+4z2z2. The first term contributes ⁠1⁠ to the residue, and the second term contributes ⁠2⁠ since it is asymptotic to ⁠1/z2+2/z⁠.
+With the corresponding stronger symmetric assumptions on ⁠u(z)⁠ and ⁠v(z)⁠, it also follows that Res0(u(1/V))=Res0(v(1/U)), where ⁠U(z)⁠ is a local inverse of ⁠u(z)⁠ at ⁠0⁠.
+
+
+==== Example 4 - Essential singularity ====
+The function f(z)=exp⁡(5iz) is holomorphic on G=ℂ∖{0}. f has the following Laurent series:
+f(z)=∑n=0∞1n!⋅(5iz)n=∑n=−∞0(5i)−n(−n)!⏟=an⋅zn
+The residue of f in z0=0 is the coefficient a−1 in the Laurent series with the center z0=0 as essential singularity:
+Res(f,0)=a−1=(5i)−(−1)(−(−1))!=5i

@@ -1,0 +1,83 @@
+In mathematics, Catalan's constant G is the alternating sum of the reciprocals of the odd square numbers:
+G=∑n=0∞(−1)n(2n+1)2=112−132+152−172+192−⋯.
+Its numerical value is approximately (sequence A006752 in the OEIS)
+
+G = 0.915965594177219015054603514932384110774...,
+and it is also equal to β(2), where β is the Dirichlet beta function. 
+Catalan's constant was named after Eugène Charles Catalan, who found quickly-converging series for its calculation and published a memoir on it in 1865.
+
+
+== Uses ==
+In low-dimensional topology, Catalan's constant is 1/4 of the volume of an ideal hyperbolic octahedron, and therefore 1/4 of the hyperbolic volume of the complement of the Whitehead link. It is 1/8 of the volume of the complement of the Borromean rings.
+In combinatorics and statistical mechanics, it arises in connection with counting domino tilings, spanning trees, and Hamiltonian cycles of grid graphs.
+In number theory, Catalan's constant appears in a conjectured formula for the asymptotic number of primes of the form n2+1 according to Hardy and Littlewood's Conjecture F. However, it is an unsolved problem (one of Landau's problems) whether there are even infinitely many primes of this form.
+Catalan's constant also appears in the calculation of the mass distribution of spiral galaxies.
+
+
+== Properties ==
+
+It is not known whether G is irrational, let alone transcendental. G has been called "arguably the most basic constant whose irrationality and transcendence (though strongly
+suspected) remain unproven".
+As part of the 2026 OpenAI bulk release of mathematical papers, an unverified preprint claiming to prove the irrationality of Catalan's constant was published in GitHub.
+However, partial results exist. It is known that infinitely many of the numbers β(2n) are irrational, where β(s) is the Dirichlet beta function. In particular, at least one of β(2), β(4), β(6), β(8), β(10) and β(12) must be irrational, where β(2) is Catalan's constant. These results by Wadim Zudilin and Tanguy Rivoal are related to similar ones given for the odd zeta constants ζ(2n + 1).
+Catalan's constant is known to be an algebraic period, which follows from some of the double integrals given below.
+
+
+== Series representations ==
+Catalan's constant appears in the evaluation of several rational series including:π216+G2=∑n=0∞1(4n+1)2.π216−G2=∑n=0∞1(4n+3)2.
+The following two formulas involve quickly converging series, and are thus appropriate for numerical computation:
+G=3∑n=0∞124n(−12(8n+2)2+122(8n+3)2−123(8n+5)2+123(8n+6)2−124(8n+7)2+12(8n+1)2)−2∑n=0∞1212n(124(8n+2)2+126(8n+3)2−129(8n+5)2−1210(8n+6)2−1212(8n+7)2+123(8n+1)2)
+and
+G=π8log⁡(2+3)+38∑n=0∞1(2n+1)2(2nn).
+The theoretical foundations for such series are given by Broadhurst, for the first formula, and Ramanujan, for the second formula. The algorithms for fast evaluation of the Catalan constant were constructed by E. Karatsuba. Using these series, calculating Catalan's constant is now about as fast as calculating Apéry's constant, ζ(3).
+Other quickly converging series, due to Guillera and Pilehrood and employed by the y-cruncher software, include:
+
+G=12∑k=0∞(−8)k(3k+2)(2k+1)3(2kk)3
+G=164∑k=1∞256k(580k2−184k+15)k3(2k−1)(6k3k)(6k4k)(4k2k)
+G=−11024∑k=1∞(−4096)k(45136k4−57184k3+21240k2−3160k+165)k3(2k−1)3((2k)!6(3k)!3k!3(6k)!3)
+All of these series have time complexity O(nlog⁡(n)3).
+
+
+== Integral identities ==
+As Seán Stewart writes: "There is a rich and seemingly endless source of definite integrals that can be equated to or expressed in terms of Catalan's constant." Some of these expressions include:
+G=−1πi∫0π/2ln⁡ln⁡tan⁡xln⁡tan⁡xdx,G=∬[0,1]211+x2y2dxdy,G=∫01∫01−x11−x2−y2dydx,G=∫1∞ln⁡t1+t2dt,G=−∫01ln⁡t1+t2dt,G=12∫0π/2tsin⁡tdt,G=∫0π/4ln⁡cot⁡tdt,G=12∫0π/2ln⁡(sec⁡t+tan⁡t)dt,G=∫01arccos⁡t1+t2dt,G=∫01arcsinh⁡t1−t2dt,G=12∫0∞arctan⁡tt1+t2dt,G=12∫01arctanh⁡t1−t2dt,G=∫0∞arccot⁡etdt,G=14∫0π2/4csc⁡tdt,G=116(π2+4∫1∞arccsc2tdt),G=12∫0∞tcosh⁡tdt,G=π2∫1∞(t4−6t2+1)ln⁡ln⁡t(1+t2)3dt,G=12∫0∞arcsin⁡(sin⁡t)tdt,G=1+limα→1−{∫0α(1+6t2+t4)arctan⁡tt(1−t2)2dt+2artanh⁡α−πα1−α2},G=1−18∬ℝ2xsin⁡(2xy/π)(x2+π2)cosh⁡xsinh⁡ydxdy,G=∫0∞∫0∞x4(xy−1)(x+1)2y4(y+1)2log⁡(xy)dxdy,
+where the last three formulas are related to Malmsten's integrals.
+If K(k) is the complete elliptic integral of the first kind, as a function of the elliptic modulus k, then
+G=12∫01K(k)dk.
+If E(k) is the complete elliptic integral of the second kind, as a function of the elliptic modulus k, then
+G=−12+∫01E(k)dk.
+With the gamma function Γ(x + 1) = x!, Catalan's constant is
+G=π4∫01Γ(1+x2)Γ(1−x2)dx=π2∫01/2Γ(1+y)Γ(1−y)dy.
+The integral
+G=Ti2(1)=∫01arctan⁡ttdt
+is a known special function, called the inverse tangent integral, and was extensively studied by Srinivasa Ramanujan.
+
+
+== Relation to special functions ==
+G appears in values of the second polygamma function, also called the trigamma function, at fractional arguments:
+ψ1(14)=π2+8G,ψ1(34)=π2−8G.
+Simon Plouffe gives an infinite collection of identities between the trigamma function, π2 and Catalan's constant; these are expressible as paths on a graph (see § External links below).
+Catalan's constant occurs frequently in relation to the Clausen function, the inverse tangent integral, the inverse sine integral, the Barnes G-function, as well as integrals and series summable in terms of the aforementioned functions.
+As a particular example, by first expressing the inverse tangent integral in its closed form –  in terms of Clausen functions –  and then expressing those Clausen functions in terms of the Barnes G-function, the following expression is obtained (see Clausen function for more):
+G=4πlog⁡G(38)G(78)G(18)G(58)+4πlog⁡Γ(38)Γ(18)+π2log⁡1+22(2−2).
+If one defines the Lerch transcendent Φ(z, s, α) by
+Φ(z,s,α)=∑n=0∞zn(n+α)s,
+then
+G=14Φ(−1,2,12).
+This comes directly from the fact that β(s)=2−sΦ(−1,s,12) and β(2)=G, where β(s) is the Dirichlet beta function
+
+
+== Continued fraction ==
+G can be expressed in the following form:
+G=11+148+3416+5424+7432+9440+⋱.
+The simple continued fraction is given by
+G=11+110+11+18+11+188+⋱.
+This continued fraction would have infinite terms if and only if G is irrational, which is still unresolved.
+The following continued fraction representation gives (asymptotically) 2.08 new correct decimal places per cycle:
+G=132Z0,Zk=a(k)+b(k)Zk+1
+with
+a(k)=3520k6+5632k5+2064k4−384k3−156k2+16k+7,b(k)=(2k+1)4(2k+2)4(20k2−8k+1)(20k2+72k+65).
+
+
+== Known digits ==
+The number of known digits of Catalan's constant G has increased dramatically during the last decades. This is due both to the increase of performance of computers as well as to algorithmic improvements.

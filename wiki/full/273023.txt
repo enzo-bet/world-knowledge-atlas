@@ -1,0 +1,286 @@
+Euler's constant (sometimes called the Euler–Mascheroni constant) is a mathematical constant, usually denoted by the lowercase Greek letter gamma (γ), defined as the limiting difference between the harmonic series and the natural logarithm, denoted here by log:
+γ=limn→∞(∑k=1n1k−log⁡n)=∫1∞(1⌊x⌋−1x)dx.
+Here, ⌊·⌋ represents the floor function.
+The numerical value of Euler's constant, to 50 decimal places, is:
+
+
+== Introduction ==
+The usual definition of Euler's constant is, as stated above, given via the limiting difference between the harmonic series and the natural logarithm. The divergence of the former series was already known centuries prior, and Euler, who sought to find a continuous interpolation of the discrete harmonic series, found its growth rate to be asymptotically equivalent to that of the natural logarithm. In particular, he proved that:
+γ=limn→∞(11+12+13+…+1n−log⁡(n))
+exists. This can be seen by setting an=Hn−log⁡n as the partial terms of the limit (Hn are the harmonic numbers) and noting that this sequence is monotonically decreasing:
+an+1−an=1n+1−log⁡(1+1n)<0
+as well as bounded from below:
+an=∑k=1n1k−∫1n1tdt>0.
+and hence convergent to a constant 0≤γ<1=a1.
+Euler showed that the following infinite series approaches γ:
+γ=∑k=1∞(1k−log⁡(1+1k)).
+This can be seen by noting that its partial sums form a telescoping series, such that the series again yields a limit between the harmonic series and a shifted natural logarithm.
+In general:
+γ=limn→∞(11+12+13+…+1n−log⁡(n+α))≡limn→∞γn(α)
+for any α > −n. However, the rate of convergence of this expansion depends significantly on α. In particular, γn(1/2) exhibits much more rapid convergence than the conventional expansion γn(0). This is because
+12(n+1)<γn(0)−γ<12n,
+while
+124(n+1)2<γn(1/2)−γ<124n2.
+This can also be seen in the following asymptotic formulas:
+
+γ∼Hn−log⁡n−12n+112n2−1120n4+⋯ (Euler)
+γ∼Hn−log⁡(n+12+124n−148n2+⋯) (Negoi)
+γ∼Hn−log⁡n+log⁡(n+1)2−16n(n+1)+130n2(n+1)2−⋯ (Cesàro)
+The third formula is also called the Ramanujan expansion.
+Even so, there exist other series expansions which converge more rapidly than this; some of these are discussed below.
+
+
+== History ==
+The constant first appeared in a 1734 paper by the Swiss mathematician Leonhard Euler, titled De Progressionibus harmonicis observationes (Observations on harmonic progressions; Eneström Index 43), where he described it as "worthy of serious consideration". Euler initially calculated the constant's value to 6 decimal places. In 1781, he calculated it to 16 decimal places. Euler used the notations C and O for the constant. The Italian mathematician Lorenzo Mascheroni attempted to calculate the constant to 32 decimal places, but made errors in the 20th–22nd and 31st–32nd decimal places; starting from the 20th digit, he calculated ...1811209008239 when the correct value is ...0651209008240. In 1790, he used the notations A and a for the constant. Other computations were done by Johann von Soldner in 1809, who used the notation H. The notation γ appears nowhere in the writings of either Euler or Mascheroni, and was chosen at a later time, perhaps because of the constant's connection to the gamma function. For example, the German mathematician Carl Anton Bretschneider used the notation γ in 1835, and Augustus De Morgan used it in a textbook published in parts from 1836 to 1842. Other notations were also occasionally used. Euler's constant was also studied by the Indian mathematician Srinivasa Ramanujan who published one paper on it in 1917. David Hilbert mentioned the irrationality of γ as an unsolved problem that seems "unapproachable" and, allegedly, the English mathematician Godfrey Hardy offered to give up his Savilian Chair at Oxford to anyone who could prove this.
+
+
+== Appearances ==
+Euler's constant appears frequently in mathematics, especially in number theory and analysis. Examples include, among others, the following places: (where '*' means that this entry contains an explicit equation):
+
+
+=== Analysis ===
+The Weierstrass product formula for the gamma function and the Barnes G-function.
+The asymptotic expansion of the gamma function, Γ(1/x)∼x−γ.
+Evaluations of the digamma function at rational values.
+The Laurent series expansion for the Riemann zeta function*, where it is the first of the Stieltjes constants.
+Values of the derivative of the Riemann zeta function and Dirichlet beta function.
+In connection to the Laplace and Mellin transform.
+In the regularization/renormalization of the harmonic series as a finite value.
+Expressions involving the exponential and logarithmic integral.*
+A definition of the cosine integral.*
+In relation to Bessel functions.
+Asymptotic expansions of modified Struve functions.
+In relation to other special functions.
+
+
+=== Number theory ===
+An inequality for Euler's totient function.
+The growth rate of the divisor function.
+A formulation of the Riemann hypothesis.
+The third of Mertens' theorems.*
+The calculation of the Meissel–Mertens constant.
+Lower bounds to specific prime gaps.
+An approximation of the average number of divisors of all numbers from 1 to a given n.
+The Lenstra–Pomerance–Wagstaff conjecture on the frequency of Mersenne primes.
+An estimation of the efficiency of the euclidean algorithm.
+Sums involving the Möbius and von Mangolt function.
+Estimate of the divisor summatory function of the Dirichlet hyperbola method.
+
+
+=== In other fields ===
+In some formulations of Zipf's law.
+The answer to the coupon collector's problem.*
+The mean of the Gumbel distribution.
+An approximation of the Landau distribution.
+The information entropy of the Weibull and Lévy distributions, and, implicitly, of the chi-squared distribution for one or two degrees of freedom.
+An upper bound on Shannon entropy in quantum information theory.
+In dimensional regularization of Feynman diagrams in quantum field theory.
+In the BCS equation on the critical temperature in BCS theory of superconductivity.*
+Fisher–Orr model for genetics of adaptation in evolutionary biology.
+
+
+== Properties ==
+
+
+=== Irrationality and transcendence ===
+The number γ has not been proved algebraic or transcendental. In fact, it is not even known whether γ is irrational. The ubiquity of γ revealed by the large number of equations below and the fact that γ has been called the third most important mathematical constant after π and e makes the irrationality of γ a major open question in mathematics.
+
+However, some progress has been made. In 1959 Andrei Shidlovsky proved that at least one of Euler's constant γ and the Gompertz constant δ is irrational; Tanguy Rivoal proved in 2012 that at least one of them is transcendental. Kurt Mahler showed in 1968 that the number π2Y0(2)J0(2)−γ is transcendental, where J0 and Y0 are the usual Bessel functions. It is known that the transcendence degree of the field ℚ(e,γ,δ) is at least two.
+In 2010, M. Ram Murty and N. Saradha showed that at most one of the Euler-Lehmer constants, i. e. the numbers of the form
+γ(a,q)=limn→∞(∑k=0n1a+kq−log⁡(a+nq)q)
+is algebraic, if q ≥ 2 and 1 ≤ a < q; this family includes the special case γ(2,4) = γ/4.
+Using the same approach, in 2013, M. Ram Murty and A. Zaytseva showed that the generalized Euler constants have the same property, where the generalized Euler constant are defined as
+γ(Ω)=limx→∞(∑n=1x1Ω(n)n−log⁡x⋅limx→∞∑n=1x1Ω(n)x),
+where ⁠Ω⁠ is a fixed list of prime numbers, 1Ω(n)=0 if at least one of the primes in ⁠Ω⁠ is a prime factor of ⁠n⁠, and 1Ω(n)=1 otherwise. In particular, ⁠γ(∅︀)=γ⁠.
+Using a continued fraction analysis, Papanikolaou showed in 1997 that if γ is rational, its denominator must be greater than 10244663. If eγ is a rational number, then its denominator must be greater than 1015000.
+Euler's constant is conjectured not to be an algebraic period, but the values of its first 109 decimal digits seem to indicate that it could be a normal number.
+
+
+=== Continued fraction ===
+The simple continued fraction expansion of Euler's constant is given by:
+
+γ=0+11+11+12+11+12+11+14+…
+which has no apparent pattern. It is known to have at least 16,695,000,000 terms, and it has infinitely many terms if and only if γ is irrational.
+
+Numerical evidence suggests that both Euler's constant γ as well as the constant eγ are among the numbers for which the geometric mean of their simple continued fraction terms converges to Khinchin's constant. Similarly, when pn/qn are the convergents of their respective continued fractions, the limit limn→∞qn1/n appears to converge to Lévy's constant in both cases. However neither of these limits has been proven.
+There also exists a generalized continued fraction for Euler's constant.
+A good simple approximation of γ is given by the reciprocal of the square root of 3 or about 0.57735:
+
+13=0+11+11+12+11+12+11+12+…
+with the difference being about 1 in 7,429.
+
+
+== Formulas and identities ==
+
+
+=== Relation to gamma function ===
+γ is related to the digamma function Ψ and hence to the derivative of the gamma function Γ, when both functions are evaluated at 1. Specifically:
+−γ=Γ′(1)=ψ(1).
+This is equal to the limits:
+−γ=limz→0(Γ(z)−1z)=limz→0(ψ(z)+1z).
+Further limit results are:
+limz→01z(1Γ(1+z)−1Γ(1−z))=2γlimz→01z(1ψ(1−z)−1ψ(1+z))=π23γ2.
+A limit related to the beta function (expressed in terms of gamma functions) is
+γ=limn→∞(Γ(1n)Γ(n+1)n1+1nΓ(2+n+1n)−n2n+1)=limm→∞∑k=1m(mk)(−1)kklog⁡(Γ(k+1)).
+
+
+=== Relation to the zeta function ===
+γ can also be expressed as an infinite sum whose terms involve the Riemann zeta function evaluated at positive integers:
+γ=∑m=2∞(−1)mζ(m)m=log⁡4π+∑m=2∞(−1)mζ(m)2m−1m.
+The constant γ can also be expressed in terms of the sum of the reciprocals of non-trivial zeros ρ of the zeta function:
+
+γ=log⁡4π+∑ρ2ρ−2
+Other series related to the zeta function include:
+γ=32−log⁡2−∑m=2∞(−1)mm−1m(ζ(m)−1)=limn→∞(2n−12n−log⁡n+∑k=2n(1k−ζ(1−k)nk))=limn→∞(2ne2n∑m=0∞2mn(m+1)!∑t=0m1t+1−nlog⁡2+O(12ne2n)).
+The error term in the last equation is a rapidly decreasing function of n. As a result, the formula is well-suited for efficient computation of the constant to high precision.
+Other interesting limits equaling Euler's constant are the antisymmetric limit:
+γ=lims→1+∑n=1∞(1ns−1sn)=lims→1(ζ(s)−1s−1)=lims→0ζ(1+s)+ζ(1−s)2
+and the following formula, established in 1898 by de la Vallée-Poussin:
+γ=limn→∞1n∑k=1n(⌈nk⌉−nk)
+where ⌈ ⌉ are ceiling brackets.
+This formula indicates that when taking any positive integer n and dividing it by each positive integer k less than n, the average fraction by which the quotient n/k falls short of the next integer tends to γ (rather than 0.5) as n tends to infinity.
+Closely related to this is the rational zeta series expression. By taking separately the first few terms of the series above, one obtains an estimate for the classical series limit:
+γ=limn→∞(∑k=1n1k−log⁡n−∑m=2∞ζ(m,n+1)m),
+where ζ(s, k) is the Hurwitz zeta function. The sum in this equation involves the harmonic numbers, Hn. Expanding some of the terms in the Hurwitz zeta function gives:
+Hn=log⁡(n)+γ+12n−112n2+1120n4−ε,
+where 0 < ε < ⁠1/252n6⁠.
+γ can also be expressed as follows where A is the Glaisher–Kinkelin constant:
+γ=12log⁡(A)−log⁡(2π)+6π2ζ′(2)
+γ can also be expressed as follows, which can be proven by expressing the zeta function as a Laurent series:
+γ=limn→∞(−n+ζ(n+1n))
+
+
+=== Relation to triangular numbers ===
+Numerous formulations have been derived that express γ in terms of sums and logarithms of triangular numbers. One of the earliest of these is a formula for the nth harmonic number attributed to Srinivasa Ramanujan where γ is related to log⁡2Tk in a series that considers the powers of 1Tk (an earlier, less-generalizable proof by Ernesto Cesàro gives the first two terms of the series, with an error term):
+
+γ=Hu−12log⁡2Tu−∑k=1vR(k)Tuk−ΘvR(v+1)Tuv+1
+From Stirling's approximation follows a similar series:
+
+γ=log⁡2π−∑k=2∞ζ(k)Tk
+The series of inverse triangular numbers also features in the study of the Basel problem posed by Pietro Mengoli. Mengoli proved that ∑k=1∞12Tk=1, a result Jacob Bernoulli later used to estimate the value of ζ(2), placing it between 1 and ∑k=1∞22Tk=∑k=1∞1Tk=2. This identity appears in a formula used by Bernhard Riemann to compute roots of the zeta function, where γ is expressed in terms of the sum of roots ρ plus the difference between Boya's expansion and the series of exact unit fractions ∑k=1∞1Tk:
+
+γ−log⁡2=log⁡2π+∑ρ2ρ−∑k=1∞1Tk
+
+
+=== Integrals ===
+γ equals the value of a number of definite integrals:
+γ=−∫0∞e−xlog⁡xdx=−∫01log⁡(log⁡1x)dx=∫0∞(1ex−1−1x⋅ex)dx=∫011−e−xxdx−∫1∞e−xxdx=∫01(1log⁡x+11−x)dx=∫0∞(11+xk−e−x)dxx,k>0=2∫0∞e−x2−e−xxdx,=12+∫0∞log⁡(1+log⁡(1+1t)24π2)dt=12+∫0∞2xdx(x2+1)(e2πx−1)=1π∫0πsin⁡xxexcot⁡xlog⁡(sin⁡xxexcot⁡x)dx=∫01Hxdx,=1−∫01{1/x}dx
+where Hx is the fractional harmonic number, and {1/x} is the fractional part of 1/x.
+Definite integrals in which γ appears include:
+∫0∞e−x2log⁡xdx=−(γ+2log⁡2)π4∫0∞e−xlog2xdx=γ2+π26∫0∞e−xlog⁡xex+1dx=12log22−γ∫0∞log⁡xcosh2xdx=log⁡π4−γ
+We also have Catalan's 1875 integral
+γ=∫01(11+x∑n=1∞x2n−1)dx.
+One can express γ using a special case of Hadjicostas's formula as a double integral with equivalent series:
+γ=∫01∫01x−1(1−xy)log⁡xydxdy=∑n=1∞(1n−log⁡n+1n).
+An interesting comparison by Sondow is the double integral and alternating series
+log⁡4π=∫01∫01x−1(1+xy)log⁡xydxdy=∑n=1∞((−1)n−1(1n−log⁡n+1n)).
+It shows that log ⁠4/π⁠ may be thought of as an "alternating Euler constant".
+
+
+=== Series expansions ===
+The two constants are also related by the pair of series
+γ=∑n=1∞N1(n)+N0(n)2n(2n+1)log⁡4π=∑n=1∞N1(n)−N0(n)2n(2n+1),
+where N1(n) and N0(n) are the number of 1s and 0s, respectively, in the base 2 expansion of n.
+This series for γ is equivalent to a series Nielsen found in 1897:
+γ=1−∑k=2∞(−1)k⌊log2k⌋k+1.
+In 1910, Vacca found the closely related series
+γ=∑k=1∞(−1)k⌊log2k⌋k=12−13+2(14−15+16−17)+3(18−19+110−111+⋯−115)+⋯,
+where log2 is the logarithm to base 2 and ⌊ ⌋ is the floor function.
+This can be generalized to:
+γ=∑k=1∞⌊logBk⌋kε(k)where:ε(k)={B−1,if B∣n−1,if B∤n
+In 1926 Vacca found a second series:
+γ+ζ(2)=∑k=2∞(1⌊k⌋2−1k)=∑k=2∞k−⌊k⌋2k⌊k⌋2=12+23+122∑k=12⋅2kk+22+132∑k=13⋅2kk+32+⋯
+From the Malmsten–Kummer expansion for the logarithm of the gamma function we get:
+γ=log⁡π−4log⁡(Γ(34))+4π∑k=1∞(−1)k+1log⁡(2k+1)2k+1.
+Ramanujan, in his lost notebook gave a series that approaches γ:
+γ=log⁡2−∑n=1∞∑k=3n−1+123n−122n(3k)3−3k
+An important expansion for Euler's constant is due to Fontana and Mascheroni
+γ=∑n=1∞|Gn|n=12+124+172+192880+3800+⋯,
+where Gn are Gregory coefficients. This series is the special case k = 1 of the expansions
+γ=Hk−1−log⁡k+∑n=1∞(n−1)!|Gn|k(k+1)⋯(k+n−1)=Hk−1−log⁡k+12k+112k(k+1)+112k(k+1)(k+2)+19120k(k+1)(k+2)(k+3)+⋯
+convergent for k = 1, 2, ...
+A similar series with the Cauchy numbers of the second kind Cn is
+γ=1−∑n=1∞Cnn(n+1)!=1−14−572−132−25114400−191728−…
+Blagouchine (2018) found a generalisation of the Fontana–Mascheroni series
+γ=∑n=1∞(−1)n+12n{ψn(a)+ψn(−a1+a)},a>−1
+where ψn(a) are the Bernoulli polynomials of the second kind, which are defined by the generating function
+z(1+z)slog⁡(1+z)=∑n=0∞znψn(s),|z|<1.
+For any rational a this series contains rational terms only. For example, at a = 1, it becomes
+γ=34−1196−172−31146080−51152−72912322432−243100352−…
+Other series with the same polynomials include these examples:
+γ=−log⁡(a+1)−∑n=1∞(−1)nψn(a)n,ℜ(a)>−1
+and
+γ=−21+2a{log⁡Γ(a+1)−12log⁡(2π)+12+∑n=1∞(−1)nψn+1(a)n},ℜ(a)>−1
+where Γ(a) is the gamma function.
+A series related to the Akiyama–Tanigawa algorithm is
+γ=log⁡(2π)−2−2∑n=1∞(−1)nGn(2)n=log⁡(2π)−2+23+124+7540+172880+4112600+…
+where Gn(2) are the Gregory coefficients of the second order.
+As a series of prime numbers:
+γ=limn→∞(log⁡n−∑p≤nlog⁡pp−1).
+Alabdulmohsin derived closed-form expressions for the sums of errors of approximations for the harmonic numbers:
+∑n=1∞(log⁡n+γ+12n−Hn)=log⁡(2π)−1−γ2∑n=1∞(log⁡n(n+1)+γ−Hn)=log⁡(2π)−12−γ∑n=1∞(−1)n(log⁡n+γ−Hn)=log⁡π−γ2
+
+
+=== Exponential ===
+The constant eγ is important in number theory.  Its numerical value is:
+
+eγ equals the following limit, where pn is the nth prime number:
+eγ=limn→∞1log⁡pn∏i=1npipi−1.
+This restates the third of Mertens' theorems.
+We further have the following product involving the three constants e, π and γ:
+π26eγ=limn→∞log⁡pn∏i=1npipi+1.
+The exponential also appears in the Weierstrass product formula for the reciprocal of the gamma function:
+1Γ(z)=zeγz∏n=1∞(e−zn(1+zn)).
+It also holds that
+eπ2+e−π2πeγ=∏n=1∞(e−1n(1+1n+12n2)).
+Other infinite products relating to eγ include:
+e1+γ22π=∏n=1∞e−1+12n(1+1n)ne3+2γ2π=∏n=1∞e−2+2n(1+2n)n.
+These products result from the Barnes G-function.
+In addition,
+eγ=21⋅221⋅33⋅23⋅41⋅334⋅24⋅441⋅36⋅55⋯
+where the nth factor is the (n + 1)th root of
+∏k=0n(k+1)(−1)k+1(nk).
+This infinite product, first discovered by Ser in 1926, was rediscovered by Sondow using hypergeometric functions.
+
+
+== Known digits ==
+Euler's constant has been among the mathematical constants that have been calculated to the highest precision, with the record standing at over 1 trillion as of 2026.
+
+
+== Generalizations ==
+
+
+=== Stieltjes constants ===
+
+Euler's generalized constants are given by
+γα=limn→∞(∑k=1n1kα−∫1n1xαdx)
+for 0 < α < 1, with γ as the special case α = 1.  Extending for  α > 1 gives:
+γα=ζ(α)−1α−1
+with again the limit:
+γ=lima→1(ζ(a)−1a−1)
+This can be further generalized to
+cf=limn→∞(∑k=1nf(k)−∫1nf(x)dx)
+for some arbitrary decreasing function f. Setting
+fn(x)=(log⁡x)nx
+gives rise to the Stieltjes constants γn, that occur in the Laurent series expansion of the Riemann zeta function:
+
+ζ(1+s)=1s+∑n=0∞(−1)nn!γnsn.
+with γ0=γ=0.577…
+
+
+=== Euler–Lehmer constants ===
+Euler–Lehmer constants are given by summation of inverses of numbers in a common
+modulo class:
+γ(a,q)=limx→∞(∑0<n≤xn≡a(modq)1n−log⁡xq).
+The basic properties are
+γ(0,q)=γ−log⁡qq,∑a=0q−1γ(a,q)=γ,qγ(a,q)=γ−∑j=1q−1e−2πaijqlog⁡(1−e2πijq),
+and if the greatest common divisor gcd(a,q) = d then
+qγ(a,q)=qdγ(ad,qd)−log⁡d.
+
+
+=== Masser–Gramain constant ===
+A two-dimensional generalization of Euler's constant is the Masser–Gramain constant. It is defined as the following limiting difference:
+
+δ=limn→∞(−log⁡n+∑k=2n1πrk2)
+where rk is the smallest radius of a disk in the complex plane containing at least k Gaussian integers.
+The following bounds have been established: 1.819776<δ<1.819833.

@@ -1,0 +1,131 @@
+In statistics, the Gauss–Markov theorem (or simply Gauss theorem) states that, under certain conditions, the ordinary least squares (OLS) estimator for linear regression has the lowest sampling variance among all linear unbiased estimators. In practical terms, the theorem guarantees that among those estimators, OLS yields regression coefficient estimates that vary the least across samples. This means OLS is the best linear unbiased estimator (BLUE). The conditions for the theorem are that the model errors are each mean zero, have finite equal variances, and are all mutually uncorrelated. The errors need not be normal, nor independent and identically distributed. 
+This theorem holds only for unbiased estimators, since there exist biased estimators with lower variance. See, for example, ridge regression or the James–Stein estimator (which is a nonlinear biased estimator).
+The theorem is named after Carl Friedrich Gauss and Andrey Markov, although Gauss's work significantly predates Markov's. Gauss derived the result under the stronger assumptions of independence and normality, but Markov later showed the same result under the more relaxed modern assumptions. Alexander Aitken further extended the result to non-spherical errors (correlated errors or those with unequal variances), for which generalized least squares (GLS) is BLUE.
+
+
+== Statement ==
+The theorem is stated here in three parts: the model, the assumptions, and the conclusion that OLS is BLUE, whose terms are defined in reverse order (estimator, unbiased, linear, best). 
+
+
+=== Model ===
+Suppose we have, in matrix notation, the linear relationship
+y=Xβ+ε,(y,ε∈ℝn,β∈ℝK and X∈ℝn×K),
+where βj are non-random but unobservable parameters, Xij are non-random and observable (called the "explanatory variables"), εi are random, and so yi are random. The random variables εi are called the "disturbance", "noise" or simply "error" (will be contrasted with "residual" later in the article; see errors and residuals in statistics).
+
+
+=== Assumptions ===
+The Gauss–Markov assumptions are:
+
+Linear: The model is linear in the parameters β, as in the relationship above.
+Uncorrelated: Distinct error terms are uncorrelated: Cov⁡(εi,εj)=0,∀i≠j.
+Mean zero: The errors have mean zero: E⁡[εi]=0.
+Homoscedastic: The errors are homoscedastic, that is, all have the same finite variance: Var⁡(εi)=σ2<∞ for all i.
+Full rank: The matrix X has full column rank, so that X𝖳X is invertible.
+The first four are weaker than the LINE conditions (linearity, independence, normality, equal variance) often taught for regression inference: the errors need not be independent or normal.
+
+
+=== Definitions ===
+
+
+==== Estimator ====
+The ordinary least squares estimator (OLS) is the function
+β^=(X𝖳X)−1X𝖳y
+of y and X (where X𝖳 denotes the transpose of X) that minimizes the sum of squares of residuals (misprediction amounts):
+∑i=1n(yi−ŷi)2=∑i=1n(yi−∑j=1Kβ̂jXij)2.
+For a proof that this estimator minimizes rather than maximizes the sum of squared residuals, see Proofs involving ordinary least squares.
+
+
+==== Unbiased ====
+The estimator is said to be unbiased if and only if
+E⁡[β̂j]=βj
+regardless of the values of Xij.
+
+
+==== Linear ====
+A linear estimator of βj is a linear combination
+β^j=c1jy1+⋯+cnjyn,
+in which the coefficients cij are not allowed to depend on the underlying coefficients βj, since those are not observable, but are allowed to depend on the values Xij, since these data are observable.
+
+
+==== Best ====
+Now, let ∑j=1Kλjβj be some linear combination of the coefficients. Then the mean squared error of the corresponding estimation is
+E⁡[(∑j=1Kλj(β̂j−βj))2],
+in other words, it is the expectation of the square of the weighted sum (across parameters) of the differences between the estimators and the corresponding parameters to be estimated. (Since we are considering the case in which all the parameter estimates are unbiased, this mean squared error is the same as the variance of the linear combination.)
+The best linear unbiased estimator (BLUE) of the vector β of parameters βj is one with the smallest mean squared error for every vector λ of linear combination parameters.  This is equivalent to the condition that
+Var⁡(β~)−Var⁡(β̂)
+is a positive semi-definite matrix for every other linear unbiased estimator β~.
+
+
+=== Theorem ===
+The theorem now states that the OLS estimator is a best linear unbiased estimator (BLUE).
+The main idea of the proof is that the least-squares estimator is uncorrelated with every linear unbiased estimator of zero, i.e., with every linear combination a1y1+⋯+anyn whose coefficients do not depend upon the unobservable β but whose expected value is always zero.
+
+
+== Proof ==
+Let β~=Cy be another linear estimator of β with C=(XTX)−1XT+D where D is a K×n non-zero matrix. As we're restricting to unbiased estimators, minimum mean squared error implies minimum variance. The goal is therefore to show that such an estimator has a variance no smaller than that of β^, the OLS estimator. We calculate:
+
+E⁡[β~]=E⁡[Cy]=E⁡[((XTX)−1XT+D)(Xβ+ε)]=((XTX)−1XT+D)Xβ+((XTX)−1XT+D)E⁡[ε]=((XTX)−1XT+D)XβE⁡[ε]=0=(XTX)−1XTXβ+DXβ=(IK+DX)β.
+Therefore, since β is unobservable, β~ is unbiased if and only if DX=0. Then:
+
+Var⁡(β~)=Var⁡(Cy)=C Var(y)CT=σ2CCT=σ2((XTX)−1XT+D)(X(XTX)−1+DT)=σ2((XTX)−1XTX(XTX)−1+(XTX)−1XTDT+DX(XTX)−1+DDT)=σ2(XTX)−1+σ2(XTX)−1(DX)T+σ2DX(XTX)−1+σ2DDT=σ2(XTX)−1+σ2DDTDX=0=Var⁡(β^)+σ2DDTσ2(XTX)−1=Var⁡(β^)
+Since DDT is a positive semidefinite matrix, Var⁡(β~) exceeds Var⁡(β^) by a positive semidefinite matrix.
+
+
+=== Remarks on the proof ===
+As it has been stated before, the condition of Var⁡(β~)−Var⁡(β^) is a positive semidefinite matrix is equivalent to the property that the best linear unbiased estimator of ℓTβ is ℓTβ^ (best in the sense that it has minimum variance). To see this, let ℓTβ~ another linear unbiased estimator of ℓTβ.
+
+Var⁡(ℓTβ~)=ℓTVar⁡(β~)ℓ=σ2ℓT(XTX)−1ℓ+ℓTDDTℓ=Var⁡(ℓTβ^)+(DTℓ)T(DTℓ)≥Var⁡(ℓTβ^)
+Moreover, equality holds if and only if DTℓ=0. We calculate
+
+ℓTβ~=ℓT(((XTX)−1XT+D)Y) from above=ℓT(XTX)−1XTY+ℓTDY=ℓTβ^+(DTℓ)TY=ℓTβ^DTℓ=0
+This proves that the equality holds if and only if ℓTβ~=ℓTβ^ which gives the uniqueness of the OLS estimator as a BLUE.
+
+
+== Generalized least squares estimator ==
+The generalized least squares (GLS), developed by Aitken, extends the Gauss–Markov theorem to the case where the error vector has a non-scalar covariance matrix. The Aitken estimator is also a BLUE.
+
+
+== Gauss–Markov theorem as stated in econometrics ==
+In most treatments of OLS, the regressors (parameters of interest) in the design matrix 𝐗 are assumed to be fixed in repeated samples. This assumption is considered inappropriate for a predominantly nonexperimental science like econometrics. Instead, the assumptions of the Gauss–Markov theorem are stated conditional on 𝐗.
+
+
+=== Linearity ===
+The dependent variable is assumed to be a linear function of the variables specified in the model. The specification must be linear in its parameters. This does not mean that there must be a linear relationship between the independent and dependent variables. The independent variables can take non-linear forms as long as the parameters are linear.  The equation y=β0+β1x2, qualifies as linear while y=β0+β12x can be transformed to be linear by replacing β12 by another parameter, say γ. An equation with a parameter dependent on an independent variable does not qualify as linear, for example y=β0+β1(x)⋅x, where β1(x) is a function of x.
+Data transformations are often used to convert an equation into a linear form. For example, the Cobb–Douglas function—often used in economics—is nonlinear:
+
+Y=ALαK1−αeε
+But it can be expressed in linear form by taking the natural logarithm of both sides:
+
+ln⁡Y=ln⁡A+αln⁡L+(1−α)ln⁡K+ε=β0+β1ln⁡L+β2ln⁡K+ε
+This assumption also covers specification issues: assuming that the proper functional form has been selected and there are no omitted variables.
+One should be aware, however, that the parameters that minimize the residuals of the transformed equation do not necessarily minimize the residuals of the original equation.
+
+
+=== Strict exogeneity ===
+For all n observations, the expectation—conditional on the regressors—of the error term is zero:
+
+E⁡[εi∣𝐗]=E⁡[εi∣𝐱1,…,𝐱n]=0.
+where 𝐱i=[xi1xi2⋯xik]T is the data vector of regressors for the ith observation, and consequently 𝐗=[𝐱1T𝐱2T⋯𝐱nT]T is the data matrix or design matrix.
+Geometrically, this assumption implies that 𝐱i and εi are orthogonal to each other, so that their inner product (i.e., their cross moment) is zero.
+
+E⁡[𝐱j⋅εi]=[E⁡[xj1⋅εi]E⁡[xj2⋅εi]⋮E⁡[xjk⋅εi]]=𝟎for all i,j∈n
+This assumption is violated if the explanatory variables are measured with error, or are endogenous. Endogeneity can be the result of simultaneity, where causality flows back and forth between both the dependent and independent variable. Instrumental variable techniques are commonly used to address this problem.
+
+
+=== Full rank ===
+The sample data matrix 𝐗 must have full column rank.
+
+rank⁡(𝐗)=k
+Otherwise 𝐗T𝐗 is not invertible and the OLS estimator cannot be computed.
+A violation of this assumption is perfect multicollinearity, i.e. some explanatory variables are linearly dependent. One scenario in which this will occur is called "dummy variable trap," when a base dummy variable is not omitted resulting in perfect correlation between the dummy variables and the constant term.
+Multicollinearity (as long as it is not "perfect") can be present resulting in a less efficient, but still unbiased estimate. The estimates will be less precise and highly sensitive to particular sets of data. Multicollinearity can be detected from condition number or the variance inflation factor, among other tests.
+
+
+=== Spherical errors ===
+The outer product of the error vector must be spherical.
+
+E⁡[𝜺𝜺T∣𝐗]=Var⁡[𝜺∣𝐗]=[σ20⋯00σ2⋯0⋮⋮⋱⋮00⋯σ2]=σ2𝐈with σ2>0
+This implies the error term has uniform variance (homoscedasticity) and no serial correlation. If this assumption is violated, OLS is still unbiased, but inefficient. The term "spherical errors" will describe the multivariate normal distribution: if Var⁡[𝜺∣𝐗]=σ2𝐈 in the multivariate normal density, then the equation f(ε)=c is the formula for a ball centered at μ with radius σ in n-dimensional space.
+Heteroskedasticity occurs when the amount of error is correlated with an independent variable. For example, in a regression on food expenditure and income, the error is correlated with income.  Low income people generally spend a similar amount on food, while high income people may spend a very large amount or as little as low income people spend. Heteroskedastic can also be caused by changes in measurement practices. For example, as statistical offices improve their data, measurement error decreases, so the error term declines over time.
+This assumption is violated when there is autocorrelation.  Autocorrelation can be visualized on a data plot when a given observation is more likely to lie above a fitted line if adjacent observations also lie above the fitted regression line. Autocorrelation is common in time series data where a data series may experience "inertia." If a dependent variable takes a while to fully absorb a shock. Spatial autocorrelation can also occur geographic areas are likely to have similar errors. Autocorrelation may be the result of misspecification such as choosing the wrong functional form. In these cases, correcting the specification is one possible way to deal with autocorrelation.
+When the spherical errors assumption may be violated, the generalized least squares estimator can be shown to be BLUE.

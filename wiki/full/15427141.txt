@@ -1,0 +1,72 @@
+In number theory, the Lander, Parkin, and Selfridge conjecture (the LPS conjecture) is an unsolved conjecture about Diophantine equations involving equal sums of like powers. It predicts that every nontrivial equality
+x1k+x2k+⋯+xmk=y1k+y2k+⋯+ynk
+between sums of positive integer kth powers must contain at least k terms in total; in other words,
+m+n≥k.
+Here, “nontrivial” means that no term occurs on both sides after common terms have been cancelled. The statement arose from a question posed by Leon J. Lander, Thomas R. Parkin, and John Selfridge in their 1967 survey of equal sums of like powers.
+The conjecture remains open. In particular, no nontrivial positive-integer solution is known to
+a5+b5=c5+d5.
+
+
+== Statement ==
+Let k≥2 and let m,n≥1. Since the two sides may be interchanged, one may assume that m≤n. Consider an equation
+∑i=1mxik=∑j=1nyjk,
+where all the xi and yj are positive integers and
+xi≠yj
+for every i and j. Repetitions within the same side of the equation are not excluded. The LPS conjecture states that such an equation can have a solution only if
+m+n≥k.
+An equation of this form is commonly described as having type (k,m,n). The original survey used the notation (k.m.n). A solution is called primitive if
+gcd⁡(x1,…,xm,y1,…,yn)=1.
+Every nonprimitive solution is obtained from a primitive one by multiplying all the bases by a common positive integer.
+In the one-sided case m=1, the conjecture says that
+a1k+a2k+⋯+ark=bk⟹r≥k−1.
+This is weaker by one summand than Euler's sum of powers conjecture, which asserted that r≥k.
+
+
+== Historical background ==
+Euler's sum of powers conjecture was intended as a generalization of Fermat's Last Theorem. It asserted that a kth power could not be written as the sum of fewer than k positive kth powers.
+In 1966, Lander and Parkin disproved Euler's conjecture by finding
+275+845+1105+1335=1445.
+
+This identity has only four summands on the left, contradicting Euler's proposed bound for fifth powers. However, it has five terms altogether, so it satisfies the later LPS bound with equality.
+In their 1967 survey, Lander, Parkin, and Selfridge organized equations by type (k,m,n) and asked, among other questions, whether such an equation is never solvable when m+n<k. The affirmative answer to that question became known as the Lander, Parkin, and Selfridge conjecture.
+Euler's original conjecture was subsequently also disproved for fourth powers. Noam Elkies found a solution to
+a4+b4+c4=d4,
+and developed a construction yielding further solutions. Roger Frye later found the smallest such solution:
+958004+2175194+4145604=4224814.
+ These quartic identities have four terms in total and therefore lie on, rather than below, the boundary predicted by the LPS conjecture.
+
+
+== Elementary cases ==
+The conjecture is true for k≤4.
+For k=2, both sides must contain at least one term, so an equation with fewer than two terms is impossible. For k=3, an equation with fewer than three terms would have one term on each side; positivity would then force the two bases to be equal, contrary to the nontriviality condition.
+For k=4, after exchanging the sides if necessary, the only possible nontrivial type with fewer than four terms is (4,1,2). This would give an equation
+a4=b4+c4,
+which is impossible by Fermat's Last Theorem. Consequently, the first unresolved exponent is k=5.
+For k=5, Fermat's Last Theorem rules out equations of type (5,1,2). Thus the possible counterexample types at this exponent are
+(5,1,3)and(5,2,2).
+Neither is known to have a solution in positive integers.
+
+
+== Solutions on the conjectured boundary ==
+Numerous solutions are known with m+n=k. Selected primitive examples are:
+
+These examples show that the conjectured inequality, if true, is sharp: m+n≥k cannot be replaced by the stronger inequality m+n>k.
+Boundary solutions do not constitute progress toward a counterexample. A counterexample must have strictly fewer than k terms after all common terms have been cancelled.
+
+
+== Known solutions with one term on a side ==
+
+In the special case m=1, a solution is a partition of a kth power into n like powers. Some known solutions meeting the proposed constraint n≤k are:
+
+
+== Current status and partial results ==
+No counterexample to the LPS conjecture is known. The equation
+a5+b5=c5+d5
+is the smallest-exponent two-versus-two case that the conjecture predicts to be impossible. It remains unknown whether it has a nontrivial solution in positive integers.
+Several results show that solutions to related equations are sparse without proving their complete nonexistence. For fixed k≥5, Timothy Browning obtained upper bounds for the number of integers up to a given height that have more than one essentially distinct coprime representation as a sum of two kth powers. Such density estimates are consistent with the conjecture but do not rule out isolated solutions.
+Browning later proved analogous paucity results for equations
+f(x1)+f(x2)=f(x3)+f(x4)
+involving broad classes of higher-degree polynomials.
+The conjecture also has consequences outside the direct study of equal sums. Kiss and Sándor observed that it would imply a density conjecture for generalized Sidon sets Bh[g] built from perfect kth powers, in the range h<k/2, where h denotes the number of summands allowed.
+The conjecture has also been adopted as a working hypothesis in related problems. Assuming the special case that no two sums of twelve distinct kth powers are equal when k≥25, Croot and Yip derived an upper bound on the size of Diophantine tuples with property Dk(n) that is absolute, and in particular independent of n. That conditional bound has been carried into subsequent work on bipartite Diophantine tuples.
+Computational searches and algebraic constructions have produced many solutions of types satisfying m+n≥k. They provide evidence about which boundary and above-boundary types are solvable, but a finite search cannot establish the LPS lower bound for arbitrary integers.

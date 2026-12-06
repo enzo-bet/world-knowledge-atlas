@@ -1,0 +1,153 @@
+Marie-Sophie Germain (French: [maʁi sɔfi ʒɛʁmɛ̃]; 1 April 1776 – 27 June 1831) was a French mathematician, physicist, and philosopher. Despite initial opposition from her parents and difficulties presented by society, she gained education from books in her father's library, including ones by Euler, and from correspondence under the pseudonym of Monsieur Le Blanc with famous mathematicians, such as Lagrange, Legendre, and Gauss. One of the pioneers of elasticity theory, she won the grand prize from the Paris Academy of Sciences for her essay on the subject. Her work on Fermat's Last Theorem provided a foundation for mathematicians exploring the subject for hundreds of years after. Because of prejudice against her sex, she was unable to make a career out of mathematics, but she worked independently throughout her life. Before her death, Gauss had recommended that she be awarded an honorary degree, but that never happened. On 27 June 1831, she died from breast cancer. Following the publication of a biography in the late 1870s marking the centenary of her life, a street and a girls' school were named after her. The Academy of Sciences established the Sophie Germain Prize in her honour.
+
+
+== Early life ==
+
+
+=== Family ===
+Marie-Sophie Germain was born in a house on Rue Saint-Denis on 1 April 1776, in Paris, France, to Marie-Madeline (née Gruguelin) and Ambroise-François Germain and was baptised the same day. She was from a bourgeois family. According to most sources, her father was a wealthy silk merchant, though some believe he was a goldsmith. In 1789, he was elected as a representative of the bourgeoisie to the États-Généraux, which he saw change into the National Assembly. It has been assumed that Sophie witnessed many discussions between her father and his friends on politics and philosophy. Gray proposes that after his political career, Ambroise-François became the director of a bank. The family remained well-off enough to support Germain throughout her adult life.
+Marie-Sophie had one older sister, Marie-Madeline and one younger sister, Angélique-Ambroise. Her mother was also named Marie-Madeline, and this plethora of "Maries" may have been the reason she went by Sophie. Germain's nephew Armand-Jacques Lherbette, her sister Marie-Madeline's son, published some of Germain's work after she died (see Work in Philosophy).
+
+
+=== Introduction to mathematics ===
+When Germain was 13, the Bastille fell, and the revolutionary atmosphere of the city forced her to stay inside. For entertainment, she turned to her father's library. Here she found Jean-Étienne Montucla's L'Histoire des Mathématiques, and his story of the death of Archimedes intrigued her.
+Germain thought that if the geometry method, which at that time referred to all of pure mathematics, could hold such fascination for Archimedes, it was a subject worthy of study. So she pored over every book on mathematics in her father's library, even teaching herself Latin and Greek, so she could read works like those of Isaac Newton and Leonhard Euler. She also enjoyed Traité d'Arithmétique by Étienne Bézout and Le Calcul Différentiel by Jacques Antoine-Joseph Cousin. Later, Cousin visited Germain at home, encouraging her in her studies.
+Germain's parents did not at all approve of her sudden fascination with mathematics, which was then thought inappropriate for a woman. When night came, they would deny her warm clothes and a fire for her bedroom to try to keep her from studying, but after they left, she would take out candles, wrap herself in quilts and do mathematics. After some time, her mother secretly supported her.
+
+
+=== École Polytechnique ===
+
+In 1794, when Germain was 18, the École Polytechnique opened in Paris. As a woman, Germain was barred from attending, but the new system of education made the "lecture notes available to all who asked". The new method also required the students to "submit written observations". Germain obtained the lecture notes and began sending her work to Joseph Louis Lagrange, a faculty member. She used the name of a former student Monsieur Antoine-Auguste Le Blanc, "fearing", as she later explained to Gauss, "the ridicule attached to a female scientist". When Lagrange saw the intelligence and originality of M. Le Blanc, he requested a meeting, and thus Sophie was forced to disclose her true identity. Fortunately, Lagrange did not mind that Germain was a woman, and he became her mentor and friend.
+
+
+== Early work in number theory ==
+
+
+=== Correspondence with Legendre ===
+Germain first became interested in number theory in 1798 when Adrien-Marie Legendre published Essai sur la théorie des nombres. After studying the work, she opened correspondence with him on number theory, and later, elasticity. Legendre included some of Germain's work in the Supplément to his second edition of the Théorie des Nombres, where he calls it très ingénieuse ("very ingenious"). See also her work on Fermat's Last Theorem below.
+
+
+=== Correspondence with Gauss ===
+Germain's interest in number theory was renewed when she read Carl Friedrich Gauss's monumental work Disquisitiones Arithmeticae. After three years of working through the exercises and trying her own proofs for some of the theorems, she wrote, again under the pseudonym of M. Le Blanc, to the author himself, who was one year younger than she. Gauss's replies were mailed to the home of Antoine-Isaac, Baron Silvestre De Sacy, who must have understood Germain's reasons for assuming a masculine pseudonym and agreed to help her conceal her identity.
+The first letter, dated 21 November 1804, discussed Gauss's Disquisitiones and presented some of Germain's work on Fermat's Last Theorem. In the letter, Germain claimed to have proved the theorem for n = p − 1, where p is a prime number of the form p = 8k + 7. However, her proof contained a weak assumption, and Gauss's reply did not comment on Germain's proof.
+Around 1807 (sources differ), during the Napoleonic wars, the French were occupying the German town of Braunschweig, where Gauss lived. Germain, concerned that he might suffer the fate of Archimedes, wrote to General Pernety (Joseph Marie de Pernety), a family friend, requesting that he ensure Gauss's safety. General Pernety sent the chief of a battalion to meet with Gauss personally to see that he was safe. As it turned out, Gauss was fine, but he was confused by the mention of Sophie's name.
+Three months after the incident, Germain disclosed her true identity to Gauss. He replied:
+
+How can I describe my astonishment and admiration on seeing my esteemed correspondent M. Le Blanc metamorphosed into this celebrated person ... when a woman, because of her sex, our customs and prejudices, encounters infinitely more obstacles than men in familiarising herself with [number theory's] knotty problems, yet overcomes these fetters and penetrates that which is most hidden, she doubtless has the noblest courage, extraordinary talent, and superior genius.
+
+Gauss's letters to Olbers show that his praise for Germain was sincere. In the same 1807 letter, Germain claimed that if xn+yn is of the form h2+nf2, then x+y is also of that form. Gauss replied with a counterexample: 1511+811 can be written as h2+11f2, but 15+8 cannot.
+Although Gauss thought well of Germain, his replies to her letters were often delayed, and he generally did not review her work. Eventually his interests turned away from number theory, and in 1809 the letters ceased. Despite the friendship of Germain and Gauss, they never met.
+
+
+== Work in elasticity ==
+
+
+=== Germain's first attempt for the Academy Prize ===
+
+When Germain's correspondence with Gauss ceased, she took interest in a contest sponsored by the Paris Academy of Sciences concerning Ernst Chladni's experiments with vibrating metal plates. The object of the competition, as stated by the academy, was "to give the mathematical theory of the vibration of an elastic surface and to compare the theory to experimental evidence". Lagrange's comment that a solution to the problem would require the invention of a new branch of analysis deterred all but two contestants, Denis Poisson and Germain. Then Poisson was elected to the academy, thus becoming a judge instead of a contestant, and leaving Germain as the only entrant to the competition.
+In 1809 Germain began work. Legendre assisted by giving her equations, references, and current research. She submitted her paper early in the autumn of 1811 and did not win the prize. The judging commission felt that "the true equations of the movement were not established", even though "the experiments presented ingenious results". Lagrange was able to use Germain's work to derive an equation that was "correct under special assumptions".
+
+
+=== Subsequent attempts for the Prize ===
+The contest was extended by two years, and Germain decided to try again for the prize. At first Legendre continued to offer support, but then he refused all help. Germain's anonymous 1813 submission was still littered with mathematical errors, especially involving double integrals, and it received only an honorable mention because "the fundamental base of the theory [of elastic surfaces] was not established". The contest was extended once more, and Germain began work on her third attempt. This time she consulted with Poisson. In 1814 he published his own work on elasticity and did not acknowledge Germain's help (although he had worked with her on the subject and, as a judge on the academy commission, had been able to access her work).
+Germain submitted her third paper, "Recherches sur la théorie des surfaces élastiques", under her own name, and on 8 January 1816 she became the first woman to win a prize from the Paris Academy of Sciences. She did not appear at the ceremony to receive her award. Although Germain had at last been awarded the prix extraordinaire, the academy was still not fully satisfied. Germain had derived the correct differential equation (a special case of the Kirchhoff–Love equation), but her method did not predict experimental results with great accuracy, as she had relied on an incorrect equation from Euler, which led to incorrect boundary conditions. Here is Germain's final equation for the vibration of a plane lamina:
+N2(∂4z∂x4+2∂4z∂x2∂y2+∂4z∂y4)+∂2z∂t2=0,
+where N2 is a constant.
+After winning the academy contest, she was still not able to attend its sessions because of the academy's tradition of excluding women other than the wives of members. Seven years later this situation was transformed, when she made friends with Joseph Fourier, a secretary of the academy, who obtained tickets to the sessions for her.
+
+
+=== Later work in elasticity ===
+
+Germain published her prize-winning essay at her own expense in 1821, mostly because she wanted to present her work in opposition to that of Poisson. In the essay she pointed out some of the errors in his method.
+In 1826 she submitted a revised version of her 1821 essay to the academy. According to Andrea Del Centina, the revision included attempts to clarify her work by "introducing certain simplifying hypotheses". This put the academy in an awkward position, as they felt the paper to be "inadequate and trivial", but they did not want to "treat her as a professional colleague, as they would any man, by simply rejecting the work". So Augustin-Louis Cauchy, who had been appointed to review her work, recommended her to publish it, and she followed his advice.
+One further work of Germain's on elasticity was published the year of her death, posthumously, in 1831, her "Mémoire sur la courbure des surfaces". She used the mean curvature in her research (see Honors in number theory).
+
+
+== Later work in number theory ==
+
+
+=== Renewed interest ===
+Germain's best work was in number theory, and her most significant contribution to number theory dealt with Fermat's Last Theorem. In 1815, after the elasticity contest, the academy offered a prize for a proof of Fermat's Last Theorem. It reawakened Germain's interest in number theory, and she wrote to Gauss again after ten years of no correspondence.
+In the letter, Germain said that number theory was her preferred field and that it was in her mind all the time she was studying elasticity. She outlined a strategy for a general proof of Fermat's Last Theorem, including a proof for a special case. Germain's letter to Gauss contained her substantial progress toward a proof. She asked Gauss whether her approach to the theorem was worth pursuing. Gauss never answered.
+
+
+=== Her work on Fermat's Last Theorem ===
+
+Fermat's Last Theorem can be divided into two cases. Case 1 involves all powers p that do not divide any of x, y, or z. Case 2 includes all p that divide at least one of x, y, or z. Germain proposed the following, commonly called "Sophie Germain's theorem"
+
+Let p be an odd prime. If there exists an auxiliary prime P = 2Np + 1 (N is any positive integer not divisible by 3) such that:
+if xp + yp + zp ≡ 0 (mod P), then P divides xyz, and
+p is not a p-th power residue (mod P).
+Then the first case of Fermat's Last Theorem holds true for p.
+Germain used this result to prove the first case of Fermat's Last Theorem for all odd primes p < 100, but according to Andrea Del Centina, "she had actually shown that it holds for every exponent p < 197". L. E. Dickson later used Germain's theorem to prove the first case of Fermat's Last Theorem for all odd primes less than 1700.
+In an unpublished manuscript titled Remarque sur l'impossibilité de satisfaire en nombres entiers a l'équation xp + yp = zp, Germain showed that any counterexamples to Fermat's theorem for p > 5 must be numbers "whose size frightens the imagination", around 40 digits long.  Germain did not publish this work. Her theorem is known only because of the footnote in Legendre's treatise on number theory, where he used it to prove Fermat's Last Theorem for p = 5 (see Correspondence with Legendre). Germain also proved or nearly proved several results that were attributed to Lagrange or were rediscovered years later. Del Centina states that "after almost two hundred years her ideas were still central", but ultimately her method did not work.
+
+
+== Work in philosophy ==
+In addition to mathematics, Germain studied philosophy and psychology. She wanted to classify facts and generalize them into laws that could form a system of psychology and sociology, which were then just coming into existence. Her philosophy was highly praised by Auguste Comte.
+Two of her philosophical works, Pensées diverses and Considérations générales sur l'état des sciences et des lettres, aux différentes époques de leur culture, were published, both posthumously. This was due in part to the efforts of Lherbette, her nephew, who collected her philosophical writings and published them. Pensées is a collection of personal notes on scientific subjects (the writings of Tycho, Newton, and Laplace), aphorisms and philosophical reflections. In Considérations, the work admired by Comte, Germain argues that there are no substantive differences between the sciences and the humanities.
+
+
+== Final years ==
+
+In 1829 Germain learned that she had breast cancer. Despite the pain, she continued to work. In 1831 Crelle's Journal published her paper on the curvature of elastic surfaces and "a note about finding y and z in 4(xp−1)x−1=y2±pz2". Mary Gray recorded "She also published in Annales de chimie et de physique an examination of principles which led to the discovery of the laws of equilibrium and movement of elastic solids". On 27 June 1831, she died at 13 rue de Savoie.
+Despite Germain's intellectual achievements, her death certificate lists her as a "rentière – annuitant" (property holder), not a "mathématicienne". But her work was not unappreciated by everyone. When the matter of honorary degrees came up at the University of Göttingen in 1837, six years after Germain's death, Gauss lamented "she [Germain] proved to the world that even a woman can accomplish something worthwhile in the most rigorous and abstract of the sciences and for that reason would well have deserved an honorary degree".
+
+
+== Assessments ==
+
+
+=== Contemporary assessments ===
+Vesna Petrovich found that the educated world's response to the publication in 1821 of Germain's prize-winning essay "ranged from polite to indifferent". Yet, some critics had high praise for it. Of her essay in 1821, Cauchy said "[it] was a work for which the name of its author and the importance of the subject both deserved the attention of mathematicians". Claude-Louis Navier sent Germain a note calling it "a work so remarkable that quite few men could read it, and only one woman could write it".
+Germain's contemporaries also had good things to say relating to her work in mathematics. Gauss certainly thought highly of her and recognized that European culture presented special difficulties to a woman in mathematics (see Correspondence with Gauss).
+
+
+=== Modern assessments ===
+The modern view generally acknowledges that although Germain had great talent as a mathematician, her haphazard education had left her without the strong base she needed to truly excel. As explained by Gray, "Germain's work in elasticity suffered generally from an absence of rigor, which might be attributed to her lack of formal training in the rudiments of analysis". Petrovich adds: "This proved to be a major handicap when she could no longer be regarded as a young prodigy to be admired but was judged by her peer mathematicians".
+Notwithstanding the problems with Germain's theory of vibrations, Gray states that "Germain's work was fundamental in the development of a general theory of elasticity". When the Eiffel Tower was built and engraved with the names of 72 great French scientists, engineers, and mathematicians, Germain's name was not among them; H. J. Mozans conjectured that despite the salience of her work to the tower's construction, she was excluded from this list because she was a woman.
+Concerning her early work in number theory, J. H. Sampson states: "She was clever with formal algebraic manipulations; but there is little evidence that she really understood the Disquisitiones, and her work of that period that has come down to us seems to touch only on rather superficial matters". Gray adds on to say "The inclination of sympathetic mathematicians to praise her work rather than to provide substantive criticism from which she might learn was crippling to her mathematical development". Marilyn Bailey Ogilvie recognized that "Sophie Germain's creativity manifested itself in pure and applied mathematics ... [she] provided imaginative and provocative solutions to several important problems", and, as Petrovich proposes, it may have been her very lack of formal training that gave her unique insights and approaches. Louis Bucciarelli and Nancy Dworsky, Germain's biographers, summarized that "All the evidence argues that Sophie Germain had a mathematical brilliance that never reached fruition due to a lack of rigorous training available only to men".
+
+
+== Honors ==
+
+
+=== Memorials ===
+
+Germain's resting place in the Père Lachaise Cemetery, Paris, is marked by a gravestone.  
+Hippolyte Stupuy's 1879 Oeuvres Philosophiques de Sophie Germain, included his biography of Sophie Germain and some of her correspondence, and was published to commemorate the centenary of Germain's birth. Following this a street and a girls' school were named after her, and a plaque was placed at the house where she died. The City Council of Paris commissioned a bust by Zacharie Astruc, based upon a death mask in the collection of the National Museum of Natural History, which was erected in the main courtyard of the school on 2 August 1890. There are no known likenesses of Germain made from life, nor contemporary verbal descriptions of her appearance.
+In January 2020, Satellogic, a high-resolution Earth observation imaging and analytics company, launched a ÑuSat type micro-satellite named in honor of Sophie Germain.
+
+
+=== Honors in number theory ===
+E. Dubouis defined a sophien of a prime n to be a prime θ where θ = kn + 1, for such n that yield θ such that xn = yn + 1 (mod θ) has no solutions when x and y are prime to n.
+A Sophie Germain prime is a prime p such that 2p + 1 is also prime.
+The Germain curvature (also called mean curvature) is (k1+k2)/2, where k1 and k2 are the maximum and minimum values of the normal curvature.
+Sophie Germain's identity states that for any {x, y},
+
+x4+4y4=((x+y)2+y2)((x−y)2+y2)=(x2+2xy+2y2)(x2−2xy+2y2).
+
+
+=== Sophie Germain Prize ===
+The Sophie Germain Prize (French: Prix Sophie Germain), awarded annually by the Foundation Sophie Germain, is conferred by the Academy of Sciences in Paris. Its purpose is to honour a French mathematician for research in the foundations of mathematics. This award, in the amount of €8,000, was established in 2003, under the auspices of the Institut de France.
+
+
+=== Eiffel Tower ===
+In 2026, Germain was announced as one of 72 historical women in STEM whose names have been proposed to be added to the 72 men already celebrated on the Eiffel Tower. The plan was announced by the Mayor of Paris, Anne Hidalgo following the recommendations of a committee led by Isabelle Vauglin of Femmes et Sciences  and Jean-François Martins of the operating company which runs the Eiffel Tower. Germain's work on the theory of elasticity underlaid the calculations used in the construction of the tower but her name was not included in the original list of scientists, a fact that was noticed and attributed to gender discrimination as early as 1913.
+
+
+== Germain in popular culture ==
+Germain was referenced and quoted in David Auburn's 2001 play Proof. The protagonist is a young struggling female mathematician, Catherine, who found great inspiration in the work of Germain. Germain was also mentioned in John Madden's film adaptation of the same name in a conversation between Catherine (Gwyneth Paltrow) and Hal (Jake Gyllenhaal).
+In the 2008 science fiction novel The Last Theorem by Arthur C. Clarke and Frederik Pohl, Sophie Germain was credited with inspiring the central character, Ranjit Subramanian, to solve Fermat's Last Theorem.
+A musical about Sophie Germain's life, entitled The Limit, written by Freya Catrin Smith and Jack Williams, premiered at VAULT Festival in London, 2019.
+The 2024 manga duology Celestial Harmony by Chika Shimana and Nomame Mitsushiro is inspired by Germain's life.
+Germain is referenced in Season 1 Episode 3 of the 2025 British miniseries Prime Target. A library book entitled Sophie Germain: The Unsolved Riddle (there appears to be no such book) serves as a "mailbox" for a brilliant, deceased prime number theorist named Safiya Zamil to have passed a handwritten note to a future mathematician on a similar prime number quest.
+
+
+== Publications ==
+Recherches sur la théorie des surfaces élastiques
+Remarques sur la nature, les bornes et l'étendue de la question des surfaces élastiques et équation générale de ces surfaces
+Journal für die reine und angew. Mathematik, hrsg. von A. L. Crelle. Band 7. Heft 1, Mémoire sur la courbure des surfaces
+Considérations générales sur l'état des sciences et des lettres aux différentes époques de leur culture
+Mémoire sur l'emploi de l'épaisseur dans la théorie des surfaces élastiques
+Cinq lettres de Sophie Germain à Charles Frédéric Gauss / publiées par B. Boncompagni d'après les originaux possédés par la Société royale des sciences de Göttingen
+Oeuvres philosophiques de Sophie Germain; suivies de pensées et de lettres inédites. Et précédées d'une notice sur sa vie et ses oeuvres

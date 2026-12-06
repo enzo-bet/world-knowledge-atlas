@@ -1,0 +1,9 @@
+de Vaucouleurs's law (also known as the de Vaucouleurs profile or the de Vaucouleurs model) is a mathematical function that describes how the surface brightness of an elliptical galaxy varies as a function of apparent distance from the center of the galaxy. The model is named after Gérard de Vaucouleurs who first formulated it in 1948. Other notable density profiles which approximately reproduce de Vaucouleurs's law include the Jaffe profile and the Dehnen profile.
+
+
+== Definition ==
+de Vaucouleurs's law is a special case of the Sérsic profile, with an index of n=4, and has the functional formln⁡I(R)=ln⁡I0−kR1/4,orI(R)=I0exp⁡(−kR1/4),where I0 is the intensity at R=0. Defining Re as the half-light radius (the isophote containing half of the galaxy's total luminosity), the de Vaucoulers profile may also be expressed as I(R)=I0exp⁡(−7.66925[(RRe)1/4−1])where the intensity at Re is defined as Ie=I(0)exp⁡(−7.66925). This can be confirmed by noting that∫0ReI(r)2πrdr=12∫0∞I(r)2πrdr.holds in general.
+
+
+== Applications ==
+de Vaucouleurs's law has multiple applications in galactic astrophysics. It is primarily used for the modeling the surface brightness of elliptical galaxies and galactic bulges, where it may be used as a tool in bulge-disk decompositions. de Vaucouleurs profiles may also be mathematically de-projected to yield expressions for mass distributions, gravitational potentials, and internal stellar velocity dispersions, which may be used in dynamical modeling. Notably, however, though the de Vaucouleurs profile fits many elliptical galaxies very well, the specific Sérsic index of n=4 likely does not hold significant physical significance as many elliptical galaxies are also well-fit by Sérsic profiles of index 3<n<10. As a result, recent galaxy light profile modeling studies employ the more general Sérsic profile as the de Vaucouleurs profile may introduce systematic errors under certain conditions.

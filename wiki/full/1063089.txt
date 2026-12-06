@@ -1,0 +1,61 @@
+In numerical analysis, Richardson extrapolation is a  method used to estimate some value A∗=limh→0A(h) if the truncation error is known to have a (possibly 1-sided) power-series expansion at h=0. 
+The method is most often applied as a sequence acceleration method to improve the rate of convergence of iterative methods.
+It is named after Lewis Fry Richardson, who introduced the technique in the early 20th century, though a form of the idea was already known to Christiaan Huygens in the 17th century and used  his calculation of π.
+Practical applications of Richardson extrapolation include Romberg integration, which applies Richardson extrapolation to the trapezoid rule, and the Bulirsch–Stoer algorithm for solving ordinary differential equations.
+In the words of Birkhoff and Rota, "its usefulness for practical computations can hardly be overestimated."
+
+
+== General formula ==
+
+
+=== Notation ===
+Let A0(h) be an approximation of A∗(exact value) that depends on a step size h (where 0<h<1) with an error formula of the form 
+A∗−A0(h)=a0hk0+a1hk1+a2hk2+⋯
+where the ai are unknown constants and the ki are known constants such that hki>hki+1. Furthermore, O(hki) represents the truncation error of the Ai(h) approximation such that A∗−Ai(h)=O(hki).  
+Note that by simplifying with Big O notation, the following asymptotic formulae are implied:
+A∗−A0(h)=a0hk0+a1hk1+a2hk2+⋯=a0hk0+O(hk1)=O(hk0)
+
+
+=== Purpose ===
+Richardson extrapolation is a process that finds a better approximation of A∗ by changing the error formula from A∗=A0(h)+O(hk0) to A∗=A1(h)+O(hk1). Therefore, by replacing A0(h) with A1(h) the truncation error has reduced from O(hk0) to O(hk1) for the same step size h. The general pattern occurs in which Ai(h) is a more accurate estimate than Aj(h) when i>j. By this process, we have achieved a better approximation of A∗ by subtracting the largest term in the error which was O(hk0).  This process can be repeated to remove more error terms to get even better approximations.
+
+
+=== Process ===
+Using the step sizes h and h/t for some constant t, the two formulas for A∗ are:
+
+To improve our approximation from O(hk0) to O(hk1) by removing the first error term, we multiply equation 2 by tk0 and subtract equation 1 to give us
+(tk0−1)A∗=[tk0A0(ht)−A0(h)]+[tk0a1(ht)k1−a1hk1]+[tk0a2(ht)k2−a2hk2]+O(hk3).
+This multiplication and subtraction was performed because [tk0A0(ht)−A0(h)] is an O(hk1) approximation of (tk0−1)A∗. We can solve our current formula for A∗ to give
+A∗=tk0A0(ht)−A0(h)tk0−1+tk0a1(ht)k1−a1hk1tk0−1+tk0a2(ht)k2−a2hk2tk0−1+O(hk3)
+which can be written as A∗=A1(h)+O(hk1) by setting
+A1(h)=tk0A0(ht)−A0(h)tk0−1.
+
+
+=== Recurrence relation ===
+A general recurrence relation can be defined for the approximations by
+Ai+1(h)=tkiAi(ht)−Ai(h)tki−1
+where ki+1 satisfies
+A∗=Ai+1(h)+O(hki+1).
+
+
+=== Properties ===
+The Richardson extrapolation can be considered as a linear sequence transformation.
+Additionally, the general formula can be used to estimate k0 (leading order step size behavior of Truncation error) when neither its value nor A∗ is known a priori.  Such a technique can be useful for quantifying an unknown rate of convergence.  Given approximations of A∗ from three distinct step sizes h, h/t, and h/s, the exact relationship A∗=tk0Ai(ht)−Ai(h)tk0−1+O(hk1)=sk0Ai(hs)−Ai(h)sk0−1+O(hk1) yields an approximate relationship (please note that the notation here may cause a bit of confusion, the two O appearing in the equation above only indicates the leading order step size behavior but their explicit forms are different and hence cancelling out of the two O terms is only approximately valid)
+Ai(ht)+Ai(ht)−Ai(h)tk0−1≈Ai(hs)+Ai(hs)−Ai(h)sk0−1
+which can be solved numerically to estimate k0 for some arbitrary valid choices of h, s, and t.
+As t≠1, if t>0 and s is chosen so that s=t2, this approximate relation reduces to a quadratic equation in tk0, which is readily solved for k0 in terms of h and t.
+
+
+== Example of Richardson extrapolation ==
+Suppose that we wish to approximate A∗, and we have a method A(h) that depends on a small parameter h in such a way that
+A(h)=A∗+Chn+O(hn+1).
+Let us define a new functionR(h,t):=tnA(h/t)−A(h)tn−1where h and ht are two distinct step sizes.
+Then
+R(h,t)=tn[A∗+C(ht)n+O(hn+1)]−[A∗+Chn+O(hn+1)]tn−1=A∗+O(hn+1).
+R(h,t) is called the Richardson extrapolation of A(h), and has a higher-order error estimate O(hn+1) compared to A(h).
+Very often, it is much easier to obtain a given precision by using R(h) rather than A(h′) with a much smaller h′. Where A(h′) can cause problems due to limited precision (rounding errors) and/or due to the increasing number of calculations needed (see examples below).
+
+
+== Example pseudocode for Richardson extrapolation ==
+The following pseudocode in MATLAB style demonstrates Richardson extrapolation to help solve the ODE y′(t)=−y2, y(0)=1 with the Trapezoidal method. In this example we halve the step size h each iteration and so in the discussion above we'd have that t=2. The error of the Trapezoidal method can be expressed in terms of odd powers so that the error over multiple steps can be expressed in even powers; this leads us to raise t to the second power and to take powers of 4=22=t2 in the pseudocode. We want to find the value of y(5), which has the exact solution of 15+1=16=0.1666... since the exact solution of the ODE is y(t)=11+t. This pseudocode assumes that a function called Trapezoidal(f, tStart, tEnd, h, y0) exists which attempts to compute y(tEnd) by performing the trapezoidal method on the function f, with starting point y0 and tStart and step size h.
+Note that starting with too small an initial step size can potentially introduce error into the final solution. Although there are methods designed to help pick the best initial step size, one option is to start with a large step size and then to allow the Richardson extrapolation to reduce the step size each iteration until the error reaches the desired tolerance.

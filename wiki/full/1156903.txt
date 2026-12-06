@@ -1,0 +1,122 @@
+In mathematics, a Riemann sum is a certain kind of approximation of an integral by a finite sum. It is named after nineteenth century German mathematician Bernhard Riemann. One very common application is in numerical integration, i.e., approximating the area of functions or lines on a graph, where it is also known as the rectangle rule. It can also be applied for approximating the length of curves and other approximations. 
+The sum is calculated by partitioning the region into shapes (rectangles, trapezoids, parabolas, or cubics—sometimes infinitesimally small) that together form a region that is similar to the region being measured, then calculating the area for each of these shapes, and finally adding all of these small areas together. This approach can be used to find a numerical approximation for a definite integral even if the fundamental theorem of calculus does not make it easy to find a closed-form solution.
+Because the region by the small shapes is usually not exactly the same shape as the region being measured, the Riemann sum will differ from the area being measured. This error can be reduced by dividing up the region more finely, using smaller and smaller shapes. As the shapes get smaller and smaller, the sum approaches the Riemann integral.
+
+
+== Definition ==
+Let f:[a,b]→ℝ be a function defined on a closed interval [a,b] of the real numbers, ℝ, and P=(x0,x1,…,xn) as a partition of [a,b], that is
+a=x0<x1<x2<⋯<xn=b.
+A Riemann sum S of f over [a,b] with partition P is defined as
+S=∑i=1nf(xi∗)Δxi,
+where Δxi=xi−xi−1 and xi∗∈[xi−1,xi].
+One might produce different Riemann sums depending on which xi∗s are chosen. In the end this will not matter, if the function is Riemann integrable, when the difference or width of the summands Δxi approaches zero.
+
+
+== Types of Riemann sums ==
+Specific choices of xi∗ give different types of Riemann sums:
+
+If xi∗=xi−1 for all i, the method is the left rule and gives a left Riemann sum.
+If xi∗=xi for all i, the method is the right rule and gives a right Riemann sum.
+If xi∗=(xi+xi−1)/2 for all i, the method is the midpoint rule and gives a middle Riemann sum.
+If f(xi∗)=sup⁡f([xi−1,xi]) (that is, the supremum of f over [xi−1,xi]), the method is the upper rule and gives an upper Riemann sum or upper Darboux sum.
+If f(xi∗)=inf⁡f([xi−1,xi]) (that is, the infimum of f over [xi−1,xi]), the method is the lower rule and gives a lower Riemann sum or lower Darboux sum.
+All these Riemann summation methods are among the most basic ways to accomplish numerical integration. Loosely speaking, a function is Riemann integrable if all Riemann sums converge as the partition "gets finer and finer".
+While not derived as a Riemann sum, taking the average of the left and right Riemann sums is the trapezoidal rule and gives a trapezoidal sum. It is one of the simplest of a very general way of approximating integrals using weighted averages. This is followed in complexity by Simpson's rule and Newton–Cotes formulas.
+Any Riemann sum on a given partition (that is, for any choice of xi∗ between xi−1 and xi) is contained between the lower and upper Darboux sums. This forms the basis of the Darboux integral, which is ultimately equivalent to the Riemann integral.
+
+
+== Riemann summation methods ==
+The four Riemann summation methods are usually best approached with subintervals of equal size. The interval [a, b] is therefore divided into n subintervals, each of length
+Δx=b−an.
+The points in the partition will then be
+a,a+Δx,a+2Δx,…,a+(n−2)Δx,a+(n−1)Δx,b.
+
+
+=== Left rule ===
+
+For the left rule, the function is approximated by its values at the left endpoints of the subintervals. This gives multiple rectangles with base Δx and height f(a + iΔx). Doing this for i = 0, 1, ..., n − 1, and summing the resulting areas gives
+Sleft=Δx[f(a)+f(a+Δx)+f(a+2Δx)+⋯+f(b−Δx)].
+The left Riemann sum amounts to an overestimation if f is monotonically decreasing on this interval, and an underestimation if it is monotonically increasing.
+The error of this formula will be 
+|∫abf(x)dx−Sleft|≤M1(b−a)22n,
+where M1 is the maximum value of the absolute value of f′(x) over the interval.
+
+
+=== Right rule ===
+
+For the right rule, the function is approximated by its values at the right endpoints of the subintervals. This gives multiple rectangles with base Δx and height f(a + iΔx). Doing this for i = 1, ..., n, and summing the resulting areas gives
+Sright=Δx[f(a+Δx)+f(a+2Δx)+⋯+f(b)].
+The right Riemann sum amounts to an underestimation if f is monotonically decreasing, and an overestimation if it is monotonically increasing.
+The error of this formula will be 
+|∫abf(x)dx−Sright|≤M1(b−a)22n,
+where M1 is the maximum value of the absolute value of f′(x) over the interval.
+
+
+=== Midpoint rule ===
+
+For the midpoint rule, the function is approximated by its values at the midpoints of the subintervals. This gives f(a + Δx/2) for the first subinterval, f(a + 3Δx/2) for the next one, and so on until f(b − Δx/2). Summing the resulting areas gives
+Smid=Δx[f(a+Δx2)+f(a+3Δx2)+⋯+f(b−Δx2)].
+The error of this formula will be
+|∫abf(x)dx−Smid|≤M2(b−a)324n2,
+where M2 is the maximum value of the absolute value of f″(x) over the interval. This error is half of that of the trapezoidal sum; as such the middle Riemann sum is the most accurate approach to the Riemann sum.
+
+
+=== Trapezoidal rule ===
+
+For the trapezoidal rule, the function is approximated by the average of its values at the left and right endpoints of the subintervals. Using the area formula 12h(b1+b2) for a trapezium with parallel sides b1 and b2, and height h, and summing the resulting areas gives
+Strap=12Δx[f(a)+2f(a+Δx)+2f(a+2Δx)+⋯+f(b)].
+The error of this formula will be
+|∫abf(x)dx−Strap|≤M2(b−a)312n2,
+where M2 is the maximum value of the absolute value of f″(x).
+The approximation obtained with the trapezoidal sum for a function is the same as the average of the left hand and right hand sums of that function.
+
+
+== Connection with integration ==
+For a one-dimensional Riemann sum over domain [a,b], as the maximum size of a subinterval shrinks to zero (that is the limit of the norm of the subintervals goes to zero), some functions will have all Riemann sums converge to the same value. This limiting value, if it exists, is defined as the definite Riemann integral of the function over the domain,
+∫abf(x)dx=lim‖Δx‖→0∑i=1nf(xi∗)Δxi.
+For a finite-sized domain, if the maximum size of a subinterval shrinks to zero, this implies the number of subinterval goes to infinity. For finite partitions, Riemann sums are always approximations to the limiting value and this approximation gets better as the partition gets finer. The following animations help demonstrate how increasing the number of subintervals (while lowering the maximum subinterval size) better approximates the "area" under the curve:
+
+Since the red function here is assumed to be a smooth function, all three Riemann sums will converge to the same value as the number of subintervals goes to infinity.
+
+
+== Example ==
+
+Taking an example, the area under the curve y = x2 over [0, 2] can be procedurally computed using Riemann's method. 
+The interval [0, 2] is firstly divided into n subintervals, each of which is given a width of 2n; these are the widths of the Riemann rectangles (hereafter "boxes"). Because the right Riemann sum is to be used, the sequence of x coordinates for the boxes will be x1,x2,…,xn. Therefore, the sequence of the heights of the boxes will be x12,x22,…,xn2. It is an important fact that xi=2in, and xn=2.
+The area of each box will be 2n×xi2 and therefore the nth right Riemann sum will be: 
+S=2n(2n)2+⋯+2n(2in)2+⋯+2n(2nn)2=8n3(1+⋯+i2+⋯+n2)=8n3(n(n+1)(2n+1)6)=8n3(2n3+3n2+n6)=83+4n+43n2.
+If the limit is viewed as n → ∞, it can be concluded that the approximation approaches the actual value of the area under the curve as the number of boxes increases. Hence:
+limn→∞S=limn→∞(83+4n+43n2)=83.
+This method agrees with the definite integral as calculated in more mechanical ways:
+∫02x2dx=83.
+Because the function is continuous and monotonically increasing over the interval, a right Riemann sum overestimates the integral by the largest amount (while a left Riemann sum would underestimate the integral by the largest amount). This fact, which is intuitively clear from the diagrams, shows how the nature of the function determines how accurate the integral is estimated. While simple, right and left Riemann sums are often less accurate than more advanced techniques of estimating an integral such as the Trapezoidal rule or Simpson's rule.
+The example function has an easy-to-find anti-derivative so estimating the integral by Riemann sums is mostly an academic exercise; however it must be remembered that not all functions have anti-derivatives so estimating their integrals by summation is practically important.
+
+
+== Higher dimensions ==
+The basic idea behind a Riemann sum is to "break-up" the domain via a partition into pieces, multiply the "size" of each piece by some value the function takes on that piece, and sum all these products. This can be generalized to allow Riemann sums for functions over domains of more than one dimension.
+While intuitively, the process of partitioning the domain is easy to grasp, the technical details of how the domain may be partitioned get much more complicated than the one dimensional case and involves aspects of the geometrical shape of the domain.
+
+
+=== Two dimensions ===
+In two dimensions, the domain A may be divided into a number of two-dimensional cells Ai such that A=⋃iAi. Each cell then can be interpreted as having an "area" denoted by ΔAi. The two-dimensional Riemann sum is
+S=∑i=1nf(xi∗,yi∗)ΔAi,
+where (xi∗,yi∗)∈Ai.
+
+
+=== Three dimensions ===
+In three dimensions, the domain V is partitioned into a number of three-dimensional cells Vi such that V=⋃iVi. Each cell then can be interpreted as having a "volume" denoted by ΔVi. The three-dimensional Riemann sum is
+S=∑i=1nf(xi∗,yi∗,zi∗)ΔVi,
+where (xi∗,yi∗,zi∗)∈Vi.
+
+
+=== Arbitrary number of dimensions ===
+Higher dimensional Riemann sums follow a similar pattern. An n-dimensional Riemann sum is
+S=∑if(Pi∗)ΔVi,
+where Pi∗∈Vi, that is, it is a point in the n-dimensional cell Vi with n-dimensional volume ΔVi.
+
+
+=== Generalization ===
+In high generality, Riemann sums can be written
+S=∑if(Pi∗)μ(Vi),
+where Pi∗ stands for any arbitrary point contained in the set Vi and μ is a measure on the underlying set. Roughly speaking, a measure is a function that gives a "size" of a set, in this case the size of the set Vi; in one dimension this can often be interpreted as a length, in two dimensions as an area, in three dimensions as a volume, and so on.

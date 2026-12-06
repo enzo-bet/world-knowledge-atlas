@@ -1,0 +1,31 @@
+The Planck relation (referred to as Planck's energy–frequency relation, the Planck–Einstein relation, Planck equation, and Planck formula, though the latter might also refer to Planck's law) is a fundamental equation in quantum mechanics which states that the photon energy E is proportional to the photon frequency ν (or f):
+E=hν=hf.
+The constant of proportionality, h, is known as the Planck constant. Several equivalent forms of the relation exist, including in terms of angular frequency ω:
+E=ℏω,
+where the reduced Planck constant is ℏ=h/2π.
+The relation accounts for the quantized nature of light and plays a key role in understanding phenomena such as the photoelectric effect and black-body radiation (where the related Planck postulate can be used to derive Planck's law).
+
+
+== Spectral forms ==
+Light can be characterized using several spectral quantities, such as frequency ν, wavelength λ, wavenumber ν~, and their angular equivalents (angular frequency ω, angular wavelength y, and angular wavenumber k). These quantities are related through
+ν=cλ=cν~=ω2π=c2πy=ck2π,
+so the Planck relation can take the following "standard" forms:
+E=hν=hcλ=hcν~,
+as well as the following "angular" forms:
+E=ℏω=ℏcy=ℏck.
+The standard forms make use of the Planck constant h. The angular forms make use of the reduced Planck constant ħ = ⁠h/2π⁠. Here c is the speed of light.
+
+
+== de Broglie relation ==
+
+The de Broglie relation, also known as de Broglie's momentum–wavelength relation, generalizes the Planck relation to matter waves. Louis de Broglie argued that if particles had a wave nature, the relation E = hν would also apply to them, and postulated that particles would have a wavelength equal to λ = ⁠h/p⁠. Combining de Broglie's postulate with the Planck–Einstein relation leads to
+p=hν~ or p=ℏk.
+The de Broglie relation is also often encountered in vector form
+𝐩=ℏ𝐤,
+where p is the momentum vector, and k is the angular wave vector.
+
+
+== Bohr's frequency condition ==
+Bohr's frequency condition states that the frequency of a photon absorbed or emitted during an electronic transition is related to the energy difference (ΔE) between the two energy levels involved in the transition:
+ΔE=hν.
+This is a direct consequence of the Planck–Einstein relation.

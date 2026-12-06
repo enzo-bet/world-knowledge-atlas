@@ -1,0 +1,84 @@
+In the mathematical field of numerical analysis, De Casteljau's algorithm is a recursive method to evaluate polynomials in Bernstein form or Bézier curves, named after its inventor Paul de Casteljau. De Casteljau's algorithm can also be used to split a single Bézier curve into two Bézier curves at an arbitrary parameter value.
+The algorithm is numerically stable when compared to direct evaluation of polynomials. The computational complexity of this algorithm is O(dn2), where d is the number of dimensions, and n is the number of control points. There exist faster alternatives.
+
+
+== Definition ==
+A Bézier curve B (of degree n, with control points β0,…,βn) can be written in Bernstein form as follows
+B(t)=∑i=0nβibi,n(t),
+where b is a Bernstein basis polynomial
+bi,n(t)=(ni)(1−t)n−iti.
+The curve at point t0 can be evaluated with the recurrence relation
+βi(0):=βi,i=0,…,nβi(j):=βi(j−1)(1−t0)+βi+1(j−1)t0,i=0,…,n−j,  j=1,…,n
+Then, the evaluation of B at point t0 can be evaluated in (n2) operations. The result B(t0) is given by
+B(t0)=β0(n).
+Moreover, the Bézier curve B can be split at point t0 into two curves with respective control points:
+β0(0),β0(1),…,β0(n)β0(n),β1(n−1),…,βn(0)
+
+
+=== Geometric interpretation ===
+The geometric interpretation of De Casteljau's algorithm is straightforward. 
+
+Consider a Bézier curve with control points P0,…,Pn. Connecting the consecutive points we create the control polygon of the curve.
+Now, subdivide each line segment of this polygon with the ratio t:(1−t) and connect the points you get. This way you arrive at the new polygon having one fewer segment.
+Repeat the process until you arrive at the single point – this is the point of the curve corresponding to the parameter t.
+The following picture shows this process for a cubic Bézier curve:
+
+Note that the intermediate points that were constructed are in fact the control points for two new Bézier curves, both exactly coincident with the old one. This algorithm not only evaluates the curve at t, but splits the curve into two pieces at t, and provides the equations of the two sub-curves in Bézier form.
+The interpretation given above is valid for a nonrational Bézier curve. To evaluate a rational Bézier curve in 𝐑n, we may project the point into 𝐑n+1; for example, a curve in three dimensions may have its control points {(xi,yi,zi)} and weights {wi} projected to the weighted control points {(wixi,wiyi,wizi,wi)}. The algorithm then proceeds as usual, interpolating in 𝐑4. The resulting four-dimensional points may be projected back into three-space with a perspective divide.
+In general, operations on a rational curve (or surface) are equivalent to operations on a nonrational curve in a projective space. This representation as the "weighted control points" and weights is often convenient when evaluating rational curves.
+
+
+=== Notation ===
+When doing the calculation by hand it is useful to write down the coefficients in a triangle scheme as
+β0=β0(0)β0(1)β1=β1(0)⋱⋮⋮β0(n)βn−1=βn−1(0)βn−1(1)βn=βn(0)
+When choosing a point t0 to evaluate a Bernstein polynomial we can use the two diagonals of the triangle scheme to construct a division of the polynomial
+B(t)=∑i=0nβi(0)bi,n(t),t∈[0,1]
+into
+B1(t)=∑i=0nβ0(i)bi,n(tt0),t∈[0,t0]
+and
+B2(t)=∑i=0nβi(n−i)bi,n(t−t01−t0),t∈[t0,1].
+
+
+== Bézier curve ==
+
+When evaluating a Bézier curve of degree n in 3-dimensional space with n + 1 control points Pi
+𝐁(t)=∑i=0n𝐏ibi,n(t), t∈[0,1]
+with
+𝐏i:=(xiyizi),
+we split the Bézier curve into three separate equations
+B1(t)=∑i=0nxibi,n(t),t∈[0,1]B2(t)=∑i=0nyibi,n(t),t∈[0,1]B3(t)=∑i=0nzibi,n(t),t∈[0,1]
+which we evaluate individually using De Casteljau's algorithm.
+
+
+== Example ==
+We want to evaluate the Bernstein polynomial of degree 2 with the Bernstein coefficients
+β0(0)=β0β1(0)=β1β2(0)=β2
+at the point t0.
+We start the recursion with
+β0(1)=β0(0)(1−t0)+β1(0)t0=β0(1−t0)+β1t0β1(1)=β1(0)(1−t0)+β2(0)t0=β1(1−t0)+β2t0
+and with the second iteration the recursion stops with
+β0(2)=β0(1)(1−t0)+β1(1)t0 =β0(1−t0)(1−t0)+β1t0(1−t0)+β1(1−t0)t0+β2t0t0 =β0(1−t0)2+β12t0(1−t0)+β2t02
+which is the expected Bernstein polynomial of degree 2.
+
+
+== Implementations ==
+Here are example implementations of De Casteljau's algorithm in various programming languages.
+
+
+=== Haskell ===
+
+
+=== Python ===
+
+
+=== Java ===
+
+
+=== Code example in JavaScript ===
+The following JavaScript function applies De Casteljau's algorithm to an array of control points or poles as originally named by De Casteljau to reduce them one by one until reaching a point in the curve for a given t between 0 for the first point of the curve and 1 for the last one
+
+For example,
+
+returns the array
+
+which yields the points and segments plotted below:

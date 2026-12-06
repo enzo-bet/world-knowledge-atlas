@@ -1,0 +1,175 @@
+In statistical mechanics, Maxwell–Boltzmann statistics describes the distribution of classical material particles over various energy states in thermal equilibrium. It is applicable when the temperature is high enough or the particle density is low enough to render quantum effects negligible.
+The expected number of particles with energy εi for Maxwell–Boltzmann statistics is
+⟨Ni⟩=gie(εi−μ)/kBT=NZgie−εi/kBT,
+where:
+
+εi is the energy of the ith energy level,
+⟨Ni⟩ is the average number of particles in the set of states with energy εi,
+gi is the degeneracy of energy level i, that is, the number of states with energy εi which may nevertheless be distinguished from each other by some other means,
+μ is the chemical potential,
+kB is the Boltzmann constant,
+T is absolute temperature,
+N is the total number of particles: N=∑iNi,
+Z is the partition function: Z=∑igie−εi/kBT,
+e is Euler's number
+Equivalently, the number of particles is sometimes expressed as
+⟨Ni⟩=1e(εi−μ)/kBT=NZe−εi/kBT,
+where the index i now specifies a particular state rather than the set of all states with energy εi, and Z=∑ie−εi/kBT.
+
+
+== History ==
+
+Maxwell–Boltzmann statistics grew out of the Maxwell–Boltzmann distribution, most likely as a distillation of the underlying technique. The distribution was first derived by Maxwell in 1860 on heuristic grounds. Boltzmann later, in the 1870s, carried out significant investigations into the physical origins of this distribution. The distribution can be derived on the ground that it maximizes the entropy of the system.
+
+
+== Relation with Maxwell–Boltzmann Distribution ==
+Maxwell–Boltzmann distribution and Maxwell–Boltzmann statistics are closely related. Maxwell–Boltzmann statistics is a more general principle in statistical mechanics that describes the probability of a classical particle being in a particular energy state:
+Pi=e−Ei/kBTZ
+where:
+
+Z is the partition function: Z=∑ie−Ei/kBT,
+Ei is the energy of state i,
+kB is the Boltzmann constant,
+T is the absolute temperature.
+Maxwell–Boltzmann distribution is a specific application of Maxwell–Boltzmann statistics to the kinetic energies of gas particles. The distribution of velocities (or speeds) of particles in an ideal gas follows from the statistical assumption that the energy levels of a gas molecule are given by its kinetic energy:
+f(v)=(m2πkBT)3/24πv2e−mv22kBT
+where:
+
+f(v) is the probability density function of particle speeds,
+m is the mass of a particle,
+kB is the Boltzmann constant,
+T is the absolute temperature,
+v is the speed of the particle.
+
+
+=== Derivation ===
+We can deduce the Maxwell–Boltzmann distribution from Maxwell–Boltzmann statistics, starting with the Maxwell–Boltzmann probability for energy states and substituting the kinetic energy E=12mv2 to express the probability in terms of velocity:
+P(E)=1Z exp⁡(−EkBT)→P(v)=1Z exp⁡(−mv22kBT)
+In 3D, this is proportional to the surface area of a sphere, 4πv2. Thus, the probability density function (PDF) for speed v becomes:
+f(v)=C⋅4πv2exp⁡(−mv22kBT)
+To find the normalization constant C, we require the integral of the probability density function over all possible speeds to be unity:
+∫0∞f(v)dv=1→C∫0∞4πv2exp⁡(−mv22kBT)dv=1
+Evaluating the integral using the known result ∫0∞v2e−av2dv=π4a3/2, with a=m2kBT, we obtain:
+C⋅4π⋅π4(m2kBT)3/2=1→C=(m2πkBT)3/2
+Therefore, the Maxwell–Boltzmann speed distribution is:
+f(v)=(m2πkBT)3/24πv2exp⁡(−mv22kBT)
+
+
+== Applicability ==
+
+Maxwell–Boltzmann statistics is used to derive the Maxwell–Boltzmann distribution of an ideal gas. However, it can also be used to extend that distribution to particles with a different energy–momentum relation, such as relativistic particles (resulting in Maxwell–Jüttner distribution), and to other than three-dimensional spaces.
+Maxwell–Boltzmann statistics is often described as the statistics of "distinguishable" classical particles. In other words, the configuration of particle A in state 1 and particle B in state 2 is different from the case in which particle B is in state 1 and particle A is in state 2. This assumption leads to the proper (Boltzmann) statistics of particles in the energy states, but yields non-physical results for the entropy, as embodied in the Gibbs paradox.
+At the same time, there are no real particles that have the characteristics required by Maxwell–Boltzmann statistics. Indeed, the Gibbs paradox is resolved if we treat all particles of a certain type (e.g., electrons, protons, etc.) as principally indistinguishable. Once this assumption is made, the particle statistics change. The change in entropy in the entropy of mixing example may be viewed as an example of a non-extensive entropy resulting from the distinguishability of the two types of particles being mixed.
+Quantum particles are either bosons (following Bose–Einstein statistics) or fermions (subject to the Pauli exclusion principle, following instead Fermi–Dirac statistics). Both of these quantum statistics approach the Maxwell–Boltzmann statistics in the limit of high temperature and low particle density.
+
+
+== Derivations ==
+Maxwell–Boltzmann statistics can be derived in various statistical mechanical thermodynamic ensembles:
+
+The grand canonical ensemble, exactly.
+The canonical ensemble, exactly.
+The microcanonical ensemble, but only in the thermodynamic limit.
+In each case it is necessary to assume that the particles are non-interacting, and that multiple particles can occupy the same state and do so independently.
+
+
+=== Derivation from microcanonical ensemble ===
+
+Suppose we have a container with a huge number of very small particles all with identical physical characteristics (such as mass, charge, etc.). Let's refer to this as the system. Assume that though the particles have identical properties, they are distinguishable. For example, we might identify each particle by continually observing their trajectories, or by placing a marking on each one, e.g., drawing a different number on each one as is done with lottery balls.
+The particles are moving inside that container in all directions with great speed. Because the particles are speeding around, they possess some energy. The Maxwell–Boltzmann distribution is a mathematical function that describes about how many particles in the container have a certain energy. More precisely, the Maxwell–Boltzmann distribution gives the non-normalized probability (this means that the probabilities do not add up to 1) that the state corresponding to a particular energy is occupied.
+In general, there may be many particles with the same amount of energy ε. Let the number of particles with the same energy ε1 be N1, the number of particles possessing another energy ε2 be N2, and so forth for all the possible energies {εi∣i=1,2,3,…}. To describe this situation, we say that Ni is the occupation number of the energy level i. If we know all the occupation numbers {Ni∣i=1,2,3,…}, then we know the total energy of the system. However, because we can distinguish between which particles are occupying each energy level, the set of occupation numbers {Ni∣i=1,2,3,…} does not completely describe the state of the system. To completely describe the state of the system, or the microstate, we must specify exactly which particles are in each energy level. Thus when we count the number of possible states of the system, we must count each and every microstate, and not just the possible sets of occupation numbers.
+To begin with, assume that there is only one state at each energy level i (there is no degeneracy). What follows next is a bit of combinatorial thinking which has little to do in accurately describing the reservoir of particles. For instance, let's say there is a total of k boxes labelled a,b,…,k. With the concept of combination, we could calculate how many ways there are to arrange N into the set of boxes, where the order of balls within each box isn’t tracked. First, we select Na balls from a total of N balls to place into box a, and continue to select for each box from the remaining balls, ensuring that every ball is placed in one of the boxes. The total number of ways that the balls can be arranged is
+W=N!Na!(N−Na)!×(N−Na)!Nb!(N−Na−Nb)!×(N−Na−Nb)!Nc!(N−Na−Nb−Nc)!×⋯×(N−⋯−Nℓ)!Nk!(N−⋯−Nℓ−Nk)!=N!Na!Nb!Nc!⋯Nk!(N−Na−⋯−Nℓ−Nk)!
+As every ball has been placed into a box, (N−Na−Nb−⋯−Nk)!=0!=1, and we simplify the expression as
+W=N!∏ℓ=a,b,…k1Nℓ!
+This is just the multinomial coefficient, the number of ways of arranging N items into k boxes, the lth box holding Nl items, ignoring the permutation of items in each box.
+Now, consider the case where there is more than one way to put Ni particles in the box i (i.e. taking the degeneracy problem into consideration). If the ith box has a "degeneracy" of gi, that is, it has gi "sub-boxes" (gi boxes with the same energy εi. These states/boxes with the same energy are called degenerate states.), such that any way of filling the ith box where the number in the sub-boxes is changed is a distinct way of filling the box, then the number of ways of filling the ith box must be increased by the number of ways of distributing the Ni objects in the gi "sub-boxes". The number of ways of placing Ni distinguishable objects in gi "sub-boxes" is giNi (the first object can go into any of the gi boxes, the second object can also go into any of the gi boxes, and so on). Thus the number of ways W that a total of N particles can be classified into energy levels according to their energies, while each level i having gi distinct states such that the ith level accommodates Ni particles is:
+W=N!∏igiNiNi!
+This is the form for W first derived by Boltzmann. Boltzmann's fundamental equation S=kBln⁡W relates the thermodynamic entropy S to the number of microstates W, where kB is the Boltzmann constant. It was pointed out by Gibbs however, that the above expression for W does not yield an extensive entropy, and is therefore faulty. This problem is known as the Gibbs paradox. The problem is that the particles considered by the above equation are not indistinguishable. In other words, for two particles (A and B) in two energy sublevels the population represented by [A, B] is considered distinct from the population [B, A] while for indistinguishable particles, they are not. If we carry out the argument for indistinguishable particles, we are led to the Bose–Einstein expression for W:
+W=∏i(Ni+gi−1)!Ni!(gi−1)!
+The Maxwell–Boltzmann distribution follows from this Bose–Einstein distribution for temperatures well above absolute zero, implying that gi≫1. The Maxwell–Boltzmann distribution also requires low density, implying that gi≫Ni. Under these conditions, we may use Stirling's approximation for the factorial:
+N!≈NNe−N,
+to write:
+W=∏igiNi+gi(Ni+gi)!Ni!gi!≈∏i(Ni+gi)!Ni!gi!≈∏i(Ni+gi)Ni+gie−Ni−giNi!gigie−gi=∏igiNi(1+Ni/gi)Ni+gie−NiNi!
+Using the fact that (1+Ni/gi)Ni+gi≈eNi for gi≫Ni we get:
+W≈∏igiNiNi!
+This is essentially a division by N! of Boltzmann's original expression for W, and this correction is referred to as correct Boltzmann counting.
+We wish to find the Ni for which the function W is maximized, while considering the constraint that there is a fixed number of particles (N=∑Ni) and a fixed energy (E=∑Niεi) in the container. The maxima of W and ln⁡(W) are achieved by the same values of Ni and, since it is easier to accomplish mathematically, we will maximize the latter function instead. We constrain our solution using Lagrange multipliers forming the function:
+f(N1,N2,…,Nn)=ln⁡(W)+α(N−∑iNi)+β(E−∑iNiεi)
+ln⁡W=ln⁡[∏i=1ngiNiNi!]≈∑i=1n(Niln⁡gi−Niln⁡Ni+Ni)
+Finally
+f(N1,N2,…,Nn)=αN+βE+∑i=1n[Niln⁡gi−Niln⁡Ni+Ni−(α+βεi)Ni]
+In order to maximize the expression above we apply Fermat's theorem (stationary points), according to which local extrema, if exist, must be at critical points (partial derivatives vanish):
+∂f∂Ni=ln⁡gi−ln⁡Ni−(α+βεi)=0
+By solving the equations above (i=1…n) we arrive to an expression for Ni:
+Ni=gieα+βεi
+Substituting this expression for Ni into the equation for ln⁡W and assuming that N≫1 yields:
+ln⁡W=(α+1)N+βE
+or, rearranging:
+E=ln⁡Wβ−Nβ−αNβ
+Boltzmann realized that this is just an expression of the Euler-integrated fundamental equation of thermodynamics. Identifying E as the internal energy, the Euler-integrated fundamental equation states that :
+E=TS−PV+μN
+where T is the temperature, P is pressure, V is volume, and μ is the chemical potential. Boltzmann's equation S=kBln⁡W is the realization that the entropy is proportional to ln⁡W with the constant of proportionality being the Boltzmann constant. Using the ideal gas equation of state (PV = NkBT), It follows immediately that β=1/kBT and α=−μ/kBT so that the populations may now be written:
+Ni=gie(εi−μ)/(kBT)
+Note that the above formula is sometimes written:
+Ni=gieεi/kBT/z
+where z=exp⁡(μ/kBT) is the absolute activity.
+Alternatively, we may use the fact that
+∑iNi=N
+to obtain the population numbers as
+Ni=Ngie−εi/kBTZ
+where Z is the partition function defined by:
+Z=∑igie−εi/kBT
+In an approximation where εi is considered to be a continuous variable, the Thomas–Fermi approximation yields a continuous degeneracy g proportional to ε so that:
+εe−ε/kT∫0∞εe−ε/kT=εe−ε/kTπ2(kBT)3/2=2εe−ε/kTπ(kBT)3
+which is just the Maxwell–Boltzmann distribution for the energy.
+
+
+=== Derivation from canonical ensemble ===
+
+In the above discussion, the Boltzmann distribution function was obtained via directly analysing the multiplicities of a system. Alternatively, one can make use of the canonical ensemble. In a canonical ensemble, a system is in thermal contact with a reservoir.  While energy is free to flow between the system and the reservoir, the reservoir is thought to have infinitely large heat capacity as to maintain constant temperature, T, for the combined system.
+In the present context, our system is assumed to have the energy levels εi with degeneracies gi. As before, we would like to calculate the probability that our system has energy εi.
+If our system is in state s1, then there would be a corresponding number of microstates available to the reservoir. Call this number ΩR(s1). By assumption, the combined system (of the system we are interested in and the reservoir) is isolated, so all microstates are equally probable. Therefore, for instance, if ΩR(s1)=2ΩR(s2), we can conclude that our system is twice as likely to be in state s1 than s2. In general, if P(si) is the probability that our system is in state si,
+P(s1)P(s2)=ΩR(s1)ΩR(s2).
+Since the entropy of the reservoir SR=kln⁡ΩR, the above becomes
+P(s1)P(s2)=eSR(s1)/keSR(s2)/k=e(SR(s1)−SR(s2))/k.
+Next we recall the thermodynamic identity (from the first law of thermodynamics and second law of thermodynamics):
+dSR=1T(dUR+PdVR−μdNR).
+In a canonical ensemble, there is no exchange of particles, so the dNR term is zero. Similarly, dVR=0.  This gives
+SR(s1)−SR(s2)=1T(UR(s1)−UR(s2))=−1T(E(s1)−E(s2)),
+where UR(si) and E(si) denote the energies of the reservoir and the system at si, respectively. For the second equality we have used the conservation of energy. Substituting into the first equation relating P(s1),P(s2):
+P(s1)P(s2)=e−E(s1)/kBTe−E(s2)/kBT,
+which implies, for any state s of the system
+P(s)=1Ze−E(s)/kBT,
+where Z is an appropriately chosen "constant" to make total probability 1. (Z is constant provided that the temperature T is invariant.)
+Z=∑se−E(s)/kBT,
+where the index s runs through all microstates of the system. Z is sometimes called the Boltzmann sum over states (or "Zustandssumme" in the original German). If we index the summation via the energy eigenvalues instead of all possible states, degeneracy must be taken into account. The probability of our system having energy εi is simply the sum of the probabilities of all corresponding microstates:
+P(εi)=1Zgie−εi/kBT
+where, with obvious modification,
+Z=∑jgje−εj/kBT,
+this is the same result as before.
+Comments on this derivation:
+
+Notice that in this formulation, the initial assumption "... suppose the system has total N particles ..." is dispensed with. Indeed, the number of particles possessed by the system plays no role in arriving at the distribution. Rather, how many particles would occupy states with energy εi follows as an easy consequence.
+What has been presented above is essentially a derivation of the canonical partition function. As one can see by comparing the definitions, the Boltzmann sum over states is equal to the canonical partition function.
+Exactly the same approach can be used to derive Fermi–Dirac and Bose–Einstein statistics. However, there one would replace the canonical ensemble with the grand canonical ensemble, since there is exchange of particles between the system and the reservoir. Also, the system one considers in those cases is a single particle state, not a particle. (In the above discussion, we could have assumed our system to be a single atom.)
+
+
+== Derivation from canonical ensemble ==
+The Maxwell-Boltzmann distribution describes the probability of a particle occupying an energy state E in a classical system. It takes the following form:
+fMB,high(E)=exp⁡(−E−EFkBT),for E≫EFfMB,low(E)=1−exp⁡(E−EFkBT),for E≪EF
+For a system of indistinguishable particles, we start with the canonical ensemble formalism.
+In a system with energy levels {Ei}, let ni be the number of particles in state i. The total energy and particle number are:
+Etotal=∑iniEiN=∑ini
+For a specific configuration {ni}, the probability in the canonical ensemble is:
+P({ni})=1ZNN!∏ini!∏i(e−βEi)ni
+The factor N!∏ini! accounts for the number of ways to distribute N indistinguishable particles among the states.
+For Maxwell–Boltzmann statistics, we assume that the average occupation number of any state is much less than 1 (⟨ni⟩≪1), which leads to:
+⟨ni⟩≈e−β(Ei−μ)
+where μ is the chemical potential determined by ∑i⟨ni⟩=N.
+For energy states near the Fermi energy EF, we can express μ≈EF, giving:
+fMB(E)=e−(E−EF)/kBT
+For high energies (E≫EF), this directly gives:
+fMB,high(E)=e−(E−EF)/kBT
+For low energies (E≪EF), using the approximation e−x≈1−x for small x:
+fMB,low(E)≈1−e(E−EF)/kBT
+This is the derivation of the Maxwell–Boltzmann distribution in both energy regimes.

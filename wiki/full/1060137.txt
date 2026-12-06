@@ -1,0 +1,194 @@
+In physics, the Hamilton–Jacobi equation, named after William Rowan Hamilton and Carl Gustav Jacob Jacobi, is an alternative formulation of classical mechanics, equivalent to other formulations such as Newton's laws of motion, Lagrangian mechanics and Hamiltonian mechanics.
+The Hamilton–Jacobi equation is a formulation of mechanics in which the motion of a particle can be represented as a wave.  In this sense, it fulfilled a long-held goal of theoretical physics (dating at least to Johann Bernoulli in the eighteenth century) of finding an analogy between the propagation of light and the motion of a particle.  The wave equation followed by mechanical systems is similar to, but not identical with, the Schrödinger equation, as described below; for this reason, the Hamilton–Jacobi equation is considered the "closest approach" of classical mechanics to quantum mechanics. The qualitative form of this connection is called Hamilton's optico-mechanical analogy.
+In mathematics, the Hamilton–Jacobi equation is a necessary condition describing extremal geometry in generalizations of problems from the calculus of variations. It can be understood as a special case of the Hamilton–Jacobi–Bellman equation from dynamic programming.
+
+
+== Overview ==
+The Hamilton–Jacobi equation is a first-order, non-linear partial differential equation
+
+for a system of particles at coordinates ⁠𝐪⁠. The function H is the system's Hamiltonian giving the system's energy. The solution of this equation is the action, ⁠S⁠, called Hamilton's principal function. 
+The solution can be related to the system Lagrangian  ℒ  by an indefinite integral of the form used in the principle of least action:
+ S=∫ℒ dt+ 𝗌𝗈𝗆𝖾 𝖼𝗈𝗇𝗌𝗍𝖺𝗇𝗍 
+Geometrical surfaces of constant action are perpendicular to system trajectories, creating a wavefront-like view of the system dynamics. This property of the Hamilton–Jacobi equation connects classical mechanics to quantum mechanics.
+
+
+== Mathematical formulation ==
+
+
+=== Notation ===
+Boldface variables such as 𝐪 represent a list of N generalized coordinates,
+𝐪=(q1,q2,…,qN−1,qN)
+A dot over a variable or list signifies the time derivative (see Newton's notation). For example,
+𝐪˙=d𝐪dt.
+The dot product notation between two lists of the same number of coordinates is a shorthand for the sum of the products of corresponding components, such as
+𝐩⋅𝐪=∑k=1Npkqk.
+
+
+=== The action functional (a.k.a. Hamilton's principal function) ===
+
+
+==== Definition ====
+Let the Hessian matrix Hℒ(𝐪,𝐪˙,t)={∂2ℒ/∂q˙i∂q˙j}ij be invertible. The relation
+ddt∂ℒ∂q˙i=∑j=1n(∂2ℒ∂q˙i∂q˙jq¨j+∂2ℒ∂q˙i∂qjq˙j)+∂2ℒ∂q˙i∂t,i=1,…,n,
+shows that the Euler–Lagrange equations form a n×n system of second-order ordinary differential equations. Inverting the matrix Hℒ transforms this system into
+q¨i=Fi(𝐪,𝐪˙,t), i=1,…,n.
+Let a time instant t0 and a point 𝐪0∈M in the configuration space be fixed. The existence and uniqueness theorems guarantee that, for every 𝐯0, the initial value problem with the conditions γ|τ=t0=𝐪0 and γ˙|τ=t0=𝐯0 has a locally unique solution γ=γ(τ;t0,𝐪0,𝐯0). Additionally, let there be a sufficiently small time interval (t0,t1) such that extremals with different initial velocities 𝐯0 would not intersect in M×(t0,t1). The latter means that, for any 𝐪∈M and any t∈(t0,t1), there can be at most one extremal γ=γ(τ;t,t0,𝐪,𝐪0) for which γ|τ=t0=𝐪0 and γ|τ=t=𝐪. Substituting γ=γ(τ;t,t0,𝐪,𝐪0) into the action functional results in the Hamilton's principal function (HPF)
+
+where
+
+γ=γ(τ;t,t0,𝐪,𝐪0),
+γ|τ=t0=𝐪0,
+γ|τ=t=𝐪.
+
+
+=== Formula for the momenta ===
+The momenta are defined as the quantities pi(𝐪,𝐪˙,t)=∂ℒ/∂q˙i. This section shows that the dependency of pi on 𝐪˙ disappears, once the HPF is known.
+Indeed, let a time instant t0 and a point 𝐪0 in the configuration space be fixed. For every time instant t and a point 𝐪, let γ=γ(τ;t,t0,𝐪,𝐪0) be the (unique) extremal from the definition of the Hamilton's principal function ⁠S⁠. Call 𝐯=defγ˙(τ;t,t0,𝐪,𝐪0)|τ=t the velocity at ⁠τ=t⁠. Then
+
+
+=== Formula ===
+Given the Hamiltonian H(𝐪,𝐩,t) of a mechanical system, the Hamilton–Jacobi equation is a first-order, non-linear partial differential equation for the Hamilton's principal function S,
+
+Alternatively, as described below, the Hamilton–Jacobi equation may be derived from Hamiltonian mechanics by treating S as the generating function for a canonical transformation of the classical Hamiltonian
+H=H(q1,q2,…,qN;p1,p2,…,pN;t).
+The conjugate momenta correspond to the first derivatives of S with respect to the generalized coordinates
+pk=∂S∂qk.
+As a solution to the Hamilton–Jacobi equation, the principal function contains N+1 undetermined constants, the first N of them denoted as α1,α2,…,αN, and the last one coming from the integration of ∂S∂t.
+The relationship between 𝐩 and 𝐪 then describes the orbit in phase space in terms of these constants of motion. Furthermore, the quantities
+βk=∂S∂αk,k=1,2,…,N
+are also constants of motion, and these equations can be inverted to find 𝐪 as a function of all the α and β constants and time.
+
+
+== Comparison with other formulations of mechanics ==
+The Hamilton–Jacobi equation is a single, first-order partial differential equation for the function  of the N generalized coordinates q1,q2,…,qN and the time t. The generalized momenta do not appear, except as derivatives of S, the classical action.
+For comparison, in the equivalent Euler–Lagrange equations of motion of Lagrangian mechanics, the conjugate momenta also do not appear; however, those equations are a system of N, generally second-order equations for the time evolution of the generalized coordinates. Similarly, Hamilton's equations of motion are another system of 2N first-order equations for the time evolution of the generalized coordinates and their conjugate momenta p1,p2,…,pN.
+Since the HJE is an equivalent expression of an integral minimization problem such as Hamilton's principle, the HJE can be useful in other problems of the calculus of variations and, more generally,  in other branches of mathematics and physics, such as dynamical systems, symplectic geometry and quantum chaos.  For example, the Hamilton–Jacobi equations can be used to determine the geodesics on a Riemannian manifold, an important variational problem in Riemannian geometry. However as a computational tool, the partial differential equations are notoriously complicated to solve except when is it possible to separate the independent variables; in this case the HJE become computationally useful.
+
+
+== Derivation using a canonical transformation ==
+Any canonical transformation involving a type-2 generating function G2(𝐪,𝐏,t) leads to the relations
+𝐩=∂G2∂𝐪,𝐐=∂G2∂𝐏,K(𝐐,𝐏,t)=H(𝐪,𝐩,t)+∂G2∂t
+and Hamilton's equations in terms of the new variables 𝐏,𝐐 and new Hamiltonian K have the same form:
+𝐏˙=−∂K∂𝐐,𝐐˙=+∂K∂𝐏.
+To derive the HJE, a generating function G2(𝐪,𝐏,t) is chosen in such a way that, it will make the new Hamiltonian K=0. Hence, all its derivatives are also zero, and the transformed Hamilton's equations become trivial
+𝐏˙=𝐐˙=0
+so the new generalized coordinates and momenta are constants of motion.  As they are constants, in this context the new generalized momenta 𝐏 are usually denoted α1,α2,…,αN, i.e. Pm=αm and the new generalized coordinates 𝐐 are typically denoted as β1,β2,…,βN, so Qm=βm.
+Setting the generating function equal to Hamilton's principal function, plus an arbitrary constant A:
+G2(𝐪,𝜶,t)=S(𝐪,t)+A,
+the HJE automatically arises
+𝐩=∂G2∂𝐪=∂S∂𝐪→H(𝐪,𝐩,t)+∂G2∂t=0→H(𝐪,∂S∂𝐪,t)+∂S∂t=0.
+When solved for S(𝐪,𝜶,t), these also give us the useful equations
+𝐐=𝜷=∂S∂𝜶,
+or written in components for clarity
+Qm=βm=∂S(𝐪,𝜶,t)∂αm.
+Ideally, these N equations can be inverted to find the original generalized coordinates 𝐪 as a function of the constants 𝜶,𝜷, and t, thus solving the original problem.
+
+
+== Separation of variables ==
+When the problem allows additive separation of variables, the HJE leads directly to constants of motion.  For example, the time t can be separated if the Hamiltonian does not depend on time explicitly.  In that case, the time derivative ∂S∂t in the HJE must be a constant, usually denoted (−E), giving the separated solution
+S=W(q1,q2,…,qN)−Et
+where the time-independent function W(𝐪) is sometimes called the abbreviated action or Hamilton's characteristic function  and sometimes  written S0 (see action principle names). The reduced Hamilton–Jacobi equation can then be written
+H(𝐪,∂S∂𝐪)=E.
+To illustrate separability for other variables, a certain generalized coordinate qk and its derivative ∂S∂qk are assumed to appear together as a single function
+ψ(qk,∂S∂qk)
+in the Hamiltonian
+H=H(q1,q2,…,qk−1,qk+1,…,qN;p1,p2,…,pk−1,pk+1,…,pN;ψ;t).
+In that case, the function S can be partitioned into two functions, one that depends only on qk and another that depends only on the remaining generalized coordinates
+S=Sk(qk)+Srem(q1,…,qk−1,qk+1,…,qN,t).
+Substitution of these formulae into the Hamilton–Jacobi equation shows that the function ψ must be a constant (denoted here as Γk), yielding a first-order ordinary differential equation for Sk(qk),
+ψ(qk,dSkdqk)=Γk.
+In fortunate cases, the function S can be separated completely into N functions Sm(qm),
+S=S1(q1)+S2(q2)+⋯+SN(qN)−Et.
+In such a case, the problem devolves to N ordinary differential equations.
+The separability of S depends both on the Hamiltonian and on the choice of generalized coordinates.  For orthogonal coordinates and Hamiltonians that have no time dependence and are quadratic in the generalized momenta, S will be completely separable if the potential energy is additively separable in each coordinate, where the potential energy term for each coordinate is multiplied by the coordinate-dependent factor in the corresponding momentum term of the Hamiltonian (the Staeckel conditions).  For illustration, several examples in orthogonal coordinates are worked in the next sections.
+
+
+=== Separation in spherical coordinates ===
+
+In spherical coordinates the Hamiltonian of a free particle moving in a conservative potential U can be written
+H=12m[pr2+pθ2r2+pϕ2r2sin2θ]+U(r,θ,ϕ).
+The Hamilton–Jacobi equation is separable in these coordinates provided that there exist functions Ur(r),Uθ(θ),Uϕ(ϕ) such that U can be written in the analogous form
+U(r,θ,ϕ)=Ur(r)+Uθ(θ)r2+Uϕ(ϕ)r2sin2θ.
+The last term has few physical applications.
+Dropping that term, the HJE becomes
+12m(dSrdr)2+Ur(r)+12mr2[(dSθdθ)2+2mUθ(θ)]+12mr2sin2θ(dSϕdϕ)2=E.
+The ϕ coordinate is cyclic and the solution can be written in the form
+S0=pϕ+Sr(r)+Sθ(θ),
+resulting in two ordinary differential equations for the remaining coordinates:
+(dSθdθ)2+2mUθ(θ)+pϕsin2θ=Γθ
+12m(dSrdr)2+Ur(r)+Γθ2mr2=E
+where pϕ, Γθ, and E are constants of the motion. This reduces the HJE to the ordinary differential equations whose integration completes the solution for S.
+
+
+== Waves and particles ==
+
+
+=== Optical wave fronts and trajectories ===
+
+The HJE establishes a duality between trajectories and wavefronts. For example, in geometrical optics, light can be considered either as "rays" or waves. The wave front can be defined as the surface 𝒞t that the light emitted at time t=0 has reached at time t. Light rays and wave fronts are dual: if one is known, the other can be deduced.
+More precisely, geometrical optics is a variational problem where the "action" is the travel time T along a path,T=1c∫ABnds where n is the medium's index of refraction and ds is an infinitesimal arc length. From the above formulation, one can compute the ray paths using the Euler–Lagrange formulation; alternatively, one can compute the wave fronts by solving the Hamilton–Jacobi equation. Knowing one leads to knowing the other.
+The above duality is very general and applies to all systems that derive from a variational principle: either compute the trajectories using Euler–Lagrange equations or the wave fronts by using Hamilton–Jacobi equation.
+The wave front at time t, for a system initially at 𝐪0 at time t0, is defined as the collection of points 𝐪 such that S(𝐪,t)=const. If S(𝐪,t) is known, the momentum is immediately deduced.
+𝐩=∂S∂𝐪.
+Once 𝐩 is known, tangents to the trajectories 𝐪˙ are computed by solving the equation∂ℒ∂𝐪˙=𝒑for 𝐪˙, where ℒ is the Lagrangian. The trajectories are then recovered from the knowledge of 𝐪˙.
+
+
+=== Relationship to the Schrödinger equation ===
+
+The isosurfaces of the function S(𝐪,t) can be determined at any time t.  The motion of an S-isosurface as a function of time is defined by the motions of the particles beginning at the points 𝐪 on the isosurface.  The motion of such an isosurface can be thought of as a wave moving through 𝐪-space, although it does not obey the wave equation exactly.  To show this, let S represent the phase of a wave
+ψ=ψ0eiS/ℏ
+where ℏ is a constant (the Planck constant) introduced to make the exponential argument dimensionless, and ψ0 is a scalar normalization constant; changes in the amplitude of the wave can be represented by having S be a complex number.
+The Schrödinger equation is :ℏ22m∇2ψ−Uψ=ℏi∂ψ∂t
+Starting with the Schrödinger equation and our ansatz for ψ, it can be deduced that
+12m(∇S)2+U+∂S∂t=iℏ2m∇2S. This is the Schrödinger equation in nonlinear Riccati form.
+The classical limit (ℏ→0) of the Schrödinger equation above becomes identical to the following variant of the Hamilton–Jacobi equation,
+12m(∇S)2+U+∂S∂t=0.
+The following table summarizes the similarities between optics and quantum mechancis.
+The Hamilton-Jacobi equation is to quantum mechanics what the eikonal equation is to the wave equation of optics. Both the eikonal equation and the Hamilton-Jacobi equation are slowly varying approximations (WKB approximations) of the corresponding more fundamental wave equations.
+
+
+== Applications ==
+
+
+=== HJE in a gravitational field ===
+Using the energy–momentum relation in the form
+gαβPαPβ−(mc)2=0
+for a particle of rest mass m travelling in curved space, where gαβ are the contravariant coordinates of the metric tensor (i.e., the inverse metric) solved from the Einstein field equations, and c is the speed of light. Setting the four-momentum Pα equal to the four-gradient of the action S,
+Pα=−∂S∂xα
+gives the Hamilton–Jacobi equation in the geometry determined by the metric g:
+gαβ∂S∂xα∂S∂xβ−(mc)2=0,
+in other words, in a gravitational field.
+
+
+=== HJE in electromagnetic fields ===
+For a particle of rest mass m and electric charge e  moving in electromagnetic field with four-potential  Ai=(ϕ,A) in vacuum, the Hamilton–Jacobi equation in geometry determined by the metric tensor gik=gik has a form
+gik(∂S∂xi+ecAi)(∂S∂xk+ecAk)=m2c2
+and can be solved for the Hamilton principal action function S to obtain further solution for the particle trajectory and momentum:
+x=−ecγ∫Azdξ,y=−ecγ∫Aydξ,z=−e22c2γ2∫(A2−A2‾)dξ,ξ=ct−e22γ2c2∫(A2−A2‾)dξ,px=−ecAx,py=−ecAy,pz=e22γc(A2−A2‾),ℰ=cγ+e22γc(A2−A2‾),
+where ξ=ct−z and γ2=m2c2+e2c2A‾2 with 𝐀‾ the cycle average of the vector potential.
+
+
+==== A circularly polarized wave ====
+In the case of circular polarization,
+Ex=E0sin⁡ωξ1,Ey=E0cos⁡ωξ1,Ax=cE0ωcos⁡ωξ1,Ay=−cE0ωsin⁡ωξ1.
+Hence
+x=−ecE0ωsin⁡ωξ1,y=−ecE0ωcos⁡ωξ1,px=−eE0ωcos⁡ωξ1,py=eE0ωsin⁡ωξ1,
+where ξ1=ξ/c, implying the particle moving along a circular trajectory with a permanent radius ecE0/γω2 and an invariable value of momentum eE0/ω2 directed along a magnetic field vector.
+
+
+==== A monochromatic linearly polarized plane wave ====
+For the flat, monochromatic, linearly polarized wave with a field E directed along the axis y
+Ey=E0cos⁡ωξ1,Ay=−cE0ωsin⁡ωξ1,
+hence
+x=const,y=y0cos⁡ωξ1,y0=−ecE0γω2,z=Czy0sin⁡2ωξ1,Cz=eE08γω,γ2=m2c2+e2E022ω2,px=0,py=py,0sin⁡ωξ1,py,0=eE0ω,pz=−2Czpy,0cos⁡2ωξ1
+implying the particle figure-8 trajectory with its axis oriented along the electric field E vector.
+
+
+==== An electromagnetic wave with a solenoidal magnetic field ====
+For the electromagnetic wave with axial (solenoidal) magnetic field:
+E=Eϕ=ωρ0cB0cos⁡ωξ1,
+Aϕ=−ρ0B0sin⁡ωξ1=−Lsπρ0NsI0sin⁡ωξ1,
+hence
+x=constant,y=y0cos⁡ωξ1,y0=−eρ0B0γω,z=Czy0sin⁡2ωξ1,Cz=eρ0B08cγ,γ2=m2c2+e2ρ02B022c2,
+px=0,py=py,0sin⁡ωξ1,py,0=eρ0B0c,pz=−2Czpy,0cos⁡2ωξ1,
+where B0 is the magnetic field magnitude in a solenoid with the effective radius ρ0, inductivity Ls, number of windings Ns, and an electric current magnitude I0 through the solenoid windings. The particle motion occurs along the figure-8 trajectory in yz plane set perpendicular to the solenoid axis with arbitrary azimuth angle φ due to axial symmetry of the solenoidal magnetic field.

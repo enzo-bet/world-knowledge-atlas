@@ -1,0 +1,126 @@
+In mathematics, specifically the study of differential equations, the Picard–Lindelöf theorem gives a set of sufficient (but not necessary) conditions under which an initial value problem has a unique solution. It is also known as Picard's existence theorem, the Cauchy–Lipschitz theorem, or the existence and uniqueness theorem.
+The theorem is named after Émile Picard, Ernst Lindelöf, Rudolf Lipschitz and Augustin-Louis Cauchy.
+
+
+== Theorem ==
+Let  D⊆ℝ×ℝn be a closed rectangle with (t0,y0) a point in the interior of D. Let f:D→ℝn be a function that is continuous in t and Lipschitz continuous in y (with Lipschitz constant independent from t). Then there exists some ε>0 such that the initial value problem
+y′(t)=f(t,y(t)),y(t0)=y0
+has a unique solution y(t) on the interval [t0−ε,t0+ε].
+
+
+== Proof sketch ==
+A standard proof relies on transforming the differential equation into an integral equation, then applying the Banach fixed-point theorem to prove the existence and uniqueness of solutions.
+Integrating both sides of the differential equation y′(t)=f(t,y(t)) shows that any solution to the differential equation must also satisfy the integral equation
+
+y(t)−y(t0)=∫t0tf(s,y(s))ds.
+Given the hypotheses that f is continuous in t and Lipschitz continuous in y, this integral operator is a contraction (See detailed proof below) and so the Banach fixed-point theorem proves that a solution can be obtained by fixed-point iteration of successive approximations. In this context, this fixed-point iteration method is known as Picard iteration.
+Set
+
+φ0(t)=y0
+and
+
+φk+1(t)=y0+∫t0tf(s,φk(s))ds.
+It follows from the Banach fixed-point theorem that the sequence of "Picard iterates" φk is convergent and that its limit is a solution to the original initial value problem:
+
+limk→∞φk(t)=y(t).
+Since the Banach fixed-point theorem states that the fixed-point is unique, the solution found through this iteration is the unique solution to the differential equation given an initial value.
+
+
+== Example of Picard iteration ==
+
+Let y(t)=tan⁡(t), be the solution to the equation y′(t)=1+y(t)2 with initial condition y(t0)=y0=0,t0=0. Starting with φ0(t)=0, we iterate
+
+φk+1(t)=∫0t(1+(φk(s))2)ds
+so that φn(t)→y(t):
+
+φ1(t)=∫0t(1+02)ds=t
+φ2(t)=∫0t(1+s2)ds=t+t33
+φ3(t)=∫0t(1+(s+s33)2)ds=t+t33+2t515+t763
+and so on. Evidently, the functions are computing the Taylor series expansion of our known solution y=tan⁡(t). Since tan has poles at ±π2, it is not Lipschitz-continuous in the neighborhood of those points, and the iteration converges toward a local solution for |t|<π2 only that is not valid over all of ℝ.
+
+
+== Example of non-uniqueness ==
+To understand uniqueness of solutions, contrast the following two examples of first order ordinary differential equations for y(t). Both differential equations will possess a single stationary point y=0.
+First, for the homogeneous linear equation dydt=ay with a<0, a stationary solution is y(t)=0, which is obtained by the initial condition y(0)=0. Beginning with another initial condition y(0) = y0 ≠ 0, the solution y(t)=y0eat tends toward the stationary point y = 0, but it only approaches it in the limit of infinite time, so the uniqueness of solutions over all finite times is guaranteed.
+By contrast for an equation in which the stationary point can be reached after a finite time, uniqueness of solutions does not hold. Consider the homogeneous nonlinear equation ⁠dy/dt⁠ = ay ⁠2/3⁠, which has at least these two solutions corresponding to the initial condition y(0) = 0: y(t) = 0 and
+
+y(t)={(at3)3t<0    0t≥0,
+so the previous state of the system is not uniquely determined by its state at or after t = 0. The uniqueness theorem does not apply because the derivative of the function  f (y) = y ⁠2/3⁠ is not bounded in the neighborhood of y = 0 and therefore it is not Lipschitz continuous, violating the hypothesis of the theorem.
+
+
+== Detailed proof ==
+Let L be the Lipschitz constant of (t,y)↦f(t,y) with respect to y.
+The function f is continuous as a function of (t,y).
+In particular, since t↦f(t,y) is a continuous function of t, we have that for any point (t0,y0) and ϵ>0  there exist δ>0
+such that |f(t,y0)−f(t0,y0)|<ϵ/2 when |t−t0|<δ. 
+We have
+|f(t,y)−f(t0,y0)|≤|f(t,y)−f(t,y0)|+|f(t,y0)−f(t0,y0)|<ϵ,
+provided |t−t0|<δ and |y−y0|<ϵ/2L, which shows that f is continuous at (t0,y0).
+Let a:=1/2L and take any b>0 such that 
+Ca,b=Ia(t0)×Bb(y0)
+is a subset of D, where
+Ia(t0)=[t0−a,t0+a]Bb(y0)=[y0−b,y0+b].
+Such a set exists because (t0,y0) is in the interior of D, by assumption. 
+Let
+
+M=sup(t,y)∈Ca,b‖f(t,y)‖,
+which is the supremum of (the absolute values of) the slopes of the function.
+The function f attains a maximum on Ca,b because f is continuous and Ca,b is compact. 
+For a later step in the proof, we need that a<b/M, so if a≥b/M, then change a to a:=12min⁡{1/L, b/M}, and update Ia(t0), Bb(y0), Ca,b, and M accordingly (this update will be needed at most once since M cannot increase as a result of restricting Ca,b).
+Consider 𝒞(Ia(t0),Bb(y0)), the function space of continuous functions Ia(t0)→Bb(y0).
+We will proceed by applying the Banach fixed-point theorem using the metric on 𝒞(Ia(t0),Bb(y0)) induced by the uniform norm. Namely, for each continuous function φ:Ia(t0)→Bb(y0), the norm of φ is
+‖φ‖∞=supt∈Ia‖φ(t)‖.
+The Picard operator Γ:𝒞(Ia(t0),Bb(y0))→𝒞(Ia(t0),Bb(y0)) is defined for each φ∈𝒞(Ia(t0),Bb(y0)) by Γφ∈𝒞(Ia(t0),Bb(y0)) given by
+Γφ(t)=y0+∫t0tf(s,φ(s))ds∀t∈Ia(t0).
+To apply the Banach fixed-point theorem, we must show that Γ maps a complete non-empty metric space X into itself and also is a contraction mapping.
+We first show that Γ takes Bb(y0) into itself in the space of continuous functions with the uniform norm. 
+Here, Bb(y0) is a closed ball in the space of continuous (and bounded) functions "centered" at the constant function y0. 
+Hence we need to show that 
+‖φ−y0‖∞≤b
+implies
+‖Γφ(t)−y0‖=‖∫t0tf(s,φ(s))ds‖≤∫t0t′‖f(s,φ(s))‖ds≤∫t0t′Mds=M|t′−t0|≤Ma≤b
+where t′ is some number in [t0−a,t0+a] where the maximum is achieved. 
+The last inequality in the chain is true since a<b/M.
+Now let us prove that Γ is a contraction mapping as required to apply the Banach fixed-point theorem.
+In particular, we want to show that there exists 0≤q<1, such that
+‖Γφ1−Γφ2‖∞≤q‖φ1−φ2‖∞
+for all φ1,φ2∈𝒞(Ia(t0),Bb(y0)).
+Let q=aL and take any φ1,φ2∈𝒞(Ia(t0),Bb(y0)).
+Take t such that
+
+‖Γφ1−Γφ2‖∞=‖(Γφ1−Γφ2)(t)‖.
+Then, using the definition of Γ,
+
+‖(Γφ1−Γφ2)(t)‖=‖∫t0t(f(s,φ1(s))−f(s,φ2(s)))ds‖≤∫t0t‖f(s,φ1(s))−f(s,φ2(s))‖ds≤L∫t0t‖φ1(s)−φ2(s)‖dssince f is Lipschitz-continuous≤L∫t0t‖φ1−φ2‖∞ds≤La‖φ1−φ2‖∞,
+where t−t0≤a, because the domains of φ1,φ2 are both Ia(t0)×Bb(y0).
+By definition, q=aL, and a<1/L, so q<1.
+Therefore, Γ is a contraction.
+We have established that the Picard's operator is a contraction on the Banach spaces with the metric induced by the uniform norm. This allows us to apply  the Banach fixed-point theorem to conclude that the operator has a unique fixed point. In particular, there is a unique function
+φ∈𝒞(Ia(t0),Bb(y0))
+such that 
+Γφ=φ. 
+Thus, φ is the unique solution of the initial value problem, valid on the interval Ia.
+
+
+== Optimization of the solution's interval ==
+We wish to remove the dependence of the interval Ia on L. To this end, there is a corollary of the Banach fixed-point theorem: if an operator Tn is a contraction for some n in N, then T has a unique fixed point. Before applying this theorem to the Picard operator, recall the following:
+
+Proof. Induction on m. For the base of the induction (m = 1) we have already seen this, so suppose the inequality holds for m − 1, then we have: 
+‖Γmφ1(t)−Γmφ2(t)‖=‖ΓΓm−1φ1(t)−ΓΓm−1φ2(t)‖≤|∫t0t‖f(s,Γm−1φ1(s))−f(s,Γm−1φ2(s))‖ds|≤L|∫t0t‖Γm−1φ1(s)−Γm−1φ2(s)‖ds|≤L|∫t0tLm−1|s−t0|m−1(m−1)!‖φ1−φ2‖ds|≤Lm|t−t0|mm!‖φ1−φ2‖.
+By taking a supremum over t∈[t0−α,t0+α] we see that ‖Γmφ1−Γmφ2‖≤Lmαmm!‖φ1−φ2‖.
+This inequality assures that for some large m, 
+Lmαmm!<1,
+and hence Γm will be a contraction. So by the previous corollary Γ will have a unique fixed point. Finally, we have been able to optimize the interval of the solution by taking α = min{a, ⁠b/M⁠}.
+In the end, this result shows the interval of definition of the solution does not depend on the Lipschitz constant of the field, but only on the interval of definition of the field and its maximum absolute value.
+
+
+== Other existence theorems ==
+The Picard–Lindelöf theorem shows that the solution exists and that it is unique. The Peano existence theorem shows only existence, not uniqueness, but it assumes only that  f  is continuous in y, instead of Lipschitz continuous. For example, the right-hand side of the equation ⁠dy/dt⁠ = y ⁠1/3⁠ with initial condition y(0) = 0 is continuous but not Lipschitz continuous. Indeed, rather than being unique, this equation has at least three solutions:
+
+y(t)=0,y(t)=±(23t)32.
+Even more general is Carathéodory's existence theorem, which proves existence (in a more general sense) under weaker conditions on  f . Although these conditions are only sufficient, there also exist necessary and sufficient conditions for the solution of an initial value problem to be unique, such as Okamura's theorem.
+
+
+== Global existence of solution ==
+The Picard–Lindelöf theorem ensures that solutions to initial value problems exist uniquely within a local interval [t0−ε,t0+ε], possibly dependent on each solution. The behavior of solutions beyond this local interval can vary depending on the properties of  f  and the domain over which  f  is defined. For instance, if  f  is globally Lipschitz, then the local interval of existence of each solution can be extended to the entire real line and all the solutions are defined over the entire R.
+If  f  is only locally Lipschitz, some solutions may not be defined for certain values of t, even if  f  is smooth. For instance, the differential equation ⁠dy/dt⁠ = y 2 with initial condition y(0) = 1 has the solution y(t) = 1/(1-t), which is not defined at t = 1. Nevertheless, if  f  is a differentiable function defined on a compact submanifold of Rn such that the prescribed derivative is tangent to the given submanifold, then the initial value problem has a unique solution for all time. More generally, in differential geometry: if  f  is a differentiable vector field defined over a domain which is a compact smooth manifold, then all its trajectories (integral curves) exist for all time.

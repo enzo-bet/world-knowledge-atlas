@@ -1,0 +1,18 @@
+In geometry, Apollonius's theorem is a theorem relating the length of a median of a triangle to the lengths of its sides. It states that the sum of the squares of any two sides of any triangle equals twice the square on half the third side plus twice the square on the median bisecting the third side.
+The theorem is found as proposition VII.122 of Pappus of Alexandria's Collection (c. 340 AD). It may have been in Apollonius of Perga's lost treatise Plane Loci (c. 200 BC), and was included in Robert Simson's 1749 reconstruction of that work.
+
+
+== Statement and relation to other theorem ==
+In any triangle ABC, if AD is a median (|BD|=|CD|), then 
+|AB|2+|AC|2=2(|BD|2+|AD|2).
+It is a special case of Stewart's theorem. For an isosceles triangle with |AB|=|AC|, the median AD is perpendicular to BC and the theorem reduces to the Pythagorean theorem for triangle ADB (or triangle ADC). From the fact that the diagonals of a parallelogram bisect each other, the theorem is equivalent to the parallelogram law.
+
+
+== Proof ==
+
+The theorem can be proved as a special case of Stewart's theorem, or can be proved using vectors (see parallelogram law). The following is an independent proof using the law of cosines.
+Let the triangle have sides a,b,c with a median d drawn to side a. Let m be the length of the segments of a formed by the median, so m is half of a. Let the angles formed between a and d be θ and θ′, where θ includes b and θ′ includes c. Then θ′ is the supplement of θ and cos⁡θ′=−cos⁡θ. The law of cosines for θ and θ′ states that
+b2=m2+d2−2dmcos⁡θc2=m2+d2−2dmcos⁡θ′=m2+d2+2dmcos⁡θ.
+Add the first and third equations to obtain
+b2+c2=2(m2+d2)
+as required.

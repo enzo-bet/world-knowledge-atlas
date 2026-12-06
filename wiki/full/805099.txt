@@ -1,0 +1,279 @@
+Euler–Bernoulli beam theory (also known as engineer's beam theory or classical beam theory) is a simplification of the linear theory of elasticity which provides a means of calculating the load-carrying capacity and deflection of beams.
+When external forces are applied to a beam, internal shear forces and bending moments develop causing bending and curvature. Euler–Bernoulli beam theory states that the shear force at any point on a beam is the cumulative sum of the loads applied along the length of the beam up to that point. Similarly, the bending moment at any point is the sum of the shear forces along the beam up to that point. Additionally, the theory states that the deflection at any point on the beam is the fourth integral of the applied loads up to that point, and depends on flexural rigidity. Through the use of calculus, and boundary conditions describing the beam's curvature at its supports, the theory provides a mathematical model to predict the structural behavior of beams.
+Euler–Bernoulli beam theory is limited to small deflections of a beam that is subjected to lateral loads only, causing elastic bending. Beam theories were later refined in the 20th century to account for the effects of shear deformation and rotatory inertia; Euler–Bernoulli beam theory is now considered a case of Timoshenko–Ehrenfest beam theory that neglects these effects.
+It was first enunciated circa 1750, but was not applied on a large scale until the development of the Eiffel Tower and the Ferris wheel in the late 19th century. Following these successful demonstrations, it quickly became a cornerstone of engineering and an enabler of the Second Industrial Revolution.
+Additional models have been developed, such as plate theory, but the simplicity of beam theory makes it an important tool in the sciences, especially structural and mechanical engineering.
+
+
+== History ==
+
+Prevailing consensus is that Galileo Galilei made the first attempts at developing a theory of beams, but recent studies argue that Leonardo da Vinci was the first to make the crucial observations. Leonardo lacked Hooke's law and calculus to complete the theory, whereas Galileo was held back by an incorrect assumption he made.
+Jacob Bernoulli postulated that the curvature at any point on a deflected beam is proportional to its bending moment at that point, first published in Histoire de l'Académie royale des sciences in 1705. He also formulated an approach for calculating the deflection of a cantilevered beam with a concentrated load at its free end, however he erroneously assumed a beam's curvature is due to its cross-section rotating about an axis that intersects the extreme compression fiber.
+Leonhard Euler built on Jacob Bernoulli's work, and applied differential calculus to describe the behavior of elastic curves and published Methodus inveniendi lineas curvas in 1744.
+Daniel Bernoulli furthered theories and formulated the differential equation of motion of a vibrating beam.
+
+
+== Static beam equation ==
+The Euler–Bernoulli equation describes the relationship between the beam's deflection and the applied load:The curve w(x) describes the deflection  of the beam in the z direction at some position x (recall that the beam is modeled as a one-dimensional object). q is a distributed load, in other words a force per unit length (analogous to pressure being a force per area); it may be a function of x, w, or other variables. E is the elastic modulus and I is the second moment of area of the beam's cross section. I must be calculated with respect to the axis which is perpendicular to the applied loading. Explicitly, for a beam whose axis is oriented along x with a loading along z, the beam's cross section is in the yz plane, and the relevant second moment of area is
+I=∬z2dydz,
+It can be shown from equilibrium considerations that the centroid of the cross section must be at y=z=0.
+Often, the product EI (known as the flexural rigidity) is a constant, so that
+
+EId4wdx4=q(x).
+This equation, describing the deflection of a uniform, static beam, is used widely in engineering practice. Tabulated expressions for the deflection w for common beam configurations can be found in engineering handbooks. For more complicated situations, the deflection can be determined by solving the Euler–Bernoulli equation using techniques such as "direct integration", "Macaulay's method", "moment area method", "conjugate beam method", "the principle of virtual work", "Castigliano's method", "flexibility method", "slope deflection method", "moment distribution method", or "direct stiffness method".
+Sign conventions are defined here since different conventions can be found in the literature.  In this article, a right-handed coordinate system is used with the x axis to the right, the z axis pointing upwards, and the y axis pointing into the figure. The sign of the bending moment M is taken as positive when the torque vector associated with the bending moment on the right hand side of the section is in the positive y direction, that is, a positive value of M produces compressive stress at the bottom surface. With this choice of bending moment sign convention, in order to have dM=Qdx, it is necessary that the shear force Q acting on the right side of the section be positive in the z direction so as to achieve static equilibrium of moments. If the loading intensity q is taken positive in the positive z direction, then  dQ=−qdx is necessary for force equilibrium.
+Successive derivatives of the deflection w have important physical meanings: dw/dx is the slope of the beam, which is the anti-clockwise angle of rotation about the y-axis in the limit of small displacements;
+
+M=−EId2wdx2
+is the bending moment in the beam; and
+
+Q=−ddx(EId2wdx2)
+is the shear force in the beam.
+
+The stresses in a beam can be calculated from the above expressions after the deflection due to a given load has been determined.
+
+
+=== Derivation of the bending equation ===
+Because of the fundamental importance of the bending moment equation in engineering, we will provide a short derivation.  We change to polar coordinates. The length of the neutral axis in the figure is ρdθ. The length of a fiber with a radial distance z below the neutral axis is (ρ+z)dθ. Therefore, the strain of this fiber is
+
+(ρ+z−ρ) dθρ dθ=zρ.
+The stress of this fiber is Ezρ where E is the elastic modulus in accordance with Hooke's law. The differential force vector, d𝐅, resulting from this stress, is given by
+
+d𝐅=EzρdA𝐞𝐱.
+This is the differential force vector exerted on the right hand side of the section shown in the figure. We know that it is in the 𝐞𝐱 direction since the figure clearly shows that the fibers in the lower half are in tension. dA is the differential element of area at the location of the fiber. The differential bending moment vector, d𝐌 associated with d𝐅 is given by
+
+d𝐌=−z𝐞𝐳×d𝐅=−𝐞𝐲Ez2ρdA.
+This expression is valid for the fibers in the lower half of the beam. The expression for the fibers in the upper half of the beam will be similar except that the moment arm vector will be in the positive z direction and the force vector will be in the −x direction since the upper fibers are in compression.  But the resulting bending moment vector will still be in the −y direction since 𝐞𝐳×−𝐞𝐱=−𝐞𝐲.  Therefore, we integrate over the entire cross section of the beam and get for 𝐌 the bending moment vector exerted on the right cross section of the beam the expression
+
+𝐌=∫d𝐌=−𝐞𝐲Eρ∫z2 dA=−𝐞𝐲EIρ,
+where I is the second moment of area. From calculus, we know that when dwdx is small, as it is for an Euler–Bernoulli beam, we can make the approximation 1ρ≃d2wdx2, where ρ is the radius of curvature. Therefore,
+
+𝐌=−𝐞𝐲EId2wdx2.
+This vector equation can be separated in the bending unit vector definition (M is oriented as 𝐞𝐲), and in the bending equation:
+
+M=−EId2wdx2.
+
+
+== Dynamic beam equation ==
+
+The dynamic beam equation is the Euler–Lagrange equation for the  following action:
+
+S=∫t1t2∫0L[12μ(∂w∂t)2−12EI(∂2w∂x2)2+q(x)w(x,t)]dxdt.
+The first term represents the kinetic energy where μ is the mass per unit length, the second term represents the potential energy due to internal forces (when considered with a negative sign), and the third term represents the potential energy due to the external load q(x). The Euler–Lagrange equation is used to determine the function that minimizes the functional S.  For a dynamic Euler–Bernoulli beam, the Euler–Lagrange equation is
+
+When the beam is homogeneous, E and I are independent of x, and the beam equation is simpler:
+
+EI∂4w∂x4=−μ∂2w∂t2+q.
+
+
+=== Free vibration ===
+In the absence of a transverse load, q, we have the free vibration equation.  This equation can be solved using a Fourier decomposition of the displacement into the sum of harmonic vibrations of the form
+
+w(x,t)=Re[ŵ(x) e−iωt]
+where ω is the frequency of vibration. Then, for each value of frequency, we can solve an ordinary differential equation
+
+EI d4ŵdx4−μω2ŵ=0.
+The general solution of the above equation is
+
+ŵ=A1cosh⁡(βx)+A2sinh⁡(βx)+A3cos⁡(βx)+A4sin⁡(βx)withβ:=(μω2EI)1/4
+where A1,A2,A3,A4 are constants. These constants are unique for a given set of boundary conditions. However, the solution for the displacement is not unique and depends on the frequency. These solutions are typically written as
+
+ŵn=A1cosh⁡(βnx)+A2sinh⁡(βnx)+A3cos⁡(βnx)+A4sin⁡(βnx)withβn:=(μωn2EI)1/4.
+The quantities ωn are called the natural frequencies of the beam.  Each of the displacement solutions is called a mode, and the shape of the displacement curve is called a mode shape.
+
+
+==== Example: Cantilevered beam ====
+
+The boundary conditions for a cantilevered beam of length L (fixed at x=0) are
+
+ŵn=0 ,  dŵndx=0at  x=0d2ŵndx2=0 ,  d3ŵndx3=0at  x=L.
+If we apply these conditions, non-trivial solutions are found to exist only if
+cosh⁡(βnL)cos⁡(βnL)+1=0.
+This nonlinear equation can be solved numerically. The first four roots are β1L=0.596864π, β2L=1.49418π, β3L=2.50025π, and β4L=3.49999π.
+The corresponding natural frequencies of vibration are
+
+ω1=β12EIμ=3.5160L2EIμ ,  …
+The boundary conditions can also be used to determine the mode shapes from the solution for the displacement:
+
+ŵn=A1[(cosh⁡βnx−cos⁡βnx)+cos⁡βnL+cosh⁡βnLsin⁡βnL+sinh⁡βnL(sin⁡βnx−sinh⁡βnx)]
+
+The unknown constant (actually constants as there is one for each n), A1, which in general is complex, is determined by the initial conditions at t=0 on the velocity and displacements of the beam. Typically a value of A1=1 is used when plotting mode shapes. Solutions to the undamped forced problem have unbounded displacements when the driving frequency matches a natural frequency ωn, i.e., the beam can resonate.  The natural frequencies of a beam therefore correspond to the frequencies at which resonance can occur.
+
+
+==== Example: free–free (unsupported) beam ====
+
+A free–free beam is a beam without any supports. The boundary conditions for a free–free beam of length L extending from x=0 to x=L are given by:
+
+d2ŵndx2=0 ,  d3ŵndx3=0at  x=0andx=L.
+If we apply these conditions, non-trivial solutions are found to exist only if
+cosh⁡(βnL)cos⁡(βnL)−1=0.
+This nonlinear equation can be solved numerically. The first four roots are β1L=1.50562π, β2L=2.49975π, β3L=3.50001π, and β4L=4.50000π.
+The corresponding natural frequencies of vibration are:
+
+ω1=β12EIμ=22.3733L2EIμ ,  …
+The boundary conditions can also be used to determine the mode shapes from the solution for the displacement:
+
+ŵn=A1[(cos⁡βnx+cosh⁡βnx)−cos⁡βnL−cosh⁡βnLsin⁡βnL−sinh⁡βnL(sin⁡βnx+sinh⁡βnx)]
+As with the cantilevered beam, the unknown constants are determined by the initial conditions at t=0 on the velocity and displacements of the beam. Also, solutions to the undamped forced problem have unbounded displacements when the driving frequency matches a natural frequency ωn.
+
+
+==== Example: hinged-hinged beam ====
+The boundary conditions of a hinged-hinged beam of length L (fixed at x=0 and x=L) are
+
+ŵn=0 ,  d2ŵndx2=0at  x=0andx=L.
+This implies solutions exist for
+sin⁡(βnL)sinh⁡(βnL)=0.
+Setting βn=nπ/L enforces this condition. Rearranging for natural frequency gives
+
+ωn=n2π2L2EIμ
+
+
+== Stress ==
+Besides deflection, the beam equation describes forces and moments and can thus be used to describe stresses. For this reason, the Euler–Bernoulli beam equation is widely used in engineering, especially civil and mechanical, to determine the strength (as well as deflection) of beams under bending.
+Both the bending moment and the shear force cause stresses in the beam. The stress due to shear force is maximum along the neutral axis of the beam (when the width of the beam, t, is constant along the cross section of the beam; otherwise an integral involving the first moment and the beam's width needs to be evaluated for the particular cross section), and the maximum tensile stress is at either the top or bottom surfaces. Thus the maximum principal stress in the beam may be neither at the surface nor at the center but in some general area. However, shear force stresses are negligible in comparison to bending moment stresses in all but the stockiest of beams as well as the fact that stress concentrations commonly occur at surfaces, meaning that the maximum stress in a beam is likely to be at the surface.
+
+
+=== Simple or symmetrical bending ===
+
+For beam cross-sections that are symmetrical about a plane perpendicular to the neutral plane, it can be shown that the tensile stress experienced by the beam may be expressed as:
+
+σ=MzI=−zE d2wdx2.
+Here, z is the distance from the neutral axis to a point of interest; and M is the bending moment. Note that this equation implies that pure bending (of positive sign) will cause zero stress at the neutral axis, positive (tensile) stress at the "top" of the beam, and negative (compressive) stress at the bottom of the beam; and also implies that the maximum stress will be at the top surface and the minimum at the bottom. This bending stress may be superimposed with axially applied stresses, which will cause a shift in the neutral (zero stress) axis.
+
+
+=== Maximum stresses at a cross-section ===
+
+The maximum tensile stress at a cross-section is at the location z=c1 and the maximum compressive stress is at the location z=−c2 where the height of the cross-section is h=c1+c2.  These stresses are
+
+σ1=Mc1I=MS1 ;  σ2=−Mc2I=−MS2
+The quantities S1,S2 are the section moduli and are defined as
+
+S1=Ic1 ;  S2=Ic2
+The section modulus combines all the important geometric information about a beam's section into one quantity.  For the case where a beam is doubly symmetric, c1=c2 and we have one section modulus S=I/c.
+
+
+=== Strain in an Euler–Bernoulli beam ===
+We need an expression for the strain in terms of the deflection of the neutral surface to relate the stresses in an Euler–Bernoulli beam to the deflection.  To obtain that expression we use the assumption that normals to the neutral surface remain normal during the deformation and that deflections are small.  These assumptions imply that the beam bends into an arc of a circle of radius ρ (see Figure 1) and that the neutral surface does not change in length during the deformation.
+Let dx be the length of an element of the neutral surface in the undeformed state.  For small deflections, the element does not change its length after bending but deforms into an arc of a circle of radius ρ.  If dθ is the angle subtended by this arc, then dx=ρ dθ.
+Let us now consider another segment of the element at a distance z above the neutral surface. The initial length of this element is dx.  However, after bending, the length of the element becomes dx′=(ρ−z) dθ=dx−z dθ.  The strain in that segment of the beam is given by
+
+εx=dx′−dxdx=−zρ=−κ z
+where κ is the curvature of the beam.  This gives us the axial strain in the beam as a function of distance from the neutral surface.  However, we still need to find a relation between the radius of curvature and the beam deflection w.
+
+
+=== Relation between curvature and beam deflection ===
+Let P be a point on the neutral surface of the beam at a distance x from the origin of the (x,z) coordinate system.  The slope of the beam is approximately equal to the angle made by the neutral surface with the x-axis for the small angles encountered in beam theory.  Therefore, with this approximation,
+
+θ(x)=dwdx
+Therefore, for an infinitesimal element dx, the relation dx=ρ dθ can be written as
+
+1ρ=dθdx=d2wdx2=κ
+Standard deflection behaviour for simply supported beams under uniformly distributed loads can be visualized using well-known shear and moment diagrams and closed-form elastic equations.
+Hence the strain in the beam may be expressed as
+
+εx=−zκ
+
+
+=== Stress-strain relations ===
+For a homogeneous isotropic linear elastic material, the stress is related to the strain by σ=Eε, where E is the Young's modulus.  Hence the stress in an Euler–Bernoulli beam is given by
+
+σx=−zEd2wdx2
+Note that the above relation, when compared with the relation between the axial stress and the bending moment, leads to
+
+M=−EId2wdx2
+Since the shear force is given by Q=dM/dx, we also have
+
+Q=−EId3wdx3
+
+
+== Boundary considerations ==
+The beam equation contains a fourth-order derivative in x.  To find a unique solution w(x,t) we need four boundary conditions.  The boundary conditions usually model supports, but they can also model point loads, distributed loads and moments.  The support or displacement boundary conditions are used to fix values of displacement (w) and rotations (dw/dx) on the boundary.  Such boundary conditions are also called Dirichlet boundary conditions.  Load and moment boundary conditions involve higher derivatives of w and represent momentum flux.  Flux boundary conditions are also called Neumann boundary conditions.
+As an example consider a cantilever beam that is built-in at one end and free at the other as shown in the adjacent figure.  At the built-in end of the beam there cannot be any displacement or rotation of the beam.  This means that at the left end both deflection and slope are zero.  Since no external bending moment is applied at the free end of the beam, the bending moment at that location is zero.  In addition, if there is no external force applied to the beam, the shear force at the free end is also zero.
+Taking the x coordinate of the left end as 0 and the right end as L (the length of the beam), these statements translate to the following set of boundary conditions (assume EI is a constant):
+
+w|x=0=0;∂w∂x|x=0=0(fixed end)
+∂2w∂x2|x=L=0;∂3w∂x3|x=L=0(free end)
+A simple support (pin or roller) is equivalent to a point force on the beam which is adjusted in such a way as to fix the position of the beam at that point. A fixed support or clamp, is equivalent to the combination of a point force and a point torque which is adjusted in such a way as to fix both the position and slope of the beam at that point. Point forces and torques, whether from supports or directly applied, will divide a beam into a set of segments, between which the beam equation will yield a continuous solution, given four boundary conditions, two at each end of the segment. Assuming that the product EI is a constant, and defining λ=F/EI where F is the magnitude of a point force, and τ=M/EI where M is the magnitude of a point torque, the boundary conditions appropriate for some common cases is given in the table below. The change in a particular derivative of w across the boundary as x increases is denoted by Δ followed by that derivative. For example, Δw″=w″(x+)−w″(x−) where w″(x+) is the value of w″ at the lower boundary of the upper segment, while w″(x−) is the value of w″ at the upper boundary of the lower segment. When the values of the particular derivative are not only continuous across the boundary, but fixed as well, the boundary condition is written e.g., Δw″=0∗ which actually constitutes two separate equations (e.g., w″(x−)=w″(x+) = fixed).
+
+Note that in the first cases, in which the point forces and torques are located between two segments, there are four boundary conditions, two for the lower segment, and two for the upper. When forces and torques are applied to one end of the beam, there are two boundary conditions given which apply at that end. The sign of the point forces and torques at an end will be positive for the lower end, negative for the upper end.
+
+
+== Loading considerations ==
+Applied loads may be represented either through boundary conditions or through the function q(x,t) which represents an external distributed load. Using distributed loading is often favorable for simplicity. Boundary conditions are, however, often used to model loads depending on context; this practice being especially common in vibration analysis.
+By nature, the distributed load is very often represented in a piecewise manner, since in practice a load isn't typically a continuous function. Point loads can be modeled with help of the Dirac delta function. For example, consider a static uniform cantilever beam of length L with an upward point load F applied at the free end. Using boundary conditions, this may be modeled in two ways.  In the first approach, the applied point load is approximated by a shear force applied at the free end.  In that case the governing equation and boundary conditions are:
+
+EId4wdx4=0w|x=0=0;dwdx|x=0=0;d2wdx2|x=L=0;−EId3wdx3|x=L=F
+Alternatively we can represent the point load as a distribution using the Dirac function.  In that case the equation and boundary conditions are
+
+EId4wdx4=Fδ(x−L)w|x=0=0;dwdx|x=0=0;d2wdx2|x=L=0
+Note that shear force boundary condition (third derivative) is removed, otherwise there would be a contradiction. These are equivalent boundary value problems, and both yield the solution
+
+w=F6EI(3Lx2−x3) .
+The application of several point loads at different locations will lead to w(x) being a piecewise function. Use of the Dirac function greatly simplifies such situations; otherwise the beam would have to be divided into sections, each with four boundary conditions solved separately. A well organized family of functions called singularity functions are often used as a shorthand for the Dirac function, its derivative, and its antiderivatives.
+Dynamic phenomena can also be modeled using the static beam equation by choosing appropriate forms of the load distribution. As an example, the free vibration of a beam can be accounted for by using the load function:
+
+q(x,t)=μ∂2w∂t2
+where μ is the linear mass density of the beam, not necessarily a constant. With this time-dependent loading, the beam equation will be a partial differential equation:
+
+∂2∂x2(EI∂2w∂x2)=−μ∂2w∂t2.
+Another interesting example describes the deflection of a beam rotating with a constant angular frequency of ω:
+
+q(x)=μω2w(x)
+This is a centripetal force distribution. Note that in this case, q is a function of the displacement (the dependent variable), and the beam equation will be an autonomous ordinary differential equation.
+
+
+== Examples ==
+
+
+=== Three-point bending ===
+The three-point bending test is a classical experiment in mechanics. It represents the case of a beam resting on two roller supports and subjected to a concentrated load applied in the middle of the beam.  The shear is constant in absolute value: it is half the central load, P / 2. It changes sign in the middle of the beam. The bending moment varies linearly from one end, where it is 0, and the center where its absolute value is PL / 4, is where the risk of rupture is the most important.
+The deformation of the beam is described by a polynomial of third degree over a half beam (the other half being symmetrical).
+The bending moments (M), shear forces (Q), and deflections (w) for a beam subjected to a central point load and an asymmetric point load are given in the table below.
+
+
+=== Cantilever beams ===
+Another important class of problems involves cantilever beams.  The bending moments (M), shear forces (Q), and deflections (w) for a cantilever beam subjected to a point load at the free end and a uniformly distributed load are given in the table below.
+
+Solutions for several other commonly encountered configurations are readily available in textbooks on mechanics of materials and engineering handbooks.
+
+
+=== Statically indeterminate beams ===
+The bending moments and shear forces in Euler–Bernoulli beams can often be determined directly using static balance of forces and moments.  However, for certain boundary conditions, the number of reactions can exceed the number of independent equilibrium equations.  Such beams are called statically indeterminate.
+The built-in beams shown in the figure below are statically indeterminate.  To determine the stresses and deflections of such beams, the most direct method is to solve the Euler–Bernoulli beam equation with appropriate boundary conditions.  But direct analytical solutions of the beam equation are possible only for the simplest cases.  Therefore, additional techniques such as linear superposition are often used to solve statically indeterminate beam problems.
+The superposition method involves adding the solutions of a number of statically determinate problems which are chosen such that the boundary conditions for the sum of the individual problems add up to those of the original problem.
+
+Another commonly encountered statically indeterminate beam problem is the cantilevered beam with the free end supported on a roller.  The bending moments, shear forces, and deflections of such a beam are listed below:
+
+
+== Extensions ==
+The kinematic assumptions upon which the Euler–Bernoulli beam theory is founded allow it to be extended to more advanced analysis.  Simple superposition allows for three-dimensional transverse loading.  Using alternative constitutive equations can allow for viscoelastic or plastic beam deformation.  Euler–Bernoulli beam theory can also be extended to the analysis of curved beams, beam buckling, composite beams, and geometrically nonlinear beam deflection.
+Euler–Bernoulli beam theory does not account for the effects of transverse shear strain.  As a result, it underpredicts deflections and overpredicts natural frequencies.  For thin beams (beam length to thickness ratios of the order 20 or more) these effects are of minor importance.  For thick beams, however, these effects can be significant.  More advanced beam theories such as the Timoshenko beam theory (developed by the Russian-born scientist Stephen Timoshenko) have been developed to account for these effects.
+
+
+=== Large deflections ===
+
+The original Euler–Bernoulli theory is valid only for infinitesimal strains and small rotations.  The theory can be extended in a straightforward manner to problems involving moderately large rotations provided that the strain remains small by using the von Kármán strains.
+The Euler–Bernoulli hypotheses that plane sections remain plane and normal to the axis of the beam lead to displacements of the form
+
+u1=u0(x)−zdw0dx ;  u2=0 ;  u3=w0(x)
+Using the definition of the Lagrangian Green strain from finite strain theory, we can find the von Kármán strains for the beam that are valid for large rotations but small strains by discarding all the higher-order terms (which contain more than two fields) except
+∂w∂xi∂w∂xj.
+The resulting strains take the form:
+
+ε11=du0dx−zd2w0dx2+12[(du0dx−zd2w0dx2)2+(dw0dx)2]≈du0dx−zd2w0dx2+12(dw0dx)2[0.25em]ε22=0[0.25em]ε33=12(dw0dx)2[0.25em]ε23=0[0.25em]ε31=−12[(du0dx−zd2w0dx2)(dw0dx)]≈0[0.25em]ε12=0.
+From the principle of virtual work, the balance of forces and moments in the beams gives us the equilibrium equations
+
+dNxxdx+f(x)=0d2Mxxdx2+q(x)+ddx(Nxxdw0dx)=0
+where f(x) is the axial load, q(x) is the transverse load, and
+
+Nxx=∫Aσxx dA ;  Mxx=∫Azσxx dA
+To close the system of equations we need the constitutive equations that relate stresses to strains (and hence stresses to displacements).  For large rotations and small strains these relations are
+
+Nxx=Axx[du0dx+12(dw0dx)2]−Bxxd2w0dx2Mxx=Bxx[du0dx+12(dw0dx)2]−Dxxd2w0dx2
+where
+
+Axx=∫AE dA ;  Bxx=∫AzE dA ;  Dxx=∫Az2E dA .
+The quantity Axx is the extensional stiffness, Bxx is the coupled extensional-bending stiffness, and Dxx is the bending stiffness.
+For the situation where the beam has a uniform cross-section and no axial load, the governing equation for a large-rotation Euler–Bernoulli beam is
+
+EI d4wdx4−32 EA (dwdx)2(d2wdx2)=q(x)

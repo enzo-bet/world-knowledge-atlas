@@ -1,0 +1,196 @@
+In relativistic physics, a velocity-addition formula is an equation that specifies how to combine the velocities of objects in a way that is consistent with the requirement that no object's speed can exceed the speed of light. Such formulas apply to successive Lorentz transformations, so they also relate different frames. Accompanying velocity addition is a kinematic effect known as Thomas precession, whereby successive non-collinear Lorentz boosts become equivalent to the composition of a rotation of the coordinate system and a boost.
+Standard applications of velocity-addition formulas include the Doppler shift, Doppler navigation, the aberration of light, and the dragging of light in moving water observed in the 1851 Fizeau experiment.
+The notation employs u as velocity of a body within a Lorentz frame S, and v as velocity of a second frame S′, as measured in S, and u′ as the transformed velocity of the body within the second frame.
+
+
+== History ==
+The speed of light in a fluid is slower than the speed of light in vacuum, and it changes if the fluid is moving along with the light. In 1851, Fizeau measured the speed of light in a fluid moving parallel to the light using an interferometer. Fizeau's results were not in accord with the then-prevalent theories. Fizeau experimentally correctly determined the zeroth term of an expansion of the relativistically correct addition law in terms of ⁠V/c⁠ as is described below. Fizeau's result led physicists to accept the empirical validity of the rather unsatisfactory theory by Fresnel that a fluid moving with respect to the stationary aether partially drags light with it, i.e. the speed is ⁠c/n⁠  + (1 − ⁠1/n2⁠)V instead of ⁠c/n⁠ + V, where c is the speed of light in the aether, n is the refractive index of the fluid, and V is the speed of the fluid with respect to the aether.
+The aberration of light, of which the easiest explanation is the relativistic velocity addition formula, together with Fizeau's result, triggered the development of theories like Lorentz aether theory of electromagnetism in 1892. In 1905 Albert Einstein, with the advent of special relativity, derived the standard configuration formula (V in the x-direction) for the addition of relativistic velocities. The issues involving aether were, gradually over the years, settled in favor of special relativity.
+
+
+== Galilean relativity ==
+It was observed by Galileo that a person on a uniformly moving ship has the impression of being at rest and sees a heavy body falling vertically downward. This observation is now regarded as the first clear statement of the principle of mechanical relativity. Galileo saw that from the point of view of a person standing on the shore, the motion of falling downwards on the ship would be combined with, or added to, the forward motion of the ship. In terms of velocities, it can be said that the velocity of the falling body relative to the shore equals the velocity of that body relative to ship plus the velocity of the ship relative to the shore.
+In general for three objects A (e.g. Galileo on the shore), B (e.g. ship), C (e.g. falling body on ship) the velocity vector 𝐮 of C relative to A (velocity of falling object as Galileo sees it) is the sum of the velocity 𝐮′ of C relative to B (velocity of falling object relative to ship) plus the velocity v of B relative to A (ship's velocity away from the shore). The addition here is the vector addition of vector algebra and the resulting velocity is usually represented in the form
+𝐮=𝐯+𝐮′.
+The cosmos of Galileo consists of absolute space and time and the addition of velocities corresponds to composition of Galilean transformations. The relativity principle is called Galilean relativity. It is obeyed by Newtonian mechanics.
+
+
+== Special relativity ==
+According to the theory of special relativity, the frame of the ship has a different clock rate and distance measure, and the notion of simultaneity in the direction of motion is altered, so the addition law for velocities is changed. This change is not noticeable at low velocities but as the velocity increases towards the speed of light it becomes important. The addition law is also called a composition law for velocities. For collinear motions, the speed of the object, u′, e.g. a cannonball fired horizontally out to sea, as measured from the ship, moving at speed v, would be measured by someone standing on the shore and watching the whole scene through a telescope as
+u=v+u′1+(vu′/c2).
+The composition formula can take an algebraically equivalent form, which can be easily derived by using only the principle of constancy of the speed of light,
+c−uc+u=(c−u′c+u′)(c−vc+v).
+The cosmos of special relativity consists of Minkowski spacetime and the addition of velocities corresponds to composition of Lorentz transformations. In the special theory of relativity Newtonian mechanics is modified into relativistic mechanics.
+
+
+== Standard configuration ==
+The formulas for boosts in the standard configuration follow most straightforwardly from taking differentials of the inverse Lorentz boost in standard configuration. If the primed frame is travelling with speed v with Lorentz factor γv=1/1−v2/c2 in the positive x-direction relative to the unprimed frame, then the differentials are
+dx=γv(dx′+vdt′),dy=dy′,dz=dz′,dt=γv(dt′+vc2dx′).
+Divide the first three equations by the fourth,
+dxdt=γv(dx′+vdt′)γv(dt′+vc2dx′),dydt=dy′γv(dt′+vc2dx′),dzdt=dz′γv(dt′+vc2dx′),
+or
+ux=dxdt=dx′dt′+v(1+vc2dx′dt′),uy=dydt=dy′dt′γv (1+vc2dx′dt′),uz=dzdt=dz′dt′γv (1+vc2dx′dt′),
+which is
+
+in which expressions for the primed velocities were obtained using the standard recipe by replacing v by –v and swapping primed and unprimed coordinates. If coordinates are chosen so that all velocities lie in a (common) x–y plane, then velocities may be expressed as
+ux=ucos⁡θ,uy=usin⁡θ,ux′=u′cos⁡θ′,uy′=u′sin⁡θ′,
+(see polar coordinates) and one finds
+
+The proof as given is highly formal. There are other more involved proofs that may be more enlightening, such as the one below.
+
+
+== General configuration ==
+
+Starting from the expression in coordinates for v parallel to the x-axis, expressions for the perpendicular and parallel components can be cast in vector form as follows, a trick which also works for Lorentz transformations of other 3d physical quantities originally in set up standard configuration. Introduce the velocity vector u in the unprimed frame and u′ in the primed frame, and split them into components parallel (∥) and perpendicular (⊥) to the relative velocity vector v (see hide box below) thus
+𝐮=𝐮∥+𝐮⊥,𝐮′=𝐮'∥+𝐮'⊥,
+then with the usual Cartesian standard basis vectors ex, ey, ez, set the velocity in the unprimed frame to be
+𝐮∥=ux𝐞x,𝐮⊥=uy𝐞y+uz𝐞z,𝐯=v𝐞x,
+which gives, using the results for the standard configuration,
+𝐮∥=𝐮∥′+𝐯1+𝐯⋅𝐮∥′c2,𝐮⊥=1−v2c2𝐮⊥′1+𝐯⋅𝐮∥′c2.
+where · is the dot product. Since these are vector equations, they still have the same form for v in any direction. The only difference from the coordinate expressions is that the above expressions refers to vectors, not components.
+One obtains
+𝐮=𝐮∥+𝐮⊥=11+𝐯⋅𝐮′c2[αv𝐮′+𝐯+(1−αv)(𝐯⋅𝐮′)v2𝐯]≡𝐯⊕𝐮′,
+where αv = 1/γv is the reciprocal of the Lorentz factor. The ordering of operands in the definition is chosen to coincide with that of the standard configuration from which the formula is derived.
+
+Using an identity in αv and γv,
+
+where the last expression is by the standard vector analysis formula v × (v × u) = (v ⋅ u)v − (v ⋅ v)u. The first expression extends to any number of spatial dimensions, but the cross product is defined in three dimensions only. The objects A, B, C with B having velocity v relative to A and C having velocity u relative to A can be anything. In particular, they can be three frames, or they could be the laboratory, a decaying particle and one of the decay products of the decaying particle.
+
+
+=== Properties ===
+The relativistic addition of 3-velocities is non-linear, so in general
+(λ𝐯)⊕(λ𝐮)≠λ(𝐯⊕𝐮),
+for real number λ, although it is true that
+(−𝐯)⊕(−𝐮)=−(𝐯⊕𝐮),
+Also, due to the last terms, is in general neither commutative
+𝐯⊕𝐮≠𝐮⊕𝐯,
+nor associative
+𝐯⊕(𝐮⊕𝐰)≠(𝐯⊕𝐮)⊕𝐰.
+It deserves special mention that if u and v′ refer to velocities of pairwise parallel frames (primed parallel to unprimed and doubly primed parallel to primed), then, according to Einstein's velocity reciprocity principle, the unprimed frame moves with velocity −u relative to the primed frame, and the primed frame moves with velocity −v′ relative to the doubly primed frame hence (−v′ ⊕ −u) is the velocity of the unprimed frame relative to the doubly primed frame, and one  might expect to have u ⊕ v′ = −(−v′ ⊕ −u) by naive application of the reciprocity principle. This does not hold, though the magnitudes are equal. The unprimed and doubly primed frames are not parallel, but related through a rotation. This is related to the phenomenon of Thomas precession, and is not dealt with further here.
+The norms are given by
+|𝐮|2≡|𝐯⊕𝐮′|2=1(1+𝐯⋅𝐮′c2)2[(𝐯+𝐮′)2−1c2(𝐯×𝐮′)2]=|𝐮′⊕𝐯|2.
+and
+|𝐮′|2≡|𝐯⊕𝐮|2=1(1−𝐯⋅𝐮c2)2[(𝐮−𝐯)2−1c2(𝐯×𝐮)2]=|𝐮⊕𝐯|2.
+
+It is clear that the non-commutativity manifests itself as an additional rotation of the coordinate frame when two boosts are involved, since the norm squared is the same for both orders of boosts.
+The gamma factors for the combined velocities are computed as
+γu=γ𝐯⊕𝐮′=[1−1c21(1+𝐯⋅𝐮′c2)2((𝐯+𝐮′)2−1c2(v2u'2−(𝐯⋅𝐮′)2))]−12=γvγu′(1+𝐯⋅𝐮′c2),γu′=γvγu(1−𝐯⋅𝐮c2)
+
+
+=== Notational conventions ===
+Notations and conventions for the velocity addition vary from author to author. Different symbols may be used for the operation, or for the velocities involved, and the operands may be switched for the same expression, or the symbols may be switched for the same velocity. A completely separate symbol may also be used for the transformed velocity, rather than the prime used here. Since the velocity addition is non-commutative, one cannot switch the operands or symbols without changing the result.
+Examples of alternative notation include:
+
+No specific operand
+Landau & Lifshitz (2002) (using units where c = 1) |𝐯𝐫𝐞𝐥|2=1(1−𝐯𝟏⋅𝐯𝟐)2[(𝐯𝟏−𝐯𝟐)2−(𝐯𝟏×𝐯𝟐)2]
+Left-to-right ordering of operands
+Mocanu (1992) 𝐮⊕𝐯=11+𝐮⋅𝐯c2[𝐯+𝐮+1c2γ𝐮γ𝐮+1𝐮×(𝐮×𝐯)] Ungar (1988) 𝐮∗𝐯=11+𝐮⋅𝐯c2[𝐯+𝐮+1c2γ𝐮γ𝐮+1𝐮×(𝐮×𝐯)]
+Right-to-left ordering of operands
+Sexl & Urbantke (2001) 𝐰∘𝐯=11+𝐯⋅𝐰c2[𝐰γ𝐯+𝐯+1c2γ𝐯γ𝐯+1(𝐰⋅𝐯)𝐯]
+
+
+== Applications ==
+Some classical applications of velocity-addition formulas, to the Doppler shift, to the aberration of light, and to the dragging of light in moving water, yielding relativistically valid expressions for these phenomena are detailed below. It is also possible to use the velocity addition formula, assuming conservation of momentum (by appeal to ordinary rotational invariance), the correct form of the 3-vector part of the momentum four-vector, without resort to electromagnetism, or a priori not known to be valid, relativistic versions of the Lagrangian formalism. This involves experimentalist bouncing off relativistic billiard balls from each other. This is not detailed here, but see for reference Lewis & Tolman (1909) Wikisource version (primary source) and Sard (1970, Section 3.2).
+
+
+=== Fizeau experiment ===
+
+When light propagates in a medium, its speed is reduced, in the rest frame of the medium, to cm = ⁠c/nm⁠, where nm is the index of refraction of the medium m. The speed of light in a medium uniformly moving with speed V in the positive x-direction as measured in the lab frame is given directly by the velocity addition formulas. For the forward direction (standard configuration, drop index m on n) one gets,
+cm=V+cm′1+Vcm′c2=V+cn1+Vcnc2=cn1+nVc1+Vnc=cn(1+nVc)11+Vnc=(cn+V)(1−Vnc+(Vnc)2−⋯).
+Collecting the largest contributions explicitly,
+cm=cn+V(1−1n2−Vnc+⋯).
+Fizeau found the first three terms. The classical result is the first two terms.
+
+
+=== Aberration of light ===
+
+Another basic application is to consider the deviation of light, i.e. change of its direction, when transforming to a new reference frame with parallel axes, called aberration of light. In this case, v′ = v = c, and insertion in the formula for tan θ yields
+tan⁡θ=1−V2c2csin⁡θ′ccos⁡θ′+V=1−V2c2sin⁡θ′cos⁡θ′+Vc.
+For this case one may also compute sin θ and cos θ from the standard formulae,
+sin⁡θ=1−V2c2sin⁡θ′1+Vccos⁡θ′,
+
+cos⁡θ=Vc+cos⁡θ′1+Vccos⁡θ′,
+
+the trigonometric manipulations essentially being identical in the cos case to the manipulations in the sin case. Consider the difference,
+sin⁡θ−sin⁡θ′=sin⁡θ′(1−V2c21+Vccos⁡θ′−1)≈sin⁡θ′(1−Vccos⁡θ′−1)=−Vcsin⁡θ′cos⁡θ′,
+correct to order ⁠v/c⁠. Employ in order to make small angle approximations a trigonometric formula,
+sin⁡θ′−sin⁡θ=2sin⁡12(θ′−θ)cos⁡12(θ+θ′)≈(θ′−θ)cos⁡θ′,
+where cos⁠1/2⁠(θ + θ′) ≈ cos θ′, sin⁠1/2⁠(θ − θ′) ≈ ⁠1/2⁠(θ − θ′) were used.
+Thus the quantity
+Δθ≡θ′−θ=Vcsin⁡θ′,
+the classical aberration angle, is obtained in the limit ⁠V/c⁠ → 0.
+
+
+=== Relativistic Doppler shift ===
+
+Here velocity components will be used as opposed to speed for greater generality, and in order to avoid perhaps seemingly ad hoc introductions of minus signs. Minus signs occurring here will instead serve to illuminate features when speeds less than that of light are considered.
+For light waves in vacuum, time dilation together with a simple geometrical observation alone suffices to calculate the Doppler shift in standard configuration (collinear relative velocity of emitter and observer as well of observed light wave).
+All velocities in what follows are parallel to the common positive x-direction, so subscripts on velocity components are dropped. In the observers frame, introduce the geometrical observation
+λ=−sT+VT=(−s+V)T
+as the spatial distance, or wavelength, between two pulses (wave crests), where T is the time elapsed between the emission of two pulses. The time elapsed between the passage of two pulses at the same point in space is the time period τ, and its inverse ν = ⁠1/τ⁠ is the observed (temporal) frequency. The corresponding quantities in the emitters frame are endowed with primes.
+For light waves s=s′=−c,
+and the observed frequency is
+ν=−sλ=−s(V−s)T=c(V+c)γVT′=ν′c1−V2c2c+V=ν′1−β1+β.
+where T = γVT′ is standard time dilation formula.
+Suppose instead that the wave is not composed of light waves with speed c, but instead, for easy visualization, bullets fired from a relativistic machine gun, with velocity s′ in the frame of the emitter. Then, in general, the geometrical observation is precisely the same. But now, s′ ≠ s, and s is given by velocity addition,
+s=s′+V1+s′Vc2.
+The calculation is then essentially the same, except that here it is easier carried out upside down with τ = ⁠1/ν⁠ instead of ν. One finds
+
+Observe that in the typical case, the s′ that enters is negative. The formula has general validity though. When s′ = −c, the formula reduces to the formula calculated directly for light waves above,
+ν=ν′γV(1−β)=ν′1−β1−β1+β=ν′1−β1+β.
+If the emitter is not firing bullets in empty space, but emitting waves in a medium, then the formula still applies, but now, it may be necessary to first calculate s′ from the velocity of the emitter relative to the medium.
+Returning to the case of a light emitter, in the case the observer and emitter are not collinear, the result has little modification,
+ν=γVν′(1+Vs′cos⁡θ),
+where θ is the angle between the light emitter and the observer. This reduces to the previous result for collinear motion when θ = 0, but for transverse motion corresponding to θ = π/2, the frequency is shifted by the Lorentz factor. This does not happen in the classical optical Doppler effect.
+
+
+== Hyperbolic geometry ==
+
+Associated to the relativistic velocity 𝜷 of an object is a quantity 𝜻 whose norm is called rapidity. These are related through
+𝔰𝔬(3,1)⊃span{K1,K2,K3}≈ℝ3∋𝜻=𝜷̂tanh−1β,𝜷∈𝔹3,
+where the vector 𝜻 is thought of as being Cartesian coordinates on a 3-dimensional subspace of the Lie algebra 𝔰𝔬(3,1) of the Lorentz group spanned by the boost generators K1,K2,K3. This space, call it rapidity space, is isomorphic to ℝ3 as a vector space, and is mapped to the open unit ball,
+𝔹3, velocity space, via the above relation. The addition law on collinear form coincides with the law of addition of hyperbolic tangents
+tanh⁡(ζv+ζu′)=tanh⁡ζv+tanh⁡ζu′1+tanh⁡ζvtanh⁡ζu′
+with
+vc=tanh⁡ζv ,u′c=tanh⁡ζu′ ,uc=tanh⁡(ζv+ζu′).
+The line element in velocity space 𝔹3 follows from the expression for relativistic relative velocity in any frame,
+vr=(𝐯𝟏−𝐯𝟐)2−(𝐯𝟏×𝐯𝟐)21−𝐯𝟏⋅𝐯𝟐,
+where the speed of light is set to unity so that vi and βi agree. It this expression, 𝐯1 and 𝐯2 are velocities of two objects in any one given frame. The quantity vr is the speed of one or the other object relative to the other object as seen in the given frame. The expression is Lorentz invariant, i.e. independent of which frame is the given frame, but the quantity it calculates is not. For instance, if the given frame is the rest frame of object one, then vr=v2.
+The line element is found by putting 𝐯2=𝐯1+d𝐯 or equivalently 𝜷2=𝜷1+d𝜷,
+dl𝜷2=d𝜷2−(𝜷×d𝜷)2(1−β2)2=dβ2(1−β2)2+β21−β2(dθ2+sin2θdφ2),
+with θ and φ the usual spherical angle coordinates for 𝜷 taken in the z-direction. Now introduce ζ through
+ζ=|𝜻|=tanh−1β,
+and the line element on rapidity space ℝ3 becomes
+dl𝜻2=dζ2+sinh2ζ(dθ2+sin2θdφ2).
+
+
+=== Relativistic particle collisions ===
+In scattering experiments the primary objective is to measure the invariant scattering cross section. This enters the formula for scattering of two particle types into a final state f assumed to have two or more particles,
+dNf=RfdVdt=σFdVdt
+or, in most textbooks,
+dNf=σn1n2vrdVdt
+where
+
+dVdt is spacetime volume. It is an invariant under Lorentz transformations.
+dNf is the total number of reactions resulting in final state f in  spacetime volume dVdt. Being a number, it is invariant when the same spacetime volume is considered.
+Rf=Fσ is the number of reactions resulting in final state f per unit spacetime, or reaction rate. This is invariant.
+F=n1n2vr is called the incident flux. This is required to be invariant, but isn't in the most general setting.
+σ is the scattering cross section. It is required to be invariant.
+n1,n2 are the particle densities in the incident beams. These are not invariant as is clear due to length contraction.
+vr=|𝐯2−𝐯1| is the relative speed of the two incident beams. This cannot be invariant since F=n1n2vr is required to be so.
+The objective is to find a correct expression for relativistic relative speed vrel and an invariant expression for the incident flux.
+Non-relativistically, one has for relative speed vr=|𝐯2−𝐯1|. If the system in which velocities are measured is the rest frame of particle type 1, it is required that vrel=vr=|𝐯2|. Setting the speed of light c=1, the expression for vrel follows immediately from the formula for the norm (second formula) in the general configuration as
+vrel=(𝐯𝟏−𝐯𝟐)2−(𝐯𝟏×𝐯𝟐)21−𝐯𝟏⋅𝐯𝟐.
+The formula reduces in the classical limit to vr=|𝐯1−𝐯2| as it should, and gives the correct result in the rest frames of the particles. The relative velocity is incorrectly given in most, perhaps all books on particle physics and quantum field theory. This is mostly harmless, since if either one particle type is stationary or the relative motion is collinear, then the right result is obtained from the incorrect formulas. The formula is invariant, but not manifestly so. It can be rewritten in terms of four-velocities as
+vrel=(u1⋅u2)2−1u1⋅u2.
+The correct expression for the flux, published by Christian Møller in 1945, is given by
+F=n1n2(𝐯1−𝐯2)2−(𝐯1×𝐯2)2≡n1n2v¯.
+One notes that for collinear velocities, F=n1n2|𝐯2−𝐯1|=n1n2vr. In order to get a manifestly Lorentz invariant expression one writes Ji=(ni,ni𝐯i) with ni=γini0, where ni0 is the density in the rest frame, for the individual particle fluxes and arrives at
+F=(J1⋅J2)vrel.
+In the literature the quantity v¯ as well as vr are both referred to as the relative velocity. In some cases (statistical physics and dark matter literature), v¯ is referred to as the Møller velocity, in which case vr means relative velocity. The true relative velocity is at any rate vrel. The discrepancy between vrel and vr is relevant though in most cases velocities are collinear. At LHC the crossing angle is small, around 300 μrad, but at
+the old Intersecting Storage Ring at CERN, it was about 18°.
+
+
+== With rapidity ==
+
+For collinear velocities interpreted as rapidity, the sum formula is simple addition. According to Minkowski, the time-like vector (zeitartiger Vektor) for a given duration lies on a hyperbola. Since the hyperbola is traced by a hyperbolic angle, and velocity determines a point on the hyperbola, there is a hyperbolic angle called rapidity associated with a particular velocity. For a unit of duration, the unit hyperbola provides a reference, where hyperbolic angle forms a one-parameter group isomorphic to the real number line under addition. The form of the formula for velocity addition can then be accounted in terms of the hyperbolic tangent function tanh which takes hyperbolic angle (rapidity) as an argument. In fact, the hyperbolic tangent of rapidity is the ratio of velocity to the speed of light in vacuum.

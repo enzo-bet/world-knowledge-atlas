@@ -1,0 +1,246 @@
+The Cauchy distribution, named after Augustin-Louis Cauchy, is a continuous probability distribution.  It is also known, especially among physicists, as the Lorentz distribution (after Hendrik Lorentz), Cauchy–Lorentz distribution, Lorentz(ian) function, or Breit–Wigner distribution.  The Cauchy distribution f(x;x0,γ) is the distribution of the x-intercept of a ray issuing from (x0,γ) with a uniformly distributed angle.  It is also the distribution of the ratio of two independent normally distributed random variables with mean zero.
+The Cauchy distribution is often used in statistics as the canonical example of a "pathological" distribution since both its expected value and its variance are undefined (but see § Moments below). The Cauchy distribution does not have finite moments of order greater than or equal to one; only fractional absolute moments exist. The Cauchy distribution has no moment generating function.
+In mathematics, it is closely related to the Poisson kernel, which is the fundamental solution for the Laplace equation in the upper half-plane.
+It is one of the few stable distributions with a probability density function that can be expressed analytically, the others being the normal distribution and the Lévy distribution.
+
+
+== Definitions ==
+Here are the most important constructions.
+
+
+=== Rotational symmetry ===
+
+If one stands in front of a wall and kicks a ball at a uniformly distributed random angle towards it, assuming the length of the wall to be infinite (stretching forever on both sides), then the distribution of the point where the ball hits the wall is a Cauchy distribution.
+Rephrasing in mathematical notation, assume the wall is positioned as x=d, and that the ball (kicked by someone standing in the origin) hits the wall at (d,y), and then consider the line passing through that point and the origin. If the direction (angle from the x-axis to this line) is chosen uniformly between −90° and +90° at random, the coordinate of the intersection of the line with the wall follows a Cauchy distribution.
+This definition gives a simple way to sample from the standard Cauchy distribution. Let θ be a sample from a uniform distribution from [−π2,+π2], denoting the direction of the kick (in radians). Then, we can generate a sample w from the standard Cauchy distribution usingw=dtan⁡θ
+When U and V are two independent normally distributed random variables with expected value 0 and variance 1, then the ratio U/V has the standard Cauchy distribution.
+More generally, if (U,V) is a rotationally symmetric distribution on the plane, then the ratio U/V has the standard Cauchy distribution. This is because U/V produces the same distribution as tan⁡(θ) where θ∼Uniform(−π2,π2) due to rotational symmetry.
+
+
+=== Probability density function (PDF) ===
+The Cauchy distribution is the probability distribution with the following probability density function (PDF)
+f(x;x0,γ)=1πγ[1+(x−x0γ)2]=1π[γ(x−x0)2+γ2],
+where x0 is the location parameter, specifying the location of the peak of the distribution, and γ is the scale parameter which specifies the half-width at half-maximum (HWHM), alternatively 2γ is full width at half maximum (FWHM). γ is also equal to half the interquartile range and is sometimes called the probable error. This function is also known as a Lorentzian function, and an example of a nascent delta function, and therefore approaches a Dirac delta function in the limit as γ→0. Augustin-Louis Cauchy exploited such a density function in 1827 with an infinitesimal scale parameter, defining this Dirac delta function.
+
+
+==== Properties of PDF ====
+The maximum value or amplitude of the Cauchy PDF is 1πγ, located at x=x0.
+It is sometimes convenient to express the PDF  in terms of the complex parameter ψ=x0+iγ
+f(x;ψ)=1πIm(1x−ψ)=1πRe(−ix−ψ)
+The special case when x0=0 and γ=1 is called the standard Cauchy distribution with the probability density function
+f(x;0,1)=1π(1+x2).
+In physics, a three-parameter Lorentzian function is often used:
+f(x;x0,γ,I)=I[1+(x−x0γ)2]=I[γ2(x−x0)2+γ2],
+where I is the height of the peak. The three-parameter Lorentzian function indicated is not, in general, a probability density function, since it does not integrate to 1, except in the special case where  I=1πγ.
+
+
+=== Cumulative distribution function (CDF) ===
+The Cauchy distribution is the probability distribution with the following cumulative distribution function (CDF):
+F(x;x0,γ)=1πarctan⁡(x−x0γ)+12
+and the quantile function (inverse cdf) of the Cauchy distribution is
+Q(p;x0,γ)=x0+γtan⁡[π(p−12)].
+It follows that the first and third quartiles are (x0−γ,x0+γ), and hence the interquartile range is 2γ.
+For the standard distribution, the cumulative distribution function simplifies to arctangent function arctan⁡(x):
+F(x;0,1)=1πarctan⁡(x)+12
+
+
+=== Other constructions ===
+The standard Cauchy distribution is the Student's t-distribution with one degree of freedom, and so it may be constructed by any method that constructs the Student's t-distribution.
+If Σ is a p×p positive-semidefinite covariance matrix with strictly positive diagonal entries, then for independent and identically distributed X,Y∼N(0,Σ) and any random p-vector w independent of X and Y such that w1+⋯+wp=1 and wi≥0,i=1,…,p, (defining a  categorical distribution) it holds that
+∑j=1pwjXjYj∼Cauchy(0,1).
+
+
+== Properties ==
+The Cauchy distribution is an example of a distribution which has no mean, variance or higher moments defined. Its mode and median are well defined and are both equal to x0.
+The Cauchy distribution is an infinitely divisible probability distribution. It is also a strictly stable distribution.
+The family of Cauchy-distributed random variables is closed under linear fractional transformations with real coefficients. In this connection, see also McCullagh's parametrization of the Cauchy distributions.
+
+
+=== Sum of Cauchy-distributed random variables ===
+If X1,X2,…,Xn are an IID sample from the standard Cauchy distribution, then their sample mean X¯=1n∑iXi is also standard Cauchy distributed. In particular, the average does not converge to the mean, and so the standard Cauchy distribution does not follow the law of large numbers.
+This can be proved by repeated integration with the PDF, or more conveniently, by using the characteristic function of the standard Cauchy distribution (see below):φX(t)=E⁡[eiXt]=e−|t|.With this, we have φ∑iXi(t)=e−n|t|, and so X¯ has a standard Cauchy distribution.
+More generally, if X1,X2,…,Xn are independent and Cauchy distributed with location parameters x1,…,xn and scales γ1,…,γn, and a1,…,an are real numbers, then ∑iaiXi is Cauchy distributed with location ∑iaixi and scale∑i|ai|γi. We see that there is no law of large numbers for any weighted sum of independent Cauchy distributions.
+This shows that the condition of finite variance in the central limit theorem cannot be dropped. It is also an example of a more generalized version of the central limit theorem that is characteristic of all stable distributions, of which the Cauchy distribution is a special case.
+
+
+=== Central limit theorem ===
+If X1,X2,… are an IID sample with PDF ρ such that limc→∞1c∫−ccx2ρ(x)dx=2γπ is finite, but nonzero, then 1n∑i=1nXi converges in distribution to a Cauchy distribution with scale γ.
+
+
+=== Characteristic function ===
+Let X denote a Cauchy distributed random variable. The characteristic function of the Cauchy distribution is given by
+φX(t)=E⁡[eiXt]=∫−∞∞f(x;x0,γ)eixtdx=eix0t−γ|t|.
+which is just the Fourier transform of the probability density. The original probability density may be expressed in terms of the characteristic function, essentially by using the inverse Fourier transform:
+f(x;x0,γ)=12π∫−∞∞φX(t;x0,γ)e−ixtdt
+The nth moment of a distribution is the nth derivative of the characteristic function evaluated at t=0. Observe that the characteristic function is not differentiable at the origin: this corresponds to the fact that the Cauchy distribution does not have well-defined moments higher than the zeroth moment.
+
+
+=== Kullback–Leibler divergence ===
+The Kullback–Leibler divergence between two Cauchy distributions has the following symmetric closed-form formula:
+KL(px0,1,γ1:px0,2,γ2)=log⁡(γ1+γ2)2+(x0,1−x0,2)24γ1γ2.
+Any f-divergence between two Cauchy distributions is symmetric and can be expressed as a function of the chi-squared divergence.
+Closed-form expression for the total variation, Jensen–Shannon divergence, Hellinger distance, etc. are available.
+
+
+=== Entropy ===
+The entropy of the Cauchy distribution is given by:
+H(γ)=−∫−∞∞f(x;x0,γ)log⁡(f(x;x0,γ))dx=log⁡(4πγ)
+The derivative of the quantile function, the quantile density function, for the Cauchy distribution is:
+Q′(p;γ)=γπsec2[π(p−12)].
+The differential entropy of a distribution can be defined in terms of its quantile density, specifically:
+H(γ)=∫01log⁡(Q′(p;γ))dp=log⁡(4πγ)
+The Cauchy distribution is the maximum entropy probability distribution for a random variate X for which
+E⁡[log⁡(1+(X−x0γ)2)]=log⁡4
+
+
+=== Moments ===
+The Cauchy distribution is usually used as an illustrative counterexample in elementary probability courses, as a distribution with no well-defined (or "indefinite") moments.
+
+
+==== Sample moments ====
+If we take an IID sample X1,X2,… from the standard Cauchy distribution, then the sequence of their sample mean is Sn=1n∑i=1nXi, which also has the standard Cauchy distribution. Consequently, no matter how many terms we take, the sample average does not converge.
+Similarly, the sample variance Vn=1n∑i=1n(Xi−Sn)2 also does not converge.
+
+A typical trajectory of S1,S2,... looks like long periods of slow convergence to zero, punctuated by large jumps away from zero, but never getting too far away. A typical trajectory of V1,V2,... looks similar, but the jumps accumulate faster than the decay, diverging to infinity. These two kinds of trajectories are plotted in the figure.
+Moments of sample lower than order 1 would converge to zero. Moments of sample higher than order 2 would diverge to infinity even faster than sample variance.
+
+
+==== Mean ====
+If a probability distribution has a density function f(x), then the mean, if it exists, is given by
+
+We may evaluate this two-sided improper integral by computing the sum of two one-sided improper integrals. That is,
+
+for an arbitrary real number a.
+For the integral to exist (even as an infinite value), at least one of the terms in this sum should be finite, or both should be infinite and have the same sign. But in the case of the Cauchy distribution, both the terms in this sum (2) are infinite and have opposite sign. Hence (1) is undefined, and thus so is the mean. When the mean of a probability distribution function (PDF) is undefined, no one can compute a reliable average over the experimental data points, regardless of the sample's size.
+Note that the Cauchy principal value of the mean of the Cauchy distribution is
+lima→∞∫−aaxf(x)dx
+which is zero. On the other hand, the related integral
+lima→∞∫−2aaxf(x)dx
+is not zero, as can be seen by computing the integral. This again shows that the mean (1) cannot exist.
+Various results in probability theory about expected values, such as the strong law of large numbers, fail to hold for the Cauchy distribution.
+
+
+==== Smaller moments ====
+The absolute moments for p∈(−1,1) are defined.
+For X∼Cauchy(0,γ) we have
+E⁡[|X|p]=γpsec(πp/2).
+
+
+==== Higher moments ====
+The Cauchy distribution does not have finite moments of any order.  Some of the higher raw moments do exist and have a value of infinity, for example, the raw second moment:
+E⁡[X2]∝∫−∞∞x21+x2dx=∫−∞∞1−11+x2dx=∫−∞∞dx−∫−∞∞11+x2dx=∫−∞∞dx−π=∞.
+By re-arranging the formula, one can see that the second moment is essentially the infinite integral of a constant (here 1).  Higher even-powered raw moments will also evaluate to infinity.  Odd-powered raw moments, however, are undefined, which is distinctly different from existing with the value of infinity. The odd-powered raw moments are undefined because their values are essentially equivalent to ∞−∞ since the two halves of the integral both diverge and have opposite signs.  The first raw moment is the mean, which, being odd, does not exist. (See also the discussion above about this.) This in turn means that all of the central moments and standardized moments are undefined since they are all based on the mean.  The variance—which is the second central moment—is likewise non-existent (despite the fact that the raw second moment exists with the value infinity).
+The results for higher moments follow from Hölder's inequality, which implies that higher moments (or halves of moments) diverge if lower ones do.
+
+
+==== Moments of truncated distributions ====
+Consider the truncated distribution defined by restricting the standard Cauchy distribution to the interval [−10100, 10100]. Such a truncated distribution has all moments (and the central limit theorem applies for i.i.d. observations from it); yet for almost all practical purposes it behaves like a Cauchy distribution.
+
+
+=== Transformation properties ===
+If X∼Cauchy⁡(x0,γ) then kX+ℓ∼Cauchy(x0k+ℓ,γ|k|)
+If X∼Cauchy⁡(x0,γ0) and Y∼Cauchy⁡(x1,γ1) are independent, then X+Y∼Cauchy⁡(x0+x1,γ0+γ1) and X−Y∼Cauchy⁡(x0−x1,γ0+γ1)
+If X∼Cauchy⁡(0,γ) then 1X∼Cauchy⁡(0,1γ)
+McCullagh's parametrization of the Cauchy distributions: Expressing a Cauchy distribution in terms of one complex parameter ψ=x0+iγ, define X∼Cauchy⁡(ψ) to mean X∼Cauchy⁡(x0,|γ|). If X∼Cauchy⁡(ψ) then: aX+bcX+d∼Cauchy⁡(aψ+bcψ+d) where a, b, c and d are real numbers.
+Using the same convention as above, if X∼Cauchy⁡(ψ) then: X−iX+i∼CCauchy⁡(ψ−iψ+i)where CCauchy is the circular Cauchy distribution.
+
+
+== Statistical inference ==
+
+
+=== Estimation of parameters ===
+Because the parameters of the Cauchy distribution do not correspond to a mean and variance, attempting to estimate the parameters of the Cauchy distribution by using a sample mean and a sample variance will not succeed. For example, if an i.i.d. sample of size n is taken from a Cauchy distribution, one may calculate the sample mean as:
+x¯=1n∑i=1nxi
+Although the sample values xi will be concentrated about the central value x0, the sample mean will become increasingly variable as more observations are taken, because of the increased probability of encountering sample points with a large absolute value. In fact, the distribution of the sample mean will be equal to the distribution of the observations themselves; i.e., the sample mean of a large sample is no better (or worse) an estimator of x0 than any single observation from the sample. Similarly, calculating the sample variance will result in values that grow larger as more observations are taken.
+Therefore, more robust means of estimating the central value x0 and the scaling parameter γ are needed. One simple method is to take the median value of the sample as an estimator of x0 and half the sample interquartile range as an estimator of γ. Other, more precise and robust methods have been developed.  For example, the truncated mean of the middle 24% of the sample order statistics produces an estimate for x0 that is more efficient than using either the sample median or the full sample mean. However, because of the fat tails of the Cauchy distribution, the efficiency of the estimator decreases if more than 24% of the sample is used.
+Another simple method is to consider a complex-valued Quasi-arithmetic mean  of sample. 
+Let 
+θn=f−1(1n∑i=1nf(xi)), 
+where f is a generator of the quasi-arithmetic mean. 
+If f(x)=log⁡(x+α),α∈ℍ‾ then, θn is a complex-valued geometric mean ∏i=1n(xi+α)1/n, and, 
+if f(x)=1/(x+α),α∈ℍ  then, θn is a complex-valued harmonic mean ∑i=1nxi/(xi+α)∑i=1n1/(xi+α). 
+(θn)n is a closed-form unbiased strongly-consistent estimator for the joint of the location and scale parameters under  McCullagh's parametrization of the Cauchy distributions. 
+The central limit theorem and the Bahadur efficiency also hold for (θn)n.
+Maximum likelihood can also be used to estimate the parameters x0 and γ. However, this tends to be complicated by the fact that this requires finding the roots of a high degree polynomial, and there can be multiple roots that represent local maxima. Also, while the maximum likelihood estimator is asymptotically efficient, it is relatively inefficient for small samples.  The log-likelihood function for the Cauchy distribution for sample size n is:
+ℓ(x1,…,xn∣x0,γ)=−nlog⁡(γπ)−∑i=1nlog⁡(1+(xi−x0γ)2)
+=−nlog⁡(π)+nlog⁡(γ)−∑i=1nlog⁡(γ2+(xi−x0)2).
+Maximizing the log likelihood function with respect to x0 and γ by taking the first derivative produces the following system of equations:
+∂ℓ∂x0=−∑i=1n2(xi−x0)γ2+(xi−x0)2=0
+∂ℓ∂γ=nγ−∑i=1n2γγ2+(xi−x0)2=0
+Note that
+nγ−∑i=1n2γγ2+(xi−x0)2=0
+is equivalent to
+∑i=1n(xi−x0)2γ2+(xi−x0)2=n2
+and that
+∑i=1n(xi−x0)2γ2+(xi−x0)2
+is a monotone function in γ and that the solution γ must satisfy
+min⁡|xi−x0|≤γ≤max⁡|xi−x0|.
+Solving just for x0 requires solving a polynomial of degree 2n−1, and solving just for γ requires solving a polynomial of degree 2n. Therefore, whether solving for one parameter or for both parameters simultaneously, a numerical solution on a computer is typically required. The benefit of maximum likelihood estimation is asymptotic efficiency; estimating x0 using the sample median is only about 81% as asymptotically efficient as estimating x0 by maximum likelihood. The truncated sample mean using the middle 24% order statistics is about 88% as asymptotically efficient an estimator of x0 as the maximum likelihood estimate. When Newton's method is used to find the solution for the maximum likelihood estimate, the middle 24% order statistics can be used as an initial solution for x0.
+The shape can be estimated using the median of absolute values, since for location 0 Cauchy variables X∼Cauchy(0,γ), the median⁡(|X|)=γ the shape parameter.
+
+
+== Related distributions ==
+
+
+=== General ===
+Cauchy⁡(0,1)∼t(df=1) Student's t distribution
+Cauchy⁡(μ,σ)∼t(df=1)(μ,σ) non-standardized Student's t distribution
+If X,Y∼N(0,1)X,Y independent, then XY∼Cauchy(0,1)
+If X∼U(0,1) then tan⁡(π(X−12))∼Cauchy(0,1)
+If X∼Log-Cauchy⁡(0,1) then ln⁡(X)∼Cauchy(0,1)
+If X∼Cauchy⁡(x0,γ)  then 1X∼Cauchy⁡(x0x02+γ2,γx02+γ2)
+The Cauchy distribution is a limiting case of a Pearson distribution of type 4
+The Cauchy distribution is a special case of a Pearson distribution of type 7.
+The Cauchy distribution is a stable distribution: if X∼Stable(1,0,γ,μ), then X∼Cauchy⁡(μ,γ).
+The Cauchy distribution is a singular limit of a hyperbolic distribution
+The wrapped Cauchy distribution, taking values on a circle, is derived from the Cauchy distribution by wrapping it around the circle.
+If X∼N(0,1), Z∼Inverse-Gamma⁡(1/2,s2/2), then Y=μ+XZ∼Cauchy⁡(μ,s). For half-Cauchy distributions, the relation holds by setting X∼N(0,1)I{X≥0}.
+
+
+=== Lévy measure ===
+The Cauchy distribution is the stable distribution of index 1. The Lévy–Khintchine representation of such a stable distribution of parameter γ is given, for X∼Stable⁡(γ,0,0) by:
+E⁡(eixX)=exp⁡(∫ℝ(eixy−1)Πγ(dy))
+where
+Πγ(dy)=(c1,γ1y1+γ1{y>0}+c2,γ1|y|1+γ1{y<0})dy
+and c1,γ,c2,γ can be expressed explicitly. In the case γ=1 of the Cauchy distribution, one has c1,γ=c2,γ.
+This last representation is a consequence of the formula
+π|x|=PV⁡∫ℝ∖{0}(1−eixy)dyy2
+
+
+=== Multivariate Cauchy distribution ===
+A random vector X=(X1,…,Xk)T is said to have the multivariate Cauchy distribution if every linear combination of its components Y=a1X1+⋯+akXk has a Cauchy distribution. That is, for any constant vector a∈ℝk, the random variable Y=aTX should have a univariate Cauchy distribution.  The characteristic function of a multivariate Cauchy distribution is given by:
+φX(t)=eix0(t)−γ(t),
+where x0(t) and γ(t) are real functions with x0(t) a homogeneous function of degree one and γ(t) a positive homogeneous function of degree one.  More formally:
+x0(at)=ax0(t),γ(at)=|a|γ(t),
+for all t.
+An example of a bivariate Cauchy distribution can be given by:
+f(x,y;x0,y0,γ)=12πγ((x−x0)2+(y−y0)2+γ2)3/2.
+Note that in this example, even though the covariance between x and y is 0, x and y are not statistically independent.
+We also can write this formula for complex variable. Then the probability density function of complex Cauchy is :
+f(z;z0,γ)=12πγ(|z−z0|2+γ2)3/2.
+Like how the standard Cauchy distribution is the Student t-distribution with one degree of freedom, the multidimensional Cauchy density is the multivariate Student distribution with one degree of freedom. The density of a k dimension Student distribution with one degree of freedom is:
+f(𝐱;𝝁,𝜮,k)=Γ(1+k2)Γ(12)πk2|𝜮|12[1+(𝐱−𝝁)𝖳𝜮−1(𝐱−𝝁)]1+k2.
+The properties of multidimensional Cauchy distribution are then special cases of the multivariate Student distribution.
+
+
+== Occurrence and applications ==
+
+
+=== In general ===
+
+In spectroscopy, the Cauchy distribution describes the shape of spectral lines which are subject to homogeneous broadening in which all atoms interact in the same way with the frequency range contained in the line shape. Many mechanisms cause homogeneous broadening, most notably collision broadening.  Lifetime or natural broadening also gives rise to a line shape described by the Cauchy distribution.
+Applications of the Cauchy distribution or its transformation can be found in fields working with exponential growth.  A 1958 paper by White derived the test statistic for estimators of β̂ for the equation xt+1=βxt+εt+1,β>1 and where the maximum likelihood estimator is found using ordinary least squares showed the sampling distribution of the statistic is the Cauchy distribution.
+The Cauchy distribution is often the distribution of observations for objects that are spinning.  The classic reference for this is called the Gull's lighthouse problem and as in the above section as the Breit–Wigner distribution in particle physics.
+In hydrology the Cauchy distribution is applied to extreme events such as annual maximum one-day rainfalls and river discharges. The blue picture illustrates an example of fitting the Cauchy distribution to ranked monthly maximum one-day rainfalls showing also the 90% confidence belt based on the binomial distribution. The rainfall data are represented by plotting positions as part of the cumulative frequency analysis.
+The expression for the imaginary part of complex electrical permittivity, according to the Lorentz model, is a Cauchy distribution.
+As an additional distribution to model fat tails in computational finance, Cauchy distributions can be used to model VAR (value at risk) producing a much larger probability of extreme risk than Gaussian Distribution.
+
+
+=== Relativistic Breit–Wigner distribution ===
+
+In nuclear and particle physics, the energy profile of a resonance is described by the relativistic Breit–Wigner distribution, while the Cauchy distribution is the (non-relativistic) Breit–Wigner distribution.
+
+
+== History ==
+
+A function with the form of the density function of the Cauchy distribution was studied geometrically by Fermat in 1659, and later was known as the witch of Agnesi, after Maria Gaetana Agnesi included it as an example in her 1748 calculus textbook. Despite its name, the first explicit analysis of the properties of the Cauchy distribution was published by the French mathematician Poisson in 1824, with Cauchy only becoming associated with it during an academic controversy in 1853. Poisson noted that if the mean of observations following such a distribution were taken, the standard deviation did not converge to any finite number. As such, Laplace's use of the central limit theorem with such a distribution was inappropriate, as it assumed a finite mean and variance. Despite this, Poisson did not regard the issue as important, in contrast to Bienaymé, who thought it was unrealistic to consider such a distribution and engaged Cauchy in a long dispute over the matter.

@@ -1,0 +1,154 @@
+The Cauchy–Schwarz inequality (also called Cauchy–Bunyakovsky–Schwarz inequality) is an upper bound on the absolute value of the inner product between two vectors in an inner product space in terms of the product of the vector norms. It is considered one of the most important and widely used inequalities in mathematics.
+Inner products of vectors can describe finite sums (via finite-dimensional vector spaces), infinite series (via vectors in sequence spaces), and integrals (via vectors in Hilbert spaces). The inequality for sums was published by Augustin-Louis Cauchy (1821). The corresponding inequality for integrals was published by Viktor Bunyakovsky (1859) and Hermann Schwarz (1888). Schwarz gave the modern proof of the integral version.
+
+
+== Statement of the inequality ==
+The Cauchy–Schwarz inequality states that for all vectors 𝐮 and 𝐯 of an inner product space
+
+where ⟨⋅,⋅⟩ is the inner product. Examples of inner products include the real and complex dot product; see the examples in inner product. Every inner product gives rise to a Euclidean ℓ2 norm, called the canonical or induced norm, where the norm of a vector 𝐮 is denoted and defined by
+‖𝐮‖:=⟨𝐮,𝐮⟩, where ⟨𝐮,𝐮⟩ is always a non-negative real number (even if the inner product is complex-valued). 
+By taking the square root of both sides of the above inequality, the Cauchy–Schwarz inequality can be written in its more familiar form in terms of the norm:
+
+Moreover, the two sides are equal if and only if 𝐮 and 𝐯 are linearly dependent.
+
+
+== Special cases ==
+
+
+=== Sedrakyan's lemma – positive real numbers ===
+Sedrakyan's inequality, also known as Bergström's inequality, Engel's form, Titu's lemma (or the T2 lemma), states that for real numbers u1,u2,…,un and positive real numbers v1,v2,…,vn:
+(u1+u2+⋯+un)2v1+v2+⋯+vn≤u12v1+u22v2+⋯+un2vn,
+or, using summation notation,
+(∑i=1nui)2∑i=1nvi≤∑i=1nui2vi.
+It is a direct consequence of the Cauchy–Schwarz inequality, obtained by using the dot product on ℝn upon substituting ui′=ui/vit and vi′=vit. This form is especially helpful when the inequality involves fractions where the numerator is a perfect square.
+
+
+=== R2 - The plane ===
+
+The real vector space ℝ2 denotes the 2-dimensional plane. It is also the 2-dimensional Euclidean space where the inner product is the dot product. 
+If 𝐮=(u1,u2) and 𝐯=(v1,v2) then the Cauchy–Schwarz inequality becomes:
+⟨𝐮,𝐯⟩2=(‖𝐮‖‖𝐯‖cos⁡θ)2≤‖𝐮‖2‖𝐯‖2,
+where θ is the angle between 𝐮 and 𝐯.
+The form presented here is perhaps the easiest in which to understand the inequality, as the square of the cosine can be at most 1, which occurs when the vectors are in the same or opposite directions. It can also be restated in terms of the vector coordinates u1, u2, v1, and v2 as
+(u1v1+u2v2)2≤(u12+u22)(v12+v22),
+where equality holds if and only if the vector (u1,u2) is in the same or opposite direction as the vector (v1,v2), or if one of them is the zero vector.
+
+
+=== Rn: n-dimensional Euclidean space ===
+In Euclidean space ℝn with the standard inner product, which is the dot product, the Cauchy–Schwarz inequality becomes:
+(∑i=1nuivi)2≤(∑i=1nui2)(∑i=1nvi2).
+The Cauchy–Schwarz inequality can be proved using only elementary algebra in this case by observing that the difference of the right and the left hand side is 
+12∑i=1n∑j=1n(uivj−ujvi)2≥0
+or by considering the following quadratic polynomial in x
+(u1x+v1)2+⋯+(unx+vn)2=(∑iui2)x2+2(∑iuivi)x+∑ivi2.
+Since the latter polynomial is nonnegative, it has at most one real root, hence its discriminant is less than or equal to zero. That is,
+(∑iuivi)2−(∑iui2)(∑ivi2)≤0.
+
+
+=== Cn: n-dimensional complex space ===
+If 𝐮,𝐯∈ℂn with 𝐮=(u1,…,un) and 𝐯=(v1,…,vn) (where u1,…,un∈ℂ and v1,…,vn∈ℂ) and if the inner product on the vector space ℂn is the canonical complex inner product (defined by ⟨𝐮,𝐯⟩:=u1v1‾+⋯+unvn‾, where the bar notation is used for complex conjugation), then the inequality may be restated more explicitly as follows: 
+|⟨𝐮,𝐯⟩|2=|∑k=1nukv¯k|2≤⟨𝐮,𝐮⟩⟨𝐯,𝐯⟩=(∑k=1nuku¯k)(∑k=1nvkv¯k)=∑j=1n|uj|2∑k=1n|vk|2.
+That is,
+|u1v¯1+⋯+unv¯n|2≤(|u1|2+⋯+|un|2)(|v1|2+⋯+|vn|2).
+
+
+=== L2 ===
+For the inner product space of square-integrable complex-valued functions, the following inequality holds.
+|∫ℝnf(x)g(x)‾dx|2≤∫ℝn|f(x)|2dx∫ℝn|g(x)|2dx.
+The Hölder inequality is a generalization of this.
+
+
+== Applications ==
+
+
+=== Analysis ===
+In any inner product space, the triangle inequality is a consequence of the Cauchy–Schwarz inequality, as is now shown: 
+‖𝐮+𝐯‖2=⟨𝐮+𝐯,𝐮+𝐯⟩=‖𝐮‖2+⟨𝐮,𝐯⟩+⟨𝐯,𝐮⟩+‖𝐯‖2   where ⟨𝐯,𝐮⟩=⟨𝐮,𝐯⟩‾=‖𝐮‖2+2Re⁡⟨𝐮,𝐯⟩+‖𝐯‖2≤‖𝐮‖2+2|⟨𝐮,𝐯⟩|+‖𝐯‖2≤‖𝐮‖2+2‖𝐮‖‖𝐯‖+‖𝐯‖2   using CS=(‖𝐮‖+‖𝐯‖)2.
+Taking square roots gives the triangle inequality:
+‖𝐮+𝐯‖≤‖𝐮‖+‖𝐯‖.
+The Cauchy–Schwarz inequality is used to prove that the inner product is a continuous function with respect to the topology induced by the inner product itself.
+
+
+=== Geometry ===
+The Cauchy–Schwarz inequality allows one to extend the notion of "angle between two vectors" to any real inner-product space by defining:
+cos⁡θ𝐮𝐯=⟨𝐮,𝐯⟩‖𝐮‖‖𝐯‖.
+The Cauchy–Schwarz inequality proves that this definition is sensible, by showing that the right-hand side lies in the interval [−1, 1] and justifies the notion that (real) Hilbert spaces are simply generalizations of the Euclidean space. It can also be used to define an angle in complex inner-product spaces, by taking the absolute value or the real part of the right-hand side, as is done when extracting a metric from quantum fidelity.
+
+
+=== Linear algebra ===
+The Cauchy–Schwarz inequality can be used to prove the spectral theorem for self-adjoint operators in the finite-dimensional case.
+Let A be a self-adjoint operator on a finite-dimensional inner product space and 𝐮 be a non-zero vector which maximizes ‖A𝐮‖‖𝐮‖. The existence of 𝐮 is guaranteed by the Heine-Borel theorem. If A𝐮=𝟎 then 𝐮 is an eigenvector of A. Otherwise the maximizing property of 𝐮 implies that
+‖A𝐮‖‖𝐮‖≥‖A(A𝐮)‖‖A𝐮‖. In the other direction, the Cauchy–Schwarz inequality implies that
+‖A𝐮‖2=⟨A𝐮,A𝐮⟩=⟨𝐮,A2𝐮⟩≤‖𝐮‖‖A2𝐮‖, hence equality holds. By the characterization of equality, 𝐮 and A2𝐮 are linearly dependent, therefore 𝐮 is an eigenvector of A2. From here it is straightforward to deduce that A has an eigenvector, then the spectral theorem follows by taking the orthogonal complement and arguing by induction on the dimension of the inner product space.
+
+
+=== Probability theory ===
+Let X and Y be random variables. Then the covariance inequality is given by:
+Var⁡(X)≥Cov⁡(X,Y)2Var⁡(Y).
+After defining an inner product on the set of random variables using the expectation of their product,
+⟨X,Y⟩:=E⁡(XY),
+the Cauchy–Schwarz inequality becomes
+|E⁡(XY)|2≤E⁡(X2)E⁡(Y2).
+To prove the covariance inequality using the Cauchy–Schwarz inequality, let μ=E⁡(X) and ν=E⁡(Y), then
+|Cov⁡(X,Y)|2=|E⁡((X−μ)(Y−ν))|2=|⟨X−μ,Y−ν⟩|2≤⟨X−μ,X−μ⟩⟨Y−ν,Y−ν⟩=E⁡((X−μ)2)E⁡((Y−ν)2)=Var⁡(X)Var⁡(Y),
+where Var denotes variance and Cov denotes covariance.
+
+
+=== Graph theory ===
+In extremal graph theory, the Cauchy–Schwarz inequality is used to prove Mantel's theorem, which states that the number of edges in a triangle-free graph on n vertices is bounded above by ⌊14n2⌋ edges.
+Consider any two adjacent vertices x and y in the graph with degrees d(x) and d(y) respectively. Since the graph is triangle-free, the neighbourhoods of x and y are disjoint, which gives d(x)+d(y)≤n. Summing this inequality over all the vertices gives
+∑xy∈E(G)(d(x)+d(y))≤∑xy∈E(G)n.
+We then sum over vertices instead of edges:
+∑x∈V(G)d(x)2≤n|E|.
+Applying the Cauchy–Schwarz inequality gives the following inequality relating the sum of squares of degrees to the sum of degrees: 
+(∑x∈V(G)d(x))2≤n(∑x∈V(G)d(x)2).
+Chaining the previous two inequalities, we get
+(∑x∈V(G)d(x))2≤n2|E|.
+And then by applying the handshaking lemma and then rearranging, we have that
+|E|≤n24.
+
+
+== Proofs ==
+There are many different proofs of the Cauchy–Schwarz inequality other than those given below. 
+When consulting other sources, there are often two sources of confusion. First, some authors define ⟨⋅,⋅⟩ to be linear in the second argument rather than the first. 
+Second, some proofs are only valid when the field is ℝ and not ℂ.
+This section gives two proofs of the following theorem:
+
+In both of the proofs given below, the proof in the trivial case where at least one of the vectors is zero (or equivalently, in the case where ‖𝐮‖‖𝐯‖=0) is the same. It is presented immediately below only once to reduce repetition. It also includes the easy part of the proof of the Equality Characterization given above; that is, it proves that if 𝐮 and 𝐯 are linearly dependent then |⟨𝐮,𝐯⟩|=‖𝐮‖‖𝐯‖.
+
+Consequently, the Cauchy–Schwarz inequality only needs to be proven only for non-zero vectors and also only the non-trivial direction of the Equality Characterization must be shown.
+
+
+=== Proof via the orthogonal projection ===
+The special case of 𝐯=𝟎 was proven above so it is henceforth assumed that 𝐯≠𝟎.
+Let
+𝐳:=𝐮−⟨𝐮,𝐯⟩⟨𝐯,𝐯⟩𝐯.If we look at its length, we will see
+‖𝐳‖2=⟨𝐮−⟨𝐮,𝐯⟩⟨𝐯,𝐯⟩𝐯,𝐮−⟨𝐮,𝐯⟩⟨𝐯,𝐯⟩𝐯⟩=⟨𝐮,𝐮⟩−⟨𝐮,𝐯⟩⟨𝐯,𝐯⟩⟨𝐯,𝐮⟩−⟨𝐯,𝐮⟩⟨𝐯,𝐯⟩⟨𝐮,𝐯⟩+|⟨𝐮,𝐯⟩|2⟨𝐯,𝐯⟩2⟨𝐯,𝐯⟩=⟨𝐮,𝐮⟩−|⟨𝐮,𝐯⟩|2⟨𝐯,𝐯⟩=‖𝐮‖2−|⟨𝐮,𝐯⟩|2‖𝐯‖2Since the length of any vector is always non-negative, we get‖𝐮‖2−|⟨𝐮,𝐯⟩|2‖𝐯‖2=‖𝐳‖2≥0The Cauchy–Schwarz inequality follows by multiplying by ‖𝐯‖2 and then taking the square root. 
+Moreover, if the relation ≥ in the above expression is actually an equality, then ‖𝐳‖2=0 and hence 𝐳=𝟎; the definition of 𝐳 then establishes a relation of linear dependence between 𝐮 and 𝐯. The converse was proved at the beginning of this section, so the proof is complete. ◼
+
+
+=== Proof by analyzing a quadratic ===
+Consider an arbitrary pair of vectors 𝐮,𝐯.  Define the function p:ℝ→ℝ defined by p(t)=⟨tα𝐮+𝐯,tα𝐮+𝐯⟩, where α is a complex number satisfying |α|=1 and α⟨𝐮,𝐯⟩=|⟨𝐮,𝐯⟩|.
+Such an α exists since if ⟨𝐮,𝐯⟩=0 then α can be taken to be 1.
+Since the inner product is positive-definite, p(t) only takes non-negative real values. On the other hand, p(t) can be expanded using the bilinearity of the inner product:
+p(t)=⟨tα𝐮,tα𝐮⟩+⟨tα𝐮,𝐯⟩+⟨𝐯,tα𝐮⟩+⟨𝐯,𝐯⟩=tαtα‾⟨𝐮,𝐮⟩+tα⟨𝐮,𝐯⟩+tα‾⟨𝐯,𝐮⟩+⟨𝐯,𝐯⟩=‖𝐮‖2t2+2|⟨𝐮,𝐯⟩|t+‖𝐯‖2
+Thus, p is a polynomial of degree 2 (unless 𝐮=0, which is a case that was checked earlier). Since the sign of p does not change, the discriminant of this polynomial must be non-positive:
+Δ=4(|⟨𝐮,𝐯⟩|2−‖𝐮‖2‖𝐯‖2)≤0.
+The conclusion follows.
+For the equality case, notice that Δ=0 happens if and only if p(t)=(t‖𝐮‖+‖𝐯‖)2. If t0=−‖𝐯‖/‖𝐮‖, then p(t0)=⟨t0α𝐮+𝐯,t0α𝐮+𝐯⟩=0, and hence 𝐯=−t0α𝐮.
+
+
+== Generalizations ==
+Various generalizations of the Cauchy–Schwarz inequality exist. Hölder's inequality generalizes it to Lp norms. More generally, it can be interpreted as a special case of the definition of the norm of a linear operator on a Banach space (Namely, when the space is a Hilbert space).  Further generalizations are in the context of operator theory, e.g. for operator-convex functions and operator algebras, where the domain and/or range are replaced by a C*-algebra or W*-algebra.
+An inner product can be used to define a positive linear functional. For example, given a Hilbert space L2(m),m being a finite measure, the standard inner product gives rise to a positive functional φ by φ(g)=⟨g,1⟩.  Conversely, every positive linear functional φ on L2(m) can be used to define an  inner product ⟨f,g⟩φ:=φ(g∗f), where g∗ is the pointwise complex conjugate of g. In this language, the Cauchy–Schwarz inequality becomes
+|φ(g∗f)|2≤φ(f∗f)φ(g∗g),
+which extends verbatim to positive functionals on C*-algebras:
+
+The next two theorems are further examples in operator algebra.
+
+This extends the fact φ(a∗a)⋅1≥φ(a)∗φ(a)=|φ(a)|2, when φ is a linear functional. The case when a is self-adjoint, that is, a=a∗, is sometimes known as Kadison's inequality.
+
+Another generalization is a refinement obtained by interpolating between both sides of the Cauchy–Schwarz inequality:
+
+This theorem can be deduced from Hölder's inequality. There are also non-commutative versions for operators and tensor products of matrices.
+Several matrix versions of the Cauchy–Schwarz inequality and Kantorovich inequality are applied to linear regression models.

@@ -1,0 +1,44 @@
+In mathematics, the Cauchy–Hadamard theorem is a result in complex analysis named after the French mathematicians Augustin Louis Cauchy and Jacques Hadamard, describing the radius of convergence of a power series. It was published in 1821 by Cauchy, but remained relatively unknown until Hadamard rediscovered it. Hadamard's first publication of this result was in 1888; he also included it as part of his 1892 Ph.D. thesis.
+
+
+== Theorem for one complex variable ==
+Consider the formal power series in one complex variable z of the form
+f(z)=∑n=0∞cn(z−a)n
+where a,cn∈ℂ.
+Then the radius of convergence R of f at the point a is given by
+1R=lim supn→∞(|cn|1/n)
+where lim sup denotes the limit superior, the limit as n approaches infinity of the supremum of the sequence values after the nth position. If the sequence values is unbounded so that the lim sup is ∞, then the power series does not converge near a, while if the lim sup is 0 then the radius of convergence is ∞, meaning that the series converges on the entire plane.
+
+
+=== Proof ===
+Without loss of generality assume that a=0. We will show first that the power series ∑ncnzn converges for |z|<R, and then that it diverges for |z|>R.
+First suppose |z|<R. Let t=1/R not be 0 or ±∞.
+For any ε>0, there exists only a finite number of n such that |cn|n≥t+ε. 
+Now |cn|<(t+ε)n for all but a finite number of cn, so the series ∑ncnzn converges if |z|<1/(t+ε). This proves the first part.
+Conversely, for ε>0, |cn|≥(t−ε)n for infinitely many cn, so if |z|=1/(t−ε)>R, we see that the series cannot converge because its nth term does not tend to 0.
+
+
+== Theorem for several complex variables ==
+Let α be an n-dimensional vector of natural numbers (α=(α1,⋯,αn)∈ℕn) with ‖α‖:=α1+⋯+αn, then f(z) converges with radius of convergence ρ=(ρ1,⋯,ρn)∈ℝn, ρα=ρ1α1⋯ρnαn if and only if
+lim sup‖α‖→∞|cα|ρα‖α‖=1
+of the multidimensional power series
+f(z)=∑α≥0cα(z−a)α:=∑α1≥0,…,αn≥0cα1,…,αn(z1−a1)α1⋯(zn−an)αn.
+
+
+=== Proof ===
+From 
+Set z=a+tρ (zi=ai+tρi). Then
+
+∑α≥0cα(z−a)α=∑α≥0cαραt‖α‖=∑μ≥0(∑‖α‖=μ|cα|ρα)tμ.
+This is a power series in one variable t which converges for |t|<1 and diverges for |t|>1. Therefore, by the Cauchy–Hadamard theorem for one variable
+
+lim supμ→∞∑‖α‖=μ|cα|ραμ=1.
+Setting |cm|ρm=max‖α‖=μ|cα|ρα gives us an estimate
+
+|cm|ρm≤∑‖α‖=μ|cα|ρα≤(μ+1)n|cm|ρm.
+Because (μ+1)nμ→1 as μ→∞
+
+|cm|ρmμ≤∑‖α‖=μ|cα|ραμ≤|cm|ρmμ⟹∑‖α‖=μ|cα|ραμ=|cm|ρmμ(μ→∞).
+Therefore
+
+lim sup‖α‖→∞|cα|ρα‖α‖=lim supμ→∞|cm|ρmμ=1.

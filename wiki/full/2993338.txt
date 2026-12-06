@@ -1,0 +1,84 @@
+The union-closed sets conjecture, also known as Frankl’s conjecture, is an open problem in combinatorics posed by Péter Frankl in 1979. A family of sets is said to be union-closed if the union of any two sets from the family belongs to the family. The conjecture states:  For every finite union-closed family of sets, other than the empty family, there exists an element that belongs to at least half of the sets in the family.
+Professor Timothy Gowers has called this "one of the best known open problems in combinatorics" and has said that the conjecture "feels as though it ought to be easy (and as a result has attracted a lot of false proofs over the years). A good way to understand why it isn't easy is to spend an afternoon trying to prove it. That clever averaging argument you had in mind doesn't work ..."
+
+
+== Example ==
+The family of sets
+
+∅,{1},{1,2},{2,3,4},{1,2,3,4}
+consists of five different sets and is union-closed. The element 1 is contained in three of the five sets (and so is the element 2), thus the conjecture holds in this case.
+
+
+== Basic results ==
+It is easy to show that if a union-closed family contains a singleton {a} (as in the example above), then the element a must occur in at least half of the sets of the family.
+If there is a counterexample to the conjecture, then there is also a counterexample consisting only of finite sets. Therefore, without loss of generality, we will assume that all sets in the given union-closed family are finite.
+Given a finite non-empty set U, the power set P(U) consisting of all subsets of U is union-closed. Each element of U is contained in exactly half of the subsets of U. Therefore, in general we cannot ask for an element contained in more than half of the sets of the family: the bound of the conjecture is sharp.
+
+
+== Equivalent forms ==
+
+
+=== Intersection formulation ===
+The union-closed set conjecture is true if and only if a set system X which is intersection-closed contains an element of U(X) in at most half of the sets of X, where U(X) is the universe set, i.e. the union of all members of the system X.
+The following facts show the equivalence.
+Firstly, we show that a set system is union-closed if and only if its complement is intersection-closed.
+Lemma: If X is a union-closed family of sets with universe U(X), the family of complement sets to sets in X is closed under intersection.
+Proof: We define the complement of the set system X as Xc:={U(X)−S:S∈X}. Let X1, X2 be arbitrary sets in X and so U(X)−X1 and U(X)−X2 are both in Xc. Since X is union-closed, X1∪X2=X3 is in X, and therefore the complement of X3, U(X)−X3 is in Xc, the elements in neither X1, nor X2. This is exactly the intersection of the complements of X1 and X2, (U(X)−X1)∩(U(X)−X2). Therefore, X is union-closed if and only if the complement of X, Xc is intersection closed.
+Secondly, note that a set system contains an element in half of its sets if and only if its complement set system contains it in at most half of its sets. Therefore, if X is a union-closed family of sets, the family of complement sets to sets in X relative to the universe U(X) is closed under intersection, and an element that belongs to at least half of the sets of X belongs to at most half of the complement sets. Thus, an equivalent form of the conjecture (the form in which it was originally stated) is that, for any intersection-closed family of sets that contains more than one set, there exists an element that belongs to at most half of the sets in the family.
+
+
+=== Lattice formulation ===
+Although stated above in terms of families of sets, Frankl's conjecture has also been formulated and studied as a question in lattice theory. A lattice is a partially ordered set in which for two elements x and y there is a unique greatest element less than or equal to both of them (the meet of x and y) and a unique least element greater than or equal to both of them (the join of x and y). The family of all subsets of a set S, ordered by set inclusion, forms a lattice in which the meet is represented by the set-theoretic intersection and the join is represented by the set-theoretic union; a lattice formed in this way is called a Boolean lattice.
+The lattice-theoretic version of Frankl's conjecture is that in any finite lattice there exists an element x that is not the join of any two smaller elements, and such that the number of elements greater than or equal to x totals at most half the lattice, with equality only if the lattice is a Boolean lattice. As Abe (2000) shows, this statement about lattices is equivalent to the Frankl conjecture for union-closed sets: each lattice can be translated into a union-closed set family, and each union-closed set family can be translated into a lattice, such that the truth of the Frankl conjecture for the translated object implies the truth of the conjecture for the original object. This lattice-theoretic version of the conjecture is known to be true for several natural subclasses of lattices but remains open in the general case.
+
+
+=== Proof of equivalence ===
+Let L be a finite lattice, and let J(L) denote the set of join-irreducible elements of L. For each element x∈L, define
+Tx={j∈J(L):j≤x}.
+The map x↦Tx is injective, because in a finite lattice every element is the join of the join-irreducible elements below it. Thus, if Tx=Ty, then x and y have the same join-irreducible elements below them, and therefore x=y. It follows that the family
+ℱ={Tx:x∈L}
+has cardinality |L|.
+Moreover, ℱ is intersection-closed. Indeed, for any x,y∈L,
+j≤x∧y if and only if j≤x and j≤y, so
+Tx∧y=Tx∩Ty.
+Assume now that every finite intersection-closed family has an element contained in at most half of its sets. Applying this statement to ℱ, there exists some j∈J(L) such that j belongs to at most half of the sets Tx. But
+j∈Tx
+holds exactly when j≤x. Therefore the number of members of ℱ containing j is exactly the number of elements of L lying above j, namely
+|↑j|,
+where
+↑j={x∈L:j≤x}.
+Hence
+|↑j|≤|L|2.
+This proves the lattice-theoretic statement.
+For the converse, let 𝒜 be a finite intersection-closed family of sets. Ordered by inclusion, 𝒜 is a finite lattice in which the meet is set intersection and the join of two elements is the least member of 𝒜 containing their union. Assume that every finite lattice contains a join-irreducible element j such that
+|↑j|≤|L|2.
+Applying this to the lattice L=𝒜, choose such a join-irreducible element j.
+Because j is join-irreducible in a finite lattice, it has a unique lower cover, denoted j∗. Choose an element
+a∈j∖j∗.
+Such an element exists because j∗⊊j.
+It is then claimed that every member of 𝒜 containing a lies above j. Let A∈𝒜 and suppose a∈A. If j⊈A, then j∧A=j∩A is a proper subset of j, and hence
+j∧A≤j∗.
+But a∈j and a∈A, so a∈j∩A=j∧A, which would imply a∈j∗, contrary to the choice of a. Therefore j⊆A, that is, j≤A in the lattice order.
+So every set in 𝒜 containing a belongs to ↑j. Conversely, if A∈↑j, then j⊆A, and since a∈j, the set A contains a. Thus the sets in 𝒜 containing a are exactly the elements of ↑j.
+It follows that the number of members of 𝒜 containing a is
+|↑j|≤|𝒜|2.
+Therefore a belongs to at most half of the sets in 𝒜. This proves the intersection-closed formulation.
+
+
+=== Graph-theoretic formulation ===
+Another equivalent formulation of the union-closed sets conjecture uses graph theory. In an undirected graph, an Independent set is a set of vertices no two of which are adjacent to each other; an independent set is maximal if it is not a subset of a larger independent set. In any graph, the "heavy" vertices that appear in more than half of the maximal independent sets must themselves form an independent set. So, if the graph is non-empty, there always exists at least one non-heavy vertex, a vertex that appears in at most half of the maximal independent sets. The graph formulation of the union-closed sets conjecture states that every finite non-empty graph contains two adjacent non-heavy vertices. It is automatically true when the graph contains an odd cycle, because the independent set of all heavy vertices cannot cover all the edges of the cycle. Therefore, the more interesting case of the conjecture is for bipartite graphs, which have no odd cycles. Another equivalent formulation of the conjecture is that, in every bipartite graph, there exist two vertices, one on each side of the bipartition, such that each of these two vertices belongs to at most half of the graph's maximal independent sets. This conjecture is known to hold for chordal bipartite graphs, bipartite series–parallel graphs, and bipartite graphs of maximum degree three.
+
+
+== Partial results ==
+The conjecture has been proven for many special cases of union-closed set families. In particular, it is known to be true for
+
+families of at most 50 sets,
+families of sets whose union has at most 12 elements,
+families of sets in which the smallest set has one or two elements,
+families of at least (12−ε)2n subsets of an n-element set, for some constant ε>0, according to an unpublished preprint.
+families of sets with short chain no more than 3 or long chain no less than n−1.
+Additionally, for every union-closed family, other than the family containing only the empty set, there exists an element that belongs to at least 0.38271 of the sets in the family. The proof of this was built upon the work of Gilmer who showed the first constant bound of 0.01 which was improved by others the same week to 3−52≈0.381966.
+
+
+== History ==
+Péter Frankl stated the conjecture in terms of intersection-closed set families in 1979, and so the conjecture is usually credited to him and is sometimes referred to as the Frankl conjecture. The earliest publication of the union-closed version of the conjecture appears to be by Duffus (1985). A history of the work on the conjecture up to 2013 was published by Bruhn & Schaudt (2015).

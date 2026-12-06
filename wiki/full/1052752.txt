@@ -1,0 +1,237 @@
+In mathematics, the Stolz–Cesàro theorem is a criterion for proving the convergence of a sequence.  It is named after mathematicians Otto Stolz and Ernesto Cesàro, who stated and proved it for the first time.
+The Stolz–Cesàro theorem can be viewed as a generalization of the Cesàro mean, but also as a l'Hôpital's rule for sequences.
+
+
+== Statement of the theorem for the */∞ case ==
+Let  (an)n≥1 and  (bn)n≥1 be two sequences of real numbers. Assume that (bn)n≥1 is a strictly monotonic and divergent sequence (i.e. strictly increasing and approaching +∞, or strictly decreasing and approaching −∞) and the following limit exists:
+
+limn→∞an+1−anbn+1−bn=l. 
+Then, the limit
+
+limn→∞anbn=l. 
+
+
+== Statement of the theorem for the 0/0 case ==
+Let  (an)n≥1 and  (bn)n≥1 be two sequences of real numbers. Assume now that (an)→0 and  (bn)→0 while (bn)n≥1 is  strictly decreasing. If 
+
+limn→∞an+1−anbn+1−bn=l, 
+then
+
+limn→∞anbn=l. 
+
+
+== Proofs ==
+
+
+=== Proof of the theorem for the */∞ case ===
+Case 1: suppose (bn) strictly increasing and divergent to +∞, and −∞<l<∞. By hypothesis, we have that for all ϵ/2>0 there exists ν>0 such that ∀n>ν
+
+|an+1−anbn+1−bn−l|<ϵ2,
+which is to say
+
+l−ϵ/2<an+1−anbn+1−bn<l+ϵ/2,∀n>ν.
+Since (bn) is strictly increasing, bn+1−bn>0, and the following holds
+
+(l−ϵ/2)(bn+1−bn)<an+1−an<(l+ϵ/2)(bn+1−bn),∀n>ν.
+Next we notice that
+
+an=[(an−an−1)+⋯+(aν+2−aν+1)]+aν+1
+thus, by applying the above inequality to each of the terms in the square brackets, we obtain
+
+(l−ϵ/2)(bn−bν+1)+aν+1=(l−ϵ/2)[(bn−bn−1)+⋯+(bν+2−bν+1)]+aν+1<anan<(l+ϵ/2)[(bn−bn−1)+⋯+(bν+2−bν+1)]+aν+1=(l+ϵ/2)(bn−bν+1)+aν+1.
+Now, since bn→+∞ as n→∞, there is an n0>0 such that bn>0 for all n>n0, and we can divide the two inequalities by bn for all n>max⁡{ν,n0}
+
+(l−ϵ/2)+aν+1−bν+1(l−ϵ/2)bn<anbn<(l+ϵ/2)+aν+1−bν+1(l+ϵ/2)bn.
+The two sequences (which are only defined for n>n0 as there could be an N≤n0 such that bN=0) 
+
+cn±:=aν+1−bν+1(l±ϵ/2)bn
+are infinitesimal since bn→+∞ and the numerator is a constant number, hence for all ϵ/2>0 there exists n±>n0>0, such that
+
+|cn+|<ϵ/2,∀n>n+,|cn−|<ϵ/2,∀n>n−,
+therefore
+
+l−ϵ<l−ϵ/2+cn−<anbn<l+ϵ/2+cn+<l+ϵ,∀n>max⁡{ν,n±}=:N>0,
+which concludes the proof. The case with (bn) strictly decreasing and divergent to −∞, and l<∞ is similar.
+Case 2: we assume (bn) strictly increasing and divergent to +∞, and l=+∞. Proceeding as before, for all 2M>0 there exists ν>0 such that for all n>ν
+
+an+1−anbn+1−bn>2M.
+Again, by applying the above inequality to each of the terms inside the square brackets we obtain
+
+an>2M(bn−bν+1)+aν+1,∀n>ν,
+and
+
+anbn>2M+aν+1−2Mbν+1bn,∀n>max⁡{ν,n0}.
+The sequence (cn)n>n0 defined by
+
+cn:=aν+1−2Mbν+1bn
+is infinitesimal, thus
+
+∀M>0∃n¯>n0>0 such that −M<cn<M,∀n>n¯,
+combining this inequality with the previous one we conclude
+
+anbn>2M+cn>M,∀n>max⁡{ν,n¯}=:N.
+The proofs of the other cases with (bn) strictly increasing or decreasing and approaching +∞ or −∞ respectively and l=±∞ all proceed in this same way.
+
+
+=== Proof of the theorem for the 0/0 case ===
+Case 1: we first consider the case with l<∞ and (bn) strictly decreasing. This time, for each ν>0, we can write
+
+an=(an−an+1)+⋯+(an+ν−1−an+ν)+an+ν,
+and for any ϵ/2>0, ∃n0 such that for all n>n0 we have
+
+(l−ϵ/2)(bn−bn+ν)+an+ν=(l−ϵ/2)[(bn−bn+1)+⋯+(bn+ν−1−bn+ν)]+an+ν<anan<(l+ϵ/2)[(bn−bn+1)+⋯+(bn+ν−1−bn+ν)]+an+ν=(l+ϵ/2)(bn−bn+ν)+an+ν.
+The two sequences
+
+cν±:=an+ν−bn+ν(l±ϵ/2)bn
+are infinitesimal since by hypothesis an+ν,bn+ν→0 as ν→∞, thus for all ϵ/2>0 there are ν±>0 such that 
+
+|cν+|<ϵ/2,∀ν>ν+,|cν−|<ϵ/2,∀ν>ν−,
+thus, choosing ν appropriately (which is to say, taking the limit with respect to ν) we obtain
+
+l−ϵ<l−ϵ/2+cν−<anbn<l+ϵ/2+cν+<l+ϵ,∀n>n0
+which concludes the proof.
+Case 2: we assume l=+∞ and (bn) strictly decreasing. For all 2M>0 there exists n0>0 such that for all n>n0,
+
+an+1−anbn+1−bn>2M⟹an−an+1>2M(bn−bn+1).
+Therefore, for each ν>0,
+
+anbn>2M+an+ν−2Mbn+νbn,∀n>n0.
+The sequence
+
+cν:=an+ν−2Mbn+νbn
+converges to 0 (keeping n fixed). Hence 
+
+∀M>0 ∃ν¯>0 such that −M<cν<M,∀ν>ν¯,
+and, choosing ν conveniently, we conclude the proof
+
+anbn>2M+cν>M,∀n>n0.
+
+
+== Applications and examples ==
+The theorem concerning the ∞/∞ case has a few notable consequences which are useful in the computation of limits.
+
+
+=== Arithmetic mean ===
+Let (xn) be a sequence of real numbers which converges to l, define
+
+an:=∑m=1nxm=x1+⋯+xn,bn:=n
+then (bn) is strictly increasing and diverges to +∞. We compute
+
+limn→∞an+1−anbn+1−bn=limn→∞xn+1=limn→∞xn=l
+therefore
+
+limn→∞x1+⋯+xnn=limn→∞xn.
+Given any sequence (xn)n≥1 of real numbers, suppose that
+limn→∞xn
+exists (finite or infinite), then 
+
+limn→∞x1+⋯+xnn=limn→∞xn.
+
+
+=== Geometric mean ===
+Let (xn) be a sequence of positive real numbers converging to l and define
+
+an:=log⁡(x1⋯xn),bn:=n,
+again we compute
+
+limn→∞an+1−anbn+1−bn=limn→∞log⁡(x1⋯xn+1x1⋯xn)=limn→∞log⁡(xn+1)=limn→∞log⁡(xn)=log⁡(l),
+where we used the fact that the logarithm is continuous. Thus
+
+limn→∞log⁡(x1⋯xn)n=limn→∞log⁡((x1⋯xn)1n)=log⁡(l),
+since the logarithm is both continuous and injective we can conclude that
+
+limn→∞x1⋯xnn=limn→∞xn.
+Given any sequence (xn)n≥1 of (strictly) positive real numbers, suppose that
+limn→∞xn
+exists (finite or infinite), then 
+
+limn→∞x1⋯xnn=limn→∞xn.
+Suppose we are given a sequence (yn)n≥1 and we are asked to compute 
+
+limn→∞ynn,
+defining y0=1 and xn=yn/yn−1 we obtain
+
+limn→∞x1…xnn=limn→∞y1…yny0⋅y1…yn−1n=limn→∞ynn,
+if we apply the property above
+
+limn→∞ynn=limn→∞xn=limn→∞ynyn−1.
+This last form is usually the most useful to compute limits
+
+Given any sequence (yn)n≥1 of (strictly) positive real numbers, suppose that
+limn→∞yn+1yn
+exists (finite or infinite), then 
+
+limn→∞ynn=limn→∞yn+1yn.
+
+
+=== Examples ===
+
+
+==== Example 1 ====
+limn→∞nn=limn→∞n+1n=1.
+
+
+==== Example 2 ====
+limn→∞n!nn=limn→∞(n+1)!(nn)n!(n+1)n+1=limn→∞nn(n+1)n=limn→∞1(1+1n)n=1e
+where we used the representation of e as the limit of a sequence.
+
+
+== History ==
+The ∞/∞ case is stated and proved on pages 173—175 of Stolz's 1885 book and also on page 54 of Cesàro's 1888 article. 
+It appears as Problem 70 in Pólya and Szegő (1925).
+
+
+== The general form ==
+
+
+=== Statement ===
+The general form of the Stolz–Cesàro theorem is the following: If (an)n≥1 and (bn)n≥1 are two sequences such that (bn)n≥1 is monotone and unbounded, then:
+
+lim infn→∞an+1−anbn+1−bn≤lim infn→∞anbn≤lim supn→∞anbn≤lim supn→∞an+1−anbn+1−bn.
+
+
+=== Proof ===
+Instead of proving the previous statement, we shall prove a slightly different one; first we introduce a notation: let (an)n≥1 be any sequence, its partial sum will be denoted by An:=∑m≥1nam. The equivalent statement we shall prove is:
+
+Let (an)n≥1,(bn)≥1 be any two sequences of real numbers such that
+bn>0,∀n∈ℤ>0,
+limn→∞Bn=+∞,
+then
+
+lim infn→∞anbn≤lim infn→∞AnBn≤lim supn→∞AnBn≤lim supn→∞anbn.
+
+
+==== Proof of the equivalent statement ====
+First we notice that:
+
+lim infn→∞AnBn≤lim supn→∞AnBn holds by definition of limit superior and limit inferior;
+lim infn→∞anbn≤lim infn→∞AnBn holds if and only if lim supn→∞AnBn≤lim supn→∞anbn because lim infn→∞xn=−lim supn→∞(−xn) for any sequence (xn)n≥1.
+Therefore we need only to show that lim supn→∞AnBn≤lim supn→∞anbn. If L:=lim supn→∞anbn=+∞ there is nothing to prove, hence we can assume L<+∞ (it can be either finite or −∞). By definition of lim sup, for all l>L there is a natural number ν>0 such that
+
+anbn<l,∀n>ν.
+We can use this inequality so as to write
+
+An=Aν+aν+1+⋯+an<Aν+l(Bn−Bν),∀n>ν,
+Because bn>0, we also have Bn>0 and we can divide by Bn to get
+
+AnBn<Aν−lBνBn+l,∀n>ν.
+Since Bn→+∞ as n→+∞, the sequence
+
+Aν−lBνBn→0 as n→+∞ (keeping ν fixed),
+and we obtain
+
+lim supn→∞AnBn≤l,∀l>L,
+By definition of least upper bound, this precisely means that
+
+lim supn→∞AnBn≤L=lim supn→∞anbn,
+and we are done.
+
+
+==== Proof of the original statement ====
+Now, take (an),(bn) as in the statement of the general form of the Stolz-Cesàro theorem and define
+
+α1=a1,αk=ak−ak−1,∀k>1β1=b1,βk=bk−bk−1∀k>1
+since (bn) is strictly monotone (we can assume strictly increasing for example), βn>0 for all n and since bn→+∞ also Bn=b1+(b2−b1)+⋯+(bn−bn−1)=bn→+∞, thus we can apply the theorem we have just proved to (αn),(βn) (and their partial sums (An),(Bn))
+
+lim supn→∞anbn=lim supn→∞AnBn≤lim supn→∞αnβn=lim supn→∞an−an−1bn−bn−1,
+which is exactly what we wanted to prove.

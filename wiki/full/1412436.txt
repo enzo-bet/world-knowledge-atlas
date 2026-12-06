@@ -1,0 +1,11 @@
+A Cauchy problem in mathematics asks for the solution of a partial differential equation that satisfies certain conditions that are given on a hypersurface in the domain. A Cauchy problem may involve initial or boundary values. It is named after Augustin-Louis Cauchy.
+
+
+== Formal statement ==
+For a partial differential equation defined on ℝn+1 and a smooth manifold S⊂ℝn+1 of dimension n (S is called the Cauchy surface), the Cauchy problem consists of finding the unknown functions u1,…,uN of the differential equation with respect to the independent variables t,x1,…,xn that satisfies∂niui∂tni=Fi(t,x1,…,xn,u1,…,uN,…,∂kuj∂tk0∂x1k1…∂xnkn,…)for i,j=1,2,…,N;k0+k1+⋯+kn=k≤nj;k0<njsubject to the condition, for some value t=t0,
+∂kui∂tk=ϕi(k)(x1,…,xn)for k=0,1,2,…,ni−1
+where ϕi(k)(x1,…,xn) are given functions defined on the surface S (collectively known as the Cauchy data of the problem). The derivative of order zero means that the function itself is specified.
+
+
+== Cauchy–Kowalevski theorem ==
+The Cauchy–Kovalevskaya theorem, named in honor of Cauchy and Sofya Kovalevskaya, states: If all the functions Fi are analytic in some neighborhood of the point (t0,x10,x20,…,ϕj,k0,k1,…,kn0,…), and if all the functions ϕj(k) are analytic in some neighborhood of the point (x10,x20,…,xn0), then the Cauchy problem has a unique analytic solution in some neighborhood of the point (t0,x10,x20,…,xn0).

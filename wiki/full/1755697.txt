@@ -1,0 +1,140 @@
+In number theory, a Liouville number is a real number x with the property that, for every positive integer n, there exists a pair of integers (p,q) with q>1 such that
+
+0<|x−pq|<1qn.
+The inequality implies that Liouville numbers possess an excellent sequence of rational number approximations. In 1844, Joseph Liouville proved a bound showing that there is a limit to how well algebraic numbers can be approximated by rational numbers, and he defined Liouville numbers specifically so that they would have rational approximations better than the ones allowed by this bound. Liouville also exhibited examples of Liouville numbers thereby establishing the existence of transcendental numbers for the first time.
+One of these examples is Liouville's constant
+
+L=0.110001000000000000000001…,
+in which the nth digit after the decimal point is 1 if n is the factorial of a positive integer and 0 otherwise. It is known that π and e, although transcendental, are not Liouville numbers.
+
+
+== Existence and Liouville's constant ==
+Liouville numbers can be shown to exist by an explicit construction.
+For any integer b≥2 and any sequence of integers a1,a2,… such that ak∈{0,1,2,…,b−1} for all k and ak≠0 for infinitely many k, define the number
+
+x=∑k=1∞akbk!.
+In the special case when b=10, and ak=1 for all k, the resulting number x is called Liouville's constant:
+
+L=0.110001000000000000000001…
+It follows from the definition of x that its base-b representation is
+
+x=(0.a1a2000a300000000000000000a4…)b
+where the nth nonzero digit is in the n!-th place.
+Since this base-b representation is non-repeating, it follows that x is not a rational number. Therefore, for any rational number p/q,  |x−p/q|>0.
+Now, for any integer n≥1, pn and qn can be defined as follows:
+
+qn=bn!;pn=qn∑k=1nakbk!=∑k=1nakbn!−k!.
+Then
+
+0<|x−pnqn|=|∑k=1∞akbk!−∑k=1nakbk!|=∑k=n+1∞akbk!≤∑k=n+1∞b−1bk!<∑k=(n+1)!∞b−1bk=b−1b(n+1)!+b−1b(n+1)!+1+b−1b(n+1)!+2+⋯=b−1b(n+1)!b0+b−1b(n+1)!b1+b−1b(n+1)!b2+⋯=b−1b(n+1)!∑k=0∞1bk=b−1b(n+1)!⋅bb−1=bb(n+1)!≤bn!b(n+1)!=1b(n+1)!−n!=1b(n+1)n!−n!=1bn(n!)+n!−n!=1b(n!)n=1qnn
+Therefore, any such x is a Liouville number.
+
+
+=== Notes on the proof ===
+The inequality
+∑k=n+1∞akbk!≤∑k=n+1∞b−1bk!
+follows since ak ∈ {0, 1, 2, ..., b−1} for all k, so at most ak = b−1. The largest possible sum would occur if the sequence of integers (a1, a2, ...) were (b−1, b−1, ...), i.e. ak = b−1, for all k. ∑k=n+1∞akbk! will thus be less than or equal to this largest possible sum.
+
+The strong inequality ∑k=n+1∞b−1bk!<∑k=(n+1)!∞b−1bk follows from the motivation to eliminate the series by way of reducing it to a series for which a formula is known. In the proof so far, the purpose for introducing the inequality in #1 comes from intuition that ∑k=0∞1bk=bb−1 (the geometric series formula); therefore, if an inequality can be found from ∑k=n+1∞akbk! that introduces a series with (b−1) in the numerator, and if the denominator term can be further reduced from bk!to bk, as well as shifting the series indices from 0 to ∞, then both series and (b−1) terms will be eliminated, getting closer to a fraction of the form 1bexponent×n, which is the end-goal of the proof. This motivation is increased here by selecting now from the sum ∑k=n+1∞b−1bk! a partial sum. Observe that, for any term in ∑k=n+1∞b−1bk!, since b ≥ 2, then b−1bk!<b−1bk, for all k (except for when n=1). Therefore, ∑k=n+1∞b−1bk!<∑k=n+1∞b−1bk (since, even if n=1, all subsequent terms are smaller). In order to manipulate the indices so that k starts at 0, partial sum will be selected from within ∑k=n+1∞b−1bk (also less than the total value since it is a partial sum from a series whose terms are all positive). Choose the partial sum formed by starting at k = (n+1)! which follows from the motivation to write a new series with k=0, namely by noticing that b(n+1)!=b(n+1)!b0.
+For the final inequality bb(n+1)!≤bn!b(n+1)!, this particular inequality has been chosen (true because b ≥ 2, where equality follows if and only if n=1) because of the wish to manipulate bb(n+1)! into something of the form 1bexponent×n. This particular inequality allows the elimination of (n+1)! and the numerator, using the property that (n+1)! − n! = (n!)n, thus putting the denominator in ideal form for the substitution qn=bn!.
+
+
+== Irrationality ==
+Here the proof will show that the number  x=cd , where c and d are integers and  d>0 , cannot satisfy the inequalities that define a Liouville number. Since every rational number can be represented as such c/d , the proof will show that no Liouville number can be rational.
+More specifically, this proof shows that for any positive integer n large enough that  2n−1>d>0  [equivalently, for any positive integer  n>1+log2(d) )], no pair of integers  (p,q)  exists that simultaneously satisfies the pair of bracketing inequalities
+
+0<|x−pq|<1qn .
+If the claim is true, then the desired conclusion follows.
+Let p and q be any integers with  q>1 . Then,
+
+|x−pq|=|cd−pq|=|cq−dp|dq
+If |cq−dp|=0 , then
+
+|x−pq|=|cq−dp|dq=0 ,
+meaning that such pair of integers  (p,q)  would violate the first inequality in the definition of a Liouville number, irrespective of any choice of n .
+If, on the other hand,  |cq−dp|>0 , then, since cq−dp  is an integer, we can assert the sharper inequality |cq−dp|≥1 .  From this it follows that
+
+|x−pq|=|cq−dp|dq≥1dq
+Now for any integer  n>1+log2(d) , the last inequality above implies
+
+|x−pq|≥1dq>12n−1q≥1qn .
+Therefore, in the case  |cq−dp|>0  such pair of integers  (p,q)  would violate the second inequality in the definition of a Liouville number, for some positive integer n.
+Therefore, to conclude, there is no pair of integers  (p,q) , with  q>1 , that would qualify such an  x=c/d , as a Liouville number.
+Hence a Liouville number cannot be rational.
+
+
+== Transcendence ==
+No Liouville number is algebraic. The proof of this assertion proceeds by first establishing a property of irrational algebraic numbers. This property essentially says that irrational algebraic numbers cannot be well approximated by rational numbers, where the condition for "well approximated" becomes more stringent for larger denominators. A Liouville number is irrational but does not have this property, so it cannot be algebraic and must be transcendental. The following lemma is usually known as Liouville's theorem (on diophantine approximation), there being several results known as Liouville's theorem.
+Lemma: If α is an irrational root of an irreducible polynomial of degree n>1 with integer coefficients, then there exists a real number A>0 such that for all integers p,q with q>0,
+
+|α−pq|>Aqn
+Proof of Lemma: Let f(x)=∑k=0nakxk be a minimal polynomial with integer coefficients, such that f(α)=0.
+By the fundamental theorem of algebra, f has at most n distinct roots.
+Therefore, there exists δ1>0 such that for all 0<|x−α|<δ1 we get f(x)≠0.
+Since f is a minimal polynomial of α we get f′(α)≠0, and also f′ is continuous.
+Therefore, by the extreme value theorem there exists δ2>0 and M>0 such that for all |x−α|<δ2 we get 0<|f′(x)|≤M.
+Both conditions are satisfied for δ=min⁡{δ1,δ2}.
+Now let pq∈(α−δ,α+δ) be a rational number. Without loss of generality we may assume that pq<α. By the mean value theorem, there exists x0∈(pq,α) such that
+
+f′(x0)=f(α)−f(pq)α−pq
+Since f(α)=0 and f(pq)≠0, both sides of that equality are nonzero. In particular |f′(x0)|>0 and we can rearrange:
+
+|α−pq|=|f(α)−f(pq)||f′(x0)|=|f(pq)||f′(x0)|=1|f′(x0)||∑k=0nakpkq−k|=1|f′(x0)|qn|∑k=0nakpkqn−k|⏟≥1≥1Mqn>Aqn:0<A<min⁡{δ,1M}
+Proof of assertion: As a consequence of this lemma, let x be a Liouville number; as noted in the article text, x is then irrational. If x is algebraic, then by the lemma, there exists some integer n and some positive real A such that for all p, q
+
+|x−pq|>Aqn
+Let r be a positive integer such that 1/(2r) ≤ A and define m = r + n. Since x is a Liouville number, there exist integers a, b with b > 1 such that
+
+|x−ab|<1bm=1br+n=1brbn≤12r1bn≤Abn,
+which contradicts the lemma. Hence a Liouville number cannot be algebraic, and therefore must be transcendental.
+Establishing that a given number is a Liouville number proves that it is transcendental. However, not every transcendental number is a Liouville number. The terms in the continued fraction expansion of every Liouville number are unbounded; using a counting argument, one can then show that there must be uncountably many transcendental numbers which are not Liouville. Using the explicit continued fraction expansion of e, one can show that e is an example of a transcendental number that is not Liouville. Mahler proved in 1953 that π is another such example.
+
+
+== Uncountability ==
+Consider the number
+
+3.1400010000000000000000050000....
+3.14(3 zeros)1(17 zeros)5(95 zeros)9(599 zeros)2(4319 zeros)6...
+where the digits are zero except in positions n! where the digit equals the nth digit following the decimal point in the decimal expansion of π.
+As shown in the section on the existence of Liouville numbers, this number, as well as any other non-terminating decimal with its non-zero digits similarly situated, satisfies the definition of a Liouville number. Since the set of all sequences of non-null digits has the cardinality of the continuum, the same is true of the set of all Liouville numbers.
+Moreover, the Liouville numbers form a dense subset of the set of real numbers.
+
+
+== Measure ==
+From the point of view of measure theory, the set of all Liouville numbers L is small. More precisely, its Lebesgue measure, λ(L), is zero. The proof given follows some ideas by John C. Oxtoby.
+For positive integers n>2 and q≥2 set:
+
+Vn,q=⋃p=−∞∞(pq−1qn,pq+1qn)
+then
+
+L⊆⋃q=2∞Vn,q.
+Observe that for each positive integer n≥2 and m≥1, then
+
+L∩(−m,m)⊆⋃q=2∞Vn,q∩(−m,m)⊆⋃q=2∞⋃p=−mqmq(pq−1qn,pq+1qn).
+Since
+
+|(pq+1qn)−(pq−1qn)|=2qn
+and n>2 then
+
+μ(L∩(−m,m))≤∑q=2∞∑p=−mqmq2qn=∑q=2∞2(2mq+1)qn≤(4m+1)∑q=2∞1qn−1≤(4m+1)∫1∞dqqn−1≤4m+1n−2.
+Now
+
+limn→∞4m+1n−2=0
+and it follows that for each positive integer m, L∩(−m,m) has Lebesgue measure zero. Consequently, so has L.
+In contrast, the Lebesgue measure of the set of all real transcendental numbers is infinite (since the set of algebraic numbers is a null set).
+One could show even more - the set of Liouville numbers has Hausdorff dimension 0 (a property strictly stronger than having Lebesgue measure 0).
+
+
+== Structure of the set ==
+For each positive integer n, set
+
+ Un=⋃q=2∞ ⋃p=−∞∞ {x∈ℝ:0<|x−pq|<1qn}=⋃q=2∞ ⋃p=−∞∞ (pq−1qn , pq+1qn)∖{pq} 
+The set of all Liouville numbers can thus be written as
+
+ L = ⋂n=1∞Un = ⋂n∈ℕ1 ⋃q⩾2 ⋃p∈ℤ((pq−1qn , pq+1qn)∖{pq}) .
+Each  Un  is an open set; as its closure contains all rationals (the  p/q  from each punctured interval), it is also a dense subset of real line. Since it is the intersection of countably many such open dense sets, L is comeagre, that is to say, it is a dense Gδ set.
+
+
+== Irrationality measure ==
+
+The Liouville–Roth irrationality measure (irrationality exponent, approximation exponent, or Liouville–Roth constant) of a real number x is a measure of how "closely" it can be approximated by rationals. It is defined by adapting the definition of Liouville numbers: instead of requiring the existence of a sequence of pairs (p,q) that make the inequality hold for each n—a sequence which necessarily contains infinitely many distinct pairs—the irrationality exponent μ(x) is defined to be the supremum of the set of n for which such an infinite sequence exists, that is, the set of n such that 0<|x−pq|<1qn is satisfied by an infinite number of integer pairs (p,q) with q>0.  For any value n≤μ(x), the infinite set of all rationals p/q satisfying the above inequality yields good approximations of x. Conversely, if n>μ(x), then there are at most finitely many (p,q) with q>0 that satisfy the inequality. If x is a Liouville number then μ(x)=∞.

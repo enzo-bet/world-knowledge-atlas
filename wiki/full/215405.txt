@@ -1,0 +1,221 @@
+In mathematics, Legendre polynomials, named after Adrien-Marie Legendre (1782), are a system of complete and orthogonal polynomials with a wide number of mathematical properties and numerous applications. They can be defined in many ways, and the various definitions highlight different aspects as well as suggest generalizations and connections to different mathematical structures and physical and numerical applications.
+Closely related to the Legendre polynomials are associated Legendre polynomials, Legendre functions, Legendre functions of the second kind, big q-Legendre polynomials, and associated Legendre functions.
+
+
+== Definition and representation ==
+
+
+=== Definition by construction as an orthogonal system ===
+In this approach, the polynomials are defined as an orthogonal system with respect to the weight function w(x)=1 over the interval [−1,1]. That is, Pn(x) is a polynomial of degree n, such that
+∫−11Pm(x)Pn(x)w(x)dx=∫−11Pm(x)Pn(x)dx=0if n≠m.
+With the additional standardization condition Pn(1)=1, all the polynomials can be uniquely determined. We then start the construction process: P0(x)=1 is the only correctly standardized polynomial of degree 0. P1(x) must be orthogonal to P0, leading to P1(x)=x, and P2(x) is determined by demanding orthogonality to P0 and P1, and so on. Pn is fixed by demanding orthogonality to all Pm with m<n. This gives n conditions, which, along with the standardization Pn(1)=1 fixes all n+1 coefficients in Pn(x). With work, all the coefficients of every polynomial can be systematically determined, leading to the explicit representation in powers of x given below.
+This definition of the Pn's is the simplest one. It does not appeal to the theory of differential equations. Second, the completeness of the polynomials follows immediately from the completeness of the powers 1, x,x2,x3,…. Finally, by defining them via orthogonality with respect to the Lebesgue measure on [−1,1], it sets up the Legendre polynomials as one of the three classical orthogonal polynomial systems. The other two are the Laguerre polynomials, which are orthogonal over the half line [0,∞) with the weight e−x, and the Hermite polynomials, orthogonal over the full line (−∞,∞) with weight e−x2.
+
+
+=== Definition via generating function ===
+The Legendre polynomials can also be defined as the coefficients in a formal expansion in powers of t of the generating function
+
+The coefficient of tn is a polynomial in x of degree n with |x|≤1. Expanding up to t1 gives
+P0(x)=1,P1(x)=x.
+Expansion to higher orders gets increasingly cumbersome, but is possible to do systematically, and again leads to one of the explicit forms given below.
+It is possible to obtain the higher Pn's without resorting to direct expansion of the Taylor series, however. Equation 1 is differentiated with respect to t on both sides and rearranged to obtain
+x−t1−2xt+t2=(1−2xt+t2)∑n=1∞nPn(x)tn−1.
+Replacing the quotient of the square root with its definition in Eq. 1, and equating the coefficients of powers of t in the resulting expansion gives Bonnet's recursion formula
+(n+1)Pn+1(x)=(2n+1)xPn(x)−nPn−1(x).
+This relation, along with the first two polynomials P0 and P1, allows all the rest to be generated recursively.
+The generating function approach is directly connected to the multipole expansion in electrostatics, as explained below, and is how the polynomials were first defined by Legendre in 1782.
+
+
+=== Definition via differential equation ===
+A third definition is in terms of solutions to Legendre's differential equation:
+
+This differential equation has regular singular points at x = ±1 so if a solution is sought using the standard Frobenius or power series method, a series about the origin will only converge for |x| < 1 in general. When n is an integer, the solution Pn(x) that is regular at x = 1 is also regular at x = −1, and the series for this solution terminates (i.e. it is a polynomial). The orthogonality and completeness of these solutions is best seen from the viewpoint of Sturm–Liouville theory. We rewrite the differential equation as an eigenvalue problem,
+ddx((1−x2)ddxP(x))=−λP(x),
+with the eigenvalue λ in lieu of n(n+1). This is a Sturm–Liouville equation with p=1−x2,q=0,w=1.
+If we demand that the solution be regular at
+x=±1, the differential operator on the left is Hermitian. The eigenvalues are found to be of the form
+n(n + 1), with n=0,1,2,… and the eigenfunctions are the Pn(x). The orthogonality and completeness of this set of solutions follows at once from the larger framework of Sturm–Liouville theory.
+The differential equation admits another, non-polynomial solution, the Legendre functions of the second kind Qn.
+A two-parameter generalization of (Eq. 2) is called Legendre's general differential equation, solved by the Associated Legendre polynomials. Legendre functions are solutions of Legendre's differential equation (generalized or not) with non-integer parameters.
+In physical settings, Legendre's differential equation arises naturally whenever one solves Laplace's equation (and related partial differential equations) by separation of variables in spherical coordinates. From this standpoint, the eigenfunctions of the angular part of the Laplacian operator are the spherical harmonics, of which the Legendre polynomials are (up to a multiplicative constant) the subset that is left invariant by rotations about the polar axis. The polynomials appear as Pn(cos⁡θ) where θ is the polar angle. This approach to the Legendre polynomials provides a deep connection to rotational symmetry. Many of their properties which are found laboriously through the methods of analysis — for example the addition theorem — are more easily found using the methods of symmetry and group theory, and acquire profound physical and geometrical meaning.
+
+
+=== Rodrigues' formula and other explicit formulas ===
+An especially compact expression for the Legendre polynomials is given by Rodrigues' formula:
+Pn(x)=12nn!dndxn(x2−1)n.
+This formula enables derivation of a large number of properties of the Pn's. Among these are explicit representations such as
+Pn(x)=12n∑k=0n(nk)2(x−1)n−k(x+1)k,Pn(x)=∑k=0n(nk)(n+kk)(x−12)k,Pn(x)=12n∑k=0⌊n/2⌋(−1)k(nk)(2n−2kn)xn−2k,Pn(x)=2n∑k=0nxk(nk)(n+k−12n),Pn(x)=12n∑k=⌈n/2⌉n(−1)k+n(2k)!(2k−n)!(n−k)!k!x2k−n,Pn(x)={1π∫0π(x+x2−1⋅cos⁡(t))ndtif |x|>1,xnif |x|=1,2π⋅xn⋅|x|⋅∫|x|1t−n−1t2−x2⋅cos⁡(n⋅arccos⁡(t))sin⁡(arccos⁡(t))dtif 0<|x|<1,(−1)n/2⋅2−n⋅(nn/2)if x=0 and n even,0if x=0 and n odd.
+Expressing the polynomial as a power series, Pn(x)=∑an,kxk, the coefficients of powers of x can also be calculated using the recurrences
+an,k=−(n−k+2)(n+k−1)k(k−1)an,k−2. or
+an,k=−n+k−1n−kan−2,k.
+The Legendre polynomial is determined by the values used for the two constants an,0 and an,1, where an,0=0 if n is odd and an,1=0 if n is even.
+In the fourth representation, ⌊n/2⌋ stands for the largest integer less than or equal to n/2. The fifth representation, which is also immediate from the recursion formula, expresses the Legendre polynomials by simple monomials and involves the generalized form of the binomial coefficient.
+The reversal of the representation as a power series is
+
+xm=∑s=0⌊m/2⌋(2m−4s+1)(2s+2)(2s+4)⋯2⌊m/2⌋(2m−2s+1)(2m−2s−1)(2m−2s−3)⋯(1+2⌊(m+1)/2⌋)Pm−2s(x).
+for m=0,1,2,…, where an empty product in the numerator (last factor less than the first factor) evaluates to 1.
+The first few Legendre polynomials are:
+
+The graphs of these polynomials (up to n = 5) are shown below:
+
+
+== Main properties ==
+
+
+=== Orthogonality and normalization ===
+The standardization Pn(1)=1 fixes the normalization of the Legendre polynomials (with respect to the L2 norm on the interval −1 ≤ x ≤ 1). Rodrigues' formula may be employed to give the normalization integral
+∫−11Pn(x)2dx=22n+1.
+The statements of normalization and orthogonality can then be compactly written in a single equation:
+∫−11Pm(x)Pn(x)dx=22n+1δmn,
+where δmn denotes the Kronecker delta.
+
+
+=== Completeness ===
+That the polynomials are complete means the following. Given any piecewise continuous function f(x) with finitely many discontinuities in the interval [−1, 1], the sequence of sums
+fn(x)=∑ℓ=0naℓPℓ(x)
+converges in the mean to f(x) as n→∞, provided we take
+aℓ=2ℓ+12∫−11f(x)Pℓ(x)dx.
+This completeness property underlies all the expansions discussed in this article, and is often stated in the form
+∑ℓ=0∞2ℓ+12Pℓ(x)Pℓ(y)=δ(x−y),
+with −1 ≤ x ≤ 1 and −1 ≤ y ≤ 1.
+
+
+== Applications ==
+
+
+=== Expanding an inverse distance potential ===
+
+The Legendre polynomials were first introduced in 1782 by Adrien-Marie Legendre as the coefficients in the expansion of the Newtonian potential
+1|𝐱−𝐱′|=1r2+r′2−2rr′cos⁡γ=∑ℓ=0∞r′ℓrℓ+1Pℓ(cos⁡γ),
+where r and r′ are the lengths of the vectors x and x′ respectively and γ is the angle between those two vectors. The series converges when r > r′. The expression gives the gravitational potential associated to a point mass or the Coulomb potential associated to a point charge. The expansion using Legendre polynomials might be useful, for instance, when integrating this expression over a continuous mass or charge distribution.
+Legendre polynomials occur in the solution of Laplace's equation of the static potential, ∇2 Φ(x) = 0, in a charge-free region of space, using the method of separation of variables, where the boundary conditions have axial symmetry (no dependence on an azimuthal angle). Where ẑ is the axis of symmetry and θ is the angle between the position of the observer and the ẑ axis (the zenith angle), the solution for the potential will be
+Φ(r,θ)=∑ℓ=0∞(Aℓrℓ+Bℓr−(ℓ+1))Pℓ(cos⁡θ).
+Al and Bl are to be determined according to the boundary condition of each problem.
+They also appear when solving the Schrödinger equation in three dimensions for a central force.
+
+
+=== In multipole expansions ===
+
+Legendre polynomials are also useful in expanding functions of the form (this is the same as before, written a little differently):
+11+η2−2ηx=∑k=0∞ηkPk(x),
+which arise naturally in multipole expansions.  The left-hand side of the equation is the generating function for the Legendre polynomials.
+As an example, the electric potential Φ(r,θ) (in spherical coordinates) due to a point charge located on the z-axis at z = a (see diagram right) varies as
+Φ(r,θ)∝1R=1r2+a2−2arcos⁡θ.
+If the radius r of the observation point P is greater than a, the potential may be expanded in the Legendre polynomials
+Φ(r,θ)∝1r∑k=0∞(ar)kPk(cos⁡θ),
+where we have defined η = ⁠a/r⁠ < 1 and x = cos θ. This expansion is used to develop the normal multipole expansion.
+Conversely, if the radius r of the observation point P is smaller than a, the potential may still be expanded in the Legendre polynomials as above, but with a and r exchanged. This expansion is the basis of interior multipole expansion.
+
+
+=== In trigonometry ===
+The trigonometric functions cos nθ, also denoted as the Chebyshev polynomials Tn(cos θ) ≡ cos nθ, can also be multipole expanded by the Legendre polynomials Pn(cos θ). The first several orders are as follows:
+T0(cos⁡θ)=1=P0(cos⁡θ),T1(cos⁡θ)=cos⁡θ=P1(cos⁡θ),T2(cos⁡θ)=cos⁡2θ=13(4P2(cos⁡θ)−P0(cos⁡θ)),T3(cos⁡θ)=cos⁡3θ=15(8P3(cos⁡θ)−3P1(cos⁡θ)),T4(cos⁡θ)=cos⁡4θ=1105(192P4(cos⁡θ)−80P2(cos⁡θ)−7P0(cos⁡θ)),T5(cos⁡θ)=cos⁡5θ=163(128P5(cos⁡θ)−56P3(cos⁡θ)−9P1(cos⁡θ)),T6(cos⁡θ)=cos⁡6θ=11155(2560P6(cos⁡θ)−1152P4(cos⁡θ)−220P2(cos⁡θ)−33P0(cos⁡θ)).
+This can be summarized for n>0 as
+
+Tn(x)=22n−n′n̂!∑t=0n̂(n−2t+1/2)(n−t−1)!22tt!(n−1)!×(−1)⋅1⋅3⋯(2t−3)(1+2n′)(3+2n′)⋯(2n−2t+1)Pn−2t(x).
+where n̂≡⌊n/2⌋,
+n′≡⌊(n+1)/2⌋, and where the products with the steps of two in the numerator and denominator are 
+to be interpreted as 1 if they are empty, i.e., if the last factor is smaller than the first factor.
+Another property is the expression for sin (n + 1)θ, which is
+sin⁡(n+1)θsin⁡θ=∑ℓ=0nPℓ(cos⁡θ)Pn−ℓ(cos⁡θ).
+
+
+=== In recurrent neural networks ===
+A recurrent neural network that contains a d-dimensional memory vector, 𝐦∈ℝd, can be optimized such that its neural activities obey the linear time-invariant system given by the following state-space representation:
+θ𝐦˙(t)=A𝐦(t)+Bu(t),
+A=[a]ij∈ℝd×d,aij=(2i+1){−1i<j(−1)i−j+1i≥j,B=[b]i∈ℝd×1,bi=(2i+1)(−1)i.
+In this case, the sliding window of u across the past θ units of time is best approximated by a linear combination of the first d shifted Legendre polynomials, weighted together by the elements of 𝐦 at time t:
+u(t−θ′)≈∑ℓ=0d−1P~ℓ(θ′θ)mℓ(t),0≤θ′≤θ.
+When combined with deep learning methods, these networks can be trained to outperform long short-term memory units and related architectures, while using fewer computational resources.
+
+
+== Additional properties ==
+Legendre polynomials have definite parity. That is, they are even or odd, according to
+Pn(−x)=(−1)nPn(x).
+Another useful property is
+∫−11Pn(x)dx=0,n≥1,
+which follows from considering the orthogonality relation with P0(x)=1. It is convenient when a Legendre series ∑iaiPi is used to approximate a function or experimental data: the average of the series over the interval [−1, 1] is simply given by the leading expansion coefficient a0.
+The antiderivative is
+
+∫Pn(x)dx=12n+1[Pn+1(x)−Pn−1(x)],n≥1.
+Since the differential equation and the orthogonality property are independent of scaling, the Legendre polynomials' definitions are "standardized" (sometimes called "normalization", but the actual norm is not 1) by being scaled so that
+Pn(1)=1.
+The derivative at the end point is given by
+Pn′(1)=n(n+1)2.
+The product expansion is 
+
+Pm(x)Pn(x)=∑r=0min⁡(m,n)ArAm−rAn−rAm+n−r2m+2n−4r+12m+2n−2r+1Pm+n−2r(x)
+where Ar≡(2r−1)!!/r!.
+The Askey–Gasper inequality for Legendre polynomials reads
+∑j=0nPj(x)≥0for x≥−1.
+The Legendre polynomials of a scalar product of unit vectors can be expanded with spherical harmonics using
+Pℓ(r⋅r′)=4π2ℓ+1∑m=−ℓℓYℓm(θ,φ)Yℓm∗(θ′,φ′),
+where the unit vectors r and r′ have spherical coordinates (θ, φ) and (θ′, φ′), respectively.
+The product of two Legendre polynomials  
+∑p=0∞tpPp(cos⁡θ1)Pp(cos⁡θ2)=2π𝐊(2tsin⁡θ1sin⁡θ2t2−2tcos⁡(θ1+θ2)+1)t2−2tcos⁡(θ1+θ2)+1,
+where K(⋅) is the complete elliptic integral of the first kind.
+The formulas of Dirichlet-Mehler:Pn(cos⁡θ)=2π∫0θcos⁡(n+12)ϕ(2cos⁡ϕ−2cos⁡θ)12dϕ=2π∫θπsin⁡(n+12)ϕ(2cos⁡θ−2cos⁡ϕ)12dϕwhich has generalizations for associated Legendre polynomials.
+The Fourier-Legendre series:eitx=∑n=0∞(2n+1)inπ2tJn+12(t)Pn(x)where J is the Bessel function of the first kind.
+
+
+=== Recurrence relations ===
+As discussed above, the Legendre polynomials obey the three-term recurrence relation known as Bonnet's recursion formula given by
+(n+1)Pn+1(x)=(2n+1)xPn(x)−nPn−1(x)
+and
+x2−1nddxPn(x)=xPn(x)−Pn−1(x)
+or, with the alternative expression, which also holds at the endpoints
+ddxPn+1(x)=(n+1)Pn(x)+xddxPn(x).
+Useful for the integration of Legendre polynomials is
+(2n+1)Pn(x)=ddx(Pn+1(x)−Pn−1(x)).
+From the above one can see also that
+ddxPn+1(x)=(2n+1)Pn(x)+(2(n−2)+1)Pn−2(x)+(2(n−4)+1)Pn−4(x)+⋯
+or equivalently
+ddxPn+1(x)=2Pn(x)‖Pn‖2+2Pn−2(x)‖Pn−2‖2+⋯
+where ‖Pn‖ is the norm over the interval −1 ≤ x ≤ 1
+‖Pn‖=∫−11(Pn(x))2dx=22n+1.More generally, all orders of derivatives are expressible as a sum of Legendre polynomials:dqdxqPq+2j(x)=2q−1(q−1)!∑i=0j(4i+1)(q+j−i−1)!Γ(q+j+i+12)(j−i)!Γ(j+i+3/2)P2i(x)=12q−2(q−1)!∑i=0j(4i+1)(q+j−i−1)!(2q+2j+2i−1)!(j−i)!(2j+2i+2)!(j+i+1)!(q+j+i−1)!P2i(x)dqdxqPq+2j+1(x)=2q−1(q−1)!∑i=0j(4i+3)(q+j−i−1)!Γ(q+j+i+3/2)(j−i)!Γ(j+i+5/2)P2i+1(x)=12q−2(q−1)!∑i=0j(4i+3)(q+j−i−1)!(2q+2j+2i+1)!(j−i)!(2j+2i+4)!(j+i+2)!(q+j+i)!P2i+1(x)
+
+
+=== Asymptotics ===
+Asymptotically, for ℓ→∞, the Legendre polynomials can be written as the Hilb's formula:
+Pℓ(cos⁡θ)=θsin⁡(θ){J0[(ℓ+12)θ]−(1θ−cot⁡θ)8(ℓ+12)J1[(ℓ+12)θ]}+𝒪(ℓ−2)=2πℓsin⁡(θ)cos⁡[(ℓ+12)θ−π4]+𝒪(ℓ−3/2),θ∈(0,π),
+and for arguments of magnitude greater than 1
+Pℓ(cosh⁡ξ)=ξsinh⁡ξI0((ℓ+12)ξ)(1+𝒪(ℓ−1)),Pℓ(11−e2)=12πℓe(1+e)ℓ+12(1−e)ℓ2+𝒪(ℓ−1)
+where J0, J1, and I0 are Bessel functions.
+
+
+=== Zeros ===
+All n zeros of Pn(x) are real, distinct from each other, and lie in the interval (−1,1). Furthermore, if we regard them as dividing the interval [−1,1] into n+1 subintervals, each subinterval will contain exactly one zero of Pn+1. This is known as the interlacing property. Because of the parity property it is evident that if xk is a zero of Pn(x), so is −xk. These zeros play an important role in numerical integration based on Gaussian quadrature. The specific quadrature based on the Pn's is known as Gauss-Legendre quadrature.
+The zeros of Pn(cos⁡θ) are distributed nearly uniformly over the range of θ∈(0,π), in the sense that there is one zero θ∈(π(k+1/2)n+1/2,π(k+1)n+1/2) per k=0,1,…,n−1. This can be proved by looking at the first formula of Dirichlet-Mehler.
+From this property and the facts that Pn(±1)≠0, it follows that Pn(x) has n−1 local minima and maxima in (−1,1). Equivalently, dPn(x)/dx has n−1 zeros in (−1,1).
+
+
+=== Pointwise evaluations ===
+The parity and normalization implicate the values at the boundaries x=±1 to be
+Pn(1)=1,Pn(−1)=(−1)n
+At the origin x=0 one can show that the values are given by
+P2n(0)=(−1)n4n(2nn)=(−1)n22n(2n)!(n!)2=(−1)n(2n−1)!!(2n)!!P2n+1(0)=0
+
+
+== Variants with transformed argument ==
+
+
+=== Shifted Legendre polynomials ===
+The shifted Legendre polynomials are defined as
+P~n(x)=Pn(2x−1).
+Here the "shifting" function x ↦ 2x − 1 is an affine transformation that bijectively maps the interval [0, 1] to the interval [−1, 1], implying that the polynomials P̃n(x) are orthogonal on [0, 1]:
+∫01P~m(x)P~n(x)dx=12n+1δmn.
+An explicit expression for the shifted Legendre polynomials is given by
+P~n(x)=(−1)n∑k=0n(nk)(n+kk)(−x)k.
+The analogue of Rodrigues' formula for the shifted Legendre polynomials is
+P~n(x)=1n!dndxn(x2−x)n.
+The first few shifted Legendre polynomials are:
+
+
+=== Legendre rational functions ===
+
+The Legendre rational functions are a sequence of orthogonal functions on [0, ∞). They are obtained by composing the Cayley transform with Legendre polynomials.
+A rational Legendre function of degree n is defined as:
+Rn(x)=2x+1Pn(x−1x+1).
+They are eigenfunctions of the singular Sturm–Liouville problem:
+(x+1)ddx(xddx[(x+1)v(x)])+λv(x)=0
+with eigenvalues λn=n(n+1).

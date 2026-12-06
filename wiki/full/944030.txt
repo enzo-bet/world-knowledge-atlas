@@ -1,0 +1,65 @@
+In physics, the Wiedemann–Franz law states that the ratio of the electronic contribution of the thermal conductivity (κ) to the electrical conductivity (σ) of a metal is proportional to the temperature (T).
+κσ=LT
+Theoretically, the proportionality constant L, known as the Lorenz number, is equal to
+L=κσT=π23(kBe)2=2.44×10−8V2⋅K−2,
+where kB is the Boltzmann constant and e is the elementary charge.
+This empirical law is named after Gustav Wiedemann and Rudolph Franz, who in 1853 reported that κ/σ has approximately the same value for different metals at the same temperature. The proportionality of κ/σ with temperature was discovered by Ludvig Lorenz in 1872.
+
+
+== Derivation ==
+
+Qualitatively, this relationship is based upon the fact that the heat and electrical transport both involve the free electrons in the metal.
+The mathematical expression of the law can be derived as following. Electrical conduction of metals is a well-known phenomenon and is attributed to the free conduction electrons, which can be measured as sketched in the figure. The current density j is observed to be proportional to the applied electric field and follows Ohm's law where the prefactor is the specific electrical conductivity. Since the electric field and the current density are vectors Ohm's law is expressed here in bold face. The conductivity can in general be expressed as a tensor of the second rank (3×3 matrix). Here we restrict the discussion to isotropic, i.e. scalar conductivity. The specific resistivity is the inverse of the conductivity. Both parameters will be used in the following.
+The thermal conductivity is given by κ=13cnℓ⟨v⟩
+where c is the heat capacity per electron, n is the number density of charge carriers, ℓ is the mean free path of the electrons, and ⟨v⟩ is the mean speed of the carriers.
+The electrical conductivity is given by 
+σ=ne2τm=ne2ℓm⟨v⟩.
+where τ is the mean free time and m the mass of the charge carriers. 
+The ratio is given by κσ=13cm⟨v⟩2e2.
+
+
+=== Drude model derivation ===
+Paul Drude (c. 1900) realized that the phenomenological description of conductivity can be formulated quite generally (electron-, ion-, heat- etc. conductivity). Although the phenomenological description is incorrect for conduction electrons, it can serve as a preliminary treatment.
+The assumption is that the electrons move freely in the solid like in an ideal gas. The force applied to the electron by the electric field leads to an acceleration according to
+𝐅=−e𝐄=md𝐯dt 
+d𝐯=−e𝐄mdt
+This would lead, however, to a constant acceleration and, ultimately, to an infinite velocity. The further assumption therefore is that the electrons bump into obstacles (like defects or phonons) once in a while which limits their free flight. This establishes an average or drift velocity Vd. The drift velocity is related to the average scattering time as becomes evident from the following relations.
+d𝐯dt=−e𝐄m−1τ𝐯
+For the kinetic theory of gases c=3kB/2, and 
+⟨v⟩=8kBTπm.
+Therefore, 
+κσ=cm⟨v⟩23e2=4πkB2Te2=0.94×10−8V2K−2,
+which is the Wiedemann–Franz law with an erroneous proportionality constant 4π≈1.27.
+In Drude's original paper he used ⟨v2⟩ instead of ⟨v⟩2, and also accidentally used a factor of 2. This meant his result is L=3(kBe)2=2.22×10−8V2K−2,which is very close to experimental values. This is in fact due to 3 mistakes that conspired to make his result more accurate than warranted: the factor of 2 mistake; the specific heat per electron is in fact about 100 times less than 3kB/2; the mean squared velocity of an electron is in fact about 100 times larger.
+
+
+=== Free electron model ===
+After taking into account the quantum effects, as in the free electron model, the heat capacity is given by 
+c=π22TEFkB2,
+where EF=mvF2/2 is the Fermi energy and ⟨v⟩=vF is the Fermi speed.
+The proportionality constant is then corrected to π23≈3.29, which agrees with experimental values.
+
+
+== Temperature dependence ==
+The value L0 = 2.44×10−8 V2⋅K−2 results from the fact that at low temperatures (T→0 K) the heat and charge currents are carried by the same quasi-particles: electrons or holes. At finite temperatures two mechanisms produce a deviation of the ratio L=κ/(σT) from the theoretical Lorenz value L0: (i) other thermal carriers such as phonons or magnons, (ii) Inelastic scattering.
+As the temperature tends to 0 K, inelastic scattering becomes weak and promotes large q scattering values (trajectory a in the figure). For each electron transported, a thermal excitation is also carried and the Lorenz number is reached L = L0. Note that in a perfect metal, inelastic scattering would be completely absent in the limit T→0 K and the thermal conductivity would vanish κ→0;L→0.
+At finite temperature small q scattering values are possible (trajectory b in the figure) and electrons can be transported without the transport of a thermal excitation L(T) < L0.
+At higher temperatures, the contribution of phonons to thermal transport in a system becomes important. This can lead to L(T) > L0. Above the Debye temperature the phonon contribution to thermal transport is constant and the ratio L(T) is again found constant.
+
+
+== Violations ==
+Experiments have shown that the value of L, while roughly constant, is not exactly the same for all metals. Charles Kittel's Introduction to Solid State Physics gives some values of L ranging from L = 2.23×10−8 V2· K−2 for copper at 0 °C to L = 3.2×10−8 V2· K−2 for tungsten at 100 °C. Rosenberg notes that the Wiedemann–Franz law is generally valid for high temperatures and for low (i.e., a few Kelvins) temperatures, but may not hold at intermediate temperatures.
+In many high purity metals both the electrical and thermal conductivities rise as temperature is decreased. In certain materials (such as silver or aluminum) however, the value of L also may decrease with temperature. In the purest samples of silver and at very low temperatures, L can drop by as much as a factor of 10.
+In degenerate semiconductors, the Lorenz number L has a strong dependency on certain system parameters: dimensionality, strength of interatomic interactions and Fermi level. This law is not valid or the value of the Lorenz number can be reduced at least in the following cases: manipulating electronic density of states, varying doping density and layer thickness in superlattices and materials with correlated carriers. In thermoelectric materials there are also corrections due to boundary conditions, specifically open circuit vs. closed circuit.
+In 2011, N. Wakeham et al. found that the ratio of the thermal and electrical Hall conductivities in the metallic phase of quasi-one-dimensional lithium molybdenum purple bronze Li0.9Mo6O17 diverges with decreasing temperature, reaching a value five orders of magnitude larger than that found in conventional metals obeying the Wiedemann–Franz law. This due to spin-charge separation and it behaving as a Luttinger liquid.
+A Berkeley-led study in 2016 by S. Lee et al. also found a large violation of the Wiedemann–Franz law near the insulator-metal transition in VO2 nanobeams. In the metallic phase, the electronic contribution to thermal conductivity was much smaller than what would be expected from the Wiedemann–Franz law. The results can be explained in terms of independent propagation of charge and heat in a strongly correlated system.
+A 2025 study by a team at the Indian Institute of Science (IISc), collaborating with researchers from the National Institute for Materials Science in Japan, found that very pure graphene, at the Dirac point, where it becomes neither metal nor insulator, especially when its temperature is cold enough, forms a Dirac fluid and exhibits a negative relationship between electrical and thermal conductivities, the opposite of what the Wiedemann-Franz law predicts for metals.
+
+
+== Analogous relations in other systems ==
+In 2015, Kouki Nakata, Pascal Simon, and Daniel Loss derived a magnonic analogue of the Wiedemann-Franz law, i.e., magnonic Wiedemann-Franz law. The thermomagnetic ratio characterizing magnon (spin) and heat transport becomes linear in temperature, being universal, in spite of the fact that the quantum-statistical properties of bosons (magnons) and fermions (electrons) are fundamentally different, in particular in the low temperature regime where quantum effects dominate. The magnonic analogue of the Lorenz number for electron (charge) transport, i.e., the magnetic Lorenz number, changes depending on the details of systems such as junctions or bulks.
+In 2020, Galen Craven and Abraham Nitzan derived a Wiedemann–Franz law for molecular systems in which electronic conduction is dominated not by free electron motion as in metals, but instead by electron transfer between molecular sites. The molecular Wiedemann–Franz law is given by
+κσ=LMλkB
+where
+LM=12(kBe)2
+is the Lorenz number for molecules and λ is the reorganization energy for electron transfer.

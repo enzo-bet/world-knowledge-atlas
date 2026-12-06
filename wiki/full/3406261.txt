@@ -1,0 +1,47 @@
+In discrete geometry, the Erdős distinct distances problem states that every set of points in the plane has a nearly linear number of distinct distances. It was posed by Paul Erdős in 1946. The current best result was achieved by Larry Guth and Nets Katz in 2015. 
+Erdős considered this problem as his "most striking contribution to geometry".
+
+
+== The conjecture ==
+Place n distinct points in a plane. There are 12(n2−n) distinct pairs between them. Of these pairs, some have the same length, and some have different lengths. The maximum number of different lengths achievable is 12(n2−n), using the following points: (0,0),(0,1),(0,3),(0,7),…,(0,2n−1−1).
+The minimum number of different lengths achievable is more difficult to find. Let this number be g(n). Equivalently, it is the smallest possible cardinality of their distance set.
+In his 1946 paper, Erdős proved the estimates
+
+n−3/4−1/2≤g(n)≤cn/log⁡n
+for some constant c. In big-O notation, g≤O(n/log⁡n). 
+The lower bound was given by an easy argument. The upper bound is given by a n×n square grid. For such a grid, there are O(n/log⁡n) numbers below n which are sums of two squares, expressed in big O notation; see Landau–Ramanujan constant.
+Erdős conjectured that the upper bound O(n/log⁡n) is very close to being tight: g(n)=Ω(nc) holds for every c < 1, using big Omega notation. More succinctly, g(n)≥Ω∗(n).
+He further conjectured that the upper bound is exactly tight: g(n)=Θ(n/log⁡n), and offered a prize of $500 for either proving or disproving the conjecture.
+
+
+== Partial results ==
+Paul Erdős' 1946 lower bound of  g(n) = Ω(n1/2) was successively improved to:
+
+g(n) = Ω(n2/3) by Leo Moser in 1952,
+g(n) = Ω(n5/7) by Fan Chung in 1984,
+g(n) = Ω(n4/5/log n) by Fan Chung, Endre Szemerédi, and William T. Trotter in 1992,
+g(n) = Ω(n4/5) by László A. Székely in 1993,
+g(n) = Ω(n6/7) by József Solymosi and Csaba D. Tóth in 2001,
+g(n) = Ω(n(4e/(5e − 1)) − ɛ) by Gábor Tardos in 2003,
+g(n) = Ω(n((48 − 14e)/(55 − 16e)) − ɛ) by Nets Katz and Gábor Tardos in 2004,
+g(n) = Ω(n/log n) by Larry Guth and Nets Katz in 2015.
+
+
+== Variants ==
+
+
+=== Restricted subsets ===
+Instead of allowing the n distinct points to be placed anywhere in a plane, we can additionally require the points to satisfy constraints. In general, the more stringent the constraints are, the larger g gets. 
+If we require the points to fall on a single line, then gline(n)=n−1 by setting the points equally spaced. If we require the points to fall on a single circle, then gcircle(n)=⌊n/2⌋ by setting the points equally spaced around the circle. More generally, if we require the points to form a convex polygon, then gconvex(n)=⌊n/2⌋. The same, if we require the points to form a strictly convex polygon.
+If we require the points to be in general position, meaning no three points are collinear and no four points are cocircular, then it is an open problem. Currently the best result is ggen(n)≥Ω(n) and ggen≤n2O(log⁡n).
+If we require the points to be in general position and no four points form a parallelogram, then it is an open problem. Currently the best result is gpara(n)≥Ω(n) and gpara≤O(n2/log⁡n).
+See Section 3 of  for more problems and results of the kind.
+
+
+=== Higher dimensions ===
+Erdős also considered the higher-dimensional variant of the problem: for d≥3 let gd(n) denote the minimal possible number of distinct distances among n points in d-dimensional Euclidean space. He proved that gd(n)=Ω(n1/d) and gd(n)=O(n2/d) and conjectured that the upper bound is in fact sharp, i.e., gd(n)=Θ(n2/d). József Solymosi and Van H. Vu obtained the lower bound gd(n)=Ω(n2/d−2/d(d+2)) in 2008.
+In the other direction, it's known currently that g3(n)≥Ω∗(n3/5), by applying the recursion relation of  to the result g2(n)≥Ω∗(n) of (Guth & Katz 2015).
+
+
+=== Generic norms ===
+The same question can be asked for any normed space. Given a norm ‖⋅‖, define g‖⋅‖(n) accordingly. The problem is solved in the generic case. Specifically, given any integer d≥2, for almost all norms ‖⋅‖,g‖⋅‖(n)=(1−o(1))nThat is, the set of norms that violate this condition is meagre in the set of all norms of ℝd, regarded as a metric space, metrized by the Hausdorff distance between the norm-unit balls.

@@ -1,0 +1,45 @@
+Moseley's law is an empirical law concerning the characteristic X-rays emitted by atoms. The law was discovered and published by the English physicist Henry Moseley in 1913–1914. Until Moseley's work, "atomic number" was merely an element's place in the periodic table and was not known to be associated with any measurable physical quantity. In brief, the law states that the square root of the frequency of the emitted X-ray is approximately proportional to the atomic number: ν∝Z.
+
+
+== History ==
+
+The historic periodic table was roughly ordered by increasing atomic weight, but in a few famous cases the physical properties of two elements suggested that the heavier ought to precede the lighter, as when Mendeleev placed cobalt before nickel on his periodic table on the basis of their chemical properties, despite that cobalt's atomic weight is 58.9 as against nickel's 58.7.
+Henry Moseley and other physicists used X-ray diffraction to study the elements, and the results of their experiments led to organizing the periodic table by proton count.
+
+
+== Apparatus ==
+Since the spectral emissions for the lighter elements would be in the soft X-ray range (absorbed by air), the spectrometry apparatus had to be enclosed inside a vacuum. Details of the experimental setup are documented in the journal articles "The High-Frequency Spectra of the Elements" Part I and Part II.
+
+
+== Results ==
+Moseley found that the Kα lines (in Siegbahn notation) were indeed related to the atomic number, Z.
+Following Bohr's lead, Moseley found that for the spectral lines, this relationship could be approximated by a simple formula, later called Moseley's Law.
+ν=A⋅(Z−b)2
+where:
+
+ν is the frequency of the observed X-ray emission line
+A and b are constants that depend on the type of line (that is, K, L, etc. in X-ray notation)
+A=(112−122)⋅  Rydberg frequency and  b = 1 for Kα lines, and A=(122−132)⋅ Rydberg frequency and b=7.4 for Lα lines.
+
+
+== Derivation ==
+Moseley derived his formula empirically by fitting the square root of the X-ray frequency plotted against the atomic number. This formula can be explained based on the Bohr model of the atom, namely, 
+E=hν=Ei−Ef=meqe2qZ28h2ε02(1nf2−1ni2),
+where
+
+ε0 is the permittivity of free space
+me is the mass of an electron
+qe is the charge of an electron
+qZ is an effective charge of the nucleus, expressed as (Z−b)qe
+nf is the quantum number of final energy level
+ni is the quantum number of initial energy level (ni>nf)
+h is the Planck constant
+Taking into account the empirically found b constant that reduced (or  "screened") the nucleus charge, Bohr's formula for Kα transitions becomes
+E=hν=Ei−Ef=meqe48h2ε02(112−122)(Z−1)2≈34(Z−1)2×13.6 eV.
+Dividing both sides by h to convert to the frequency units, one obtains
+ν=Eh=meqe48h3ε0234(Z−1)2≈(Z−1)2×(2.47⋅1015 Hz).
+
+
+== Screening ==
+A simplified explanation for the effective charge of a nucleus being one less than its actual charge is that an unpaired electron in the K-shell screens it. An elaborate discussion criticizing Moseley's interpretation of screening can be found in a paper by Whitaker which is repeated in most modern texts.
+A list of experimentally found and theoretically calculated X-ray transition energies is available at NIST. Nowadays, theoretical energies are computed with much greater accuracy than Moseley's law allows, using modern computational models such as the Dirac–Fock method (the Hartree–Fock method with the relativistic effects accounted for).

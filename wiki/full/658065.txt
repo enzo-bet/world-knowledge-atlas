@@ -1,0 +1,94 @@
+In spectroscopy, the Rydberg constant, symbol R∞ for 
+heavy atoms or RH for hydrogen, named after the Swedish physicist Johannes Rydberg, is a physical constant relating to the electromagnetic spectra of an atom. The constant first arose as an empirical fitting parameter in the Rydberg formula for the hydrogen spectral series, but Niels Bohr later showed that its value could be calculated from more fundamental constants according to his model of the atom. 
+Before the 2019 revision of the SI, R∞ and the electron spin g-factor were the most accurately measured physical constants.
+The constant is expressed for either hydrogen as RH, or at the limit of infinite nuclear mass as R∞. In either case, the constant is used to express the limiting value of the highest wavenumber (inverse wavelength) of any photon that can be emitted from a hydrogen atom, or, alternatively, the wavenumber of the lowest-energy photon capable of ionizing a hydrogen atom from its ground state. The hydrogen spectral series can be expressed simply in terms of the Rydberg constant for hydrogen RH and the Rydberg formula.
+In atomic physics, Rydberg unit of energy, symbol Ry, corresponds to the energy of the photon whose wavenumber is the Rydberg constant, i.e. the ionization energy of the hydrogen atom in a simplified Bohr model.
+
+
+== Value ==
+
+
+=== Rydberg constant ===
+The CODATA value is
+
+R∞=mee48ε02h3c= 10973731.568157(12) m−1,
+where
+
+me is the rest mass of the electron (i.e. the electron mass),
+e is the elementary charge,
+ε0 is the permittivity of free space,
+h is the Planck constant, and
+c is the speed of light in vacuum.
+The symbol ∞ means that the nucleus is assumed to be infinitely heavy; an improvement of the value can be made using the reduced mass of the atom:
+
+μ=11me+1M
+with M the mass of the nucleus. The corrected Rydberg constant is:
+
+RM=μmeR∞
+that for hydrogen, where M is the mass mp of the proton, becomes:
+
+RH=mpme+mpR∞≈1.09678×107 m−1,
+Since the Rydberg constant is related to the spectrum lines of the atom, this correction leads to an isotopic shift between different isotopes. For example, deuterium, an isotope of hydrogen with a nucleus formed by a proton and a neutron (M=mp+mn≈2mp), was discovered thanks to its slightly shifted spectrum.
+
+
+=== Rydberg unit of energy ===
+The Rydberg unit of energy is
+
+1 Ry  ≡hcR∞=α2mec2/2
+= 2.1798723611030(24)×10−18 J‍
+= 13.605693122990(15) eV‍
+
+
+=== Rydberg frequency ===
+cR∞ = 3.2898419602500(36)×1015 Hz.
+
+
+=== Rydberg wavelength ===
+1R∞=9.112670505826(10)×10−8 m.
+The corresponding angular wavelength is
+
+12πR∞=1.45032655577(16)×10−8 m.
+
+
+== Bohr model ==
+
+The Bohr model explains the atomic spectrum of hydrogen (see Hydrogen spectral series) as well as various other atoms and ions. It is not perfectly accurate, but is a remarkably good approximation in many cases, and historically played an important role in the development of quantum mechanics. The Bohr model posits that electrons revolve around the atomic nucleus in a manner analogous to planets revolving around the Sun.
+In the simplest version of the Bohr model, the mass of the atomic nucleus is considered to be infinite compared to the mass of the electron, so that the center of mass of the system, the barycenter, lies at the center of the nucleus. This infinite mass approximation is what is alluded to with the ∞ subscript. The Bohr model then predicts that the wavelengths of hydrogen atomic transitions are (see Rydberg formula):
+
+1λ=Ry⋅1hc(1n12−1n22)=mee48ε02h3c(1n12−1n22)
+where n1 and n2 are any two different positive integers (1, 2, 3, ...), and λ is the wavelength (in vacuum) of the emitted or absorbed light, giving
+
+1λ=RM(1n12−1n22)
+where RM=R∞1+meM, and M is the total mass of the nucleus. This formula comes from substituting the reduced mass of the electron.
+
+
+== Precision measurement ==
+
+The Rydberg constant was one of the most precisely determined physical constants, with a relative standard uncertainty of 1.1×10−12. This precision constrains the values of the other physical constants that define it.
+Since the Bohr model is not perfectly accurate, due to fine structure, hyperfine splitting, and other such effects, the Rydberg constant R∞ cannot be directly measured at very high accuracy from the atomic transition frequencies of hydrogen alone. Instead, the Rydberg constant is inferred from measurements of atomic transition frequencies in three different atoms (hydrogen, deuterium, and antiprotonic helium). Detailed theoretical calculations in the framework of quantum electrodynamics are used to account for the effects of finite nuclear mass, fine structure, hyperfine splitting, and so on. Finally, the value of R∞ is determined from the best fit of the measurements to the theory.
+
+
+== Alternative expressions ==
+
+The Rydberg constant can also be expressed as in the following equations.
+
+R∞=α2mec2h=α22λe=α4πa0
+and in energy units
+
+Ry=hcR∞=12mec2α2=12e4me(4πε0)2ℏ2=12mec2rea0=12hcα2λe=12hfCα2=12ℏωCα2=12me(ℏa0)2=12e2(4πε0)a0,
+where
+
+me is the electron rest mass,
+e is the electric charge of the electron,
+h is the Planck constant,
+ℏ=h/2π is the reduced Planck constant,
+c is the speed of light in vacuum,
+ε0 is the electric constant (vacuum permittivity),
+α=14πε0e2ℏc is the fine-structure constant,
+λe=h/mec is the Compton wavelength of the electron,
+fC=mec2/h is the Compton frequency of the electron,
+ωC=2πfC is the Compton angular frequency of the electron,
+a0=4πε0ℏ2/e2me is the Bohr radius,
+re=14πε0e2mec2 is the classical electron radius.
+The last expression in the first equation shows that the wavelength of light needed to ionize a hydrogen atom is 4π/α times the Bohr radius of the atom.
+The second equation is relevant because its value is the coefficient for the energy of the atomic orbitals of a hydrogen atom: En=−hcR∞/n2.

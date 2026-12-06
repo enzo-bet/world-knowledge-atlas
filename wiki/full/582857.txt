@@ -1,0 +1,185 @@
+In chemistry, transition state theory (TST) explains the reaction rates of elementary chemical reactions. The theory assumes a special type of chemical equilibrium (quasi-equilibrium) between reactants and activated transition state complexes.
+TST is used primarily to understand qualitatively how chemical reactions take place. TST has been less successful in its original goal of calculating absolute reaction-rate constants because the calculation of absolute reaction rates requires precise knowledge of potential-energy surfaces, but it has been successful in calculating the standard enthalpy of activation (ΔH‡, also written Δ‡Hɵ), the standard entropy of activation (ΔS‡ or Δ‡Sɵ), and the standard Gibbs energy of activation (ΔG‡ or Δ‡Gɵ) for a particular reaction if its rate constant has been experimentally determined (the ‡ notation refers to the value of interest at the transition state; ΔH‡ is the difference between the enthalpy of the transition state and that of the reactants).
+This theory was developed simultaneously in 1935 by Henry Eyring, then at Princeton University, and by Meredith Gwynne Evans and Michael Polanyi of the University of Manchester.  TST is also referred to as "activated-complex theory", "absolute-rate theory", and "theory of absolute reaction rates".
+Before the development of TST, the Arrhenius rate law was widely used to determine energies for the reaction barrier. The Arrhenius equation derives from empirical observations and ignores any mechanistic considerations, such as whether one or more reactive intermediates are involved in the conversion of a reactant to a product.  Therefore, further development was necessary to understand the two parameters associated with this law, the pre-exponential factor (A) and the activation energy (Ea). TST, which led to the Eyring equation, successfully addresses these two issues; however, 46 years elapsed between the publication of the Arrhenius rate law, in 1889, and the Eyring equation derived from TST, in 1935. During that period, many scientists and researchers contributed significantly to the development of the theory.
+
+
+== Theory ==
+The basic ideas behind transition state theory are as follows:
+
+Rates of reaction can be studied by examining activated complexes near the saddle point of a potential-energy surface. The details of how these complexes are formed are not important. The saddle point itself is called the transition state.
+The activated complexes are in a special equilibrium (quasi-equilibrium) with the reactant molecules.
+The activated complexes can convert into products, and kinetic theory can be used to calculate the rate of this conversion.
+
+
+== Development ==
+In the development of TST, three approaches were taken as summarized below.
+
+
+=== Thermodynamic treatment ===
+In 1884, Jacobus van 't Hoff proposed the Van 't Hoff equation describing the temperature dependence of the equilibrium constant for a reversible reaction:
+
+A↽−−⇀B
+dln⁡KdT=ΔURT2,
+where ΔU is the change in internal energy, K is the equilibrium constant of the reaction, R is the universal gas constant, and T is thermodynamic temperature. Based on experimental work, in 1889, Svante Arrhenius proposed a similar expression for the rate constant of a reaction, given as follows:
+
+dln⁡kdT=ΔERT2.
+Integration of this expression leads to the Arrhenius equation
+
+k=Ae−Ea/RT,
+where k is the rate constant. A was referred to as the frequency factor (now called the pre-exponential coefficient), and Ea is regarded as the activation energy. By the early 20th century, many had accepted the Arrhenius equation, but the physical interpretation of A and Ea remained vague. This led many researchers in chemical kinetics to offer different theories of how chemical reactions occurred in an attempt to relate A and Ea to the molecular dynamics directly responsible for chemical reactions.
+In 1910, French chemist René Marcelin introduced the concept of standard Gibbs energy of activation. His relation can be written as
+
+k∝exp⁡(−Δ‡G⊖RT).
+At about the same time as Marcelin was working on his formulation, Dutch chemists Philip Abraham Kohnstamm, Frans Eppo Cornelis Scheffer, and Wiedold Frans Brandsma introduced standard entropy of activation and the standard enthalpy of activation. They proposed the rate-constant equation
+
+k∝exp⁡(Δ‡S⊖R)exp⁡(−Δ‡H⊖RT).
+However, the nature of the constant was still unclear.
+
+
+=== Kinetic-theory treatment ===
+In early 1900, Max Trautz and William Lewis studied the rate of the reaction using collision theory, based on the kinetic theory of gases. Collision theory treats reacting molecules as hard spheres colliding with one another; this theory neglects entropy changes, since it assumes that the collisions between molecules are completely elastic.  Lewis applied his treatment to the reaction 2 HI  →  H2 + I2 and obtained good agreement with experimental result.  However, later when the same treatment was applied to other reactions, there were large discrepancies between theoretical and experimental results.
+
+
+=== Statistical-mechanical treatment ===
+Statistical mechanics played a significant role in the development of TST. However, the application of statistical mechanics to TST was developed very slowly given the fact that in mid-19th century, James Clerk Maxwell, Ludwig Boltzmann, and Leopold Pfaundler published several papers discussing reaction equilibria and rates in terms of molecular motions and the statistical distributions of molecular speeds.
+It was not until 1912 when the French chemist Alfred Berthoud used the Maxwell–Boltzmann distribution law to obtain an expression for the rate constant:
+
+dln⁡kdT=a−bTRT2,
+where a and b are constants related to energy terms.
+Two years later, René Marcelin made an essential contribution by treating the progress of a chemical reaction as a motion of a point in phase space. He then applied Gibbs' statistical-mechanical procedures and obtained an expression similar to the one he had obtained earlier from thermodynamic considerations.
+In 1915, another important contribution came from British physicist James Rice. Based on his statistical analysis, he concluded that the rate constant is proportional to the "critical increment". His ideas were further developed by Richard Chace Tolman.  In 1919, Austrian physicist Karl Ferdinand Herzfeld applied statistical mechanics to the equilibrium constant and kinetic theory to the rate constant of the reverse reaction, k−1, for the reversible dissociation of a diatomic molecule:
+
+AB↽−−⇀kA1kA−1A+B⋅
+He obtained the following equation for the rate constant of the forward reaction
+
+k1=kBTh(1−e−hνkBT)exp⁡(−E⊖RT),
+where E⊖ is the dissociation energy at absolute zero, kB is the Boltzmann constant, h is the Planck constant, T is thermodynamic temperature, and ν is vibrational frequency of the bond. This expression is very important since it is the first time that the factor kBT/h, which is a critical component of TST, appeared in a rate equation.
+In 1920, the American chemist Richard Chace Tolman further developed Rice's idea of the critical increment. He concluded that critical increment (now referred to as activation energy) of a reaction is equal to the average energy of all molecules undergoing reaction minus the average energy of all reactant molecules.
+
+
+=== Potential-energy surfaces ===
+The concept of potential-energy surface was very important in the development of TST. The foundation of this concept was laid by René Marcelin in 1913. He theorized that the progress of a chemical reaction could be described as a point in a potential-energy surface with coordinates in atomic momenta and distances.
+In 1931, Henry Eyring and Michael Polanyi constructed a potential-energy surface for the reaction H + H2  →  H2 + H. This surface is a three-dimensional diagram based on quantum-mechanical principles as well as experimental data on vibrational frequencies and energies of dissociation.  A year after the Eyring–Polanyi construction, Hans Pelzer and Eugene Wigner made an important contribution by following the progress of a reaction on a potential energy surface. The importance of this work was that it was the first time that the concept of col or saddle point in the potential-energy surface was discussed. They concluded that the rate of a reaction is determined by the motion of the system through that col.
+
+
+=== Kramers theory of reaction rates ===
+By modeling reactions as Langevin motion along a one dimensional reaction coordinate, Hendrik Kramers was able to derive a relationship between the shape of the potential-energy surface along the reaction coordinate and the transition rates of the system. The formulation relies on approximating the potential-energy landscape as a series of harmonic wells. In a two-state system, there will be three wells: a well for state A, an upside-down well representing the potential energy barrier, and a well for state B. 
+In the overdamped (or "diffusive") regime, the transition rate from state A to B is related to the resonant frequency of the wells via
+
+kA→B=ωaωH2πγexp⁡(−EH−EAkBT)
+where ωa is the frequency of the well for state A, ωH is the frequency of the barrier well, γ is the viscous damping, EH is the energy of the top of the barrier, EA is the energy of bottom of the well for state A, and kBT is the temperature of the system times the Boltzmann constant.
+For general damping (overdamped or underdamped), there is a similar formula.
+
+
+== Justification for the Eyring equation ==
+One of the most important features introduced by Eyring, Polanyi, and Evans was the notion that activated complexes are in quasi-equilibrium with the reactants. The rate is then directly proportional to the concentration of these complexes multiplied by the frequency (kBT/h) with which they are converted into products.  Below, a non-rigorous plausibility argument is given for the functional form of the Eyring equation.  However, the key statistical-mechanical factor kBT/h will not be justified, and the argument presented below does not constitute a true "derivation" of the Eyring equation. 
+
+
+=== Quasi-equilibrium assumption ===
+Quasi-equilibrium is different from classical chemical equilibrium, but can be described using a similar thermodynamic treatment. Consider the reaction
+
+A+B↽−−⇀[AB]A‡⟶P,
+
+where complete equilibrium is achieved between all the species in the system including activated complexes, [AB]‡ .  Using statistical mechanics, concentration of [AB]‡ can be calculated in terms of the concentration of A and B.
+TST assumes that even when the reactants and products are not in equilibrium with each other, the activated complexes are in quasi-equilibrium with the reactants. As illustrated in Figure 2, at any instant of time, there are a few activated complexes, and some were reactant molecules in the immediate past, which are designated [ABl]‡ (since they are moving from left to right). The remainder of them were product molecules in the immediate past ([ABr]‡).
+In TST, it is assumed that the flux of activated complexes in the two directions are independent of each other. That is, if all the product molecules were suddenly removed from the reaction system, the flow of [ABr]‡ stops, but there is still a flow from left to right. Hence, to be technically correct, the reactants are in equilibrium only with [ABl]‡, the activated complexes that were reactants in the immediate past.
+
+
+=== Plausibility argument ===
+The activated complexes do not follow a Boltzmann distribution of energies, but an "equilibrium constant" can still be derived from the distribution they do follow. The equilibrium constant K‡ for the quasi-equilibrium can be written as
+
+K‡=[AB]A‡[A][B].
+So, the chemical activity of the transition state AB‡ is
+
+[AB]‡=K‡[A][B].
+Therefore, the rate equation for the production of product is
+
+d[P]dt=k‡[AB]‡=k‡K‡[A][B]=k[A][B],
+where the rate constant k is given by
+
+k=k‡K‡,
+Here, k‡ is directly proportional to the frequency of the vibrational mode responsible for converting the activated complex to the product; the frequency of this vibrational mode is ν. Every vibration does not necessarily lead to the formation of product, so a proportionality constant κ, referred to as the transmission coefficient, is introduced to account for this effect. So k‡ can be rewritten as
+
+k‡=κν.
+For the equilibrium constant K‡ , statistical mechanics leads to a temperature dependent expression given as
+
+K‡=kBThνK‡′(K‡′=:e−ΔG‡RT).
+Combining the new expressions for k‡ and K‡, a new rate constant expression can be written, which is given as
+
+k=k‡K‡=κkBThe−ΔG‡RT=κkBThK‡′.
+Since, by definition, ΔG‡ = ΔH‡ –TΔS‡, the rate constant expression can be expanded, to give an alternative form of the Eyring equation:
+
+k=κkBTheΔS‡Re−ΔH‡RT.
+For correct dimensionality, the equation needs to have an extra factor of (c⊖)1–m for reactions that are not unimolecular:
+
+k=κkBTheΔS‡Re−ΔH‡RT(c⊖)1−m,
+where c⊖ is the standard concentration 1 mol⋅L−1 and m is the molecularity.
+
+
+== Inferences from TST and relationship with Arrhenius theory ==
+The rate-constant expression from transition-state theory can be used to calculate the ΔG‡, ΔH‡, ΔS‡, and even ΔV‡ (the volume of activation) using experimental rate data.  These so-called activation parameters give insight into the nature of a transition state, including energy content and degree of order, compared to the starting materials and has become a standard tool for elucidation of reaction mechanisms in physical organic chemistry.  The free energy of activation, ΔG‡, is defined in transition state theory to be the energy such that ΔG‡=−RTln⁡K‡′ holds. The parameters ΔH‡ and ΔS‡ can then be inferred by determining ΔG‡ = ΔH‡ – TΔS‡ at different temperatures.     
+Because the functional form of the Eyring and Arrhenius equations are similar, it is tempting to relate the activation parameters with the activation energy and pre-exponential factors of the Arrhenius treatment.  However, the Arrhenius equation was derived from experimental data and models the macroscopic rate using only two parameters, irrespective of the number of transition states in a mechanism.  In contrast, activation parameters can be found for every transition state of a multistep mechanism, at least in principle.  Thus, although the enthalpy of activation, ΔH‡, is often equated with Arrhenius's activation energy Ea, they are not equivalent. For a condensed-phase (e.g., solution-phase) or unimolecular gas-phase reaction step, Ea = ΔH‡ + RT. For other gas-phase reactions, Ea = ΔH‡ + (1 − Δn‡)RT, where Δn‡ is the change in the number of molecules on forming the transition state. (Thus, for a bimolecular gas-phase process, Ea = ΔH‡ + 2RT.) 
+The entropy of activation, ΔS‡, gives the extent to which a transition state (including any solvent molecules involved in or perturbed by the reaction) is more disordered compared to the starting materials.  It offers a concrete interpretation of the pre-exponential factor A in the Arrhenius equation; for a unimolecular, single-step process, the rough equivalence A = (kBT/h) exp(1 + ΔS‡/R) (or A = (kBT/h) exp(2 + ΔS‡/R) for bimolecular gas-phase reactions) holds.  For a unimolecular process, a negative value indicates a more ordered, rigid transition state than the ground state, while a positive value reflects a transition state with looser bonds or greater conformational freedom. For reasons of dimensionality, reactions that are bimolecular or higher have ΔS‡ values that depend on the standard state chosen (standard concentration, in particular).  For most recent publications, 1 mol  L−1 or 1 molar is chosen.  Since this choice is a human construct, based on our definitions of units for molar quantity and volume, the magnitude and sign of ΔS‡ for a single reaction is meaningless by itself; only comparisons of the value with that of a reference reaction of "known" (or assumed) mechanism, made at the same standard state, are valid.
+The volume of activation is found by taking the partial derivative of ΔG‡ with respect to pressure (holding temperature constant): ΔV‡:=(∂ΔG‡/∂P)T.  It gives information regarding the size, and hence, degree of bonding at the transition state.  An associative mechanism will likely have a negative volume of activation, while a dissociative mechanism will likely have a positive value.  
+Given the relationship between the equilibrium constant and the forward and reverse rate constants, K=k1/k−1, the Eyring equation implies that 
+
+ΔG∘=ΔG1‡−ΔG−1‡.
+Another implication of TST is the Curtin–Hammett principle: the product ratio of a kinetically-controlled reaction from R to two products A and B will reflect the difference in the energies of the respective transition states leading to product, assuming there is a single transition state to each one:  
+
+[A][B]=e−ΔΔG‡/RT (ΔΔG‡=ΔGA‡−ΔGB‡+ΔG∘).
+(In the expression for ΔΔG‡ above, there is an extra ΔG∘=GSA∘−GSB∘ term if A and B are formed from two different species SA and SB in equilibrium.) 
+For a thermodynamically-controlled reaction, every difference of RT ln 10 ≈ (1.987 × 10−3 kcal/mol K)(298 K)(2.303) ≈ 1.36 kcal/mol in the free energies of products A and B results in a factor of 10 in selectivity at room temperature (298 K), a principle known as the "1.36 rule": 
+
+[A][B]=10−ΔG∘/(1.36 kcal/mol) (ΔG∘=GA∘−GB∘).
+Analogously, every 1.36 kcal/mol difference in the free energy of activation results in a factor of 10 in selectivity for a kinetically controlled process at room temperature:
+
+[A][B]=10−ΔΔG‡/(1.36 kcal/mol) (ΔΔG‡=ΔGA‡−ΔGB‡).
+Using the Eyring equation, there is a straightforward relationship between ΔG‡, first-order rate constants, and reaction half-life at a given temperature.  At 298 K, a reaction with ΔG‡ = 23 kcal/mol has a rate constant of k ≈ 8.4 × 10−5 s−1 and a half life of t1/2 ≈ 2.3 hours, figures that are often rounded to k ~ 10−4 s−1 and t1/2 ~ 2 h.  Thus, a free energy of activation of this magnitude corresponds to a typical reaction that proceeds to completion overnight at room temperature.  For comparison, the cyclohexane chair flip has a ΔG‡ of about 11 kcal/mol with k ~ 105 s−1, making it a dynamic process that takes place rapidly (faster than the NMR timescale) at room temperature.  At the other end of the scale, the cis/trans isomerization of 2-butene has a ΔG‡ of about 60 kcal/mol, corresponding to k ~ 10−31 s−1 at 298 K.  This is a negligible rate: the half-life is 12 orders of magnitude longer than the age of the universe.
+
+
+== Limitations ==
+In general, TST has provided researchers with a conceptual foundation for understanding how chemical reactions take place. Even though the theory is widely applicable, it does have limitations. For example, when applied to each elementary step of a multi-step reaction, the theory assumes that each intermediate is long-lived enough to reach a Boltzmann distribution of energies before continuing to the next step. When the intermediates are very short-lived, TST fails. In such cases, the momentum of the reaction trajectory from the reactants to the intermediate can carry forward to affect product selectivity. An example of such a reaction is the ring closure of cyclopentane biradicals generated from the gas-phase thermal decomposition of 2,3-diazabicyclo[2.2.1]hept-2-ene.
+Transition state theory is also based on the assumption that atomic nuclei behave according to classical mechanics. It is assumed that unless atoms or molecules collide with enough energy to form the transition structure, then the reaction does not occur. However, according to quantum mechanics, for any barrier with a finite amount of energy, there is a possibility that particles can still tunnel across the barrier. With respect to chemical reactions this means that there is a chance that molecules will react, even if they do not collide with enough energy to overcome the energy barrier. While this effect is negligible for reactions with large activation energies, it becomes an important phenomenon for reactions with relatively low energy barriers, since the tunneling probability increases with decreasing barrier height.
+Transition state theory fails for some reactions at high temperature. The theory assumes the reaction system will pass over the lowest energy saddle point on the potential energy surface. While this description is consistent for reactions occurring at relatively low temperatures, at high temperatures, molecules populate higher-energy vibrational modes; their motion becomes more complex and collisions may lead to transition states far away from the lowest-energy saddle point. This deviation from transition state theory is observed even in the simple exchange reaction between diatomic hydrogen and a hydrogen radical (H + H2  →  H2 + H).
+Given these limitations, several alternatives to transition state theory have been proposed. A brief discussion of these theories follows.
+
+
+== Generalized transition state theory ==
+Any form of TST, such as microcanonical variational TST, canonical variational TST, and improved canonical variational TST, in which the transition state is not necessarily located at the saddle point, is referred to as generalized transition state theory.
+
+
+=== Microcanonical variational TST ===
+A fundamental flaw of transition state theory is that it counts any crossing of the transition state as a reaction from reactants to products or vice versa. In reality, a molecule may cross this "dividing surface" and turn around, or cross multiple times and only truly react once. As such, unadjusted TST is said to provide an upper bound for the rate coefficients. To correct for this, variational transition state theory varies the location of the dividing surface that defines a successful reaction in order to minimize the rate for each fixed energy. The rate expressions obtained in this microcanonical treatment can be integrated over the energy, taking into account the statistical distribution over energy states, so as to give the canonical, or thermal, rates.
+
+
+=== Canonical variational TST ===
+A development of transition state theory in which the position of the dividing surface is varied so as to minimize the rate constant at a given temperature.
+
+
+=== Improved canonical variational TST ===
+A modification of canonical variational transition state theory in which, for energies below the threshold energy, the position of the dividing surface is taken to be that of the microcanonical threshold energy. This forces the contributions to rate constants to be zero if they are below the threshold energy. A compromise dividing surface is then chosen so as to minimize the contributions to the rate constant made by reactants having higher energies.
+
+
+=== Nonadiabatic TST ===
+
+An expansion of TST to the reactions when two spin-states are involved simultaneously is called nonadiabatic transition state theory (NA-TST).
+
+
+=== Semiclassical TST ===
+Using vibrational perturbation theory, effects such as tunneling and variational effects can be accounted for within the  SCTST formalism.
+
+
+== Applications ==
+
+
+=== Enzymatic reactions ===
+Enzymes catalyze chemical reactions at rates that are astounding relative to uncatalyzed chemistry at the same reaction conditions.  Each catalytic event requires a minimum of three or often more steps, all of which occur within the few milliseconds that characterize typical enzymatic reactions.  According to transition state theory, the smallest fraction of the catalytic cycle is spent in the most important step, that of the transition state.  The original proposals of absolute reaction rate theory for chemical reactions defined the transition state as a distinct species in the reaction coordinate that determined the absolute reaction rate.  Soon thereafter, Linus Pauling proposed that the powerful catalytic action of enzymes could be explained by specific tight binding to the transition state species.  Because reaction rate is proportional to the fraction of the reactant in the transition state complex, the enzyme was proposed to increase the concentration of the reactive species.
+This proposal was formalized by Wolfenden and coworkers at University of North Carolina at Chapel Hill, who hypothesized that the rate increase imposed by enzymes is proportional to the affinity of the enzyme for the transition state structure relative to the Michaelis complex.  Because enzymes typically increase the non-catalyzed reaction rate by factors of 106–1026, and Michaelis complexes often have dissociation constants in the range of 10−3–10−6 M, it is proposed that transition state complexes are bound with dissociation constants in the range of 10−14 –10−23 M.  As substrate progresses from the Michaelis complex to product, chemistry occurs by enzyme-induced changes in electron distribution in the substrate. Enzymes alter the electronic structure by protonation, proton abstraction, electron transfer, geometric distortion, hydrophobic partitioning, and interaction with Lewis acids and bases.  Analogs that resemble the transition-state structures should therefore provide the most powerful noncovalent inhibitors known.
+All chemical transformations pass through an unstable structure called the transition state, which is poised between the chemical structures of the substrates and products.  The transition states for chemical reactions are proposed to have lifetimes near 10−13 seconds, on the order of the time of a single bond vibration.  No physical or spectroscopic method is available to directly observe the structure of the transition state for enzymatic reactions, yet transition-state structure is central to understanding enzyme catalysis, since enzymes work by lowering the activation energy of a chemical transformation.
+It is now accepted that enzymes function to stabilize transition states lying between reactants and products, and that they would therefore be expected to bind strongly any inhibitor that closely resembles such a transition state.  Substrates and products often participate in several enzyme-catalyzed reactions, whereas the transition state tends to be characteristic of one particular enzyme, so that such an inhibitor tends to be specific for that particular enzyme.  The identification of numerous transition-state inhibitors supports the transition-state stabilization hypothesis for enzymatic catalysis.
+There is a large number of enzymes known to interact with transition-state analogs, most of which have been designed with the intention of inhibiting the target enzyme.  Examples include HIV-1 protease, racemases, β-lactamases, metalloproteinases, cyclooxygenases, and many others.
+
+
+=== Adsorption on surfaces and reactions on surfaces ===
+Desorption as well as reactions on surfaces are straightforward to describe with transition state theory. Analysis of adsorption to a surface from a liquid phase can present a challenge due to lack of ability to assess the concentration of the solute near the surface. When full details are not available, it has been proposed that reacting species' concentrations should be normalized to the concentration of active surface sites, an approximation called the surface reactant equi-density approximation (SREA).

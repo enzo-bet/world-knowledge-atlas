@@ -1,0 +1,67 @@
+In quantum mechanics, the Pauli equation or Schrödinger–Pauli equation is the formulation of the Schrödinger equation for spin-1/2 particles, which takes into account the interaction of the particle's spin with an external electromagnetic field. It is the non-relativistic limit of the Dirac equation and can be used where particles are moving at speeds much less than the speed of light, so that relativistic effects can be neglected. It was formulated by Wolfgang Pauli in 1927. In its linearized form it is known as Lévy-Leblond equation.
+
+
+== Equation ==
+For a particle of mass m and electric charge q, in an electromagnetic field described by the magnetic vector potential 𝐀 and the electric scalar potential ϕ, the Pauli equation reads:
+
+Here 𝝈=(σx,σy,σz) are the Pauli operators collected into a vector for convenience, and  𝐩̂=−iℏ∇ is the momentum operator in position representation. The state of the system, |ψ⟩ (written in Dirac notation), can be considered as a two-component spinor wavefunction, or a column vector (after choice of basis):
+
+|ψ⟩=ψ+|↑⟩+ψ−|↓⟩=⋅[ψ+ψ−].
+The Hamiltonian operator is a 2 × 2 matrix because of the Pauli operators.
+
+Ĥ=12m[𝝈⋅(𝐩̂−q𝐀)]2+qϕ
+Substitution into the Schrödinger equation gives the Pauli equation. This Hamiltonian is similar to the classical Hamiltonian for a charged particle interacting with an electromagnetic field. See Lorentz force for details of this classical case. The kinetic energy term for a free particle in the absence of an electromagnetic field is just  𝐩22m where 𝐩  is the kinetic momentum, while in the presence of an electromagnetic field it involves the minimal coupling 𝜫=𝐩−q𝐀, where now 𝜫 is the kinetic momentum and 𝐩 is the canonical momentum.
+The Pauli operators can be removed from the kinetic energy term using the Pauli vector identity:
+
+(𝝈⋅𝐚)(𝝈⋅𝐛)=𝐚⋅𝐛+i𝝈⋅(𝐚×𝐛)
+Note that unlike a vector, the differential operator 𝐩̂−q𝐀=−iℏ∇−q𝐀 has non-zero cross product with itself.  This can be seen by considering the cross product applied to a scalar function ψ:
+
+[(𝐩̂−q𝐀)×(𝐩̂−q𝐀)]ψ=−q[𝐩̂×(𝐀ψ)+𝐀×(𝐩̂ψ)]=iqℏ[∇×(𝐀ψ)+𝐀×(∇ψ)]=iqℏ[ψ(∇×𝐀)−𝐀×(∇ψ)+𝐀×(∇ψ)]=iqℏ𝐁ψ
+where 𝐁=∇×𝐀 is the magnetic field.
+For the full Pauli equation, one then obtains
+
+for which only a few analytic results are known, e.g., in the context of Landau quantization with homogenous magnetic fields or for an idealized, Coulomb-like, inhomogeneous magnetic field.
+
+
+=== Weak magnetic fields ===
+For the case of where the magnetic field is constant and homogenous, one may expand  (𝐩̂−q𝐀)2 using the symmetric gauge 𝐀̂=12𝐁×𝐫̂, where 𝐫 is the position operator and A is now an operator. We obtain
+
+(𝐩̂−q𝐀̂)2=|𝐩̂|2−q(𝐫̂×𝐩̂)⋅𝐁+14q2(|𝐁|2|𝐫̂|2−|𝐁⋅𝐫̂|2)≈𝐩̂2−q𝐋̂⋅𝐁,
+where 𝐋̂ is the particle angular momentum operator and we neglected terms in the magnetic field squared B2. Therefore, we obtain
+
+where  𝐒=ℏ𝝈/2 is the spin of the particle. The factor 2 in front of the spin is known as the Dirac g-factor. The term in 𝐁, is of the form −𝝁⋅𝐁 which is the usual interaction between a magnetic moment 𝝁 and a magnetic field, like in the Zeeman effect.
+For an electron of charge −e in an isotropic constant magnetic field, one can further reduce the equation using the total angular momentum 𝐉=𝐋+𝐒 and Wigner-Eckart theorem. Thus we find
+
+[|𝐩|22m+μBgJmj|𝐁|−eϕ]|ψ⟩=iℏ∂∂t|ψ⟩
+where μB=eℏ2m is the Bohr magneton and mj is the magnetic quantum number related to 𝐉. The term gJ is known as the Landé g-factor, and is given here by
+
+gJ=32+34−ℓ(ℓ+1)2j(j+1),
+where ℓ is the orbital quantum number related to L2 and j is the total orbital quantum number related to J2.
+
+
+== From Dirac equation ==
+The Pauli equation can be inferred from the non-relativistic limit of the Dirac equation, which is the relativistic quantum equation of motion for spin-1/2 particles.
+
+
+=== Derivation ===
+The Dirac equation can be written as:
+iℏ∂t(ψ1ψ2)=c(𝝈⋅𝜫ψ2𝝈⋅𝜫ψ1)+qϕ(ψ1ψ2)+mc2(ψ1−ψ2),
+where ∂t=∂∂t and ψ1,ψ2 are two-component spinors, forming a Dirac spinor.
+Using the following ansatz:
+(ψ1ψ2)=e−imc2tℏ(ψχ),
+with two new spinors ψ,χ, the equation becomes
+iℏ∂t(ψχ)=c(𝝈⋅𝜫χ𝝈⋅𝜫ψ)+qϕ(ψχ)+(0−2mc2χ).
+In the non-relativistic limit, ∂tχ and the kinetic and electrostatic energies are small with respect to the rest energy mc2, leading to the Lévy-Leblond equation. Thusχ≈𝝈⋅𝜫ψ2mc.
+Using this approximation, the upper component of the Dirac equation becomes the general form of the Pauli equation:
+iℏ∂tψ=[(𝝈⋅𝜫)22m+qϕ]ψ.
+
+
+=== From a Foldy–Wouthuysen transformation ===
+The rigorous derivation of the Pauli equation follows from Dirac equation in an external field and performing a Foldy–Wouthuysen transformation considering terms up to order  𝒪(1/mc).  Similarly, higher order corrections to the Pauli equation can be determined giving rise to spin-orbit and Darwin interaction terms, when expanding up to order 𝒪(1/(mc)2) instead.
+
+
+== Pauli coupling ==
+Pauli's equation is derived by requiring minimal coupling, which provides a g-factor g=2. Most elementary particles have anomalous g-factors, different from 2. In the domain of relativistic quantum field theory, one defines a non-minimal coupling, sometimes called Pauli coupling, in order to add an anomalous factor
+
+γμpμ→γμpμ−qγμAμ+aσμνFμν
+where pμ is the four-momentum operator, Aμ is the electromagnetic four-potential, a is proportional to the anomalous magnetic dipole moment, Fμν=∂μAν−∂νAμ is the electromagnetic tensor, and σμν=i2[γμ,γν] are the Lorentzian spin matrices and the commutator of the gamma matrices γμ. In the context of non-relativistic quantum mechanics, instead of working with the Schrödinger equation, Pauli coupling is equivalent to using the Pauli equation (or postulating Zeeman energy) for an arbitrary g-factor.

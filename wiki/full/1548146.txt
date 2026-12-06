@@ -1,0 +1,25 @@
+Andrica's conjecture (named after Romanian mathematician Dorin Andrica) is a conjecture regarding the gaps between prime numbers.
+The conjecture states that the inequality
+
+pn+1−pn<1
+holds for all n, where pn is the n-th prime number. If gn=pn+1−pn denotes the n-th prime gap, then Andrica's conjecture can also be rewritten as
+
+gn<2pn+1.
+
+
+== Empirical evidence ==
+Imran Ghory has used data on the largest prime gaps to confirm the conjecture for n up to 1.3002×1016. Using a more recent table of maximal gaps, the confirmation value can be extended exhaustively to 2×1019 > 264.
+The discrete function An=pn+1−pn is plotted in the figures opposite. The high-water marks for An occur for n = 1, 2, and 4, with A4 ≈ 0.670873..., with no larger value among the first 105 primes. Since the Andrica function decreases asymptotically as n increases, a prime gap of ever increasing size is needed to make the difference large as n becomes large. It therefore seems highly likely the conjecture is true, although this has not yet been proven.
+The best proven bound on gap sizes is gn < pn0.525 (for n sufficiently large). Thus, using an inequality of  pn0.525< 2pn0.5+1, the conjecture is verified for  pn  up to 1.099532599291×1012.
+
+
+== Generalizations ==
+
+As a generalization of Andrica's conjecture, the following equation has been considered:
+
+pn+1x−pnx=1,
+where pn is the nth prime and x can be any positive number.
+The largest possible solution for x is easily seen to occur for n=1, when xmax = 1. The smallest solution for x is conjectured to be xmin ≈ 0.567148... (sequence A038458 in the OEIS) which occurs for n = 30.
+This conjecture has also been stated as an inequality, the generalized Andrica conjecture:
+
+pn+1x−pnx<1 for x<xmin.

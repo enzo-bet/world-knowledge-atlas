@@ -1,0 +1,94 @@
+In mathematics, the values of the trigonometric functions can be expressed approximately, as in cos⁡(π/4)≈0.707, or exactly, as in cos⁡(π/4)=2/2. While trigonometric tables contain many approximate values, the exact values for certain angles can be expressed by a combination of arithmetic operations and square roots. The angles with trigonometric values that are expressible in this way are exactly those that can be constructed with a compass and straight edge, and the values are called constructible numbers.
+
+
+== Common angles ==
+The trigonometric functions of angles that are multiples of 15°, 18°, or 22.5° have simple algebraic values. These values are listed in the following table for angles from 0° to 45° (see below for proofs). In the table below, the label "Undefined" represents a ratio 1:0. If the codomain of the trigonometric functions is taken to be the real numbers these entries are undefined, whereas if the codomain is taken to be the projectively extended real numbers, these entries take the value ∞ (see division by zero).
+
+For angles outside of this range, trigonometric values can be found by applying reflection and shift identities, such as
+sin⁡(π2−θ)=cos⁡(θ),sin⁡(2π+θ)=sin⁡(π−θ)=sin⁡(θ),sin⁡(π+θ)=sin⁡(−θ)=−sin⁡(θ),cos⁡(2π+θ)=cos⁡(−θ)=cos⁡(θ),cos⁡(π+θ)=cos⁡(π−θ)=−cos⁡(θ).
+For example, for any θ greater than ⁠π/4⁠, to find its sine, follow these steps to instead operate within the range of 0 to ⁠π/4⁠:
+
+While it is greater than 2π, subtract 2π from it. Now try to find sin(θ).
+If it is greater than π, subtract π from it and try to find −sin(θ).
+If it is greater than ⁠π/2⁠, subtract ⁠π/2⁠ from it and try to find cos(θ).
+If it is greater than ⁠π/4⁠, subtract it from ⁠π/2⁠. If you are trying to find cosine due to step 3, now try to find sin(θ). If you are trying to find sine because you did not enter step 3, try to find cos(θ).
+
+
+== Trigonometric numbers ==
+A trigonometric number is a number that can be expressed as the sine or cosine of a rational multiple of π radians. Since sin⁡(x)=cos⁡(x−π/2), the case of a sine can be omitted from this definition. Therefore any trigonometric number can be written as cos⁡(2πk/n), where k and n are integers. This number can be thought of as the real part of the complex number cos⁡(2πk/n)+isin⁡(2πk/n). De Moivre's formula shows that numbers of this form are roots of unity:
+
+(cos⁡(2πkn)+isin⁡(2πkn))n=cos⁡(2πk)+isin⁡(2πk)=1.
+(Conversely, the real part of any root of unity is a trigonometric number.) Since the root of unity is a root of the polynomial xn − 1, it is algebraic. Since the trigonometric number is the average of the root of unity and its complex conjugate, and algebraic numbers are closed under arithmetic operations, every trigonometric number is algebraic. The minimal polynomials of trigonometric numbers can be explicitly enumerated. In contrast, by the Lindemann–Weierstrass theorem, the sine or cosine of any non-zero algebraic number is always transcendental.
+By Niven's theorem, the only rational trigonometric numbers are 0, 1, −1, 1/2, and −1/2.
+
+
+== Constructibility ==
+An angle can be constructed with a compass and straightedge if and only if its sine (or equivalently cosine) can be expressed by a combination of arithmetic operations and square roots applied to integers. Additionally, an angle that is a rational multiple of π radians is constructible if and only if, when it is expressed as aπ/b radians, where a and b are relatively prime integers, the prime factorization of the denominator, b, is the product of some power of two and any number of distinct Fermat primes (a Fermat prime is a prime number one greater than a power of two).
+Thus, for example, 2π/15=24∘ is a constructible angle because 15 is the product of the Fermat primes 3 and 5. Similarly π/12=15∘ is a constructible angle because 12 is a power of two (4) times a Fermat prime (3). But π/9=20∘ is not a constructible angle, since 9=3⋅3 is not the product of distinct Fermat primes as it contains 3 as a factor twice, and neither is π/7≈25.714∘, since 7 is not a Fermat prime.
+It results from the above characterisation that an angle of an integer number of degrees is constructible if and only if this number of degrees is a multiple of 3.
+
+
+== Constructible values ==
+
+
+=== 45° ===
+From a reflection identity, cos⁡(45∘)=sin⁡(90∘−45∘)=sin⁡(45∘). Substituting into the Pythagorean trigonometric identity sin⁡(45∘)2+cos⁡(45∘)2=1, one obtains the minimal polynomial 2sin⁡(45∘)2−1=0. Taking the positive root, one finds sin⁡(45∘)=cos⁡(45∘)=1/2=2/2.
+A geometric way of deriving the sine or cosine of 45° is by considering an isosceles right triangle with leg length 1. Since two of the angles in an isosceles triangle are equal, if the remaining angle is 90° for a right triangle, then the two equal angles are each 45°. Then by the Pythagorean theorem, the length of the hypotenuse of such a triangle is 2. Scaling the triangle so that its hypotenuse has a length of 1 divides the lengths by 2, giving the same value for the sine or cosine of 45° given above.
+
+
+=== 30° and 60° ===
+The values of sine and cosine of 30 and 60 degrees are derived by analysis of the equilateral triangle. In an equilateral triangle, the 3 angles are equal and sum to 180°, therefore each corner angle is 60°. Bisecting one corner, the special right triangle with angles 30-60-90 is obtained. By symmetry, the bisected side is half of the side of the equilateral triangle, so one concludes sin⁡(30∘)=1/2. The Pythagorean and reflection identities then give sin⁡(60∘)=cos⁡(30∘)=1−(1/2)2=3/2.
+
+
+=== 18°, 36°, 54°, and 72° ===
+The value of sin⁡(18∘) may be derived using the multiple angle formulas for sine and cosine. By the double angle formula for sine:
+sin⁡(36∘)=2sin⁡(18∘)cos⁡(18∘)
+By the triple angle formula for cosine:
+cos⁡(54∘)=cos3(18∘)−3sin2(18∘)cos⁡(18∘)=cos⁡(18∘)(1−4sin2(18∘))
+Since sin(36°) = cos(54°), we equate these two expressions and cancel a factor of cos(18°):
+2sin⁡(18∘)=1−4sin2(18∘)
+This quadratic equation has only one positive root:
+sin⁡(18∘)=5−14
+The Pythagorean identity then gives cos⁡(18∘), and the double and triple angle formulas give sine and cosine of 36°, 54°, and 72°. Then cos⁡(36∘)=(5+1)/4=φ/2, where ⁠φ⁠ is the golden ratio.
+A geometric method of finding the sines of these angles comes from analyzing a regular pentagon. Two of its diagonals form an angle of 36° that can be inscribed in a circle, and one side of the pentagon forms a chord of the circle that subtends this inscribed angle. To compute the chord's length, form a quadrilateral from four points of the pentagon. If the diagonals each have a length of one, then applying Ptolemy's theorem to this quadrilateral gives the equation x2+x−1=0, where x is the chord length. The positive root of this equation is this value:
+5−12
+Bisecting the 36° angle then creates a right triangle with angles of 18° and 72°, and cuts the chord in half, giving the same value for the sine of 18° given above. The sine value of 72° then follows from the Pythagorean theorem, and the sine values for 36° and 54° follow from sin(18°) and the double- and triple-angle formulas.
+
+
+=== Remaining multiples of 3° ===
+ Wikimedia Commons has a file available for a table of these exact values.
+The sines and cosines of all other angles between 0 and 90° that are multiples of 3° can be derived from the angles described above and the sum and difference formulas. Specifically,
+3∘=18∘−15∘,24∘=60∘−36∘,51∘=36∘+15∘,78∘=60∘+18∘,6∘=36∘−30∘,27∘=45∘−18∘,57∘=75∘−18∘,81∘=45∘+36∘,9∘=45∘−36∘,33∘=18∘+15∘,63∘=45∘+18∘,84∘=54∘+30∘,12∘=30∘−18∘,39∘=54∘−15∘,66∘=36∘+30∘,87∘=72∘+15∘.15∘=45∘−30∘,42∘=60∘−18∘,69∘=54∘+15∘,21∘=36∘−15∘,48∘=30∘+18∘,75∘=45∘+30∘,
+For example, since 24∘=60∘−36∘, its cosine can be derived by the cosine difference formula:
+cos⁡(24∘)=cos⁡(60∘)cos⁡(36∘)+sin⁡(60∘)sin⁡(36∘)=125+14+3210−254=1+5+30−658
+
+
+=== Half angles ===
+If the denominator, b, is multiplied by additional factors of 2, the sine and cosine can be derived with the half-angle formulas. For example, 22.5° (π/8 rad) is half of 45°, so its sine and cosine are:
+sin⁡(22.5∘)=12(1−cos⁡(45∘))=12(1−22)=122−2cos⁡(22.5∘)=12(1+cos⁡(45∘))=12(1+22)=122+2
+Repeated application of the half-angle formulas leads to nested radicals, specifically nested square roots of 2 of the form 2±⋯. In general, the sine and cosine of most angles of the form β/2n can be expressed using nested square roots of 2 in terms of β. Specifically, if one can write an angle as
+α=π(12−∑i=1k∏j=1ibj2i+1)=π(12−b14−b1b28−b1b2b316−…−b1b2…bk2k+1)
+where bk∈[−2,2] and bi is -1, 0, or 1 for i<k, then
+cos⁡(α)=b122+b22+b32+…+bk−12+2sin⁡(πbk4)
+and if b1≠0 then
+sin⁡(α)=122−b22+b32+b42+…+bk−12+2sin⁡(πbk4)
+For example, 13π32=π(12−14+18+116−132), so one has (b1,b2,b3,b4)=(1,−1,1,−1) and obtains:
+cos⁡(13π32)=122−2+2+2sin⁡(−π4)=122−2+2−2sin⁡(13π32)=122+2+2−2
+
+
+=== Denominator of 17 ===
+
+Since 17 is a Fermat prime, a regular 17-gon is constructible, which means that the sines and cosines of angles such as 2π/17 radians can be expressed in terms of square roots. In particular, in 1796, Carl Friedrich Gauss showed that:
+cos⁡(2π17)=−1+17+34−217+217+317−170+381716
+The sines and cosines of related constructible angles measuring kπ/(17⋅2n) radians (for integers ⁠k⁠ and ⁠n⁠) can be derived from this one.
+
+
+== Non-constructibility of 1° ==
+As discussed in § Constructibility, only certain angles that are rational multiples of π radians have trigonometric values that can be expressed with square roots. The angle 1°, being π/180=π/(22⋅32⋅5) radians, has a repeated factor of 3 in the denominator and therefore sin⁡(1∘) cannot be expressed using only square roots. A related question is whether it can be expressed using cube roots. The following two approaches can be used, but both result in an expression that involves the cube root of a complex number. Galois theory shows that the casus irreducibilis cannot be expressed in terms of solely real radicals.
+Using the triple-angle identity, we can identify sin⁡(1∘) as a root of a cubic polynomial: sin⁡(3∘)=−4x3+3x. The three roots of this polynomial are sin⁡(1∘), sin⁡(59∘), and −sin⁡(61∘). Since sin⁡(3∘) is constructible, an expression for it could be plugged into Cardano's formula to yield an expression for sin⁡(1∘). However, since all three roots of the cubic are real, this is an instance of casus irreducibilis, and the expression would require taking the cube root of a complex number.
+Alternatively, by De Moivre's formula:
+
+(cos⁡(1∘)+isin⁡(1∘))3=cos⁡(3∘)+isin⁡(3∘),(cos⁡(1∘)−isin⁡(1∘))3=cos⁡(3∘)−isin⁡(3∘).
+Taking cube roots and adding or subtracting the equations, we have:
+
+cos⁡(1∘)=12(cos⁡(3∘)+isin⁡(3∘)3+cos⁡(3∘)−isin⁡(3∘)3),sin⁡(1∘)=12i(cos⁡(3∘)+isin⁡(3∘)3−cos⁡(3∘)−isin⁡(3∘)3).

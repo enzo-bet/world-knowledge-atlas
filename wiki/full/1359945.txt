@@ -1,0 +1,287 @@
+In optics, a Fabry–Pérot interferometer (FPI), or etalon, is an optical cavity made from two parallel reflecting surfaces (mirrors). Optical waves can pass through the optical cavity only when they are in resonance with it. It is named after French physicists Charles Fabry and Alfred Perot, who developed the instrument in 1899. Etalon is from the French étalon, meaning "measuring gauge" or "standard".
+Etalons are widely used in telecommunications, lasers and spectroscopy to control and measure the wavelengths of light. Recent advances in fabrication technique allow the creation of very precise tunable Fabry–Pérot interferometers. The device is technically an interferometer when the distance between the two surfaces (and with it the resonance length) can be changed, and an etalon when the distance is fixed (however, the two terms are often used interchangeably).
+
+
+== Basic description ==
+The heart of the Fabry–Pérot interferometer is a pair of partially reflective glass optical flats spaced micrometers to centimeters apart, with the reflective surfaces facing each other. (Alternatively, a Fabry–Pérot etalon uses a single plate with two parallel reflecting surfaces.) The flats in an interferometer are often made in a wedge shape to prevent the rear surfaces from producing interference fringes; the rear surfaces often also have an anti-reflective coating.
+In a typical system, illumination is provided by a diffuse source set at the focal plane of a collimating lens. A focusing lens after the pair of flats would produce an inverted image of the source if the flats were not present; all light emitted from a point on the source is focused to a single point in the system's image plane. In the accompanying illustration, only one ray emitted from point A on the source is traced. As the ray passes through the paired flats, it is repeatedly reflected to produce multiple transmitted rays which are collected by the focusing lens and brought to point A' on the screen. The complete interference pattern takes the appearance of a set of concentric rings. The sharpness of the rings depends on the reflectivity of the flats. If the reflectivity is high, resulting in a high Q factor, monochromatic light produces a set of narrow bright rings against a dark background. A Fabry–Pérot interferometer with high Q is said to have high finesse.
+
+
+== Applications ==
+
+
+=== Telecommunications ===
+Telecommunications networks employing wavelength division multiplexing have add-drop multiplexers with banks of miniature tuned fused silica or diamond etalons. These are small iridescent cubes about 2 mm on a side, mounted in small high-precision racks. The materials are chosen to maintain stable mirror-to-mirror distances, and to keep stable frequencies even when the temperature varies. Diamond is preferred because it has greater heat conduction and still has a low coefficient of expansion. In 2005, some telecommunications equipment companies began using solid etalons that are themselves optical fibers. This eliminates most mounting, alignment and cooling difficulties.
+
+
+=== Optical Instruments ===
+Dichroic filters are made by depositing a series of etalonic layers on an optical surface by vapor deposition. These optical filters usually have more exact reflective and pass bands than absorptive filters. When properly designed, they run cooler than absorptive filters because they reflect unwanted wavelengths rather than absorbing them. Dichroic filters are widely used in optical equipment such as light sources, cameras, astronomical equipment, and laser systems.
+Optical wavemeters and some optical spectrum analyzers use Fabry–Pérot interferometers with different free spectral ranges to determine the wavelength of light with great precision.
+Laser resonators are often described as Fabry–Pérot resonators, although for many types of laser the reflectivity of one mirror is close to 100%, making it more similar to a Gires–Tournois interferometer. Semiconductor diode lasers sometimes use a true Fabry–Pérot geometry, due to the difficulty of coating the end facets of the chip. Quantum cascade lasers often employ Fabry–Pérot cavities to sustain lasing without the need for any facet coatings, due to the high gain of the active region.
+Etalons are often placed inside the laser resonator when constructing single-mode lasers. Without an etalon, a laser will generally produce light over a wavelength range corresponding to a number of cavity modes, which are similar to Fabry–Pérot modes. Inserting an etalon into the laser cavity, with well-chosen finesse and free-spectral range, can suppress all cavity modes except for one, thus changing the operation of the laser from multi-mode to single-mode.
+Stable Fabry–Pérot interferometers are often used to stabilize the frequency of light emitted by a laser (which often fluctuate due to mechanical vibrations or temperature changes) by means of locking it to a mode of the cavity. Many techniques exist to produce an error signal, such as the widely-used Pound–Drever–Hall technique.
+
+
+=== Spectroscopy ===
+Fabry–Pérot etalons can be used to prolong the interaction length in laser absorption spectrometry, particularly cavity ring-down, techniques. An etalon of increasing thickness can be used as a linear variable optical filter to achieve spectroscopy. It can be made incredibly small using thin films of nanometer thicknesses.
+A Fabry–Pérot etalon can be used to make a spectrometer capable of observing the Zeeman effect, where the spectral lines are far too close together to distinguish with a normal spectrometer.
+
+
+=== Astronomy ===
+In astronomy an etalon is used to select a single atomic transition for imaging. The most common is the H-alpha line of the sun. The Ca-K line from the sun is also commonly imaged using etalons.
+The methane sensor for Mars (MSM) aboard India's Mangalyaan is an example of a Fabry–Pérot instrument. It was the first Fabry–Pérot instrument in space when Mangalyaan launched. As it did not distinguish radiation absorbed by methane from radiation absorbed by carbon dioxide and other gases, it was later called an albedo mapper.
+In gravitational wave detection, a Fabry–Pérot cavity is used to store photons for almost a millisecond while they bounce up and down between the mirrors. This increases the time a gravitational wave can interact with the light, which results in a better sensitivity at low frequencies. This principle is used by detectors such as LIGO and Virgo, which consist of a Michelson interferometer with a Fabry–Pérot cavity with a length of several kilometers in both arms. Smaller cavities, usually called mode cleaners, are used for spatial filtering and frequency stabilization of the main laser.
+
+
+== Theory ==
+
+
+=== Resonator losses and outcoupled light ===
+The spectral response of a Fabry–Pérot resonator is based on interference between the light launched into it and the light circulating in the resonator. Constructive interference occurs if the two beams are in phase, leading to resonant enhancement of light inside the resonator. If the two beams are out of phase, only a small portion of the launched light is stored inside the resonator. The stored, transmitted, and reflected light is spectrally modified compared to the incident light.
+Assume a two-mirror Fabry–Pérot resonator of geometrical length ℓ, homogeneously filled with a medium of refractive index n. Light is launched into the resonator under normal incidence. The round-trip time tRT of light travelling in the resonator with speed c=c0/n, where c0 is the speed of light in vacuum, and the free spectral range ΔνFSR are given by
+
+tRT=1ΔνFSR=2ℓc.
+The electric-field and intensity reflectivities ri and Ri, respectively, at mirror i are
+
+|ri|2=Ri.
+If there are no other resonator losses, the decay of light intensity per round trip is quantified by the outcoupling decay-rate constant 1/τout,
+
+R1R2=e−tRT/τout,
+and the photon-decay time τc of the resonator is then given by
+
+1τc=1τout=−ln⁡(R1R2)tRT.
+
+
+=== Resonance frequencies and spectral line shapes ===
+With ϕ(ν) quantifying the single-pass phase shift that light exhibits when propagating from one mirror to the other, the round-trip phase shift at frequency ν accumulates to
+
+2ϕ(ν)=2πνtRT.
+Resonances occur at frequencies at which light exhibits constructive interference after one round trip. Each resonator mode with its mode index q, where q is an integer in the interval [−∞,∞], is associated with a resonance frequency νq and wavenumber kq,
+
+νq=qΔνFSR⇒kq=2πqΔνFSRc.
+Two modes with opposite values ±q and ±k of modal index and wavenumber, respectively, physically representing opposite propagation directions, occur at the same absolute value |νq| of frequency.
+The decaying electric field at frequency νq is represented by a damped harmonic oscillation with an initial amplitude of Eq,s and a decay-time constant of 2τc. In phasor notation, it can be expressed as
+
+Eq(t)=Eq,sei2πνqte−t2τc.
+Fourier transformation of the electric field in time provides the electric field per unit frequency interval,
+
+E~q(ν)=∫−∞+∞Eq(t)e−i2πνtdt=Eq,s1(2τc)−1+i2π(ν−νq).
+Each mode has a normalized spectral line shape per unit frequency interval given by
+
+γ~q(ν)=1τc|E~q(ν)Eq,s|2=1τc1(2τc)−2+4π2(ν−νq)2,
+whose frequency integral is unity. Introducing the full width at half maximum (FWHM) linewidth Δνc of the Lorentzian spectral line shape, we obtain
+
+Δνc=12πτc⇒γ~q(ν)=1πΔνc/2(Δνc/2)2+(ν−νq)2=2πΔνc(Δνc)2+4(ν−νq)2,
+expressed in terms of either the half-width-at-half-maximum (HWHM) linewidth Δνc/2 or the FWHM linewidth Δνc. Calibrated to a peak height of unity, we obtain the Lorentzian lines:
+
+γq,L(ν)=π2Δνcγ~q(ν)=(Δνc/2)2(Δνc/2)2+(ν−νq)2=(Δνc)2(Δνc)2+4(ν−νq)2.
+When repeating the above Fourier transformation for all the modes with mode index q in the resonator, one obtains the full mode spectrum of the resonator.
+Since the linewidth Δνc and the free spectral range ΔνFSR are independent of frequency, whereas in wavelength space the linewidth cannot be properly defined and the free spectral range depends on wavelength, and since the resonance frequencies νq scale proportional to frequency, the spectral response of a Fabry–Pérot resonator is naturally analyzed and displayed in frequency space.
+
+
+=== Generic Airy distribution: The internal resonance enhancement factor ===
+
+The response of the Fabry–Pérot resonator to an electric field incident upon mirror 1 is described by several Airy distributions (named after the mathematician and astronomer George Biddell Airy) that quantify the light intensity in forward or backward propagation direction at different positions inside or outside the resonator with respect to either the launched or incident light intensity. The response of the Fabry–Pérot resonator is most easily derived by use of the circulating-field approach. This approach assumes a steady state and relates the various electric fields to each other (see figure "Electric fields in a Fabry–Pérot resonator").
+The field Ecirc can be related to the field Elaun that is launched into the resonator by
+
+Ecirc=Elaun+ERT=Elaun+r1r2e−i2ϕEcirc⇒EcircElaun=11−r1r2e−i2ϕ.
+The generic Airy distribution, which considers solely the physical processes exhibited by light inside the resonator, then derives as the intensity circulating in the resonator relative to the intensity launched,
+
+Acirc=IcircIlaun=|Ecirc|2|Elaun|2=1|1−r1r2e−i2ϕ|2=1(1−R1R2)2+4R1R2sin2(ϕ).
+Acirc represents the spectrally dependent internal resonance enhancement which the resonator provides to the light launched into it (see figure "Resonance enhancement in a Fabry–Pérot resonator"). At the resonance frequencies νq, where sin⁡(ϕ) equals zero, the internal resonance enhancement factor is
+
+Acirc(νq)=1(1−R1R2)2.
+
+
+=== Other Airy distributions ===
+
+Once the internal resonance enhancement, the generic Airy distribution, is established, all other Airy distributions can be deduced by simple scaling factors. Since the intensity launched into the resonator equals the transmitted fraction of the intensity incident upon mirror 1,
+
+Ilaun=(1−R1)Iinc,
+and the intensities transmitted through mirror 2, reflected at mirror 2, and transmitted through mirror 1 are the transmitted and reflected/transmitted fractions of the intensity circulating inside the resonator,
+
+Itrans=(1−R2)Icirc,Ib-circ=R2Icirc,Iback=(1−R1)Ib-circ,
+respectively, the other Airy distributions A with respect to launched intensity Ilaun and A′ with respect to incident intensity Iinc are
+
+Acirc=1R2Ab-circ=1R1R2ART=11−R2Atrans=1(1−R1)R2Aback=11−R1R2Aemit,Acirc′=1R2Ab-circ′=1R1R2ART′=11−R2Atrans′=1(1−R1)R2Aback′=11−R1R2Aemit′,Acirc′=(1−R1)Acirc.
+The index "emit" denotes Airy distributions that consider the sum of intensities emitted on both sides of the resonator.
+The back-transmitted intensity Iback cannot be measured, because also the initially back-reflected light adds to the backward-propagating signal. The measurable case of the intensity resulting from the interference of both backward-propagating electric fields results in the Airy distribution
+
+Arefl′=IreflIinc=|Erefl|2|Einc|2=(R1−R2)2+4R1R2sin2(ϕ)(1−R1R2)2+4R1R2sin2(ϕ).
+It can be easily shown that in a Fabry–Pérot resonator, despite the occurrence of constructive and destructive interference, energy is conserved at all frequencies:
+
+Atrans′+Arefl′=Itrans+IreflIinc=1.
+The external resonance enhancement factor (see figure "Resonance enhancement in a Fabry–Pérot resonator") is
+
+Acirc′=IcircIinc=(1−R1)Acirc=1−R1(1−R1R2)2+4R1R2sin2(ϕ).
+At the resonance frequencies νq, where sin⁡(ϕ) equals zero, the external resonance enhancement factor is
+
+Acirc′(νq)=1−R1(1−R1R2)2.
+
+Usually light is transmitted through a Fabry–Pérot resonator. Therefore, an often applied Airy distribution is
+
+Atrans′=ItransIinc=(1−R1)(1−R2)Acirc=(1−R1)(1−R2)(1−R1R2)2+4R1R2sin2(ϕ).
+It describes the fraction Itrans of the intensity Iinc of a light source incident upon mirror 1 that is transmitted through mirror 2 (see figure "Airy distribution Atrans′"). Its peak value at the resonance frequencies νq is
+
+Atrans′(νq)=(1−R1)(1−R2)(1−R1R2)2.
+For R1=R2 the peak value equals unity; i.e., all light incident upon the resonator is transmitted. Consequently, no light is reflected, Arefl′=0, as a result of destructive interference between the fields Erefl,1 and Eback.
+Atrans′ has been derived in the circulating-field approach by considering an additional phase shift of eiπ/2 during each transmission through a mirror,
+
+Ecirc=it1Einc+r1r2e−i2ϕEcirc⇒EcircEinc=it11−r1r2e−i2ϕ,Etrans=it2Ecirce−iϕ⇒EtransEinc=−t1t2e−iϕ1−r1r2e−i2ϕ,
+resulting in
+
+Atrans′=ItransIinc=|Etrans|2|Einc|2=|−t1t2e−iϕ|2|1−r1r2e−i2ϕ|2=(1−R1)(1−R2)(1−R1R2)2+4R1R2sin2(ϕ).
+Alternatively, Atrans′ can be obtained via the round-trip-decay approach by tracing the infinite number of round trips that the incident electric field Einc exhibits after entering the resonator and accumulating the electric field Etrans transmitted in all round trips. The field transmitted after the first propagation and the smaller and smaller fields transmitted after each consecutive propagation through the resonator are
+
+Etrans,1=Eincit1it2e−iϕ=−Einct1t2e−iϕ,Etrans,m+1=Etrans,mr1r2e−i2ϕ,
+respectively. Exploiting
+
+∑m=0∞xm=11−x⇒Etrans=∑m=1∞Etrans,m=Einc−t1t2e−iϕ1−r1r2e−i2ϕ
+results in the same Etrans/Einc as above, therefore the same Airy distribution Atrans′ derives. However, this approach is physically misleading, because it assumes that interference takes place between the outcoupled beams after mirror 2, outside the resonator, rather than the launched and circulating beams after mirror 1, inside the resonator. Since it is interference that modifies the spectral contents, the spectral intensity distribution inside the resonator would be the same as the incident spectral intensity distribution, and no resonance enhancement would occur inside the resonator.
+
+
+=== Airy distribution as a sum of mode profiles ===
+Physically, the Airy distribution is the sum of mode profiles of the longitudinal resonator modes. Starting from the electric field Ecirc circulating inside the resonator, one considers the exponential decay in time of this field through both mirrors of the resonator, Fourier transforms it to frequency space to obtain the normalized spectral line shapes γ~q(ν), divides it by the round-trip time tRT to account for how the total circulating electric-field intensity is longitudinally distributed in the resonator and coupled out per unit time, resulting in the emitted mode profiles,
+
+γq,emit(ν)=1tRTγ~q(ν),
+and then sums over the emitted mode profiles of all longitudinal modes
+
+∑q=−∞∞γq,emit(ν)=1−R1R2(1−R1R2)2+4R1R2sin2(ϕ)=Aemit,
+thus equaling the Airy distribution Aemit.
+The same simple scaling factors that provide the relations between the individual Airy distributions also provide the relations among γq,emit(ν) and the other mode profiles:
+
+γq,circ=1R2γq,b-circ=1R1R2γq,RT=11−R2γq,trans=1(1−R1)R2γq,back=11−R1R2γq,emit,
+γq′,circ′=1R2γq′,b-circ′=1R1R2γq′,RT′=11−R2γq′,trans′=1(1−R1)R2γq′,back′=11−R1R2γq′,emit′,
+γq,circ′=(1−R1)γq,circ.
+
+
+=== Characterizing the Fabry–Pérot resonator: Lorentzian linewidth and finesse ===
+The Taylor criterion of spectral resolution proposes that two spectral lines can be resolved if the individual lines cross at half intensity. When launching light into the Fabry–Pérot resonator, by measuring the Airy distribution, one can derive the total loss of the Fabry–Pérot resonator via recalculating the Lorentzian linewidth Δνc, displayed (blue line) relative to the free spectral range in the figure "Lorentzian linewidth and finesse versus Airy linewidth and finesse of a Fabry–Pérot resonator".
+
+The underlying Lorentzian lines can be resolved as long as the Taylor criterion is obeyed (see figure "The physical meaning of the Lorentzian finesse"). Consequently, one can define the Lorentzian finesse of a Fabry–Pérot resonator:
+
+ℱc=ΔνFSRΔνc=2π−ln⁡(R1R2).
+It is displayed as the blue line in the figure "The physical meaning of the Lorentzian finesse". The Lorentzian finesse ℱc has a fundamental physical meaning: it describes how well the Lorentzian lines underlying the Airy distribution can be resolved when measuring the Airy distribution. At the point where
+
+Δνc=ΔνFSR⇒R1R2=e−2π≈0.001867,
+equivalent to ℱc=1, the Taylor criterion for the spectral resolution of a single Airy distribution is reached. Under this point, ℱc<1, two spectral lines cannot be distinguished. For equal mirror reflectivities, this point occurs when R1=R2≈4.32%. Therefore, the linewidth of the Lorentzian lines underlying the Airy distribution of a Fabry–Pérot resonator can be resolved by measuring the Airy distribution, hence its resonator losses can be spectroscopically determined, until this point.
+
+
+=== Scanning the Fabry–Pérot resonator: Airy linewidth and finesse ===
+ 
+
+When the Fabry–Pérot resonator is used as a scanning interferometer, i.e., at varying resonator length (or angle of incidence), one can spectroscopically distinguish spectral lines at different frequencies within one free spectral range. Several Airy distributions Atrans′′(ν), each one created by an individual spectral line, must be resolved. Therefore, the Airy distribution becomes the underlying fundamental function and the measurement delivers a sum of Airy distributions. The parameters that properly quantify this situation are the Airy linewidth ΔνAiry and the Airy finesse ℱAiry. The FWHM linewidth ΔνAiry of the Airy distribution Atrans′′(ν) is
+
+ΔνAiry=ΔνFSR2πarcsin⁡(1−R1R22R1R24).
+The Airy linewidth ΔνAiry is displayed as the green curve in the figure "Lorentzian linewidth and finesse versus Airy linewidth and finesse of a Fabry–Pérot resonator".
+The concept of defining the linewidth of the Airy peaks as FWHM breaks down at ΔνAiry=ΔνFSR (solid red line in the figure "Airy distribution Atrans′′"), because at this point the Airy linewidth instantaneously jumps to an infinite value for arcsin function. For lower reflectivity values of R1R2, the FWHM linewidth of the Airy peaks is undefined. The limiting case occurs at
+
+ΔνAiry=ΔνFSR⇒1−R1R22R1R24=1⇒R1R2≈0.02944.
+For equal mirror reflectivities, this point is reached when R1=R2≈17.2% (solid red line in the figure "Airy distribution Atrans′′").
+The finesse of the Airy distribution of a Fabry–Pérot resonator, which is displayed as the green curve in the figure "Lorentzian linewidth and finesse versus Airy linewidth and finesse of a Fabry–Pérot resonator" in direct comparison with the Lorentzian finesse ℱc, is defined as
+
+ℱAiry=ΔνFSRΔνAiry=π2[arcsin⁡(1−R1R22R1R24)]−1.
+When scanning the length of the Fabry–Pérot resonator (or the angle of incident light), the Airy finesse quantifies the maximum number of Airy distributions created by light at individual frequencies νm within the free spectral range of the Fabry–Pérot resonator, whose adjacent peaks can be unambiguously distinguished spectroscopically, i.e., they do not overlap at their FWHM (see figure "The physical meaning of the Airy finesse"). This definition of the Airy finesse is consistent with the Taylor criterion of the resolution of a spectrometer. Since the concept of the FWHM linewidth breaks down at ΔνAiry=ΔνFSR, consequently the Airy finesse is defined only until ℱAiry=1, see the figure "Lorentzian linewidth and finesse versus Airy linewidth and finesse of a Fabry–Pérot resonator".
+Often the unnecessary approximation sin⁡(ϕ)≈ϕ is made when deriving from Atrans′′ the Airy linewidth ΔνAiry. In contrast to the exact solution above, it leads to
+
+ΔνAiry≈ΔνFSR1π1−R1R2R1R24⇒ℱAiry=ΔνFSRΔνAiry≈πR1R241−R1R2.
+This approximation of the Airy linewidth, displayed as the red curve in the figure "Lorentzian linewidth and finesse versus Airy linewidth and finesse of a Fabry–Pérot resonator", deviates from the correct curve at low reflectivities and incorrectly does not break down when ΔνAiry>ΔνFSR. This approximation is then typically also used to calculate the Airy finesse.
+
+
+=== Frequency-dependent mirror reflectivities ===
+The more general case of a Fabry–Pérot resonator with frequency-dependent mirror reflectivities can be treated with the same equations as above, except that the photon decay time τc(ν) and linewidth Δνc(ν) now become local functions of frequency. Whereas the photon decay time is still a well-defined quantity, the linewidth loses its meaning, because it resembles a spectral bandwidth, whose value now changes within that very bandwidth. Also in this case each Airy distribution is the sum of all underlying mode profiles which can be strongly distorted. An example of the Airy distribution Atrans′′ and a few of the underlying mode profiles γq,trans′(ν) is given in the figure "Example of a Fabry–Pérot resonator with frequency-dependent mirror reflectivity".
+
+
+=== Fabry–Pérot resonator with intrinsic optical losses ===
+Intrinsic propagation losses inside the resonator can be quantified by an intensity-loss coefficient αloss per unit length or, equivalently, by the intrinsic round-trip loss 
+LRT, such that
+
+1−LRT=e−αloss2ℓ=e−tRT/τloss.
+The additional loss shortens the photon-decay time τc of the resonator:
+
+1τc=1τout+1τloss=−ln⁡[R1R2(1−LRT)]tRT=−ln⁡[R1R2]tRT+cαloss.
+where c is the light speed in cavity. The generic Airy distribution or internal resonance enhancement factor Acirc is then derived as above by including the propagation losses via the amplitude-loss coefficient αloss/2:
+
+Ecirc=Elaun+ERT=Elaun+r1r2e−(αloss/2)2ℓe−i2ϕEcirc⇒EcircElaun=11−r1r2e−αlossℓe−i2ϕ⇒
+Acirc=IcircIlaun=|Ecirc|2|Elaun|2=1|1−r1r2e−αlossℓe−i2ϕ|2=1(1−R1R2e−αlossℓ)2+4R1R2e−αlossℓsin2(ϕ).
+The other Airy distributions can then be derived as above by additionally taking into account the propagation losses. Particularly, the transfer function with loss becomes
+
+Atrans′=ItransIinc=(1−R1)(1−R2)e−αlossℓAcirc=(1−R1)(1−R2)e−αlossℓ(1−R1R2e−αlossℓ)2+4R1R2e−αlossℓsin2(ϕ).
+
+
+=== Description of the Fabry–Pérot resonator in wavelength space ===
+
+The varying transmission function of an etalon is caused by interference between the multiple reflections of light between the two reflecting surfaces. Constructive interference occurs if the transmitted beams are in phase, and this corresponds to a high-transmission peak of the etalon. If the transmitted beams are out-of-phase, destructive interference occurs and this corresponds to a transmission minimum. Whether the multiply reflected beams are in phase or not depends on the wavelength (λ) of the light (in vacuum), the angle the light travels through the etalon (θ), the thickness of the etalon (ℓ) and the refractive index of the material between the reflecting surfaces (n).
+The phase difference between each successive transmitted pair (i.e. T2 and T1 in the diagram) is given by
+
+δ=(2πλ)2nℓcos⁡θ.
+If both surfaces have a reflectance R, the transmittance function of the etalon is given by
+
+Te=(1−R)21−2Rcos⁡δ+R2=11+Fsin2(δ2),
+where
+
+F=4R(1−R)2
+is the coefficient of finesse.
+Maximum transmission (Te=1) occurs when the optical path length difference (2nlcos⁡θ) between each transmitted beam is an integer multiple of the wavelength. In the absence of absorption, the reflectance of the etalon Re is the complement of the transmittance, such that Te+Re=1. The maximum reflectivity is given by
+
+Rmax=1−11+F=4R(1+R)2,
+and this occurs when the path-length difference is equal to half an odd multiple of the wavelength.
+The wavelength separation between adjacent transmission peaks is called the free spectral range (FSR) of the etalon, Δλ, and is given by:
+
+Δλ=λ022ngℓcos⁡θ+λ0≈λ022ngℓcos⁡θ,
+where λ0 is the central wavelength of the nearest transmission peak and ng is the group refractive index. The FSR is related to the full-width half-maximum, δλ, of any one transmission band by a quantity known as the finesse:
+
+ℱ=Δλδλ=π2arcsin⁡(1F).
+This is commonly approximated (for R > 0.5) by
+
+ℱ≈πF2=πR121−R.
+If the two mirrors are not equal, the finesse becomes
+
+ℱ≈π(R1R2)141−(R1R2)12.
+Etalons with high finesse show sharper transmission peaks with lower minimum transmission coefficients. In the oblique incidence case, the finesse will depend on the polarization state of the beam, since the value of R, given by the Fresnel equations, is generally different for p and s polarizations.
+Two beams are shown in the diagram at the right, one of which (T0) is transmitted through the etalon, and the other of which (T1) is reflected twice before being transmitted. At each reflection, the amplitude is reduced by R, while at each transmission through an interface the amplitude is reduced by T. Assuming no absorption, conservation of energy requires T + R = 1. In the derivation below, n is the index of refraction inside the etalon, and n0 is that outside the etalon. It is presumed that n > n0. The incident amplitude at point a is taken to be one, and phasors are used to represent the amplitude of the radiation. The transmitted amplitude at point b will then be
+
+t0=Teikℓ/cos⁡θ,
+where k=2πn/λ is the wavenumber inside the etalon, and λ is the vacuum wavelength. At point c the transmitted amplitude will be
+
+t'1=TRe3ikℓ/cos⁡θ.
+The total amplitude of both beams will be the sum of the amplitudes of the two beams measured along a line perpendicular to the direction of the beam. The amplitude t0 at point b can therefore be added to t'1 retarded in phase by an amount k0ℓ0, where k0=2πn0/λ is the wavenumber outside of the etalon. Thus
+
+t1=TRe(3ikℓ/cos⁡θ)−ik0ℓ0,
+where ℓ0 is
+
+ℓ0=2ℓtan⁡θsin⁡θ0.
+The phase difference between the two beams is
+
+δ=2kℓcos⁡θ−k0ℓ0.
+The relationship between θ and θ0 is given by Snell's law:
+
+nsin⁡θ=n0sin⁡θ0,
+so that the phase difference may be written as
+
+δ=2kℓcos⁡θ.
+To within a constant multiplicative phase factor, the amplitude of the mth transmitted beam can be written as
+
+tm=TRmeimδ.
+The total transmitted amplitude is the sum of all individual beams' amplitudes:
+
+t=∑m=0∞tm=T∑m=0∞Rmeimδ.
+The series is a geometric series, whose sum can be expressed analytically. The amplitude can be rewritten as
+
+t=T1−Reiδ.
+The intensity of the beam will be just t times its complex conjugate. Since the incident beam was assumed to have an intensity of one, this will also give the transmission function:
+
+Te=tt∗=T21+R2−2Rcos⁡δ.
+For an asymmetrical cavity, that is, one with two different mirrors, the general form of the transmission function is
+
+Te=T1T21+R1R2−2R1R2cos⁡δ.
+A Fabry–Pérot interferometer differs from a Fabry–Pérot etalon in the fact that the distance ℓ between the plates can be tuned in order to change the wavelengths at which transmission peaks occur in the interferometer. Due to the angle dependence of the transmission, the peaks can also be shifted by rotating the etalon with respect to the beam.
+Another expression for the transmission function was already derived in the description in frequency space as the infinite sum of all longitudinal mode profiles. Defining γ=ln⁡(1R) the above expression may be written as
+
+Te=T21−R2(sinh⁡γcosh⁡γ−cos⁡δ).
+The second term is proportional to a wrapped Lorentzian distribution so that the transmission function may be written as a series of Lorentzian functions:
+
+Te=2πT21−R2∑ℓ=−∞∞L(δ−2πℓ;γ),
+where
+
+L(x;γ)=γπ(x2+γ2).

@@ -1,0 +1,192 @@
+In probability theory and statistics, the Markov property is the memoryless property of a stochastic process, which means that its future evolution is independent of its history. It is named after the Russian mathematician Andrey Markov. The term strong Markov property is similar to the Markov property, except that the meaning of "present" is defined in terms of a random variable known as a stopping time.
+The term Markov assumption is used to describe a model where the Markov property is assumed to hold, such as a hidden Markov model.
+A Markov random field extends this property to two or more dimensions or to random variables defined for an interconnected network of items. An example of a model for such a field is the Ising model.
+A discrete-time stochastic process satisfying the Markov property is known as a Markov chain.
+
+
+== Introduction ==
+A stochastic process has the Markov property if the conditional probability distribution of future states of the process (conditional on both past and present values) depends only upon the present state; that is, given the present, the future does not depend on the past. A process with this property is said to be Markov or Markovian and known as a Markov process. Two famous classes of Markov process are the Markov chain and Brownian motion.
+Note that there is a subtle, often overlooked and very important point that is often missed in the plain English statement of the definition: the statespace of the process is constant through time. The conditional description involves a fixed "bandwidth". For example, without this restriction we could augment any process to one which includes the complete history from a given initial condition and it would be made to be Markovian. But the state space would be of increasing dimensionality over time and does not meet the definition.
+
+
+== History ==
+
+
+== Definition ==
+There are different formulations of the Markov property in the literature, depending on the assumed level of generality. In the following, some definitions are presented.
+
+
+=== Markov property in discrete time with discrete state space ===
+
+A sequence X1,X2,… of random variables with values in ℕ possesses the Markov property, if for all x1,…,xn+1∈ℕ, n∈ℕ, it holds
+P(Xn+1=xn+1∣Xn=xn,…,X1=x1)=P(Xn+1=xn+1∣Xn=xn),
+if P(Xn=xn,…,X1=x1)>0. In other words, the distribution of Xn+1 depend solely on the state of Xn and is independent of the state at any time previous to n, which corresponds precisely to the intuition described in the introduction. The Markov property can be defined in the very same way for any finite or countable state space S.
+
+
+=== Markov property in continuous time with discrete state space ===
+Let X=(Xt)t≥0 be a stochastic process with values in ℕ. Then X possesses the Markov property, if for all 0≤t1<⋯<tn+1 and x1,…,xn+1∈ℕ, n∈ℕ, and it holds
+P(Xtn+1=xn+1∣Xtn=xn,…,Xt1=x1)=P(Xtn+1=xn+1∣Xtn=xn),
+if P(Xtn=xn,…,Xt1=x1)>0.
+
+
+=== Markov property in general ===
+The previous definitions can be significantly generalized to a wide class of state spaces and even to different notions of "time" (other than ℕ and [0,∞)).
+Let (Ω,ℱ,P) be a probability space with a filtration (ℱs, s∈I), for some (totally ordered) index set I; and let (S,Σ) be a measurable space. An (S,Σ)-valued stochastic process X={Xt:Ω→S}t∈I adapted to the filtration is said to possess the Markov property if, for each A∈Σ  and each s,t∈I with s<t, it holds
+
+P(Xt∈A∣ℱs)=P(Xt∈A∣Xs).
+
+In the case where S is a discrete set with the discrete sigma algebra and I=ℕ, this reduces to the discrete Markov property written above.
+If I=[0,∞), then X is called time-homogeneous if for all t,s≥0 the weak Markov property holds:
+
+P(Xt+s∈A∣ℱs)=P(Xt∈A∣X0=x)|x=Xs=:PXs(Xt∈A).
+The newly introduced probability measure Px(Xt∈⋅), x∈S, has the following intuition: It gives the probability that the process X lies in some set at time t, when it was started in x at time zero. The function Pt(x,A):=Px(Xt∈A), (t,x,A)∈ℝ+×S×Σ, is also called the transition function of X and the collection (Pt)t≥0 its transition semigroup.
+
+
+== Alternative formulations ==
+There exists multiple alternative formulations of the elementary Markov property described above. The following are all equivalent:
+
+For all t≥0 the σ-algebras ℱt and ℱt′:=σ(Xs:s≥t) are conditionally independent given Xt. In other words, for all A∈ℱt, B∈ℱt′:
+P(A∩B∣Xt)=P(A∣Xt)P(B∣Xt).
+
+For all t≥0, B∈ℱt′:
+P(B∣ℱt)=P(B∣Xt).
+
+For all t≥0, A∈ℱt:
+P(A∣ℱt')=P(A∣Xt).
+
+For all t≥0 and Y:Ω→ℝ bounded and ℱt′-measurable
+E⁡[Y∣ℱt]=E⁡[Y∣Xt].
+
+For all t≥s≥0 and f:S→ℝ bounded and measurable
+E⁡[f(Xt)∣ℱs]=E⁡[f(Xt)∣Xs].
+
+For all t≥s≥0 and f:S→ℝ continuous with compact support
+E⁡[f(Xt)∣ℱs]=E⁡[f(Xt)∣Xs].
+
+For all 0≤s1<...<sn<s<t and f:S→ℝ continuous with compact support
+E⁡[f(Xt)∣Xs,Xsn,...,Xs1]=E⁡[f(Xt)∣Xs].  In particular, if S=ℕ, then any function f is continuous, and by choosing f=1{x} the Markov property for continuous time and discrete state space follows.
+If there exists a so-called shift-semigroup (θt)t≥0, i.e., functions θt:Ω→Ω such that
+
+θ0=idΩ,
+θt∘θs=θt+s∀s,t≥0 (semigroup property),
+Xt∘θs=Xt+s∀s,t≥0,
+then the Markov property is equivalent to:
+
+For all t≥0 and Λ∈ℱ0′
+P(θt−1(Λ)∣ℱt)=P(θt−1(Λ)∣Xt).
+
+For all t≥0 and Y:Ω→ℝ bounded and ℱ0′-measurable
+E⁡[Y∘θt∣ℱt]=E⁡[Y∘θt∣Xt].
+Depending on the situation, some formulations might be easier to verify or to use than others.
+
+
+== Strong Markov property ==
+Suppose that X=(Xt:t≥0) is a stochastic process on a probability space (Ω,ℱ,P) with natural filtration {ℱt}t≥0. Then for any stopping time τ on Ω, we can define
+
+ℱτ={A∈ℱ:∀t≥0,{τ≤t}∩A∈ℱt}.
+Then X is said to have the strong Markov property if, for each stopping time τ, conditional on the event {τ<∞}, we have that for each t≥0, Xτ+t is independent of ℱτ given Xτ. This is equivalent to
+
+P(Xτ+t∈A,τ<∞∣ℱτ)=1{τ<∞}P(Xt∈A∣X0=Xτ) for all A∈ℱ,
+where 1{τ<∞} denotes to indicator function of the set {τ<∞}.
+The strong Markov property implies the ordinary Markov property since by taking the stopping time τ=t, the ordinary Markov property can be deduced. The converse is in general not true.
+The strong Markov property only leads to non-trivial results in continuous time (i.e., results which do not hold with merely the Markov property), as in the discrete case the strong and the elementary Markov property are equivalent.
+
+
+== Feller property ==
+
+Although the strong Markov property is in general stronger than the elementary Markov property, it is fulfilled by Markov processes with sufficiently "nice" regularity properties.
+A continuous time, homogeneous Markov process is said to have the Feller property, if its transition semigroup (Pt)t≥0 (see above) fulfills
+
+Ptf:=∫f(x)Pt(⋅,dx)∈C0(S) for all f∈C0(S),
+limt→0‖Ptf−f‖∞=0 for all f∈C0(S),
+where C0(S) denotes the set of continuous functions vanishing at infinity and ‖⋅‖∞ the sup norm.
+
+
+== Implications ==
+
+
+=== Discrete time ===
+
+
+=== Continuous time ===
+In continuous time, the elementary Markov property is a rather weak condition and does not imply particularly interesting properties other than maybe the fact that for a Markov process X=(Xt)t≥0 the reverse process (XT−t)t≥0 from a time T>0 has again the Markov property.
+If X is time-homogeneous and fulfills the weak Markov property, then already a few more statements can be made.
+
+The law of the process on the path space (ℝ[0,∞),ℬ(ℝ)⊗[0,∞)) is uniquely determined by its transition semigroup (Pt)t≥0 and the distribution of X0.
+For any α>0 and bounded, non-negative, measurable function f, the process
+Zt=e−αtEXt[∫0∞e−αsf(Xs)ds],t≥0,is a supermartingale and
+Yt=∫0te−αsf(Xs)ds+e−αtEXt[∫0∞e−αsf(Xs)ds],t≥0, is a uniformly integrable martingale.
+However, the weak Markov property alone is still too general to imply much more than the above properties. Most statements on Markov processes require the Feller property (see above), which provides more regularity of the transition semigroup.
+In the following, let X be a Feller process, that is, a time-homogeneous Markov process with the Feller property, in a filtration (ℱt)t≥0 with values in a Polish space S and (Pt)t≥0 being its transition semigroup.
+
+
+==== Path properties ====
+If the filtration (ℱt)t≥0 is augmented, then X has a modification with right-continuous (even càdlàg) paths, and this modification has the strong Markov property. Thus, Feller processes are often assumed to be right-continuous strong Markov processes without further mention. 
+
+
+==== Dynkin formula ====
+
+Let τ be any stopping time such that E⁡[τ]<∞ and let f∈C0(S) be such that
+Af(x):=limt→0Ex[f(Xt)]−f(x)t,x∈S,
+exists (A is the infinitesimal generator of X). Then, for all x∈S,
+Ex[f(Xτ)]=f(x)+Ex[∫0τAf(Xt)dt].
+
+
+==== Recurrence and transience ====
+For a set A⊂S, one might be interested in the question whether the process will return infinitely often to the set A. Defining the set of paths under which the later holds as
+R(A):={lim supt→∞1A(Xt)=1},
+the set A is called recurrent, if P(R(A))=1, and transient, if P(R(A))=0.
+In general, a set may be neither recurrent nor transient. For Feller processes, however, the following two conditions are equivalent.
+
+Every bounded function f (on Ω) that is invariant with respect to the shift, that is, f∘θt=f for all t≥0, is already constant.
+Every set is either recurrent or transient.
+
+
+==== Doob's h-transform ====
+
+The strong Markov property is conserved under an h-transform–a method introduced by J.L. Doob to manipulate Markov processes. For a function h:S→(0,∞) fulfilling
+E⁡[h(Xt)]=∫Sh(y)Pt(x,dy)=h(x),∀x∈S,t≥0,
+the h-transformed process Xh is the (homogeneous) Markov process with transition function
+Pth(x,A)=1h(x)∫Ah(y)Pt(x,dy),∀x∈S,A∈ℬ(S),t≥0.
+As mentioned above, if X~ is a right-continuous modification of the original process X with the strong Markov property, then its h-transform X~h is a right-continuous strong Markov process as well.
+
+
+==== Time reversal ====
+Let X~ be a right-continuous modification of the original process X with the strong Markov property and suppose X~ is killed at a random time ξ with P(ξ<∞)>0 (this means that for t≥ξ the process is sent to a so-called cemetery point ∂∉S) in such a way that the killed process is still a homogeneous Markov process. Then the reverse process
+Xt←(ω)={X~ξ−t(ω), if 0<t≤ξ(ω),∂, if t>ξ(ω) or ξ(ω)=∞
+is a left-continuous homogeneous Markov process with semigroup (Pt←)t≥0. If Pt← and Pt are understood as operators Pt:f↦∫Sf(x)Pt(⋅,dx), then Pt← is the adjoint of Pt with respect to the scalar product induced by the measure
+G(A)=∫0∞E⁡[Pt(X~0,A)]dt,A∈ℬ(S),
+in the sense
+⟨Pt←f,g⟩G=⟨f,Ptg⟩G=∫Sf(x)Ptg(x)dG(x)
+for all continuous functions f,g∈C(S). 
+Moreover, if there exists a measure ν such that ⟨Ptf,g⟩ν=⟨f,Ptg⟩ν (in this case X~ is called self-dual) and the measure G is absolutely continuous with respect to ν, then X← has the same transition probabilities as the h-transform X~h with h=dG/dν. So in particular, if X~0h and X0← have the same distribution, then X←and X~h are the same process.
+
+
+== Examples ==
+
+
+=== Intuitive example ===
+Assume that an urn contains two red balls and one green ball. One ball was drawn yesterday, one ball was drawn today, and the final ball will be drawn tomorrow. All of the draws are "without replacement".
+Suppose you know that today's ball was red, but you have no information about yesterday's ball. The chance that tomorrow's ball will be red is 1/2. That's because the only two remaining outcomes for this random experiment are:
+
+On the other hand, if you know that both today and yesterday's balls were red, then you are guaranteed to get a green ball tomorrow.
+This discrepancy shows that the probability distribution for tomorrow's color depends not only on the present value, but is also affected by information about the past. This stochastic process of observed colors doesn't have the Markov property. Using the same experiment above, if sampling "without replacement" is changed to sampling "with replacement," the process of observed colors will have the Markov property.
+
+
+=== Stochastic processes ===
+Many prominent stochastic processes are Markov processes: The Brownian motion, the Brownian bridge, the stochastic exponential, the Ornstein-Uhlenbeck process and the Poisson process have the Markov property.
+More generally, any semimartingale X with values in ℝn that is given by the stochastic differential equation
+
+Xt=X0+∑i=1d[∫0tgi(Xs)ds+∫0tfi(Xs)dBsi],
+where B=(B1,...,Bd) is a d-dimensional Brownian motion and f1,...,fd,g1,...,gd:ℝn→ℝn are autonomous (i.e., they do not depend on time) Lipschitz functions, is time-homogeneous and has the strong Markov property. Iff1,...,fd,g1,...,gd are not autonomous, then X still has the elementary Markov property.
+
+
+== Applications ==
+
+
+=== Forecasting ===
+In the fields of predictive modelling and probabilistic forecasting, the Markov property is considered desirable since it may enable the reasoning and resolution of the problem that otherwise would not be possible to be resolved because of its intractability. Such a model is known as a Markov model.
+
+
+=== Markov Chain Monte Carlo ===
+An application of the Markov property in a generalized form is in Markov chain Monte Carlo computations in the context of Bayesian statistics.

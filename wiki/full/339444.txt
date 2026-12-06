@@ -1,0 +1,258 @@
+In mathematics and physics, Laplace's equation is a second-order partial differential equation named after Pierre-Simon Laplace, who first studied its properties in 1786. This is often written as
+∇2f=0 or Δf=0,
+where Δ=∇⋅∇=∇2 is the Laplace operator, ∇⋅ is the divergence operator (also symbolized "div"), ∇ is the gradient operator (also symbolized "grad"), and f(x,y,z) is a twice-differentiable real-valued function. The Laplace operator therefore maps a scalar function to another scalar function.
+If the right-hand side is specified as a given function, h(x,y,z), we have
+Δf=h
+This is called Poisson's equation, a generalization of Laplace's equation. Laplace's equation and Poisson's equation are the simplest examples of elliptic partial differential equations. Laplace's equation is also a special case of the Helmholtz equation.
+The general theory of solutions to Laplace's equation is known as potential theory. The twice continuously differentiable solutions of Laplace's equation are the harmonic functions, which are important in multiple branches of physics, notably electrostatics, gravitation, and fluid dynamics. In the study of heat conduction, the Laplace equation is the steady-state heat equation. In general, Laplace's equation describes situations of equilibrium, or those that do not depend explicitly on time.
+
+
+== Forms in different coordinate systems ==
+In rectangular coordinates,
+∇2f=∂2f∂x2+∂2f∂y2+∂2f∂z2=0.
+In cylindrical coordinates,
+∇2f=1r∂∂r(r∂f∂r)+1r2∂2f∂ϕ2+∂2f∂z2=0.
+In spherical coordinates, using the (r,θ,φ) convention,
+∇2f=1r2∂∂r(r2∂f∂r)+1r2sin⁡θ∂∂θ(sin⁡θ∂f∂θ)+1r2sin2θ∂2f∂φ2=0.
+More generally, in arbitrary curvilinear coordinates (ξi),
+∇2f=∂∂ξj(∂f∂ξkgkj)+∂f∂ξjgjmΓmnn=0,
+or 
+∇2f=1|g|∂∂ξi(|g|gij∂f∂ξj)=0,(g=det⁡{gij})
+where gij is the Euclidean metric tensor relative to the new coordinates and Γ denotes its Christoffel symbols.
+
+
+== Boundary conditions ==
+
+The Dirichlet problem for Laplace's equation consists of finding a solution φ on some domain D such that φ on the boundary of D is equal to some given function. Since the Laplace operator appears in the heat equation, one physical interpretation of this problem is as follows: fix the temperature on the boundary of the domain according to the given specification of the boundary condition. Allow heat to flow until a stationary state is reached in which the temperature at each point on the domain does not change anymore. The temperature distribution in the interior will then be given by the solution to the corresponding Dirichlet problem.
+The Neumann boundary conditions for Laplace's equation specify not the function φ itself on the boundary of D but its normal derivative. Physically, this corresponds to the construction of a potential for a vector field whose effect is known at the boundary of D alone. For the example of the heat equation it amounts to prescribing the heat flux through the boundary. In particular, at an adiabatic boundary, the normal derivative of φ is zero.
+Solutions of Laplace's equation are called harmonic functions; they are all analytic within the domain where the equation is satisfied. If any two functions are solutions to Laplace's equation (or any linear homogeneous differential equation), their sum (or any linear combination) is also a solution. This property, called the principle of superposition, is very useful. For example, solutions to complex problems can be constructed by summing simple solutions.
+
+
+=== Details ===
+For a domain D⊂𝐑n, the most common boundary value problems for Laplace's equation are the Dirichlet problem, in which the boundary values of the unknown function are prescribed, and the Neumann problem, in which its outward normal derivative is prescribed.
+If D is bounded and connected, then a harmonic function is uniquely determined by its Dirichlet boundary values; this follows from the maximum principle. For the Neumann problem, uniqueness holds only up to an additive constant. Moreover, if u is harmonic in D, then the divergence theorem implies the compatibility condition
+∫∂D∂u∂νdS=0.
+Hence a necessary condition for solvability of the Neumann problem with prescribed flux g is
+∫∂DgdS=0. A third classical boundary condition is the Robin boundary condition, which prescribes a linear combination of the function and its normal derivative on the boundary.
+In special domains, solutions can be written explicitly by integral formulas. For the unit disk 𝔻⊂𝐂, the solution of the Dirichlet problem with continuous boundary data f is given by the Poisson kernel formula
+u(reiθ)=12π∫02π1−r21−2rcos⁡(θ−φ)+r2f(eiφ)dφ.
+Similarly, in the upper half-space 𝐑+n={(x′,xn)∈𝐑n−1×𝐑:xn>0}, harmonic functions with suitable boundary data are represented by the Poisson integral
+u(x′,xn)=cn∫𝐑n−1xn(|x′−y|2+xn2)n/2f(y)dy.
+These kernels are densities of the harmonic measure with respect to boundary measure in these model domains.
+
+
+=== Existence theory and boundary regularity ===
+A classical approach to the Dirichlet problem for Laplace's equation is the Perron method, which constructs a candidate solution as the supremum of all subharmonic functions lying below the prescribed boundary data. The resulting Perron solution is harmonic in the domain; the subtle question is whether it attains the desired boundary values at every boundary point.
+This leads to the notion of a regular boundary point. A boundary point is regular if the solution of the Dirichlet problem converges to the prescribed boundary value there. A sufficient condition is the existence of a barrier at that point, namely a superharmonic function that vanishes at the point and is positive elsewhere near the boundary.
+For Laplace's equation, regularity of boundary points is characterized by the classical Wiener criterion, which gives a necessary and sufficient condition in terms of capacity. In this way, solvability of the Dirichlet problem is tied to the fine geometric structure of the boundary.
+
+
+== Weak solutions and Dirichlet principle ==
+Laplace's equation can also be interpreted in a weak sense. A function u∈Hloc1(Ω) is called weakly harmonic if
+∫Ω∇u⋅∇φdx=0
+for every test function φ∈Cc∞(Ω). By Weyl's lemma, every weakly harmonic function is in fact smooth, and indeed real analytic.
+Harmonic functions also admit a variational characterization. Among functions with fixed boundary values, the solutions of Laplace's equation are exactly the minimizers of the Dirichlet energy
+E(u)=12∫Ω|∇u|2dx.
+This is known as Dirichlet's principle.
+
+
+== Kelvin transform ==
+A classical symmetry of Laplace's equation is inversion in the unit sphere. If u is harmonic in a domain Ω⊂𝐑n∖{0}, then its Kelvin transform
+(Ku)(x)=|x|2−nu(x|x|2)
+is harmonic in the inverted domain
+Ω∗={x|x|2:x∈Ω}.
+In dimension n=2, the factor |x|2−n is equal to 1, so the transform reduces to composition with inversion.
+The Kelvin transform is useful for converting interior problems into exterior problems, for studying isolated singularities, and for analyzing the behavior of harmonic functions at infinity.
+
+
+== In two dimensions ==
+Laplace's equation in two independent variables in rectangular coordinates has the form 
+∂2ψ∂x2+∂2ψ∂y2≡ψxx+ψyy=0.
+
+
+=== Analytic functions ===
+The real and imaginary parts of a complex analytic function both satisfy the Laplace equation. That is, if z = x + iy, and if 
+f(z)=u(x,y)+iv(x,y),
+then the necessary condition that f(z) be analytic is that u and v be differentiable and that the Cauchy–Riemann equations be satisfied:
+ux=vy,vx=−uy
+where ux is the first partial derivative of u with respect to x.
+It follows that 
+uyy=(−vx)y=−(vy)x=−(ux)x.
+Therefore u satisfies the Laplace equation. A similar calculation shows that v also satisfies the Laplace equation. 
+Conversely, given a harmonic function, it is the real part of an analytic function, f(z) (at least locally). If a trial form is
+f(z)=φ(x,y)+iψ(x,y),
+then the Cauchy–Riemann equations will be satisfied if we set
+ψx=−φy,ψy=φx.
+This relation does not determine ψ, but only its increments:
+dψ=−φydx+φxdy.
+The Laplace equation for φ implies that the integrability condition for ψ is satisfied:
+ψxy=ψyx,
+and thus ψ may be defined by a line integral. The integrability condition and Stokes' theorem implies that the value of the line integral connecting two points is independent of the path. The resulting pair of solutions of the Laplace equation are called conjugate harmonic functions. This construction is only valid locally, or provided that the path does not loop around a singularity. For example, if r and θ are polar coordinates and
+φ=log⁡r,
+then a corresponding analytic function is
+f(z)=log⁡z=log⁡r+iθ.
+However, the angle θ is single-valued only in a region that does not enclose the origin.
+The close connection between the Laplace equation and analytic functions implies that any solution of the Laplace equation has derivatives of all orders, and can be expanded in a power series, at least inside a circle that does not enclose a singularity. This is in sharp contrast to solutions of the wave equation, which generally have less regularity.
+There is an intimate connection between power series and Fourier series. If we expand a function f in a power series inside a circle of radius R, this means that
+f(z)=∑n=0∞cnzn,
+with suitably defined coefficients whose real and imaginary parts are given by 
+cn=an+ibn.
+Therefore
+f(z)=∑n=0∞[anrncos⁡nθ−bnrnsin⁡nθ]+i∑n=1∞[anrnsin⁡nθ+bnrncos⁡nθ],
+which is a Fourier series for f.  These trigonometric functions can themselves be expanded, using multiple angle formulae.
+
+
+=== Fluid flow ===
+
+Let the quantities u and v be the horizontal and vertical components of the velocity field of a steady incompressible, irrotational flow in two dimensions. The continuity condition for an incompressible flow is that 
+ux+vy=0,
+and the condition that the flow be irrotational is that
+∇×𝐕=vx−uy=0.
+If we define the differential of a function ψ by
+dψ=udy−vdx,
+then the continuity condition is the integrability condition for this differential: the resulting function is called the stream function because it is constant along flow lines. The first derivatives of ψ are given by
+ψx=−v,ψy=u,
+and the irrotationality condition implies that ψ satisfies the Laplace equation. The harmonic function φ that is conjugate to ψ is called the velocity potential. The Cauchy–Riemann equations imply that
+φx=ψy=u,φy=−ψx=v.
+Thus every analytic function corresponds to a steady incompressible, irrotational, inviscid fluid flow in the plane. The real part is the velocity potential, and the imaginary part is the stream function.
+
+
+=== Electrostatics ===
+According to Maxwell's equations, an electric field (u, v) in two space dimensions that is independent of time satisfies
+∇×(u,v,0)=(vx−uy)𝐤̂=𝟎,
+and
+∇⋅(u,v)=ρ,
+where ρ is the charge density. The first Maxwell equation is the integrability condition for the differential
+dφ=−udx−vdy,
+so the electric potential φ may be constructed to satisfy
+φx=−u,φy=−v.
+The second of Maxwell's equations then implies that 
+φxx+φyy=−ρ,
+which is the Poisson equation. The Laplace equation can be used in three-dimensional problems in electrostatics and fluid flow just as in two dimensions.
+
+
+== In three dimensions ==
+
+
+=== Fundamental solution ===
+A fundamental solution of Laplace's equation satisfies
+Δu=uxx+uyy+uzz=−δ(x−x′,y−y′,z−z′),
+where the Dirac delta function δ denotes a unit source concentrated at the point (x′, y′, z′). No function has this property: in fact it is a distribution rather than a function; but it can be thought of as a limit of functions whose integrals over space are unity, and whose support (the region where the function is non-zero) shrinks to a point (see weak solution). It is common to take a different sign convention for this equation than one typically does when defining fundamental solutions. This choice of sign is often convenient to work with because −Δ is a positive operator. The definition of the fundamental solution thus implies that, if the Laplacian of u is integrated over any volume that encloses the source point, then
+∭V∇⋅∇udV=−1.
+The Laplace equation is unchanged under a rotation of coordinates, and hence we can expect that a fundamental solution may be obtained among solutions that only depend upon the distance r from the source point. If we choose the volume to be a ball of radius a around the source point, then Gauss's divergence theorem implies that
+−1=∭V∇⋅∇udV=∬SdudrdS=4πa2dudr|r=a.
+It follows that 
+dudr=−14πr2,
+on a sphere of radius r that is centered on the source point, and hence
+u=14πr.
+Note that, with the opposite sign convention (used in physics), this is the potential generated by a point particle, for an inverse-square law force, arising in the solution of the Poisson equation. A similar argument shows that in two dimensions
+u=−log⁡(r)2π.
+where log(r) denotes the natural logarithm. Note that, with the opposite sign convention, this is the potential generated by a pointlike sink (see point particle), which is the solution of the Euler equations in two-dimensional incompressible flow.
+
+
+=== Green's function ===
+A Green's function is a fundamental solution that also satisfies a suitable condition on the boundary S of a volume V. For instance, 
+G(x,y,z;x′,y′,z′)
+may satisfy
+∇⋅∇G=−δ(x−x′,y−y′,z−z′)in V, 
+G=0if(x,y,z)on S.
+Now if u is any solution of the Poisson equation in V:
+∇⋅∇u=−f,
+and u assumes the boundary values g on S, then we may apply Green's identity, (a consequence of the divergence theorem) which states that
+∭V[G∇⋅∇u−u∇⋅∇G]dV=∭V∇⋅[G∇u−u∇G]dV=∬S[Gun−uGn]dS.
+The notations un and Gn denote normal derivatives on S. In view of the conditions satisfied by u and G, this result simplifies to
+u(x′,y′,z′)=∭VGfdV−∬SGngdS.
+Thus the Green's function describes the influence at (x′, y′, z′) of the data f and g. For the case of the interior of a sphere of radius a, the Green's function may be obtained by means of a reflection (Sommerfeld 1949): the source point P at distance ρ from the center of the sphere is reflected along its radial line to a point P' that is at a distance
+ρ′=a2ρ.
+Note that if P is inside the sphere, then P′ will be outside the sphere. The Green's function is then given by
+14πR−a4πρR′,
+where R denotes the distance to the source point P and R′ denotes the distance to the reflected point P′. A consequence of this expression for the Green's function is the Poisson integral formula. Let ρ, θ, and φ be spherical coordinates for the source point P.  Here θ denotes the angle with the vertical axis, which is contrary to the usual American mathematical notation, but agrees with standard European and physical practice. Then the solution of the Laplace equation with Dirichlet boundary values g inside the sphere is given by (Zachmanoglou & Thoe 1986, p. 228)
+u(P)=14πa3(1−ρ2a2)∫02π∫0πg(θ′,φ′)sin⁡θ′(a2+ρ2−2aρcos⁡Θ)32dθ′dφ′ 
+where
+cos⁡Θ=cos⁡θcos⁡θ′+sin⁡θsin⁡θ′cos⁡(φ−φ′)
+is the cosine of the angle between (θ, φ) and (θ′, φ′).  A simple consequence of this formula is that if u is a harmonic function, then the value of u at the center of the sphere is the mean value of its values on the sphere. This mean value property immediately implies that a non-constant harmonic function cannot assume its maximum value at an interior point.
+
+
+=== Laplace's spherical harmonics ===
+
+Laplace's equation in spherical coordinates is:
+∇2f=1r2∂∂r(r2∂f∂r)+1r2sin⁡θ∂∂θ(sin⁡θ∂f∂θ)+1r2sin2θ∂2f∂φ2=0.
+Consider the problem of finding solutions of the form f(r, θ, φ) = R(r) Y(θ, φ).  By separation of variables, two differential equations result by imposing Laplace's equation:
+1Rddr(r2dRdr)=λ,1Y1sin⁡θ∂∂θ(sin⁡θ∂Y∂θ)+1Y1sin2θ∂2Y∂φ2=−λ.
+The second equation can be simplified under the assumption that Y has the form Y(θ, φ) = Θ(θ) Φ(φ). Applying separation of variables again to the second equation gives way to the pair of differential equations
+1Φd2Φdφ2=−m2
+λsin2θ+sin⁡θΘddθ(sin⁡θdΘdθ)=m2
+for some number m. A priori, m is a complex constant, but because Φ must be a periodic function whose period evenly divides 2π, m is necessarily an integer and Φ is a linear combination of the complex exponentials e±imφ. The solution function Y(θ, φ) is regular at the poles of the sphere, where θ = 0, π.  Imposing this regularity in the solution Θ of the second equation at the boundary points of the domain is a Sturm–Liouville problem that forces the parameter λ to be of the form λ = ℓ (ℓ + 1) for some non-negative integer with ℓ ≥ |m|; this is also explained below in terms of the orbital angular momentum.  Furthermore, a change of variables t = cos θ transforms this equation into the Legendre equation, whose solution is a multiple of the associated Legendre polynomial Pℓm(cos θ) .  Finally, the equation for R has solutions of the form R(r) = A rℓ + B r−ℓ − 1; requiring the solution to be regular throughout R3 forces B = 0.
+Here the solution was assumed to have the special form Y(θ, φ) = Θ(θ) Φ(φ).  For a given value of ℓ, there are 2ℓ + 1 independent solutions of this form, one for each integer m with −ℓ ≤ m ≤ ℓ.  These angular solutions are a product of trigonometric functions, here represented as a complex exponential, and associated Legendre polynomials:
+Yℓm(θ,φ)=NeimφPℓm(cos⁡θ)
+which fulfill
+r2∇2Yℓm(θ,φ)=−ℓ(ℓ+1)Yℓm(θ,φ).
+Here Yℓm is called a spherical harmonic function of degree ℓ and order m, Pℓm is an associated Legendre polynomial, N is a normalization constant, and θ and φ represent colatitude and longitude, respectively. In particular, the colatitude θ, or polar angle, ranges from 0 at the North Pole, to π/2 at the Equator, to π at the South Pole, and the longitude φ, or azimuth, may assume all values with 0 ≤ φ < 2π.  For a fixed integer ℓ, every solution Y(θ, φ) of the eigenvalue problem
+r2∇2Y=−ℓ(ℓ+1)Y
+is a linear combination of Yℓm.  In fact, for any such solution, rℓ Y(θ, φ) is the expression in spherical coordinates of a homogeneous polynomial that is harmonic (see below), and so counting dimensions shows that there are 2ℓ + 1 linearly independent such polynomials.
+The general solution to Laplace's equation in a ball centered at the origin is a linear combination of the spherical harmonic functions multiplied by the appropriate scale factor rℓ,
+f(r,θ,φ)=∑ℓ=0∞∑m=−ℓℓfℓmrℓYℓm(θ,φ),
+where the fℓm are constants and the factors rℓ Yℓm are known as solid harmonics. Such an expansion is valid in the ball
+r<R=1lim supℓ→∞|fℓm|1/ℓ.
+For r>R, the solid harmonics with negative powers of r are chosen instead. In that case, one needs to expand the solution of known regions in Laurent series (about r=∞), instead of Taylor series (about r=0), to match the terms and find fℓm.
+
+
+=== Electrostatics and magnetostatics ===
+Let 𝐄 be the electric field, ρ be the electric charge density, and ε0 be the permittivity of free space. Then Gauss's law for electricity (Maxwell's first equation) in differential form states
+∇⋅𝐄=ρε0.
+Now, the electric field can be expressed as the negative gradient of the electric potential V,
+𝐄=−∇V,
+if the field is irrotational, ∇×𝐄=𝟎. The irrotationality of 𝐄 is also known as the electrostatic condition.
+∇⋅𝐄=∇⋅(−∇V)=−∇2V
+∇2V=−∇⋅𝐄
+Plugging this relation into Gauss's law, we obtain Poisson's equation for electricity,
+∇2V=−ρε0.
+In the particular case of a source-free region, ρ=0 and Poisson's equation reduces to Laplace's equation for the electric potential.
+If the electrostatic potential V is specified on the boundary of a region ℛ, then it is uniquely determined. If ℛ is surrounded by a conducting material with a specified charge density ρ, and if the total charge Q is known, then V is also unique.
+For the magnetic field, when there is no free current, ∇×𝐇=𝟎.We can thus define a magnetic scalar potential, ψ, as 
+𝐇=−∇ψ.With the definition of H:
+∇⋅𝐁=μ0∇⋅(𝐇+𝐌)=0,
+it follows that
+∇2ψ=−∇⋅𝐇=∇⋅𝐌.
+Similar to electrostatics, in a source-free region, 𝐌=0 and Poisson's equation reduces to Laplace's equation for the magnetic scalar potential ,
+∇2ψ=0
+A potential that does not satisfy Laplace's equation together with the boundary condition is an invalid electrostatic or magnetic scalar potential.
+
+
+== Gravitation ==
+Let 𝐠 be the gravitational field, ρ the mass density, and G the gravitational constant. Then Gauss's law for gravitation in differential form is
+∇⋅𝐠=−4πGρ.
+The gravitational field is conservative and can therefore be expressed as the negative gradient of the gravitational potential:
+𝐠=−∇V,∇⋅𝐠=∇⋅(−∇V)=−∇2V,⟹∇2V=−∇⋅𝐠.
+Using the differential form of Gauss's law of gravitation, we have
+∇2V=4πGρ,
+which is Poisson's equation for gravitational fields.
+In empty space, ρ=0 and we have
+∇2V=0,
+which is Laplace's equation for gravitational fields.
+
+
+== Brownian motion and harmonic measure ==
+There is a probabilistic interpretation of Laplace's equation in terms of Brownian motion. Let D⊂𝐑n be a bounded domain, let Bt be Brownian motion started at a point x∈D, and let
+τD=inf⁡{t>0:Bt∉D}
+be its first exit time from D. If u is harmonic in D and extends continuously to D‾, then
+u(x)=𝐄x[u(BτD)].
+This is known as Kakutani's formula. It expresses the value of a harmonic function at an interior point as the expected value of its boundary data at the random point where Brownian motion first exits the domain.
+The distribution of the exit point BτD on ∂D is called the harmonic measure of D. Thus harmonic measure gives a probabilistic solution of the Dirichlet problem: the harmonic extension of a boundary function is obtained by averaging the boundary values against the exit distribution of Brownian motion.
+This probabilistic viewpoint also gives short proofs of several basic properties of harmonic functions, including the mean value property, the maximum principle, and uniqueness for the Dirichlet problem.
+
+
+=== Harmonic measure ===
+
+For a bounded domain D⊂𝐑n and a point x∈D, the solution of the Dirichlet problem with boundary data f can be represented in the form
+u(x)=∫∂Df(ξ)dωDx(ξ),
+where ωDx is a probability measure on ∂D called the harmonic measure of D with pole at x. In this way, harmonic measure encodes the influence of the boundary values on the interior solution.
+In classical domains such as the disk or ball, harmonic measure is absolutely continuous with respect to surface measure, and its density is the Poisson kernel. Probabilistically, the harmonic measure is the distribution of the point where Brownian motion started at x first exits the domain.
+
+
+== In the Schwarzschild metric ==
+S. Persides solved the Laplace equation in Schwarzschild spacetime on hypersurfaces of constant t. Using the canonical variables r, θ, φ the solution is
+Ψ(r,θ,φ)=R(r)Yl(θ,φ),
+where Yl(θ, φ) is a spherical harmonic function, and
+R(r)=(−1)l(l!)2rsl(2l)!Pl(1−2rrs)+(−1)l+12(2l+1)!(l)!2rsl+1Ql(1−2rrs).
+Here Pl and Ql are Legendre functions of the first and second kind, respectively, while rs is the Schwarzschild radius. The parameter l is an arbitrary non-negative integer.

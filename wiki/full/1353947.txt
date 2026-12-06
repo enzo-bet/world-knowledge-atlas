@@ -1,0 +1,198 @@
+Second quantization, also referred to as occupation number representation, is a formalism used to describe and analyze quantum many-body systems. In quantum field theory, it is known as canonical quantization, in which the fields (typically as the wave functions of matter) are thought of as field operators, in a manner similar to how the physical quantities (position, momentum, etc.) are thought of as operators in first quantization. The key ideas of this method were introduced in 1927 by Paul Dirac, and were later developed, most notably, by Pascual Jordan and Vladimir Fock.
+In this approach, the quantum many-body states are represented in the Fock state basis, which are constructed by filling up each single-particle state with a certain number of identical particles. The second quantization formalism introduces the creation and annihilation operators to construct and handle the Fock states, providing useful tools to the study of the quantum many-body theory.
+
+
+== Quantum many-body states ==
+The starting point of the second quantization formalism is the notion of indistinguishability of particles in quantum mechanics. Unlike in classical mechanics, where each particle is labeled by a distinct position vector 𝐫i and different configurations of the set of 𝐫is correspond to different many-body states, in quantum mechanics, the particles are identical, such that exchanging two particles, i.e. 𝐫i↔𝐫j, does not lead to a different many-body quantum state. This implies that the quantum many-body wave function must be invariant (up to a phase factor) under the exchange of two particles. According to the statistics of the particles, the many-body wave function can either be symmetric or antisymmetric under the particle exchange:
+
+ΨB(⋯,𝐫i,⋯,𝐫j,⋯)=+ΨB(⋯,𝐫j,⋯,𝐫i,⋯) if the particles are bosons,
+ΨF(⋯,𝐫i,⋯,𝐫j,⋯)=−ΨF(⋯,𝐫j,⋯,𝐫i,⋯) if the particles are fermions.
+This exchange symmetry property imposes a constraint on the many-body wave function. Each time a particle is added or removed from the many-body system, the wave function must be properly symmetrized or anti-symmetrized to satisfy the symmetry constraint. In the first quantization formalism, this constraint is guaranteed  by representing the wave function as linear combination of  permanents (for bosons) or determinants (for fermions) of single-particle states. In the second quantization formalism, the issue of symmetrization is automatically taken care of by the creation and annihilation operators, such that its notation can be much simpler.
+
+
+=== First-quantized many-body wave function ===
+Consider a complete set of single-particle wave functions ψα(𝐫) labeled by α (which may be a combined index of a number of quantum numbers). The following wave function
+
+Ψ[𝐫i]=∏i=1Nψαi(𝐫i)≡ψα1⊗ψα2⊗⋯⊗ψαN
+represents an N-particle state with the i-th particle occupying the single-particle state |αi⟩. In the shorthanded notation, the position argument of the wave function may be omitted, and it is assumed that the i-th single-particle wave function describes the state of the i-th particle. The wave function Ψ has not been symmetrized or anti-symmetrized, thus in general not qualified as a many-body wave function for identical particles. However, it can be brought to the symmetrized (anti-symmetrized) form by operators 𝒮 for symmetrizer, and 𝒜 for antisymmetrizer.
+For bosons, the many-body wave function must be symmetrized,
+
+ΨB[𝐫i]=𝒩𝒮Ψ[𝐫i]=𝒩∑π∈SN∏i=1Nψαπ(i)(𝐫i)=𝒩∑π∈SNψαπ(1)⊗ψαπ(2)⊗⋯⊗ψαπ(N);
+while for fermions, the many-body wave function must be anti-symmetrized,
+
+ΨF[𝐫i]=𝒩𝒜Ψ[𝐫i]=𝒩∑π∈SN(−1)π∏i=1Nψαπ(i)(𝐫i)=𝒩∑π∈SN(−1)πψαπ(1)⊗ψαπ(2)⊗⋯⊗ψαπ(N).
+Here π is an element in the N-body permutation group (or symmetric group) SN, which performs a permutation among the state labels αi, and (−1)π denotes the corresponding permutation sign. 𝒩 is the normalization operator that normalizes the wave function. (It is the operator that applies a suitable numerical normalization factor to the symmetrized tensors of degree n; see the next section for its value.)
+If one arranges the single-particle wave functions in a matrix U, such that the row-i column-j matrix element is Uij=ψαj(𝐫i)≡⟨𝐫i|αj⟩, then the boson many-body wave function can be simply written as a permanent ΨB=𝒩perm⁡U, and the fermion many-body wave function as a determinant ΨF=𝒩det⁡U (also known as the Slater determinant).
+
+
+=== Second-quantized Fock states ===
+First quantized wave functions involve complicated symmetrization procedures to describe physically realizable many-body states because the language of first quantization is redundant for indistinguishable particles. In the first quantization language, the many-body state is described by answering a series of questions like "Which particle is in which state?". However these are not physical questions, because the particles are identical, and it is impossible to tell which particle is which in the first place. The seemingly different states ψ1⊗ψ2 and ψ2⊗ψ1 are actually redundant names of the same quantum many-body state. So the symmetrization (or anti-symmetrization) must be introduced to eliminate this redundancy in the first quantization description.
+In the second quantization language, instead of asking "each particle on which state", one asks "How many particles are there in each state?". Because this description does not refer to the labeling of particles, it contains no redundant information, and hence leads to a precise and simpler description of the quantum many-body state. In this approach, the many-body state is represented in the occupation number basis, and the basis state is labeled by the set of occupation numbers, denoted
+
+|[nα]⟩≡|n1,n2,⋯,nα,⋯⟩,
+meaning that there are nα particles in the single-particle state |α⟩ (or as ψα). The occupation numbers sum to the total number of particles, i.e. ∑αnα=N. For fermions, the occupation number nα can only be 0 or 1, due to the Pauli exclusion principle; while for bosons it can be any non-negative integer 
+
+nα={0,1fermions,0,1,2,3,...bosons.
+The occupation number states |[nα]⟩ are also known as Fock states. All the Fock states form a complete basis of the many-body Hilbert space, or Fock space. Any generic quantum many-body state can be expressed as a linear combination of Fock states.
+Note that besides providing a more efficient language, Fock space allows for a variable number of particles. As a Hilbert space, it is isomorphic to the sum of the n-particle bosonic or fermionic tensor spaces described in the previous section, including a one-dimensional zero-particle space C.
+The Fock state with all occupation numbers equal to zero is called the vacuum state, denoted |0⟩≡|⋯,0α,⋯⟩. The Fock state with only one non-zero occupation number is a single-mode Fock state, denoted |nα⟩≡|⋯,0,nα,0,⋯⟩. In terms of the first quantized wave function, the vacuum state is the unit tensor product and can be denoted |0⟩=1. The single-particle state is reduced to its wave function |1α⟩=ψα. Other single-mode many-body (boson) states are just the tensor product of the wave function of that mode, such as |2α⟩=ψα⊗ψα and
+|nα⟩=ψα⊗n. For multi-mode Fock states (meaning more than one single-particle state |α⟩ is involved), the corresponding first-quantized wave function will require proper symmetrization according to the particle statistics, e.g. |11,12⟩=(ψ1ψ2+ψ2ψ1)/2 for a boson state, and |11,12⟩=(ψ1ψ2−ψ2ψ1)/2 for a fermion state (the symbol ⊗ between ψ1 and ψ2 is omitted for simplicity). In general, the normalization is found to be 1N!∏αnα!, where N is the total number of particles. For fermion, this expression reduces to 1N! as nα can only be either zero or one. So the first-quantized wave function corresponding to the Fock state reads
+
+|[nα]⟩B=(1N!∏αnα!)1/2𝒮⨂αψα⊗nα
+for bosons and
+
+|[nα]⟩F=1N!𝒜⨂αψα⊗nα
+for fermions. Note that for fermions, nα=0,1 only, so the tensor product above is effectively just a product over all occupied single-particle states.
+
+
+== Creation and annihilation operators ==
+The creation and annihilation operators are introduced to add or remove a particle from the many-body system. These operators lie at the core of the second quantization formalism, bridging the gap between the first- and the second-quantized states. Applying the creation (annihilation) operator to a first-quantized many-body wave function will insert (delete) a single-particle state from the wave function in a symmetrized way depending on the particle statistics. On the other hand, all the second-quantized Fock states can be constructed by applying the creation operators to the vacuum state repeatedly.
+The creation and annihilation operators (for bosons) are originally constructed in the context of the quantum harmonic oscillator as the raising and lowering operators, which are then generalized to the field operators in the quantum field theory. They are fundamental to the quantum many-body theory, in the sense that every many-body operator (including the Hamiltonian of the many-body system and all the physical observables) can be expressed in terms of them.
+
+
+=== Insertion and deletion operation ===
+The creation and annihilation of a particle is implemented by the insertion and deletion of the single-particle state from the first quantized wave function in an either symmetric or anti-symmetric manner. Let ψα be a single-particle state, let 1 be the tensor identity (it is the generator of the zero-particle space C and satisfies ψα≡1⊗ψα≡ψα⊗1 in the tensor algebra over the fundamental Hilbert space), and let Ψ=ψα1⊗ψα2⊗⋯ be a generic tensor product state. The insertion ⊗±  and the deletion ⊘± operators are linear operators defined by the following recursive equations
+
+ψα⊗±1=ψα,ψα⊗±(ψβ⊗Ψ)=ψα⊗ψβ⊗Ψ±ψβ⊗(ψα⊗±Ψ);
+ψα⊘±1=0,ψα⊘±(ψβ⊗Ψ)=δαβΨ±ψβ⊗(ψα⊘±Ψ).
+Here δαβ is the Kronecker delta symbol, which gives 1 if α=β, and 0 otherwise. The subscript ± of the insertion or deletion operators indicates whether symmetrization (for bosons) or anti-symmetrization (for fermions) is implemented.
+
+
+=== Boson creation and annihilation operators ===
+The boson creation (resp. annihilation) operator is usually denoted as bα† (resp. bα). The creation operator bα† adds a boson to the single-particle state |α⟩, and the annihilation operator bα removes a boson from the single-particle state |α⟩. The creation and annihilation operators are Hermitian conjugate to each other, but neither of them are Hermitian operators (bα≠bα†).
+
+
+==== Definition ====
+The boson creation (annihilation) operator is a linear operator, whose action on a N-particle first-quantized wave function Ψ is defined as
+
+bα†Ψ=1N+1ψα⊗+Ψ,
+bαΨ=1Nψα⊘+Ψ,
+where ψα⊗+ inserts the single-particle state ψα in N+1 possible insertion positions symmetrically, and ψα⊘+ deletes the single-particle state ψα from N possible deletion positions symmetrically.
+
+
+===== Examples =====
+Hereinafter the tensor symbol ⊗ between single-particle states is omitted for simplicity. Take the state |11,12⟩=(ψ1ψ2+ψ2ψ1)/2, create one more boson on the state ψ1,
+
+b1†|11,12⟩=12(b1†ψ1ψ2+b1†ψ2ψ1)=12(13ψ1⊗+ψ1ψ2+13ψ1⊗+ψ2ψ1)=12(13(ψ1ψ1ψ2+ψ1ψ1ψ2+ψ1ψ2ψ1)+13(ψ1ψ2ψ1+ψ2ψ1ψ1+ψ2ψ1ψ1))=23(ψ1ψ1ψ2+ψ1ψ2ψ1+ψ2ψ1ψ1)=2|21,12⟩.
+Then annihilate one boson from the state ψ1,
+
+b1|21,12⟩=13(b1ψ1ψ1ψ2+b1ψ1ψ2ψ1+b1ψ2ψ1ψ1)=13(13ψ1⊘+ψ1ψ1ψ2+13ψ1⊘+ψ1ψ2ψ1+13ψ1⊘+ψ2ψ1ψ1)=13(13(ψ1ψ2+ψ1ψ2+0)+13(ψ2ψ1+0+ψ1ψ2)+13(0+ψ2ψ1+ψ2ψ1))=ψ1ψ2+ψ2ψ1=2|11,12⟩.
+
+
+==== Action on Fock states ====
+Starting from the single-mode vacuum state |0α⟩=1, applying the creation operator bα† repeatedly, one finds
+
+bα†|0α⟩=ψα⊗+1=ψα=|1α⟩,
+bα†|nα⟩=1nα+1ψα⊗+ψα⊗nα=nα+1ψα⊗(nα+1)=nα+1|nα+1⟩.
+The creation operator raises the boson occupation number by 1. Therefore, all the occupation number states can be constructed by the boson creation operator from the vacuum state
+
+|nα⟩=1nα!(bα†)nα|0α⟩.
+On the other hand, the annihilation operator bα lowers the boson occupation number by 1
+
+bα|nα⟩=1nαψα⊘+ψα⊗nα=nαψα⊗(nα−1)=nα|nα−1⟩.
+It will also quench the vacuum state bα|0α⟩=0 as there has been no boson left in the vacuum state to be annihilated. Using the above formulae, it can be shown that
+
+bα†bα|nα⟩=nα|nα⟩,
+meaning that n̂α=bα†bα defines the boson number operator.
+The above result can be generalized to any Fock state of bosons.
+
+bα†|⋯,nβ,nα,nγ,⋯⟩=nα+1|⋯,nβ,nα+1,nγ,⋯⟩.
+bα|⋯,nβ,nα,nγ,⋯⟩=nα|⋯,nβ,nα−1,nγ,⋯⟩.
+These two equations can be considered as the defining properties of boson creation and annihilation operators in the second-quantization formalism. The complicated symmetrization of the underlying first-quantized wave function is automatically taken care of by the creation and annihilation operators (when acting on the first-quantized wave function), so that the complexity is not revealed on the second-quantized level, and the second-quantization formulae are simple and neat.
+
+
+==== Operator identities ====
+The following operator identities follow from the action of the boson creation and annihilation operators on the Fock state,
+
+[bα†,bβ†]=[bα,bβ]=0,[bα,bβ†]=δαβ.
+for δαβa kronecker delta. These commutation relations can be considered as the algebraic definition of the boson creation and annihilation operators. The fact that the boson many-body wave function is symmetric under particle exchange is also manifested by the commutation of the boson operators.
+The raising and lowering operators of the quantum harmonic oscillator also satisfy the same set of commutation relations, implying that the bosons can be interpreted as the energy quanta (phonons) of an oscillator. The position and momentum operators of a Harmonic oscillator (or a collection of Harmonic oscillating modes) are given by Hermitian combinations of phonon creation and annihilation operators,
+
+xα=(bα+bα†)/2,pα=(bα−bα†)/(2i),
+which reproduce the canonical commutation relation between position and momentum operators (with ℏ=1)
+
+[xα,pβ]=iδαβ,[xα,xβ]=[pα,pβ]=0.
+This idea is generalized in the quantum field theory, which considers each mode of the matter field as an oscillator subject to quantum fluctuations, and the bosons are treated as the excitations (or energy quanta) of the field.
+
+
+=== Fermion creation and annihilation operators ===
+The fermion creation (annihilation) operator is usually denoted as cα† (cα). The creation operator cα† adds a fermion to the single-particle state |α⟩, and the annihilation operator cα removes a fermion from the single-particle state |α⟩.
+
+
+==== Definition ====
+The fermion creation (annihilation) operator is a linear operator, whose action on a N-particle first-quantized wave function Ψ is defined as
+
+cα†Ψ=1N+1ψα⊗−Ψ,
+cαΨ=1Nψα⊘−Ψ,
+where ψα⊗− inserts the single-particle state ψα in N+1 possible insertion positions anti-symmetrically, and ψα⊘− deletes the single-particle state ψα from N possible deletion positions anti-symmetrically.
+It is particularly instructive to view the results of creation and annihilation operators on states of two (or more) fermions, because they demonstrate the effects of exchange. A few illustrative operations are given in the example below.  The complete algebra for creation and annihilation operators on a two-fermion state can be found in Quantum Photonics.
+
+
+===== Examples =====
+Hereinafter the tensor symbol ⊗ between single-particle states is omitted for simplicity. Take the state |11,12⟩=(ψ1ψ2−ψ2ψ1)/2, attempt to create one more fermion on the occupied ψ1 state will quench the whole many-body wave function,
+
+c1†|11,12⟩=12(c1†ψ1ψ2−c1†ψ2ψ1)=12(13ψ1⊗−ψ1ψ2−13ψ1⊗−ψ2ψ1)=12(13(ψ1ψ1ψ2−ψ1ψ1ψ2+ψ1ψ2ψ1)−13(ψ1ψ2ψ1−ψ2ψ1ψ1+ψ2ψ1ψ1))=0.
+Annihilate a fermion on the ψ2 state,
+take the state |11,12⟩=(ψ1ψ2−ψ2ψ1)/2,
+
+c2|11,12⟩=12(c2ψ1ψ2−c2ψ2ψ1)=12(12ψ2⊘−ψ1ψ2−12ψ2⊘−ψ2ψ1)=12(12(0−ψ1)−12(ψ1−0))=−ψ1=−|11,02⟩.
+The minus sign (known as the fermion sign) appears due to the anti-symmetric property of the fermion wave function.
+
+
+==== Action on Fock states ====
+Starting from the single-mode vacuum state |0α⟩=1, applying the fermion creation operator cα†, 
+
+cα†|0α⟩=ψα⊗−1=ψα=|1α⟩,
+cα†|1α⟩=12ψα⊗−ψα=0.
+If the single-particle state |α⟩ is empty, the creation operator will fill the state with a fermion. However, if the state is already occupied by a fermion, further application of the creation operator will quench the state, demonstrating the Pauli exclusion principle that two identical fermions can not occupy the same state simultaneously. Nevertheless, the fermion can be removed from the occupied state by the fermion annihilation operator cα, 
+
+cα|1α⟩=ψα⊘−ψα=1=|0α⟩,
+cα|0α⟩=0.
+The vacuum state is quenched by the action of the annihilation operator.
+Similar to the boson case, the fermion Fock state can be constructed from the vacuum state using the fermion creation operator
+
+|nα⟩=(cα†)nα|0α⟩.
+It is easy to check (by enumeration) that
+
+cα†cα|nα⟩=nα|nα⟩,
+meaning that n̂α=cα†cα defines the fermion number operator.
+The above result can be generalized to any Fock state of fermions.
+
+cα†|⋯,nβ,nα,nγ,⋯⟩=(−1)∑β<αnβ1−nα|⋯,nβ,1+nα,nγ,⋯⟩.
+cα|⋯,nβ,nα,nγ,⋯⟩=(−1)∑β<αnβnα|⋯,nβ,1−nα,nγ,⋯⟩.
+Recall that the occupation number nα can only take 0 or 1 for fermions. These two equations can be considered as the defining properties of fermion creation and annihilation operators in the second quantization formalism. Note that the fermion sign structure (−1)∑β<αnβ, also known as the Jordan-Wigner string, requires there to exist a predefined ordering of the single-particle states (the spin structure) and involves a counting of the fermion occupation numbers of all the preceding states; therefore the fermion creation and annihilation operators are considered non-local in some sense. This observation leads to the idea that fermions are emergent particles in the long-range entangled local qubit system.
+
+
+==== Operator identities ====
+The following operator identities follow from the action of the fermion creation and annihilation operators on the Fock state,
+
+{cα†,cβ†}={cα,cβ}=0,{cα,cβ†}=δαβ.
+These anti-commutation relations can be considered as the algebraic definition of the fermion creation and annihilation operators. The fact that the fermion many-body wave function is anti-symmetric under particle exchange is also manifested by the anti-commutation of the fermion operators.
+The creation and annihilation operators are Hermitian conjugate to each other, but neither of them are Hermitian operators (cα≠cα†). The Hermitian combination of the fermion creation and annihilation operators
+
+χα,Re=(cα+cα†)/2,χα,Im=(cα−cα†)/(2i),
+are called Majorana fermion operators. They can be viewed as the fermionic analog of position and momentum operators of a "fermionic" Harmonic oscillator. They satisfy the anticommutation relation
+
+{χi,χj}=δij,
+where i,j labels any Majorana fermion operators on equal footing (regardless their origin from Re or Im combination of complex fermion operators cα). The anticommutation relation indicates that Majorana fermion operators generates a Clifford algebra, which can be systematically represented as Pauli operators in the many-body Hilbert space.
+
+
+== Quantum field operators ==
+Defining aν† as a general annihilation (creation) operator for a single-particle state ν that could be either fermionic (cν†) or bosonic (bν†), the real space representation of the operators defines the quantum field operators Ψ(𝐫) and Ψ†(𝐫) by
+
+Ψ(𝐫)=∑νψν(𝐫)aν
+Ψ†(𝐫)=∑νψν∗(𝐫)aν†
+These are second quantization operators, with coefficients ψν(𝐫) and ψν∗(𝐫) that are ordinary first-quantization wavefunctions. Thus, for example, any expectation values will be ordinary first-quantization wavefunctions. Loosely speaking, Ψ†(𝐫) is the sum of all possible ways to add a particle to the system at position r through any of the basis states ψν(𝐫), not necessarily plane waves, as below.
+Since Ψ(𝐫) and Ψ†(𝐫) are second quantization operators defined in every point in space they are called quantum field operators. They obey the following fundamental commutator and anti-commutator relations,
+
+[Ψ(𝐫1),Ψ†(𝐫2)]=δ(𝐫1−𝐫2) boson fields,
+{Ψ(𝐫1),Ψ†(𝐫2)}=δ(𝐫1−𝐫2) fermion fields.
+For homogeneous systems it is often desirable to transform between real space and the momentum representations, hence, the quantum fields operators in Fourier basis yields:
+
+Ψ(𝐫)=1V∑𝐤ei𝐤⋅𝐫a𝐤
+Ψ†(𝐫)=1V∑𝐤e−i𝐤⋅𝐫a𝐤†
+
+
+== Comment on nomenclature ==
+The term "second quantization", introduced by Jordan, is a misnomer that has persisted for historical reasons. At the origin of quantum field theory, it was inappositely thought that the Dirac equation described a relativistic wavefunction (hence the obsolete "Dirac sea" interpretation), rather than a classical spinor field which, when quantized (like the scalar field), yielded a fermionic quantum field (vs. a bosonic quantum field).
+One is not quantizing "again", as the term "second" might suggest; the field that is being quantized is not a Schrödinger wave function that was produced as the result of quantizing a particle, but is a classical field (such as the electromagnetic field or Dirac spinor field), essentially an assembly of coupled oscillators,  that was not previously quantized. One is quantizing each oscillator in this assembly, shifting from a semiclassical treatment of the system to a quantum-mechanical one. In so doing, one is using an occupation number representation in Fock space, rather than a fixed-particle-number representation in Hilbert space.

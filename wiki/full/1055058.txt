@@ -1,0 +1,309 @@
+In mathematics, fuzzy sets  are sets whose elements have degrees of membership. Fuzzy sets were introduced independently by Lotfi A. Zadeh in 1965 as an extension of the classical notion of set.
+At the same time, Salii (1965) defined a more general kind of structure called an "L-relation", which he studied in an abstract algebraic context; 
+fuzzy relations are special cases of L-relations when L is the unit interval [0,1].
+They are now used throughout fuzzy mathematics, having applications in areas such as linguistics (De Cock, Bodenhofer & Kerre 2000), decision-making (Kuzmin 1982), and clustering (Bezdek 1978).
+In classical set theory, the membership of elements in a set is assessed in binary terms according to a bivalent condition—an element either belongs or does not belong to the set. By contrast, fuzzy set theory permits the gradual assessment of the membership of elements in a set; this is described with the aid of a membership function valued in the real unit interval [0,1]. Fuzzy sets generalize classical sets, since the indicator functions (aka characteristic functions) of classical sets are special cases of the membership functions of fuzzy sets, if the latter only takes values 0 or 1. In fuzzy set theory, classical bivalent sets are usually called crisp sets. The fuzzy set theory can be used in a wide range of domains in which information is incomplete or imprecise, such as bioinformatics.
+
+
+== Definition ==
+A fuzzy set is a pair (U,m) where U is a set (often required to be non-empty) and m:U→[0,1] a membership function. 
+The reference set U (sometimes denoted by Ω or X) is called universe of discourse, and for each x∈U, the value m(x) is called the grade of membership of x in (U,m). 
+The function m=μA is called the membership function of the fuzzy set A=(U,m).
+For a finite set U={x1,…,xn}, the fuzzy set (U,m) is often denoted by {m(x1)/x1,…,m(xn)/xn}.
+Let x∈U. Then x is called 
+
+not included in the fuzzy set (U,m) if m(x)=0 (no member),
+fully included if m(x)=1 (full member),
+partially included if 0<m(x)<1 (fuzzy member).
+The (crisp) set of all fuzzy sets on a universe U is denoted with SF(U) (or sometimes just F(U)).
+
+
+=== Crisp sets related to a fuzzy set ===
+For any fuzzy set A=(U,m) and α∈[0,1] the following crisp sets are defined:
+
+A≥α=Aα={x∈U∣m(x)≥α} is called its α-cut (aka α-level set)
+A>α=A'α={x∈U∣m(x)>α} is called its strong α-cut (aka strong α-level set)
+S(A)=Supp⁡(A)=A>0={x∈U∣m(x)>0} is called its support
+C(A)=Core⁡(A)=A=1={x∈U∣m(x)=1} is called its core (or sometimes kernel Kern⁡(A)).
+Note that some authors understand "kernel" in a different way; see below.
+
+
+=== Other definitions ===
+A fuzzy set A=(U,m) is empty (A=∅) iff (if and only if)
+∀x∈U:μA(x)=m(x)=0
+Two fuzzy sets A and B are equal (A=B) iff
+∀x∈U:μA(x)=μB(x)
+A fuzzy set A is included in a fuzzy set B (A⊆B) iff
+∀x∈U:μA(x)≤μB(x)
+For any fuzzy set A, any element x∈U that satisfies
+μA(x)=0.5
+is called a crossover point.
+Given a fuzzy set A, any α∈[0,1], for which A=α={x∈U∣μA(x)=α} is not empty, is called a level of A.
+The level set of A is the set of all levels α∈[0,1] representing distinct cuts. It is the image of μA:
+ΛA={α∈[0,1]:A=α≠∅}={α∈[0,1]:∃x∈U(μA(x)=α)}=μA(U)
+For a fuzzy set A, its height is given by
+Hgt⁡(A)=sup⁡{μA(x)∣x∈U}=sup⁡(μA(U))
+where sup denotes the supremum, which exists because μA(U) is non-empty and bounded above by 1. If U is finite, we can simply replace the supremum by the maximum.
+A fuzzy set A is said to be normalized iff
+Hgt⁡(A)=1
+In the finite case, where the supremum is a maximum, this means that at least one element of the fuzzy set has full membership. A non-empty fuzzy set A may be normalized with result A~ by dividing the membership function of the fuzzy set by its height:
+∀x∈U:μA~(x)=μA(x)/Hgt⁡(A)
+Besides similarities this differs from the usual normalization in that the normalizing constant is not a sum.
+For fuzzy sets A of real numbers (U⊆ℝ) with bounded support, the width is defined as
+Width⁡(A)=sup⁡(Supp⁡(A))−inf⁡(Supp⁡(A))
+In the case when Supp⁡(A) is a finite set, or more generally a closed set, the width is just
+Width⁡(A)=max⁡(Supp⁡(A))−min⁡(Supp⁡(A))
+In the n-dimensional case (U⊆ℝn) the above can be replaced by the n-dimensional volume of Supp⁡(A).
+In general, this can be defined given any measure on U, for instance by integration (e.g. Lebesgue integration) of Supp⁡(A).
+A real fuzzy set A(U⊆ℝ) is said to be convex (in the fuzzy sense, not to be confused with a crisp convex set), iff
+∀x,y∈U,∀λ∈[0,1]:μA(λx+(1−λ)y)≥min⁡(μA(x),μA(y)).
+Without loss of generality, we may take x ≤ y, which gives the equivalent formulation
+∀z∈[x,y]:μA(z)≥min⁡(μA(x),μA(y)).
+This definition can be extended to one for a general topological space U: we say the fuzzy set A is convex when, for any subset Z of U, the condition
+∀z∈Z:μA(z)≥inf⁡(μA(∂Z))
+holds, where ∂Z denotes the boundary of Z and f(X)={f(x)∣x∈X} denotes the image of a set X (here ∂Z) under a function f (here μA).
+
+
+=== Fuzzy set operations ===
+
+Although the complement of a fuzzy set has a single most common definition, the other main operations, union and intersection, do have some ambiguity.
+
+For a given fuzzy set A, its complement ¬A (sometimes denoted as Ac or cA) is defined by the following membership function:
+∀x∈U:μ¬A(x)=1−μA(x).
+Let t be a t-norm, and s the corresponding s-norm (aka t-conorm). Given a pair of fuzzy sets A,B, their intersection A∩B is defined by:
+∀x∈U:μA∩B(x)=t(μA(x),μB(x)),
+and their union A∪B is defined by:
+∀x∈U:μA∪B(x)=s(μA(x),μB(x)).
+By the definition of the t-norm, we see that the union and intersection are commutative, monotonic, associative, and have both a null and an identity element. For the intersection, these are ∅ and U, respectively, while for the union, these are reversed. However, the union of a fuzzy set and its complement may not result in the full universe U, and the intersection of them may not give the empty set ∅. Since the intersection and union are associative, it is natural to define the intersection and union of a finite family of fuzzy sets recursively. It is noteworthy that the generally accepted standard operators for the union and intersection of fuzzy sets are the max and min operators:
+
+∀x∈U:μA∪B(x)=max⁡(μA(x),μB(x)) and μA∩B(x)=min⁡(μA(x),μB(x)).
+If the standard negator n(α)=1−α,α∈[0,1] is replaced by another strong negator, the fuzzy set difference (defined below) may be generalized by
+∀x∈U:μ¬A(x)=n(μA(x)).
+The triple of fuzzy intersection, union and complement form a De Morgan Triplet. That is, De Morgan's laws extend to this triple.
+Examples for fuzzy intersection/union pairs with standard negator can be derived from samples provided in the article about t-norms.
+The fuzzy intersection is not idempotent in general, because the standard t-norm min is the only one which has this property. Indeed, if the arithmetic multiplication is used as the t-norm, the resulting fuzzy intersection operation is not idempotent. That is, iteratively taking the intersection of a fuzzy set with itself is not trivial. It instead defines the m-th power of a fuzzy set, which can be canonically generalized for non-integer exponents in the following way:
+For any fuzzy set A and ν∈ℝ+ the ν-th power of A is defined by the membership function:
+∀x∈U:μAν(x)=μA(x)ν.
+The case of exponent two is special enough to be given a name.
+
+For any fuzzy set A the concentration CON(A)=A2 is defined
+∀x∈U:μCON(A)(x)=μA2(x)=μA(x)2.
+Taking 00=1, we have A0=U and A1=A.
+
+Given fuzzy sets A,B, the fuzzy set difference A∖B, also denoted A−B, may be defined straightforwardly via the membership function:
+∀x∈U:μA∖B(x)=t(μA(x),n(μB(x))),
+which means A∖B=A∩¬B, e. g.:
+∀x∈U:μA∖B(x)=min⁡(μA(x),1−μB(x)).
+Another proposal for a set difference could be:
+∀x∈U:μA−B(x)=μA(x)−t(μA(x),μB(x)).
+Proposals for symmetric fuzzy set differences have been made by Dubois and Prade (1980), either by taking the absolute value, giving
+∀x∈U:μA△B(x)=|μA(x)−μB(x)|,
+or by using a combination of just max, min, and standard negation, giving
+∀x∈U:μA△B(x)=max⁡(min⁡(μA(x),1−μB(x)),min⁡(μB(x),1−μA(x))).
+Axioms for definition of generalized symmetric differences analogous to those for t-norms, t-conorms, and negators have been proposed by Vemur et al. (2014) with predecessors by Alsina et al. (2005) and Bedregal et al. (2009).
+In contrast to crisp sets, averaging operations can also be defined for fuzzy sets.
+
+
+=== Disjoint fuzzy sets ===
+In contrast to the general ambiguity of intersection and union operations, there is clearness for disjoint fuzzy sets:
+Two fuzzy sets A,B are disjoint iff
+
+∀x∈U:μA(x)=0∨μB(x)=0
+which is equivalent to
+
+∄ x∈U:μA(x)>0∧μB(x)>0
+and also equivalent to 
+
+∀x∈U:min⁡(μA(x),μB(x))=0
+We keep in mind that min/max is a t/s-norm pair, and any other will work here as well.
+Fuzzy sets are disjoint if and only if their supports are disjoint according to the standard definition for crisp sets.
+For disjoint fuzzy sets A,B any intersection will give ∅, and any union will give the same result, which is denoted as
+
+A∪˙B=A∪B
+with its membership function given by
+
+∀x∈U:μA∪˙B(x)=μA(x)+μB(x)
+Note that only one of both summands is greater than zero.
+For disjoint fuzzy sets A,B the following holds true:
+
+Supp⁡(A∪˙B)=Supp⁡(A)∪Supp⁡(B)
+This can be generalized to finite families of fuzzy sets as follows:
+Given a family A=(Ai)i∈I of fuzzy sets with index set I (e.g. I = {1,2,3,...,n}). This family is (pairwise) disjoint iff
+
+for all x∈U there exists at most one i∈I such that μAi(x)>0.
+A family of fuzzy sets A=(Ai)i∈I is disjoint, iff the family of underlying supports Supp⁡∘A=(Supp⁡(Ai))i∈I is disjoint in the standard sense for families of crisp sets.
+Independent of the t/s-norm pair, intersection of a disjoint family of fuzzy sets will give ∅ again, while the union has no ambiguity:
+
+⋃i∈I˙Ai=⋃i∈IAi
+with its membership function given by
+
+∀x∈U:μ⋃i∈I˙Ai(x)=∑i∈IμAi(x)
+Again only one of the summands is greater than zero.
+For disjoint families of fuzzy sets A=(Ai)i∈I the following holds true:
+
+Supp⁡(⋃i∈I˙Ai)=⋃i∈ISupp⁡(Ai)
+
+
+=== Scalar cardinality ===
+For a fuzzy set A with finite support Supp⁡(A) (i.e. a "finite fuzzy set"), its cardinality (aka scalar cardinality or sigma-count) is given by
+
+Card⁡(A)=sc⁡(A)=|A|=∑x∈UμA(x).
+In the case that U itself is a finite set, the relative cardinality is given by 
+
+RelCard⁡(A)=‖A‖=sc⁡(A)/|U|=|A|/|U|.
+This can be generalized for the divisor to be a non-empty fuzzy set: For fuzzy sets A,G with G ≠ ∅, we can define the relative cardinality by:
+
+RelCard⁡(A,G)=sc⁡(A|G)=sc⁡(A∩G)/sc⁡(G),
+which looks very similar to the expression for conditional probability.
+Note:
+
+sc⁡(G)>0 here.
+The result may depend on the specific intersection (t-norm) chosen.
+For G=U the result is unambiguous and resembles the prior definition.
+
+
+=== Distance and similarity ===
+For any fuzzy set A the membership function μA:U→[0,1] can be regarded as a family μA=(μA(x))x∈U∈[0,1]U. The latter is a metric space with several metrics d known. A metric can be derived from a norm (vector norm) ‖‖ via
+
+d(α,β)=‖α−β‖.
+For instance, if U is finite, i.e. U={x1,x2,...xn}, such a metric may be defined by: 
+
+d(α,β):=max⁡{|α(xi)−β(xi)|:i=1,...,n} where α and β are sequences of real numbers between 0 and 1.
+For infinite U, the maximum can be replaced by a supremum.
+Because fuzzy sets are unambiguously defined by their membership function, this metric can be used to measure distances between fuzzy sets on the same universe:
+
+d(A,B):=d(μA,μB),
+which becomes in the above sample:
+
+d(A,B)=max⁡{|μA(xi)−μB(xi)|:i=1,...,n}.
+Again for infinite U the maximum must be replaced by a supremum. Other distances (like the canonical 2-norm) may diverge, if infinite fuzzy sets are too different, e.g., ∅ and U.
+Similarity measures (here denoted by S) may then be derived from the distance, e.g. after a proposal by Koczy:
+
+S=1/(1+d(A,B)) if d(A,B) is finite, 0 else,
+or after Williams and Steele:
+
+S=exp⁡(−αd(A,B)) if d(A,B) is finite, 0 else
+where α>0 is a steepness parameter and exp⁡(x)=ex.
+
+
+=== L-fuzzy sets ===
+Sometimes, more general variants of the notion of fuzzy set are used, with membership functions taking values in a (fixed or variable) algebra or structure L of a given kind; usually it is required that L be at least a poset or lattice. These are usually called L-fuzzy sets, to distinguish them from those valued over the unit interval. The usual membership functions with values in [0, 1] are then called [0, 1]-valued membership functions. These kinds of generalizations were first considered in 1967 by Joseph Goguen, who was a student of Zadeh. A classical corollary may be indicating truth and membership values by {f, t} instead of {0, 1}.
+An extension of fuzzy sets has been provided by Atanassov. An intuitionistic fuzzy set (IFS) A is characterized by two functions:
+
+1. μA(x) – degree of membership of x
+2. νA(x) – degree of non-membership of x
+with functions μA,νA:U→[0,1] with ∀x∈U:μA(x)+νA(x)≤1.
+This resembles a situation like some person denoted by x voting 
+
+for a proposal A: (μA(x)=1,νA(x)=0),
+against it: (μA(x)=0,νA(x)=1),
+or abstain from voting: (μA(x)=νA(x)=0).
+After all, we have a percentage of approvals, a percentage of denials, and a percentage of abstentions.
+For this situation, special "intuitive fuzzy" negators, t- and s-norms can be defined. With D∗={(α,β)∈[0,1]2:α+β=1} and by combining both functions to (μA,νA):U→D∗ this situation resembles a special kind of L-fuzzy sets.
+Once more, this has been expanded by defining picture fuzzy sets (PFS) as follows: A PFS A is characterized by three functions mapping U to [0, 1]: μA,ηA,νA, "degree of positive membership", "degree of neutral membership", and "degree of negative membership" respectively and additional condition ∀x∈U:μA(x)+ηA(x)+νA(x)≤1
+This expands the voting sample above by an additional possibility of "refusal of voting".
+With D∗={(α,β,γ)∈[0,1]3:α+β+γ=1} and special "picture fuzzy" negators, t-norms, and s-norms, this resembles just another type of L-fuzzy set.
+
+
+=== Pythagorean fuzzy sets ===
+One extension of IFS is what is known as Pythagorean fuzzy sets. Such sets satisfy the constraint μA(x)2+νA(x)2≤1, which is reminiscent of the Pythagorean theorem. Pythagorean fuzzy sets can be applicable to real life applications in which the previous condition of μA(x)+νA(x)≤1 is not valid. However, the less restrictive condition of μA(x)2+νA(x)2≤1 may be suitable in more domains.
+
+
+== Fuzzy logic ==
+
+As an extension of the case of multi-valued logic, valuations (μ:𝑉o→𝑊) of propositional variables (𝑉o) into a set of membership degrees (𝑊) can be thought of as membership functions mapping predicates into fuzzy sets (or more formally, into an ordered set of fuzzy pairs, called a fuzzy relation). With these valuations, many-valued logic can be extended to allow for fuzzy premises from which graded conclusions may be drawn.
+This extension is sometimes called "fuzzy logic in the narrow sense" as opposed to "fuzzy logic in the wider sense," which originated in the engineering fields of automated control and knowledge engineering, and which encompasses many topics involving fuzzy sets and "approximated reasoning."
+Industrial applications of fuzzy sets in the context of "fuzzy logic in the wider sense" can be found at fuzzy logic.
+
+
+== Fuzzy number ==
+
+A fuzzy number is a fuzzy set A that satisfies all the following conditions:
+
+A is normalised;
+A is a convex set;
+The membership function μA(x) achieves the value 1 at least once;
+The membership function μA(x) is at least segmentally continuous.
+If these conditions are not satisfied, then A is not a fuzzy number. The core of this fuzzy number is a singleton; its location is:
+
+C(A)=x∗:μA(x∗)=1
+Fuzzy numbers can be likened to the funfair game "guess your weight," where someone guesses the contestant's weight, with closer guesses being more correct, and where the guesser "wins" if he or she guesses near enough to the contestant's weight, with the actual weight being completely correct (mapping to 1 by the membership function).
+The kernel K(A)=Kern⁡(A) of a fuzzy interval A is defined as the 'inner' part, without the 'outbound' parts where the membership value is constant ad infinitum. In other words, the smallest subset of ℝ where μA(x) is constant outside of it, is defined as the kernel.
+However, there are other concepts of fuzzy numbers and intervals as some authors do not insist on convexity.
+
+
+== Fuzzy categories ==
+The use of set membership as a key component of category theory can be generalized to fuzzy sets. This approach, which began in 1968 shortly after the introduction of fuzzy set theory, led to the development of Goguen categories in the 21st century. In these categories, rather than using two valued set membership, more general intervals are used, and may be lattices as in L-fuzzy sets.
+There are numerous mathematical extensions similar to or more general than fuzzy sets. Since fuzzy sets were introduced in 1965 by Zadeh, many new mathematical constructions and theories treating imprecision, inaccuracy, vagueness, uncertainty and vulnerability have been developed. Some of these constructions and theories are extensions of fuzzy set theory, while others attempt to mathematically model inaccuracy/vagueness and uncertainty in a different way. The diversity of such constructions and corresponding theories includes:
+
+Fuzzy Sets (Zadeh, 1965)
+interval sets (Moore,     1966),
+L-fuzzy sets (Goguen,     1967),
+flou sets (Gentilhomme,     1968),
+type-2 fuzzy sets and     type-n fuzzy sets (Zadeh, 1975),
+interval-valued fuzzy     sets (Grattan-Guinness, 1975; Jahn, 1975; Sambuc, 1975; Zadeh, 1975),
+level fuzzy sets     (Radecki, 1977)
+rough sets (Pawlak,     1982),
+intuitionistic fuzzy     sets (Atanassov, 1983),
+fuzzy multisets (Yager,     1986),
+intuitionistic L-fuzzy     sets (Atanassov, 1986),
+rough multisets     (Grzymala-Busse, 1987),
+fuzzy rough sets     (Nakamura, 1988),
+real-valued fuzzy sets     (Blizard, 1989),
+vague sets (Wen-Lung Gau     and Buehrer, 1993),
+α-level sets (Yao,     1997),
+shadowed sets (Pedrycz,     1998),
+neutrosophic sets (NSs)     (Smarandache, 1998),
+bipolar fuzzy sets     (Wen-Ran Zhang, 1998),
+genuine sets (Demirci,     1999),
+soft sets (Molodtsov,     1999),
+complex fuzzy set     (2002),
+intuitionistic fuzzy     rough sets (Cornelis, De Cock and Kerre, 2003)
+L-fuzzy rough sets     (Radzikowska and Kerre, 2004),
+multi-fuzzy sets (Sabu     Sebastian, 2009),
+generalized rough fuzzy     sets (Feng, 2010)
+rough intuitionistic     fuzzy sets (Thomas and Nair, 2011),
+soft rough fuzzy sets     (Meng, Zhang and Qin, 2011)
+soft fuzzy rough sets     (Meng, Zhang and Qin, 2011)
+soft multisets     (Alkhazaleh, Salleh and Hassan, 2011)
+fuzzy soft multisets     (Alkhazaleh and Salleh, 2012)
+pythagorean fuzzy set     (Yager, 2013),
+picture fuzzy set     (Cuong, 2013),
+spherical fuzzy set     (Mahmood, 2018).
+
+
+== Fuzzy relation equation ==
+
+The fuzzy relation equation is an equation of the form A · R = B, where A and B are fuzzy sets, R is a fuzzy relation, and A · R stands for the composition of A with R .
+
+
+== Entropy ==
+A measure d of fuzziness for fuzzy sets of universe U should fulfill the following conditions for all x∈U:
+
+d(A)=0 if A is a crisp set: μA(x)∈{0,1}
+d(A) has a unique maximum iff ∀x∈U:μA(x)=0.5
+∀x∈U:(μA(x)≤μB(x)≤0.5)∨(μA(x)≥μB(x)≥0.5)⇒d(A)≤d(B),  which means that A is "crisper" than B.
+d(¬A)=d(A)
+In this case d(A) is called the entropy of the fuzzy set A.
+For finite U={x1,x2,...xn} the entropy of a fuzzy set A is given by
+
+d(A)=H(A)+H(¬A),
+H(A)=−k∑i=1nμA(xi)ln⁡μA(xi)
+or just
+
+d(A)=−k∑i=1nS(μA(xi))
+where S(x)=He(x) is Shannon's function (natural entropy function)
+
+S(α)=−αln⁡α−(1−α)ln⁡(1−α), α∈[0,1]
+and k is a constant depending on the measure unit and the logarithm base used (here we have used the natural base e).
+The physical interpretation of k is the Boltzmann constant kB.
+Let A be a fuzzy set with a continuous membership function (fuzzy variable). Then 
+
+H(A)=−k∫−∞∞Cr⁡{A≥t}ln⁡Cr⁡{A≥t}dt
+and its entropy is 
+
+d(A)=−k∫−∞∞S(Cr⁡{A≥t})dt.
+
+
+== Extensions ==
+There are many mathematical constructions similar to or more general than fuzzy sets. Since fuzzy sets were introduced in 1965, many new mathematical constructions and theories treating imprecision, inexactness, ambiguity, and uncertainty have been developed. Some of these constructions and theories are extensions of fuzzy set theory, while others try to mathematically model imprecision and uncertainty in a different way.

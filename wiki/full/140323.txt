@@ -1,0 +1,46 @@
+The Zaghawa or Beria script, Beria Giray Erfe (𖺡𖺾𖻌𖻂𖺻 𖺥𖻂𖻌𖺻𖻓 𖺣𖻌𖺿𖺾𖺾) ('Zaghawa Writing Marks'), is an indigenous alphabetic script used to write the Beria language (also known as Zaghawa in Arabic) of Sudan, Chad, and Libya. It is one of three scripts used to write Zaghawa, alongside Latin script and Arabic script.
+
+
+== History ==
+
+In the 1950s, a Sudanese Zaghawa schoolteacher named Adam Tajir created a script for the Zaghawa language, sometimes known as the camel alphabet, deriving its glyphs from the clan brands used for camels and other livestock. He copied the inventory of the Arabic script, so the system was not ideal for Zaghawa.
+In 2000, a Zaghawa veterinarian named Siddick Adam Issa adapted Tajir's script to a form which has proven popular in the Zaghawa community. The typography is somewhat innovative in that capital letters have descenders which drop below the baseline of the lower-case letters and punctuation, contrasting with the capital letters in the Latin script, which rise above most lower-case letters. Beria Giray Erfe is a full alphabet, with independent letters for vowels; however, diacritics are used to mark tone (grave accent for falling tone and acute accent for rising tone; high, mid, and low tone are unmarked), as well as advanced tongue root vowels (a macron derives /i e ə o u/ from the letters for /ɪ ɛ a ɔ ʊ/).
+
+The letter for /p/, which does not occur in Zaghawa or in Arabic, is written by adding a tail to the letter for /b/; and /ʃ/ is derived from the letter for /s/ with a cross stroke. There apparently is no letter for /ħ/, nor a distinction between /ɾ/ and /r/, both of which have been reported for Zaghawa.
+Hindu-Arabic numerals are used.
+
+
+== Characters ==
+
+
+=== Letters ===
+
+Diphthongs are written simply as a sequence of vowel letters. For example:
+
+𖺡𖺾𖻌𖻂𖺻 /beria/ (Beria language)
+𖺼𖺻𖺾𖻌𖻂 𖺻𖻁 /baɛɾɪ ah/ (alphabet)
+The letter 𖺲/𖻍 (Erigo Tamura), which makes the sound /ɻ/, is mostly used in Chadian dialects of Beria (Kube, Tuba, and Dirong). Some places that are spelled with this letter include: 𖺦𖻂̄𖻍𖻂𖺼𖺻 (Iriba) a town in Chad, and 𖺢𖺻𖻌 𖺡𖻂̄𖻍𖻂𖺻 (Dar Bilia) a traditional sultanate and territory in northeastern Chad, centered around Amdjarass in the Ennedi Est. The /ɻ/ sound is not found in most neighboring languages, nor in the Sudanese dialect of Beria (Wegi).
+The letter 𖺴/𖻏 (Shep) usually represents sounds from other languages.
+
+
+=== Diacritics ===
+
+Placing this diacritic on the following vowel-letters creates the indicated vowels:
+
+𖺧̄/𖻂̄: /i/
+𖺣̄/𖺾̄: /e/
+𖺠̄/𖺻̄: /ә/
+𖺯̄/𖻊̄: /o/
+𖺶̄/𖻑̄: /u/
+Example words that use the +ATR diacritic:
+
+𖻂̄𖻎𖺾 /ise/: "food"
+𖺾̄𖻇𖻂 /eni/: "riverbed"
+𖻊̄𖻇𖻂 /oni/: "behind"
+𖻎𖻑̄𖻌𖻑 /suru/: "shell"
+
+
+== Unicode ==
+
+The Zaghawa scripts was added to the Unicode Standard in September 2025 with the release of version 17.0.
+The Unicode block for Zaghawa, called Beria Erfe, is U+16EA0–U+16EDF:

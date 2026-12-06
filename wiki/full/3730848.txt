@@ -1,0 +1,47 @@
+In mathematics, in the field of control theory, a Sylvester equation  is a matrix equation of the form:
+
+AX+XB=C.
+It is named after English mathematician James Joseph Sylvester. Then given matrices A, B, and C, the problem is to find the possible matrices X that obey this equation. All matrices are assumed to have coefficients in the complex numbers. For the equation to make sense, the matrices must have appropriate sizes, for example they could all be square matrices of the same size. But more generally, A and B must be square matrices of sizes n and m respectively, and then X and C both have n rows and m columns.
+A Sylvester equation has a unique solution for X exactly when there are no common eigenvalues of A and −B.
+More generally, the equation AX + XB = C has been considered as an equation of bounded operators on a (possibly infinite-dimensional) Banach space. In this case, the condition for the uniqueness of a solution X is almost the same: There exists a unique solution X exactly when the spectra of A and −B are disjoint.
+
+
+== Existence and uniqueness of the solutions ==
+Using the Kronecker product notation and the vectorization operator vec, we can rewrite Sylvester's equation in the form
+
+(Im⊗A+BT⊗In)vec⁡X=vec⁡C,
+where A is of dimension n×n, B is of dimension m×m, X of dimension n×m and Ik is the k×k identity matrix. In this form, the equation can be seen as a linear system of dimension mn×mn.
+Theorem. 
+Given matrices A∈ℂn×n and B∈ℂm×m, the Sylvester equation AX+XB=C has a unique solution X∈ℂn×m for any C∈ℂn×m if and only if A and −B do not share any eigenvalue.
+Proof. 
+The equation AX+XB=C is a linear system with mn unknowns and the same number of equations. Hence it is uniquely solvable for any given C if and only if the homogeneous equation 
+AX+XB=0
+admits only the trivial solution 0.
+(i) Assume that A and −B do not share any eigenvalue. Let X be a solution to the abovementioned homogeneous equation. Then AX=X(−B), which can be lifted to 
+AkX=X(−B)k
+for each k≥0
+by mathematical induction. Consequently,
+p(A)X=Xp(−B)
+for any polynomial p. In particular, let p be the characteristic polynomial of A. Then 
+p(A)=0 
+due to the Cayley–Hamilton theorem; meanwhile, the spectral mapping theorem tells us
+σ(p(−B))=p(σ(−B)),
+where σ(⋅) denotes the spectrum of a matrix. Since A and −B do not share any eigenvalue, p(σ(−B)) does not contain zero, and hence p(−B) is nonsingular. Thus X=0 as desired. This proves the "if" part of the theorem.
+(ii) Now assume that A and −B share an eigenvalue λ. Let u be a corresponding right eigenvector for A, v be a corresponding left eigenvector for −B, and X=uv∗. Then X≠0, and 
+AX+XB=A(uv∗)−(uv∗)(−B)=λuv∗−λuv∗=0.
+Hence X is a nontrivial solution to the aforesaid homogeneous equation, justifying the "only if" part of the theorem. Q.E.D.
+As an alternative to the spectral mapping theorem, the nonsingularity of p(−B) in part (i) of the proof can also be demonstrated by the Bézout's identity for coprime polynomials. 
+Let q be the characteristic polynomial of −B. Since A and −B do not share any eigenvalue, p and q are coprime. Hence there exist polynomials f and g such that p(z)f(z)+q(z)g(z)≡1. By the Cayley–Hamilton theorem, q(−B)=0. Thus p(−B)f(−B)=I, implying that p(−B) is nonsingular.
+The theorem remains true for real matrices with the caveat that one considers their complex eigenvalues. The proof for the "if" part is still applicable; for the "only if" part, note that both Re(uv∗) and Im(uv∗) satisfy the homogenous equation AX+XB=0, and they cannot be zero simultaneously.
+
+
+== Roth's removal rule ==
+Given two square complex matrices A and B, of size n and m, and a matrix C of size n by m, then one can ask when the following two square matrices of size n + m are similar to each other: [AC0B] and [A00B]. The answer is that these two matrices are similar exactly when there exists a matrix X such that AX − XB = C. In other words, X is a solution to a Sylvester equation. This is known as Roth's removal rule.
+One easily checks one direction: If AX − XB = C then 
+
+[InX0Im][AC0B][In−X0Im]=[A00B].
+Roth's removal rule does not generalize to infinite-dimensional bounded operators on a Banach space. Nevertheless, Roth's removal rule generalizes to the systems of Sylvester equations. 
+
+
+== Numerical solutions ==
+A classical algorithm for the numerical solution of the Sylvester equation is the Bartels–Stewart algorithm, which consists of transforming A and B into Schur form by a QR algorithm, and then solving the resulting triangular system via back-substitution. This algorithm, whose computational cost is 𝒪(n3) arithmetical operations, is used, among others, by LAPACK and the lyap function in GNU Octave. See also the sylvester function in that language. In some specific image processing applications, the derived Sylvester equation has a closed form solution.

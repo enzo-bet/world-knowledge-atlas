@@ -1,0 +1,358 @@
+In number theory, the law of quadratic reciprocity is a theorem about modular arithmetic that gives conditions for the solvability of quadratic equations modulo prime numbers. Due to its subtlety, it has many formulations, but the most standard statement is: 
+
+This law, together with its supplements, allows the easy calculation of any Legendre symbol, making it possible to determine whether there is an integer solution for any quadratic equation of the form x2≡a(modp) for an odd prime p; that is, to determine the "perfect squares" modulo p. However, this is a non-constructive result: it gives no help at all for finding a specific solution; for this, other methods are required. For example, in the case p≡3(mod4) using Euler's criterion one can give an explicit formula for the "square roots" modulo p of a quadratic residue a, namely,
+
+±ap+14
+indeed,
+
+(±ap+14)2=ap+12=a⋅ap−12≡a(ap)=a(modp).
+This formula only works if it is known in advance that a is a quadratic residue, which can be checked using the law of quadratic reciprocity.
+The quadratic reciprocity theorem was conjectured by Leonhard Euler and Adrien-Marie Legendre and first proved by Carl Friedrich Gauss, who referred to it as the "fundamental theorem" in his Disquisitiones Arithmeticae and his papers, writing
+
+The fundamental theorem must certainly be regarded as one of the most elegant of its type. (Art. 151)
+Privately, Gauss referred to it as the "golden theorem". He published six proofs for it, and two more were found in his posthumous papers. There are now over 240 published proofs. The shortest known proof is included below, together with short proofs of the law's supplements (the Legendre symbols of −1 and 2).
+Generalizing the reciprocity law to higher powers has been a leading problem in mathematics, and has been crucial to the development of much of the machinery of modern algebra, number theory, and algebraic geometry, culminating in Artin reciprocity, class field theory, and the Langlands program.
+
+
+== Motivating examples ==
+Quadratic reciprocity arises from certain subtle factorization patterns involving perfect square numbers. In this section, we give examples which lead to the general case.
+
+
+=== Factoring  n2 − 5 ===
+Consider the polynomial f(n)=n2−5 and its values for n∈ℕ. The prime factorizations of these values are given as follows:
+
+The prime factors p dividing f(n) are p=2,5, and every prime whose final digit is 1 or 9; no primes ending in 3 or 7 ever appear. Now, p is a prime factor of some n2−5 whenever n2−5≡0(modp), i.e. whenever n2≡5(modp), i.e. whenever 5 is a quadratic residue modulo p. This happens for p=2,5 and those primes with p≡1,4(mod5), and the latter numbers 1=(±1)2 and 4=(±2)2 are precisely the quadratic residues modulo 5. Therefore, except for p=2,5, we have that 5 is a quadratic residue modulo p iff p is a quadratic residue modulo 5.
+The law of quadratic reciprocity gives a similar characterization of prime divisors of f(n)=n2−q for any prime q, which leads to a characterization for any integer q.
+
+
+=== Patterns among quadratic residues ===
+Let p be an odd prime. A number modulo p is a quadratic residue whenever it is congruent to a square (mod p); otherwise it is a quadratic non-residue. ("Quadratic" can be dropped if it is clear from the context.) Here we exclude zero as a special case. Then as a consequence of the fact that the multiplicative group of a finite field of order p is cyclic of order p-1, the following statements hold:
+
+There are an equal number of quadratic residues and non-residues; and
+The product of two quadratic residues is a residue, the product of a residue and a non-residue is a non-residue, and the product of two non-residues is a residue.
+For the avoidance of doubt, these statements do not hold if the modulus is not prime. 
+For example, there are only 3 quadratic residues (1, 4 and 9) in the multiplicative group modulo 15. 
+Moreover, although 7 and 8 are quadratic non-residues, their product 7x8 = 11 is also a quadratic non-residue, in contrast to the prime case.
+Quadratic residues appear as entries in the following table, indexed by the row number as modulus and column number as root:
+
+This table is complete for odd primes less than 50. To check whether a number m is a quadratic residue mod one of these primes p, find a ≡ m (mod p) and 0 ≤ a < p. If a is in row p, then m is a residue (mod p); if a is not in row p of the table, then m is a nonresidue (mod p).
+The quadratic reciprocity law is the statement that certain patterns found in the table are true in general.
+
+
+=== Legendre's version ===
+Another way to organize the data is to see which primes are quadratic residues mod which other primes, as illustrated in the following table. The entry in row p column q is R if q is a quadratic residue (mod p); if it is a nonresidue the entry is N.
+If the row, or the column, or both, are ≡ 1 (mod 4) the entry is blue or green; if both row and column are ≡ 3 (mod 4), it is yellow or orange.
+The blue and green entries are symmetric around the diagonal: The entry for row p, column q is R (resp N) if and only if the entry at row q, column p, is R (resp N).
+The yellow and orange ones, on the other hand, are antisymmetric: The entry for row p, column q is R (resp N) if and only if the entry at row q, column p, is N (resp R).
+The reciprocity law states that these patterns hold for all p and q.
+
+Ordering the rows and columns mod 4 makes the pattern clearer.
+
+
+== Supplements to quadratic reciprocity ==
+The supplements provide solutions to specific cases of quadratic reciprocity. They are often quoted as partial results, without having to resort to the complete theorem.
+
+
+=== q = ±1 and the first supplement ===
+Trivially 1 is a quadratic residue for all primes. The question becomes more interesting for −1. Examining the table, we find −1 in rows 5, 13, 17, 29, 37, and 41 but not in rows 3, 7, 11, 19, 23, 31, 43 or 47. The former set of primes are all congruent to 1 modulo 4, and the latter are congruent to 3 modulo 4.
+
+First Supplement to Quadratic Reciprocity. The congruence x2≡−1(modp) is solvable if and only if p is congruent to 1 modulo 4.
+
+
+=== q = ±2 and the second supplement ===
+Examining the table, we find 2 in rows 7, 17, 23, 31, 41, and 47, but not in rows 3, 5, 11, 13, 19, 29, 37, or 43. The former primes are all ≡ ±1 (mod 8), and the latter are all ≡ ±3 (mod 8). This leads to
+
+Second Supplement to Quadratic Reciprocity. The congruence x2≡2(modp) is solvable if and only if p is congruent to ±1 modulo 8.
+−2 is in rows 3, 11, 17, 19, 41, 43, but not in rows 5, 7, 13, 23, 29, 31, 37, or 47. The former are ≡ 1 or ≡ 3 (mod 8), and the latter are ≡ 5, 7 (mod 8).
+
+
+=== q = ±3 ===
+3 is in rows 11, 13, 23, 37, and 47, but not in rows 5, 7, 17, 19, 29, 31, 41, or 43. The former are ≡ ±1 (mod 12) and the latter are all ≡ ±5 (mod 12).
+−3 is in rows 7, 13, 19, 31, 37, and 43 but not in rows 5, 11, 17, 23, 29, 41, or 47. The former are ≡ 1 (mod 3) and the latter ≡ 2 (mod 3).
+Since the only residue (mod 3) is 1, we see that −3 is a quadratic residue modulo every prime which is a residue modulo 3.
+
+
+=== q = ±5 ===
+5 is in rows 11, 19, 29, 31, and 41 but not in rows 3, 7, 13, 17, 23, 37, 43, or 47. The former are ≡ ±1 (mod 5) and the latter are ≡ ±2 (mod 5).
+Since the only residues (mod 5) are ±1, we see that 5 is a quadratic residue modulo every prime which is a residue modulo 5.
+−5 is in rows 3, 7, 23, 29, 41, 43, and 47 but not in rows 11, 13, 17, 19, 31, or 37. The former are ≡ 1, 3, 7, 9 (mod 20) and the latter are ≡ 11, 13, 17, 19 (mod 20).
+
+
+=== Higher q ===
+The observations about −3 and 5 continue to hold: −7 is a residue modulo p if and only if p is a residue modulo 7, −11 is a residue modulo p if and only if p is a residue modulo 11, 13 is a residue (mod p) if and only if p is a residue modulo 13, etc. The more complicated-looking rules for the quadratic characters of 3 and −5, which depend upon congruences modulo 12 and 20 respectively, are simply the ones for −3 and 5 working with the first supplement.
+
+Example. For −5 to be a residue (mod p), either both 5 and −1 have to be residues (mod p) or they both have to be non-residues: i.e., p ≡ ±1 (mod 5) and p ≡ 1 (mod 4) or p ≡ ±2 (mod 5) and p ≡ 3 (mod 4). Using the Chinese remainder theorem these are equivalent to p ≡ 1, 9 (mod 20) or p ≡ 3, 7 (mod 20).
+The generalization of the rules for −3 and 5 is Gauss's statement of quadratic reciprocity.
+
+
+== Statement of the theorem ==
+Quadratic Reciprocity (Gauss's statement). If q≡1(mod4), then the congruence x2≡p(modq) is solvable if and only if x2≡q(modp) is solvable. If q≡3(mod4) and p≡3(mod4), then the congruence x2≡p(modq) is solvable if and only if x2≡−q(modp) is solvable.
+Quadratic Reciprocity (combined statement). Define q∗=(−1)q−12q. Then the congruence x2≡p(modq) is solvable if and only if x2≡q∗(modp) is solvable.
+Quadratic Reciprocity (Legendre's statement). If p or q are congruent to 1 modulo 4, then: x2≡q(modp) is solvable if and only if x2≡p(modq) is solvable. If p and q are congruent to 3 modulo 4, then: x2≡q(modp) is solvable if and only if x2≡p(modq) is not solvable.
+The last is immediately equivalent to the modern form stated in the introduction above. It is a simple exercise to prove that Legendre's and Gauss's statements are equivalent – it requires no more than the first supplement and the facts about multiplying residues and nonresidues.
+
+
+== Proof ==
+
+Apparently, the shortest known proof yet was published by B. Veklych in the American Mathematical Monthly.
+
+
+=== Proofs of the supplements ===
+The value of the Legendre symbol of −1 (used in the proof above) follows directly from Euler's criterion:
+
+(−1p)≡(−1)p−12(modp)
+by Euler's criterion, but both sides of this congruence are numbers of the form ±1, so they must be equal.
+Whether 2 is a quadratic residue can be concluded if we know the number of solutions of the equation x2+y2=2 with x,y∈ℤp, which can be solved by standard methods. Namely, all its solutions where xy≠0,x≠±y can be grouped into octuplets of the form (±x,±y),(±y,±x), and what is left are four solutions of the form (±1,±1) and possibly four additional solutions where x2=2,y=0 and x=0,y2=2, which exist precisely if 2 is a quadratic residue. That is, 2 is a quadratic residue precisely if the number of solutions of this equation is divisible by 8. And this equation can be solved in just the same way here as over the rational numbers: substitute x=a+1,y=at+1, where we demand that a≠0 (leaving out the two solutions (1,±1)), then the original equation transforms into
+
+a=−2(t+1)(t2+1).
+Here t can have any value that does not make the denominator zero – for which there are 1+(−1p) possibilities (i.e. 2 if −1 is a residue, 0 if not) – and also does not make a zero, which excludes one more option, t=−1. Thus there are
+
+p−(1+(−1p))−1
+possibilities for t, and so together with the two excluded solutions there are overall p−(−1p) solutions of the original equation. Therefore, 2 is a residue modulo p if and only if 8 divides p−(−1)p−12. This is a reformulation of the condition stated above.
+
+
+== History and alternative statements ==
+The theorem was formulated in many ways before its modern form: Euler and Legendre did not have Gauss's congruence notation, nor did Gauss have the Legendre symbol.
+In this article p and q always refer to distinct positive odd primes, and x and y to unspecified integers.
+
+
+=== Fermat ===
+Fermat proved (or claimed to have proved) a number of theorems about expressing a prime by a quadratic form:
+
+p=x2+y2⟺p=2 or p≡1(mod4)p=x2+2y2⟺p=2 or p≡1,3(mod8)p=x2+3y2⟺p=3 or p≡1(mod3)
+He did not state the law of quadratic reciprocity, although the cases −1, ±2, and ±3 are easy deductions from these and others of his theorems.
+He also claimed to have a proof that if the prime number p ends with 7, (in base 10) and the prime number q ends in 3, and p ≡ q ≡ 3 (mod 4), then
+
+pq=x2+5y2.
+Euler conjectured, and Lagrange proved, that
+
+p≡1,9(mod20)⟹p=x2+5y2p,q≡3,7(mod20)⟹pq=x2+5y2
+Proving these and other statements of Fermat was one of the things that led mathematicians to the reciprocity theorem.
+
+
+=== Euler ===
+Translated into modern notation, Euler stated  that for distinct odd primes p and q:
+
+If q ≡ 1 (mod 4) then q is a quadratic residue (mod p) if and only if there exists some integer b such that p ≡ b2 (mod q).
+If q ≡ 3 (mod 4) then q is a quadratic residue (mod p) if and only if there exists some integer b which is odd and not divisible by q such that p ≡ ±b2 (mod 4q).
+This is equivalent to quadratic reciprocity.
+He could not prove it, but he did prove the second supplement.
+
+
+=== Legendre and his symbol ===
+Fermat proved that if p is a prime number and a is an integer, 
+
+ap≡a(modp).
+Thus if p does not divide a, using the non-obvious fact (see for example Ireland and Rosen below) that the residues modulo p form a field and therefore in particular the multiplicative group is cyclic, hence there can be at most two solutions to a quadratic equation:
+
+ap−12≡±1(modp).
+Legendre lets a and A represent positive primes ≡ 1 (mod 4) and b and B positive primes ≡ 3 (mod 4), and sets out a table of eight theorems that together are equivalent to quadratic reciprocity:
+
+He says that since expressions of the form
+
+Nc−12≡±1(modc),gcd⁡(N,c)=1
+will come up so often he will abbreviate them as:
+
+(Nc)≡Nc−12(modc)=±1.
+This is now known as the Legendre symbol, and an equivalent definition is used today: for all integers a and all odd primes p
+
+(ap)={0a≡0(modp)1a≢0(modp) and ∃x:a≡x2(modp)−1a≢0(modp) and there is no such x.
+
+
+==== Legendre's version of quadratic reciprocity ====
+(pq)={(qp)p≡1(mod4) or q≡1(mod4)−(qp)p≡3(mod4) and q≡3(mod4)
+He notes that these can be combined:
+
+(pq)(qp)=(−1)p−12q−12.
+A number of proofs, especially those based on Gauss's Lemma, explicitly calculate this formula.
+
+
+==== The supplementary laws using Legendre symbols ====
+(−1p)=(−1)p−12={1p≡1(mod4)−1p≡3(mod4)(2p)=(−1)p2−18={1p≡1,7(mod8)−1p≡3,5(mod8)
+From these two supplements, we can obtain a third reciprocity law for the quadratic character -2 as follows:
+For -2 to be a quadratic residue, either -1 or 2 are both quadratic residues, or both non-residues :(modp).
+So either :p−12 or p2−18 are both even, or they are both odd. The sum of these two expressions is
+
+p2+4p−58 which is an integer. Therefore,
+(−2p)=(−1)p2+4p−58={1p≡1,3(mod8)−1p≡5,7(mod8)
+Legendre's attempt to prove reciprocity is based on a theorem of his:
+
+Legendre's Theorem. Let a, b and c be integers where any pair of the three are relatively prime. Moreover assume that at least one of ab, bc or ca is negative (i.e. they don't all have the same sign). If
+u2≡−bc(moda)v2≡−ca(modb)w2≡−ab(modc)
+are solvable then the following equation has a nontrivial solution in integers:
+ax2+by2+cz2=0.
+Example. Theorem I is handled by letting a ≡ 1 and b ≡ 3 (mod 4) be primes and assuming that (ba)=1 and, contrary the theorem, that (ab)=−1. Then x2+ay2−bz2=0 has a solution, and taking congruences (mod 4) leads to a contradiction.
+This technique doesn't work for Theorem VIII. Let b ≡ B ≡ 3 (mod 4), and assume
+
+(Bb)=(bB)=−1.
+Then if there is another prime p ≡ 1 (mod 4) such that
+
+(pb)=(pB)=−1,
+the solvability of Bx2+by2−pz2=0 leads to a contradiction (mod 4). But Legendre was unable to prove there has to be such a prime p; he was later able to show that all that is required is:
+
+Legendre's Lemma. If p is a prime that is congruent to 1 modulo 4 then there exists an odd prime q such that (pq)=−1.
+but he couldn't prove that either. Hilbert symbol (below) discusses how techniques based on the existence of solutions to ax2+by2+cz2=0 can be made to work.
+
+
+=== Gauss ===
+
+Gauss first proves the supplementary laws. He sets the basis for induction by proving the theorem for ±3 and ±5. Noting that it is easier to state for −3 and +5 than it is for +3 or −5, he states the general theorem in the form:
+
+If p is a prime of the form 4n + 1 then p, but if p is of the form 4n + 3 then −p, is a quadratic residue (resp. nonresidue) of every prime, which, with a positive sign, is a residue (resp. nonresidue) of p. In the next sentence, he christens it the "fundamental theorem" (Gauss never used the word "reciprocity").
+Introducing the notation a R b (resp. a N b) to mean a is a quadratic residue (resp. nonresidue) (mod b), and letting a, a′, etc. represent positive primes ≡ 1 (mod 4) and b, b′, etc. positive primes ≡ 3 (mod 4), he breaks it out into the same 8 cases as Legendre:
+
+In the next Article he generalizes this to what are basically the rules for the Jacobi symbol (below). Letting A, A′, etc. represent any (prime or composite) positive numbers ≡ 1 (mod 4) and B, B′, etc. positive numbers ≡ 3 (mod 4):
+
+All of these cases take the form "if a prime is a residue (mod a composite), then the composite is a residue or nonresidue (mod the prime), depending on the congruences (mod 4)". He proves that these follow from cases 1) - 8).
+Gauss needed, and was able to prove, a lemma similar to the one Legendre needed:
+
+Gauss's Lemma. If p is a prime congruent to 1 modulo 8 then there exists an odd prime q such that:
+q<2p+1and(pq)=−1.
+The proof of quadratic reciprocity uses complete induction.
+
+Gauss's Version in Legendre Symbols.
+(pq)={(qp)q≡1(mod4)(−qp)q≡3(mod4)
+These can be combined:
+
+Gauss's Combined Version in Legendre Symbols. Let
+q∗=(−1)q−12q.
+In other words:
+|q∗|=|q|andq∗≡1(mod4).
+Then:
+(pq)=(q∗p).
+A number of proofs of the theorem, especially those based on Gauss sums or the splitting of primes in algebraic number fields, derive this formula.
+
+
+=== Other statements ===
+The statements in this section are equivalent to quadratic reciprocity: if, for example, Euler's version is assumed, the Legendre-Gauss version can be deduced from it, and vice versa.
+
+Euler's Formulation of Quadratic Reciprocity. If p≡±q(mod4a) then (ap)=(aq).
+This can be proven using Gauss's lemma.
+
+Quadratic Reciprocity (Gauss; Fourth Proof). Let a, b, c, ... be unequal positive odd primes, whose product is n, and let m be the number of them that are ≡ 3 (mod 4); check whether n/a is a residue of a, whether n/b is a residue of b, .... The number of nonresidues found will be even when m ≡ 0, 1 (mod 4), and it will be odd if m ≡ 2, 3 (mod 4).
+Gauss's fourth proof consists of proving this theorem (by comparing two formulas for the value of Gauss sums) and then restricting it to two primes. He then gives an example: Let a = 3, b = 5, c = 7, and d = 11. Three of these, 3, 7, and 11 ≡ 3 (mod 4), so m ≡ 3 (mod 4). 5×7×11 R 3; 3×7×11 R 5; 3×5×11 R 7;  and  3×5×7 N 11, so there are an odd number of nonresidues.
+
+Eisenstein's Formulation of Quadratic Reciprocity. Assume
+p≠q,p′≠q′,p≡p′(mod4),q≡q′(mod4).
+Then
+(pq)(qp)=(p′q′)(q′p′).
+Mordell's Formulation of Quadratic Reciprocity. Let a, b and c be integers. For every prime, p, dividing abc if the congruence
+ax2+by2+cz2≡0(mod4abcp)
+has a nontrivial solution, then so does:
+ax2+by2+cz2≡0(mod4abc).
+Zeta function formulation
+As mentioned in the article on Dedekind zeta functions, quadratic reciprocity is equivalent to the zeta function of a quadratic field being the product of the Riemann zeta function and a certain Dirichlet L-function
+
+
+=== Jacobi symbol ===
+
+The Jacobi symbol is a generalization of the Legendre symbol; the main difference is that the bottom number has to be positive and odd, but does not have to be prime. If it is prime, the two symbols agree. It obeys the same rules of manipulation as the Legendre symbol. In particular
+
+(−1n)=(−1)n−12={1n≡1(mod4)−1n≡3(mod4)(2n)=(−1)n2−18={1n≡1,7(mod8)−1n≡3,5(mod8)(−2n)=(−1)n2+4n−58={1n≡1,3(mod8)−1n≡5,7(mod8)
+and if both numbers are positive and odd (this is sometimes called "Jacobi's reciprocity law"):
+
+(mn)=(−1)(m−1)(n−1)4(nm).
+However, if the Jacobi symbol is 1 but the denominator is not a prime, it does not necessarily follow that the numerator is a quadratic residue of the denominator. Gauss's cases 9) - 14) above can be expressed in terms of Jacobi symbols:
+
+(Mp)=(−1)(p−1)(M−1)4(pM),
+and since p is prime the left hand side is a Legendre symbol, and we know whether M is a residue modulo p or not.
+The formulas listed in the preceding section are true for Jacobi symbols as long as the symbols are defined. Euler's formula may be written
+
+(am)=(am±4an),n∈ℤ,m±4an>0.
+Example.
+
+(27)=(215)=(223)=(231)=⋯=1.
+2 is a residue modulo the primes 7, 23 and 31:
+
+32≡2(mod7),52≡2(mod23),82≡2(mod31).
+But 2 is not a quadratic residue modulo 5, so it can't be one modulo 15. This is related to the problem Legendre had: if (am)=−1, then a is a non-residue modulo every prime in the arithmetic progression m + 4a, m + 8a, ..., if there are any primes in this series, but that wasn't proved until decades after Legendre.
+Eisenstein's formula requires relative primality conditions (which are true if the numbers are prime)
+
+Let a,b,a′,b′ be positive odd integers such that:
+gcd(a,b)=gcd⁡(a′,b′)=1a≡a′(mod4)b≡b′(mod4)
+Then
+(ab)(ba)=(a′b′)(b′a′).
+
+
+=== Hilbert symbol ===
+The quadratic reciprocity law can be formulated in terms of the Hilbert symbol (a,b)v where a and b are any two nonzero rational numbers and v runs over all the non-trivial absolute values of the rationals (the Archimedean one and the p-adic absolute values for primes p). The Hilbert symbol (a,b)v is 1 or −1. It is defined to be 1 if and only if the equation ax2+by2=z2 has a solution in the completion of the rationals at v other than x=y=z=0. The Hilbert reciprocity law states that (a,b)v, for fixed a and b and varying v, is 1 for all but finitely many v and the product of (a,b)v over all v is 1. (This formally resembles the residue theorem from complex analysis.)
+Over Q, Hilbert reciprocity is equivalent to the classical quadratic reciprocity law together with the supplementary laws, once one inserts the explicit formulas for the local Hilbert symbols. From a modern perspective, however, Hilbert reciprocity is the more conceptual statement, and quadratic reciprocity is recovered from it as a special case. Unlike the elementary quadratic reciprocity law, Hilbert reciprocity is a global product formula relating the local Hilbert symbols at all places. Quadratic reciprocity requires sign conditions (namely positivity of the primes involved) and a special treatment of the prime 2, whereas Hilbert reciprocity is formulated uniformly over all places of Q. Therefore, it is a more natural way of expressing quadratic reciprocity with a view toward generalization: Hilbert reciprocity extends naturally to all global fields, and this extension can be regarded as a generalization of quadratic reciprocity to arbitrary global fields.
+
+
+== Connection with cyclotomic fields ==
+The early proofs of quadratic reciprocity are relatively unilluminating. The situation changed when Gauss used Gauss sums to show that quadratic fields are subfields of cyclotomic fields, and implicitly deduced quadratic reciprocity from a reciprocity theorem for cyclotomic fields. His proof was cast in modern form by later algebraic number theorists. This proof served as a template for class field theory, which can be viewed as a vast generalization of quadratic reciprocity.
+Robert Langlands formulated the Langlands program, which gives a conjectural vast generalization of class field theory. He wrote:
+
+I confess that, as a student unaware of the history of the subject and unaware of the connection with cyclotomy, I did not find the law or its so-called elementary proofs appealing. I suppose, although I would not have (and could not have) expressed myself in this way that I saw it as little more than a mathematical curiosity, fit more for amateurs than for the attention of the serious mathematician that I then hoped to become. It was only in Hermann Weyl's book on the algebraic theory of numbers that I appreciated it as anything more.
+
+
+== Other rings ==
+There are also quadratic reciprocity laws in rings other than the integers.
+
+
+=== Gaussian integers ===
+In his second monograph on quartic reciprocity, Gauss stated quadratic reciprocity for the ring ℤ[i] of Gaussian integers, saying that it is a corollary of the biquadratic law in ℤ[i], but did not provide a proof of either theorem. Dirichlet showed that the law in ℤ[i] can be deduced from the law for ℤ without using quartic reciprocity.
+For an odd Gaussian prime π and a Gaussian integer α relatively prime to π, define the quadratic character for ℤ[i] by:
+
+[απ]2≡αNπ−12(modπ)={1∃η∈ℤ[i]:α≡η2(modπ)−1otherwise
+Let λ=a+bi,μ=c+di be distinct Gaussian primes where a and c are odd and b and d are even. Then
+
+[λμ]2=[μλ]2,[iλ]2=(−1)b2,[1+iλ]2=(2a+b).
+
+
+=== Eisenstein integers ===
+Consider the following third root of unity:
+
+ω=−1+−32=e2πı3.
+The ring of Eisenstein integers is ℤ[ω]. For an Eisenstein prime π,Nπ≠3, and an Eisenstein integer α with gcd⁡(α,π)=1, define the quadratic character for ℤ[ω] by the formula
+
+[απ]2≡αNπ−12(modπ)={1∃η∈ℤ[ω]:α≡η2(modπ)−1otherwise
+Let λ = a + bω and μ = c + dω be distinct Eisenstein primes where a and c are not divisible by 3 and b and d are divisible by 3. Eisenstein proved
+
+[λμ]2[μλ]2=(−1)Nλ−12Nμ−12,[1−ωλ]2=(a3),[2λ]2=(2Nλ).
+
+
+=== Imaginary quadratic fields ===
+The above laws are special cases of more general laws that hold for the ring of integers in any imaginary quadratic number field. Let k be an imaginary quadratic number field with ring of integers 𝒪k. For a prime ideal 𝔭⊂𝒪k with odd norm N𝔭 and α∈𝒪k, define the quadratic character for 𝒪k as
+
+[α𝔭]2≡αN𝔭−12(mod𝔭)={1α∉𝔭 and ∃η∈𝒪k such that α−η2∈𝔭−1α∉𝔭 and there is no such η0α∈𝔭
+for an arbitrary ideal 𝔞⊂𝒪k factored into prime ideals 𝔞=𝔭1⋯𝔭n define
+
+[α𝔞]2=[α𝔭1]2⋯[α𝔭n]2,
+and for β∈𝒪k define
+
+[αβ]2=[αβ𝒪k]2.
+Let 𝒪k=ℤω1⊕ℤω2, i.e. {ω1,ω2} is an integral basis for 𝒪k. For ν∈𝒪k with odd norm Nν, define (ordinary) integers a, b, c, d by the equations,
+
+νω1=aω1+bω2νω2=cω1+dω2
+and a function
+
+χ(ν):=ı(b2−a+2)c+(a2−b+2)d+ad.
+For all u,v∈𝒪k with m = Nμ and n = Nν both odd, Herglotz proved
+
+[μν]2[νμ]2=(−1)m−12n−12χ(μ)mn−12χ(ν)−nm−12.
+Also, if
+
+μ≡μ′(mod4)andν≡ν′(mod4)
+Then
+
+[μν]2[νμ]2=[μ′ν′]2[ν′μ′]2.
+
+
+=== Polynomials over a finite field ===
+Let F be a finite field with q = pn elements, where p is an odd prime number and n is positive, and let F[x] be the ring of polynomials in one variable with coefficients in F. If f,g∈F[x] and f is irreducible, monic, and has positive degree, define the quadratic character for F[x] in the usual manner:
+
+(gf)={1gcd⁡(f,g)=1 and ∃h,k∈F[x] such that g−h2=kf−1gcd⁡(f,g)=1 and g is not a square(modf)0gcd⁡(f,g)≠1
+If f=f1⋯fn is a product of monic irreducibles let
+
+(gf)=(gf1)⋯(gfn).
+Dedekind proved that if f,g∈F[x] are monic and have positive degrees,
+
+(gf)(fg)=(−1)q−12(deg⁡f)(deg⁡g).
+
+
+== Higher powers ==
+
+The attempt to generalize quadratic reciprocity for powers higher than the second was one of the main goals that led 19th century mathematicians, including Carl Friedrich Gauss, Peter Gustav Lejeune Dirichlet, Carl Gustav Jakob Jacobi, Gotthold Eisenstein, Richard Dedekind, Ernst Kummer, and David Hilbert to the study of general algebraic number fields and their rings of integers; specifically Kummer invented ideals in order to state and prove higher reciprocity laws.
+The ninth in the list of 23 unsolved problems which David Hilbert proposed to the Congress of Mathematicians in 1900 asked for the 
+"Proof of the most general reciprocity law [f]or an arbitrary number field". Building upon work by Philipp Furtwängler, Teiji Takagi, Helmut Hasse and others, Emil Artin discovered Artin reciprocity in 1923, a general theorem for which all known reciprocity laws are special cases, and proved it in 1927.

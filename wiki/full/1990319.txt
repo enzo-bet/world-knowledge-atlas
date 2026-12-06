@@ -1,0 +1,92 @@
+In the mathematical field of numerical analysis, Runge's phenomenon (German: [ˈʁʊŋə]) is a problem of oscillation at the edges of an interval that occurs when using polynomial interpolation with polynomials of high degree over a set of equispaced interpolation points. It was discovered by Carl Runge when exploring the behavior of errors when using polynomial interpolation to approximate certain functions.
+The discovery shows that going to higher degrees does not always improve accuracy. The phenomenon is similar to the Gibbs phenomenon in Fourier series approximations.
+The Weierstrass approximation theorem states that for every continuous function f(x) defined on an interval [a,b], there exists a set of polynomial functions Pn(x) for n=0,1,2,…, each of degree at most n, that approximates f(x) with uniform convergence over [a,b] as n tends to infinity. This can be expressed as
+
+limn→∞(supa≤x≤b|f(x)−Pn(x)|)=0.
+Consider the case where one desires to interpolate through n+1 equispaced points of a function f(x) using the n-degree polynomial Pn(x) that passes through those points. Naturally, one might expect from Weierstrass' theorem that using more points would lead to a more accurate reconstruction of f(x). However, this particular set of polynomial functions Pn(x) is not guaranteed to have the property of uniform convergence; the theorem only states that a set of polynomial functions exists, without providing a general method of finding one.
+The Pn(x) produced in this manner may in fact diverge away from f(x) as n increases; this typically occurs in an oscillating pattern that magnifies near the ends of the interpolation points. The discovery of this phenomenon is attributed to Runge.
+
+
+== Problem ==
+Consider the Runge function
+
+f(x)=11+25x2
+(a scaled version of the Witch of Agnesi).
+Runge found that if this function is interpolated at equidistant points x0,…,xn between −1 and 1 such that
+
+xi=2in−1
+with a polynomial Pn(x) of degree less than or equal to n, the resulting interpolation oscillates toward the end of the interval, i.e. close to −1 and 1. It can even be proven that the interpolation error increases (without bound) when the degree of the polynomial is increased:
+
+limn→∞(sup−1≤x≤1|f(x)−Pn(x)|)=∞.
+This shows that high-degree polynomial interpolation at equidistant points can be troublesome.
+
+
+=== Reason ===
+Runge's phenomenon is the consequence of two properties of this problem. 
+
+The magnitude of the n-th order derivatives of this particular function grows quickly when n increases.
+The equidistance between points leads to a Lebesgue constant that increases quickly when n increases.
+The phenomenon is graphically obvious because both properties combine to increase the magnitude of the oscillations.
+The error between the generating function and the interpolating polynomial of order n is given by
+
+f(x)−Pn(x)=f(n+1)(ξ)(n+1)!∏i=0n(x−xi).
+for some ξ in (−1,1). Thus, 
+
+max−1≤x≤1|f(x)−Pn(x)|≤max−1≤x≤1|f(n+1)(x)|(n+1)!max−1≤x≤1∏i=0n|x−xi|.
+Denote by wn(x) the nodal function
+
+wn(x)=(x−x0)(x−x1)⋯(x−xn)
+and let Wn be the maximum of the magnitude of the wn function:
+
+Wn=max−1≤x≤1|wn(x)|.
+It is elementary to prove that with equidistant nodes, we have Wn≤n!hn+1, where h=2/n is the step size. Moreover, assume that the (n+1)-st derivative of f is bounded, i.e.
+max−1≤x≤1|f(n+1)(x)|≤Mn+1.
+Therefore, 
+
+max−1≤x≤1|f(x)−Pn(x)|≤Mn+1hn+1(n+1).
+But the magnitude of the (n+1)-st derivative of Runge's function increases when n increases. The consequence is that the resulting upper bound tends to infinity when n tends to infinity.
+Although often used to explain the Runge phenomenon, the fact that the upper bound of the error goes to infinity does not necessarily 
+imply, of course, that the error itself also diverges with n.
+
+
+== Mitigations ==
+
+
+=== Change of interpolation points ===
+The oscillation can be minimized by using nodes that are distributed more densely towards the edges of the interval, specifically, with asymptotic density on the interval [−1,1] given by the formula
+11−x2.
+A standard example of such a set of nodes is Chebyshev nodes, for which the maximum error in approximating the Runge function is guaranteed to diminish with increasing polynomial order.
+
+
+=== S-Runge algorithm without resampling ===
+When equidistant samples must be used because resampling on well-behaved sets of nodes is not feasible, the S-Runge algorithm can be considered. In this approach, the original set of nodes is mapped on the set of Chebyshev nodes, providing a stable polynomial reconstruction. The peculiarity of this method is that there is no need of resampling at the mapped nodes, which are also called fake nodes.
+
+
+=== Use of piecewise polynomials ===
+The problem can be avoided by using spline curves which are piecewise polynomials. When trying to decrease the interpolation error one can increase the number of polynomial pieces which are used to construct the spline instead of increasing the degree of the polynomials used.
+
+
+=== Constrained minimization ===
+One can also fit a polynomial of higher degree (for instance, with n points use a polynomial of order N=n2 instead of n+1), and fit an interpolating polynomial whose first (or second) derivative has minimal L2 norm.
+A similar approach is to minimize a constrained version of the Lp distance between the polynomial's m-th derivative and the mean value of its m-th derivative. Explicitly, to minimize
+Vp=∫ab|dmPN(x)dxm−1b−a∫abdmPN(z)dzmdz|pdx−∑i=1nλi(PN(xi)−f(xi)),
+where N≥n−1 and m<N, with respect to the polynomial coefficients and the Lagrange multipliers, λi. When N=n−1, the constraint equations generated by the Lagrange multipliers reduce PN(x) to the minimum polynomial that passes through all n points. At the opposite end, limN→∞PN(x) will approach a form very similar to a piecewise polynomials approximation. When m=1, in particular, limN→∞PN(x) approaches the linear piecewise polynomials, i.e. connecting the interpolation points with straight lines.
+The role played by p in the process of minimizing Vp is to control the importance of the size of the fluctuations away from the mean value. The larger p is, the more large fluctuations are penalized compared to small ones. The greatest advantage of the Euclidean norm, p=2, is that it allows for analytic solutions and it guarantees that Vp will only have a single minimum. When p≠2 there can be multiple minima in Vp, making it difficult to ensure that a particular minimum found will be the global minimum instead of a local one.
+
+
+=== Least squares fitting ===
+
+Another method is fitting a polynomial of lower degree using the method of least squares. Generally, when using m equidistant points, if N<2m then least squares approximation PN(x) is well-conditioned.
+
+
+=== Bernstein polynomial ===
+Using Bernstein polynomials, one can uniformly approximate every continuous function in a closed interval, although this method is rather computationally expensive.
+
+
+=== External fake constraints interpolation ===
+This method proposes to optimally stack a dense distribution of constraints of the type P″(x) = 0 on nodes positioned externally near the endpoints of each side of the interpolation interval, where P"(x) is the second derivative of the interpolation polynomial. Those constraints are called External Fake Constraints as they do not belong to the interpolation interval and they do not match the behaviour of the Runge function. The method has demonstrated that it has a better interpolation performance than Piecewise polynomials (splines) to mitigate the Runge phenomenon.
+
+
+== Related statements from the approximation theory ==
+
+For every predefined table of interpolation nodes there is a continuous function for which the sequence of interpolation polynomials on those nodes diverges. For every continuous function there is a table of nodes on which the interpolation process converges.  Chebyshev interpolation (i.e., on Chebyshev nodes) converges uniformly for every absolutely continuous function.

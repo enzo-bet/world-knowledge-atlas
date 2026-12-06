@@ -1,0 +1,20 @@
+The standard atmosphere (symbol: atm) is a unit of pressure defined as 101325 Pa. It is sometimes used as a reference pressure or standard pressure. It is approximately equal to Earth's average atmospheric pressure at sea level.
+
+
+== History ==
+The standard atmosphere was originally defined as the pressure exerted by a 760 mm column of mercury at 0 °C (32.00 °F; 273.15 K) and standard gravity (gn = 9.80665 m/s2).  It was used as a reference condition for physical and chemical properties, and the definition of the Celsius temperature scale set 100 °C as the boiling point of water at this pressure. In 1954, the 10th General Conference on Weights and Measures (CGPM) adopted standard atmosphere for general use and affirmed its definition of being precisely equal to 1013250 dynes per square centimetre (101325 Pa). This defined pressure in a way that is independent of the properties of any particular substance. In addition, the CGPM noted that there had been some misapprehension that the previous definition (from the 9th CGPM) "led some physicists to believe that this definition of the standard atmosphere was valid only for accurate work in thermometry."
+In chemistry and in various industries, the reference pressure referred to in 'standard temperature and pressure' was commonly 1 atm (101.325 kPa) prior to 1982, but standards have since diverged; in 1982, the International Union of Pure and Applied Chemistry recommended that for the purposes of specifying the physical properties of substances, standard pressure should be precisely 100 kPa (1 bar).
+
+
+== Pressure units and equivalencies ==
+
+A pressure of 1 atm can also be stated as:
+
+≈ 1.033 kgf/cm2
+≈ 10.33 m H2O
+≈ 760 mmHg
+
+≈ 29.92 inHg
+≈ 406.782 in H2O
+≈ 2116.22 pounds-force per square foot (lbf/ft2)
+The notation ata has been used to indicate an absolute pressure measured in either standard atmospheres (atm) or technical atmospheres (at).

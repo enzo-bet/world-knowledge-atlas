@@ -1,0 +1,54 @@
+In semiconductor physics, the Haynes–Shockley experiment was an experiment that demonstrated that diffusion of minority carriers in a semiconductor could result in a current.  The experiment was reported in a short paper by Haynes and Shockley in 1948, with a more detailed version published by Shockley, Pearson, and Haynes in 1949.  
+The experiment can be used to measure carrier mobility, carrier lifetime, and diffusion coefficient.
+In the experiment, a piece of semiconductor gets a pulse of holes, for example, as induced by voltage or a short laser pulse.
+
+
+== Equations ==
+To see the effect, we consider a n-type semiconductor with the length d. We are interested in determining the mobility of the carriers, diffusion constant and relaxation time. In the following, we reduce the problem to one dimension.
+The equations for electron and hole currents are:
+
+je=+μnnE+Dn∂n∂x
+jp=+μppE−Dp∂p∂x
+where the js are the current densities of electrons (e) and holes (p), the μs the charge carrier mobilities, E is the electric field, n and p the number densities of charge carriers, the Ds are diffusion coefficients, and x is position. The first term of the equations is the drift current, and the second term is the diffusion current.
+
+
+== Derivation ==
+We consider the continuity equation:
+
+∂n∂t=−(n−n0)τn+∂je∂x
+∂p∂t=−(p−p0)τp−∂jp∂x
+Subscript 0s indicate equilibrium concentrations.  The electrons and the holes recombine with the carrier lifetime τ.
+We define 
+
+p1=p−p0,n1=n−n0
+so the upper equations can be rewritten as:
+
+∂p1∂t=Dp∂2p1∂x2−μpp∂E∂x−μpE∂p1∂x−p1τp
+∂n1∂t=Dn∂2n1∂x2+μnn∂E∂x+μnE∂n1∂x−n1τn
+In a simple approximation, we can consider the electric field to be constant between the left and right electrodes and neglect ∂E/∂x. However, as electrons and holes diffuse at different speeds, the material has a local electric charge, inducing an inhomogeneous electric field which can be calculated with Gauss's law:
+
+∂E∂x=ρϵϵ0=e0((p−p0)−(n−n0))ϵϵ0=e0(p1−n1)ϵϵ0
+where ε is permittivity, ε0 the permittivity of free space, ρ is charge density, and e0 elementary charge.
+Next, change variables by the substitutions: 
+
+p1=nmean+δ,n1=nmean−δ,
+and suppose δ to be much smaller than nmean. The two initial equations write:
+
+∂nmean∂t=Dp∂2nmean∂x2−μpp∂E∂x−μpE∂nmean∂x−nmeanτp
+∂nmean∂t=Dn∂2nmean∂x2+μnn∂E∂x+μnE∂nmean∂x−nmeanτn
+Using the Einstein relation μ=eβD, where β is the inverse of the product of temperature and the Boltzmann constant, these two equations can be combined:
+
+∂nmean∂t=D∗∂2nmean∂x2−μ∗E∂nmean∂x−nmeanτ∗,
+where for D*, μ* and τ* holds:
+
+D∗=DnDp(n+p)pDp+nDn, μ∗=μnμp(n−p)pμp+nμn and 1τ∗=pμpτp+nμnτnτpτn(pμp+nμn).
+Considering n >> p or p → 0 (that is a fair approximation for a semiconductor with only few holes injected), we see that D* → Dp, μ* → μp and 1/τ* → 1/τp. The semiconductor behaves as if there were only holes traveling in it.
+The final equation for the carriers is:
+
+nmean(x,t)=A14πD∗te−t/τ∗e−(x+μ∗Et−x0)24D∗t
+This can be interpreted as a Dirac delta function that is created immediately after the pulse. Holes then start to travel towards the electrode where we detect them. The signal then is Gaussian curve shaped.
+Parameters μ, Dσ and τ can be obtained from the shape of the signal.
+
+μ∗=dEt0
+D∗=(μ∗E)2(δt)216ln(2)t0
+where d is the distance drifted in time t0, and δt the pulse width.

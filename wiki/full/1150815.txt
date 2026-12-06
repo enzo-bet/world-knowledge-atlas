@@ -1,0 +1,42 @@
+The square root of 3 is the positive real number that, when multiplied by itself, gives the number 3. It is denoted mathematically as 3 or 31/2. It is more precisely called the principal square root of 3 to distinguish it from the negative number with the same property. The square root of 3 is an irrational number. It is also known as Theodorus's constant, after Theodorus of Cyrene, who proved its irrationality.
+In 2013, its numerical value in decimal notation was computed to ten billion digits. Its decimal expansion, written here to 60 decimal places, is given by OEIS: A002194:
+
+1.732050807568877293527446341505872366942805253810380628055806
+Archimedes reported a range for its value: (1351780)2>3>(265153)2. 
+The upper limit 1351780 is an accurate approximation for 3 to 1608,400 (six decimal places, relative error 3×10−7) and the lower limit 265153 to 223,409 (four decimal places, relative error 1×10−5).
+
+
+== Rational approximations ==
+
+The square root of 3 is an irrational number, meaning it can not be exactly represented as a fraction ⁠x/y⁠ where ⁠x⁠ and ⁠y⁠ are integers. However, it can be approximated arbitrarily closely by such rational numbers.
+Particularly good approximations are the integer solutions of Pell's equations,
+
+x2−3y2=1
+which can be algebraically rearranged into the form
+
+xy=3+1y2.
+The first several solutions are given below:
+
+(OEIS: A001075, OEIS: A001353)
+These approximations also appear among the convergents of its continued fraction.
+
+
+== Geometry and trigonometry ==
+
+The square root of 3 can be found as the leg length of an equilateral triangle that encompasses a circle with a diameter of 1.
+If an equilateral triangle with sides of length 1 is cut into two equal halves, by bisecting an internal angle across to make a right angle with one side, the right angle triangle's hypotenuse is length one, and the sides are of length 12 and 32. From this, tan⁡60∘=3, sin⁡60∘=32, and cos⁡30∘=32.
+The square root of 3 also appears in algebraic expressions for various other trigonometric constants, including the sines of other angles. For example, tan⁡15∘=2−3 and tan⁡75∘=2+3.
+It is the distance between parallel sides of a regular hexagon with sides of length 1. It is also the length of the longest side of a triangle formed from two adjacent sides of a regular hexagon; following from the law of cosines:
+c2=a2+b2−2abcos⁡γ,
+Since each angle of a regular hexagon is 120°, we can substitute 120° for γ in the equation above.
+c2=12+12−2abcos⁡120∘=1+1−2(−1/2)=2−(−1)=3c=3
+It is the length of the space diagonal of a unit cube.
+
+The vesica piscis has a major axis to minor axis ratio equal to 3:1. This can be shown by constructing two equilateral triangles within it.
+
+
+== Applications ==
+
+
+=== Electrical engineering ===
+The square root of 3 plays a pivotal role in studies of three-phase electric power.

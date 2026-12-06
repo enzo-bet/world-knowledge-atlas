@@ -1,0 +1,72 @@
+Kyūjitai (Japanese: 舊字體 / 旧字体, lit. 'old character forms') are the traditional forms of kanji (Chinese written characters used in Japanese writing). Their simplified counterparts are shinjitai (新字體 / 新字体, 'new character forms'). Some of the simplified characters arose centuries ago and were in everyday use in both China and Japan, but they were considered inelegant, even uncouth. After World War II, simplified character forms were made official separately in Japan and mainland China, with Japan adopting fewer and less drastic changes. For example, 電 (den) remains unchanged, whereas it was simplified to 电 (diàn) in China.
+Prior to the promulgation of the tōyō kanji list in 1946, kyūjitai were known as seiji (正字, 'proper/correct characters') or seijitai (正字體). Even after kyūjitai were officially marked for discontinuation with the promulgation of the tōyō kanji list, they were used in print frequently into the 1950s due to logistical delays in changing over typesetting equipment. Kyūjitai continue in use to the present day because when the Japanese government adopted the simplified forms, it did not ban the traditional forms. Thus, traditional forms are used when an author wishes to use them and the publisher agrees.
+Unlike in the People's Republic of China, where all personal names were simplified as part of the character simplification reform carried out in the 1950s, the Japanese reform applied only to a subset of the characters in use (the tōyō kanji) and excluded characters used in proper names. Therefore, kyūjitai are still used in personal names in Japan today (see jinmeiyō kanji). In modern Japanese, kyūjitai that appear in the official spelling of proper names are sometimes replaced with the modern shinjitai form.
+
+
+== Jōyō kanji ==
+
+In the 2,136 Jōyō Kanji (常用漢字), there are 364 pairs of simplified and traditional characters (for example, 亜 is the simplified form of 亞). The kanji 弁 is used to simplify three different traditional kanji (辨, 瓣, and 辯).
+
+
+=== Traditional characters that may not be displayed correctly ===
+Within the jōyō kanji, there are 62 characters the old forms of which may not be displayed correctly:
+Kyōiku kanji (26):
+
+Grade 2 (2 kanji): 海 社
+Grade 3 (8 kanji): 勉 暑 漢 神 福 練 者 都
+Grade 4 (6 kanji): 器 殺 祝 節 梅 類
+Grade 5 (1 kanji): 祖
+Grade 6 (9 kanji): 勤 穀 視 署 層 著 諸 難 朗
+Secondary-school kanji (36):
+
+Secondary school (36 kanji): 欄 廊 虜 隆 塚 祥 侮 僧 免 卑 喝 嘆 塀 墨 悔 慨 憎 懲 敏 既 煮 碑 祉 祈 禍 突 繁 臭 褐 謁 謹 賓 贈 逸 響 頻
+These characters are Unicode CJK Unified Ideographs for which the old form (kyūjitai) and the new form (shinjitai) have been unified under the Unicode standard. Although the old and new forms are distinguished under the JIS X 0213 standard, the old forms map to Unicode CJK Compatibility Ideographs which are considered by Unicode to be canonically equivalent to the new forms and may not be distinguished by user agents. Therefore, depending on the user environment, it may not be possible to see the distinction between old and new forms of the characters. In particular, all Unicode normalization methods merge the old characters with the new ones.
+
+
+=== List of the simplified jōyō kanji and their traditional forms ===
+In the revised version of jōyō kanji, 5 kanji were removed (but preserved as jinmeiyō kanji), and 196 more kanji were added into Jōyō Kanjihyō of originally 1945 kanji; 6 of these new kanji have a traditional and a simplified form. They are underlined in the following list.
+
+
+== Jinmeiyō Kanji ==
+
+
+=== Kyūjitai vs. Shinjitai ===
+The Jinmeiyō Kanji List contains 212 traditional characters still used in names.
+The modern form (shinjitai), which appears in the Jōyō Kanji List, is given in parentheses.
+
+
+=== Variants ===
+The Jinmeiyō Kanji List also contains 631 additional kanji that are not elements of the Jōyō Kanji List; 18 of them have a variant:
+
+
+=== Former jōyō kanji still used as jinmeiyō kanji ===
+The following 5 kanji were removed from the Jōyō Kanji List in 2010, but were preserved as jinmeiyō kanji. They have no simplified form.
+
+勺 and 匁 are kokuji.
+
+
+=== Jinmeiyō kanji used as jōyō kanji since 2010 ===
+Of the 196 new jōyō kanji, 129 were already on the Jinmeiyō Kanji List; 10 of them are used in names of Japanese prefectures, and the kanji 韓 that appears in the name of South Korea (韓国 Kankoku).
+Four of these kanji have both a simplified and a traditional form:
+
+
+== Hyōgai kanji ==
+
+Hyōgai kanji are kanji that are elements of neither the Jōyō Kanji List nor the Jinmeiyō Kanji List.
+In Hyōgai Kanji Jitaihyō (表外漢字字体表), traditional characters are recognized as printed standard style (印刷標準字体)  while the simplified characters are recognized as simple conventional style (簡易慣用字体).
+Here are some examples of hyōgai kanji that have a simplified and a traditional form:
+
+
+=== Former Hyōgai Kanji used as Jōyō Kanji since 2010 ===
+In 2010, 67 hyōgai kanji were added to the Jōyō Kanji List; 2 of them have a traditional and a simplified form:
+
+
+== Kokuji ==
+Kokuji are characters that were created in Japan and were not taken over from China. Some of them, e.g. 腺, are now also used in Chinese, but most of them are not.
+
+
+=== Kokuji used as Jōyō Kanji or Jinmeiyō Kanji (as of 2010) ===
+The Jōyō Kanji List currently contains 9 kokuji (働 and 畑 are kyōiku kanji):
+
+匁 was removed from the Jōyō Kanji List in 2010, but is still used as jinmeiyō kanji.
+The Jinmeiyō Kanji List currently contains 16 kokuji:

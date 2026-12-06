@@ -1,0 +1,185 @@
+Stokes' theorem, also known as the Kelvin–Stokes theorem, is a theorem in vector calculus that relates the behavior of a vector field along the edge of a surface to the behavior of its curl on the surface itself. In its usual three-dimensional form, it says that the total circulation of a vector field around a closed curve is equal to the total curl of the field through a surface bounded by that curve.
+If Σ is an oriented surface with boundary ∂Σ, Stokes' theorem is commonly written as
+∮∂Σ𝐅⋅d𝐫=∬Σ(∇×𝐅)⋅𝐧dS.
+Here the left side is the line integral of the vector field around the boundary curve, while the right side is the surface integral of its curl over the surface. Informally, the theorem says that adding up the local rotation of a vector field across a surface gives the net circulation around its edge.
+The theorem is also called the fundamental theorem for curls, the curl theorem, or the rotor theorem. It is a special case of the generalized Stokes theorem. In the language of differential forms, the vector field corresponds to a 1-form and its curl corresponds to the exterior derivative of that form.
+
+
+== A first intuitive concept proof ==
+Let F→ be an R3 vector field and γ be a simple closed curve ∈R3. We define the circulation as ∮γF→⋅dℓ→dℓ→ being the tangent vector to the curve (whose direction is determined by our choosing of directionality of the curve itself). 
+If we connect two random points of γ and compute the sum of the circulations of a vector field along the two sub-curves, it's clear that the term associated to the newly constructed branch vanishes as the directions of the dℓ→ vectors for the points of this segment are opposite in the two circulations. From here we can extend the reasoning to multiple arbitrarily added connecting segments obtaining the following: ∮γF→⋅dℓ→=∑i∮CiF→⋅dℓ→iWith Ci the sub curves created by the process of connecting two points at a time and Si the surface enclosed by Ci.
+By iteration of this subdivision process we obtain smaller and smaller curves. Let's take the limit limSi→01Si∮CiF→⋅dℓ→iWe can represent an arbitrarily small surface with a square. Let's take for example an infinitesimal square with the vector normal to the surface pointing along the Z direction: We can consider the field constant along the sides and take its value on their middle points, multiply this by the oriented length of the sides to have the circulation of this infinitesimal curve. Furthermore we can use a Taylor's expansion to relate all four field values to the same vertex of the infinitesimal square. Having (x,y) a reference vertex of the square and Δx and Δy the lengths of the (infinitesimal) sides, the result is: ∮CiF→⋅dℓ→i=(Fx(x,y)+Δx2∂Fx∂x)Δx+(Fy(x,y)+Δx∂Fy∂x+Δy2∂Fy∂y)Δy−(Fx(x,y)+Δx2∂Fx∂x+Δy∂Fx∂y)Δx−(Fy(x,y)+Δy2∂Fy∂y)ΔyAs per construction, Z component goes to zero with the scalar product, and can be ignored. Simplifying the expression we find:∮CiF→⋅dℓ→i=ΔxΔy(∂Fy∂x−∂Fx∂y)ΔxΔy=Si→1Si∮CiF→⋅dℓ→i=(∇→×F→)zIn general we find the following to be true for any orientation:limSi→0(1Si∮CiF→⋅dℓ→)=n→⋅(∇→×F→)with n→ the normal vector to the surface.
+Using the previous relations we can write:
+∮CF→⋅dℓ→=∑i=1N(1Si∮CiF→⋅dℓ→i)Si
+And finally, taking the limit for Si→0 and N→∞ with Sin→i:=da→ we get
+∮CF→⋅dℓ→=∬S(∇→×F→)⋅da→
+Or Stokes' Theorem.
+
+
+== Theorem ==
+Let Σ be a smooth oriented surface in ℝ3, parametrized by 𝜮(u,v), with boundary ∂Σ≡Γ, parametrized by 𝜞(t). If a vector field 
+𝐅(x,y,z)=(Fx(x,y,z),Fy(x,y,z),Fz(x,y,z))
+has continuous first-order partial derivatives in Σ, then
+∬Σ(∇×𝐅)⋅d𝜮=∮∂Σ𝐅⋅d𝜞
+with the shorthands for the line element d𝜞=d𝜞dtdt and the surface element
+d𝜮=𝐧dΣ=(∂𝜮∂u×∂𝜮∂v)dudv
+where 𝐧(u,v) is the vector orthogonal to the surface at the point 𝜮(u,v).
+The equality can be expressed in terms of differential forms, with ∧ being the wedge product and d the exterior derivative:
+∬Σ((∂Fz∂y−∂Fy∂z)dy∧dz+(∂Fx∂z−∂Fz∂x)dz∧dx+(∂Fy∂x−∂Fx∂y)dx∧dy)=∮∂Σ(Fxdx+Fydy+Fzdz).
+The main challenge in a precise statement of Stokes' theorem is in defining the notion of a boundary.  Surfaces such as the Koch snowflake, for example, are well-known not to exhibit a Riemann-integrable boundary, and the notion of surface measure in Lebesgue theory cannot be defined for a non-Lipschitz surface.  One (advanced) technique is to pass to a weak formulation and then apply the machinery of geometric measure theory; for that approach see the coarea formula.  In this article, we instead use a more elementary definition, based on the fact that a boundary can be discerned for full-dimensional subsets of ℝ2.
+A more detailed statement will be given for subsequent discussions. 
+Let γ:[a,b]→ℝ2 be a piecewise smooth Jordan plane curve: a simple closed curve in the plane. The Jordan curve theorem implies that γ divides ℝ2 into two components, a compact one and another that is non-compact. Let D denote the compact part; then D is bounded by γ.  It now suffices to transfer this notion of boundary along a continuous map to our surface in ℝ3.  But we already have such a map: the parametrization of Σ.
+Suppose ψ:D→ℝ3 is piecewise smooth at the neighborhood of D　, with Σ=ψ(D). If Γ is the space curve defined by Γ(t)=ψ(γ(t)) then we call Γ the boundary of Σ, written ∂Σ
+
+With the above notation, if 𝐅 is any smooth vector field on ℝ3, then∮∂Σ𝐅⋅d𝜞=∬Σ∇×𝐅⋅d𝜮.
+Here, the "⋅" represents the dot product in ℝ3.
+
+
+=== Special case of a more general theorem ===
+Stokes' theorem can be viewed as a special case of the following identity:
+∮∂Σ(𝐅⋅d𝜞)𝐠=∬Σ[d𝜮⋅(∇×𝐅−𝐅×∇)]𝐠,
+where 𝐠 is any smooth vector or scalar field in ℝ3. When 𝐠 is a uniform scalar field, the standard Stokes' theorem is recovered.
+
+
+== Proof ==
+The proof of the theorem consists of 4 steps. We assume Green's theorem, so what is of concern is how to boil down the three-dimensional complicated problem (Stokes' theorem) to a two-dimensional rudimentary problem (Green's theorem).  When proving this theorem, mathematicians normally deduce it as a special case of a more general result, which is stated in terms of differential forms, and proved using more sophisticated machinery. While powerful, these techniques require substantial background, so the proof below avoids them, and does not presuppose any knowledge beyond a familiarity with basic vector calculus and linear algebra. At the end of this section, a short alternative proof of Stokes' theorem is given, as a corollary of the generalized Stokes' theorem.
+
+
+=== Elementary proof ===
+
+
+==== First step of the elementary proof (parametrization of integral) ====
+As in § Theorem, we reduce the dimension by using the natural parametrization of the surface.  Let ψ and γ be as in that section, and note that by change of variables
+∮∂Σ𝐅(𝐱)⋅d𝜞=∮γ𝐅(𝝍(𝜸))⋅d𝝍(𝜸)=∮γ𝐅(𝝍(𝐲))⋅J𝐲(𝝍)dγ
+where Jyψ stands for the Jacobian matrix of ψ at y = γ(t).
+Now let {eu, ev} be an orthonormal basis in the coordinate directions of R2.
+Recognizing that the columns of Jyψ are precisely the partial derivatives of ψ at y, we can expand the previous equation in coordinates as
+∮∂Σ𝐅(𝐱)⋅d𝜞=∮γ𝐅(𝝍(𝐲))⋅J𝐲(𝝍)𝐞u(𝐞u⋅d𝐲)+𝐅(𝝍(𝐲))⋅J𝐲(𝝍)𝐞v(𝐞v⋅d𝐲)=∮γ((𝐅(𝝍(𝐲))⋅∂𝝍∂u(𝐲))𝐞u+(𝐅(𝝍(𝐲))⋅∂𝝍∂v(𝐲))𝐞v)⋅d𝐲
+
+
+==== Second step in the elementary proof (defining the pullback) ====
+The previous step suggests we define the function
+𝐏(u,v)=(𝐅(𝝍(u,v))⋅∂𝝍∂u(u,v))𝐞u+(𝐅(𝝍(u,v))⋅∂𝝍∂v(u,v))𝐞v
+Now, if the scalar value functions Pu and Pv are defined as follows,
+Pu(u,v)=(𝐅(𝝍(u,v))⋅∂𝝍∂u(u,v))
+Pv(u,v)=(𝐅(𝝍(u,v))⋅∂𝝍∂v(u,v))
+then,
+𝐏(u,v)=Pu(u,v)𝐞u+Pv(u,v)𝐞v.
+This is the pullback of F along ψ, and, by the above, it satisfies
+∮∂Σ𝐅(𝐱)⋅d𝐥=∮γ𝐏(𝐲)⋅d𝐥=∮γ(Pu(u,v)𝐞u+Pv(u,v)𝐞v)⋅d𝐥
+We have successfully reduced one side of Stokes' theorem to a 2-dimensional formula; we now turn to the other side.
+
+
+==== Third step of the elementary proof (second equation) ====
+First, calculate the partial derivatives appearing in Green's theorem, via the product rule:
+∂Pu∂v=∂(𝐅∘𝝍)∂v⋅∂𝝍∂u+(𝐅∘𝝍)⋅∂2𝝍∂v∂u∂Pv∂u=∂(𝐅∘𝝍)∂u⋅∂𝝍∂v+(𝐅∘𝝍)⋅∂2𝝍∂u∂v
+Conveniently, the second term vanishes in the difference, by equality of mixed partials.  So,
+∂Pv∂u−∂Pu∂v=∂(𝐅∘𝝍)∂u⋅∂𝝍∂v−∂(𝐅∘𝝍)∂v⋅∂𝝍∂u=∂𝝍∂v⋅(J𝝍(u,v)𝐅)∂𝝍∂u−∂𝝍∂u⋅(J𝝍(u,v)𝐅)∂𝝍∂v(chain rule)=∂𝝍∂v⋅(J𝝍(u,v)𝐅−(J𝝍(u,v)𝐅)𝖳)∂𝝍∂u
+But now consider the matrix in that quadratic form—that is, J𝝍(u,v)𝐅−(J𝝍(u,v)𝐅)𝖳.  We claim this matrix in fact describes a cross product.
+Here the superscript "𝖳" represents the transposition of matrices.
+To be precise, let A=(Aij)ij be an arbitrary 3 × 3 matrix and let
+𝐚=[a1a2a3]=[A32−A23A13−A31A21−A12]
+Note that x ↦ a × x is linear, so it is determined by its action on basis elements.  But by direct calculation
+(A−A𝖳)𝐞1=[0a3−a2]=𝐚×𝐞1(A−A𝖳)𝐞2=[−a30a1]=𝐚×𝐞2(A−A𝖳)𝐞3=[a2−a10]=𝐚×𝐞3
+Here, {e1, e2, e3} represents an orthonormal basis in the coordinate directions of ℝ3.
+Thus (A − AT)x = a × x for any x.
+Substituting (J𝝍(u,v)𝐅) for A, we obtain
+((J𝝍(u,v)𝐅)−(J𝝍(u,v)𝐅)𝖳)𝐱=(∇×𝐅)×𝐱,for all𝐱∈ℝ3
+We can now recognize the difference of partials as a (scalar) triple product:
+∂Pv∂u−∂Pu∂v=∂𝝍∂v⋅(∇×𝐅)×∂𝝍∂u=(∇×𝐅)⋅∂𝝍∂u×∂𝝍∂v
+On the other hand, the definition of a surface integral also includes a triple product—the very same one!
+∬Σ(∇×𝐅)⋅d𝜮=∬D(∇×𝐅)(𝝍(u,v))⋅∂𝝍∂u(u,v)×∂𝝍∂v(u,v)dudv
+So, we obtain
+∬Σ(∇×𝐅)⋅d𝜮=∬D(∂Pv∂u−∂Pu∂v)dudv
+
+
+==== Fourth step of the elementary proof (reduction to Green's theorem) ====
+Combining the second and third steps and then applying Green's theorem completes the proof.
+Green's theorem asserts the following: for any region D bounded by the Jordans closed curve γ and two scalar-valued smooth functions Pu(u,v),Pv(u,v) defined on D;
+∮γ(Pu(u,v)𝐞u+Pv(u,v)𝐞v)⋅d𝐥=∬D(∂Pv∂u−∂Pu∂v)dudv
+We can substitute the conclusion of STEP2 into the left-hand side of Green's theorem above, and substitute the conclusion of STEP3 into the right-hand side.
+Q.E.D.
+
+
+=== Proof via differential forms ===
+The functions ℝ3→ℝ3 can be identified with the differential 1-forms on ℝ3 via the map
+Fx𝐞1+Fy𝐞2+Fz𝐞3↦Fxdx+Fydy+Fzdz.
+Write the differential 1-form associated to a function F as ωF.  Then one can calculate that
+⋆ω∇×𝐅=dω𝐅,
+where ★ is the Hodge star and d is the exterior derivative.  Thus, by generalized Stokes' theorem,
+∮∂Σ𝐅⋅d𝜸=∮∂Σω𝐅=∫Σdω𝐅=∫Σ⋆ω∇×𝐅=∬Σ∇×𝐅⋅d𝜮
+
+
+== History ==
+
+The theorem first appears in a letter from William Thomson to George Stokes dated 2 July 1850. Stokes set it as question 8 on the 1854 Smith's Prize examination at Cambridge, which led to the result bearing his name.
+
+
+== Applications ==
+
+
+=== Irrotational fields ===
+In this section, we will discuss the irrotational field (lamellar vector field) based on Stokes' theorem.
+Definition 2-1 (irrotational field). A smooth vector field F on an open set U⊆ℝ3 is irrotational (lamellar vector field) if ∇ × F = 0.
+This concept is very fundamental in mechanics; as we'll prove later, if  F is irrotational and  the domain of F is simply connected, then F is a conservative vector field.
+
+
+==== Helmholtz's theorem ====
+In this section, we will introduce a theorem that is derived from Stokes' theorem and characterizes vortex-free vector fields. In classical mechanics and fluid dynamics it is called Helmholtz's theorem.
+Theorem 2-1 (Helmholtz's theorem in fluid dynamics).  Let U⊆ℝ3 be an open subset with a lamellar vector field F and let c0, c1: [0, 1] → U be piecewise smooth loops. If there is a function H: [0, 1] × [0, 1] → U such that
+
+[TLH0] H is piecewise smooth,
+[TLH1] H(t, 0) = c0(t) for all t ∈ [0, 1],
+[TLH2] H(t, 1) = c1(t) for all t ∈ [0, 1],
+[TLH3] H(0, s) = H(1, s)  for all s ∈ [0, 1].
+Then,
+∫c0𝐅dc0=∫c1𝐅dc1
+Some textbooks such as Lawrence call the relationship between c0 and c1 stated in theorem 2-1 as "homotopic" and the function H: [0, 1] × [0, 1] → U as "homotopy between c0 and c1". However, "homotopic" or "homotopy" in above-mentioned sense are different (stronger than) typical definitions of "homotopic" or "homotopy"; the latter omit condition [TLH3].  So from now on we refer to homotopy (homotope) in the sense of theorem 2-1 as a tubular homotopy (resp. tubular-homotopic).
+
+
+===== Proof of Helmholtz's theorem =====
+
+In what follows, we abuse notation and use "⊕" for concatenation of paths in the fundamental groupoid and "⊖" for reversing the orientation of a path.
+Let D = [0, 1] × [0, 1], and split ∂D into four line segments γj. 
+γ1:[0,1]→D;γ1(t)=(t,0)γ2:[0,1]→D;γ2(s)=(1,s)γ3:[0,1]→D;γ3(t)=(1−t,1)γ4:[0,1]→D;γ4(s)=(0,1−s)
+so that ∂D=γ1⊕γ2⊕γ3⊕γ4
+By our assumption that c0 and c1 are piecewise smooth homotopic, there is a piecewise smooth homotopy H: D → M
+Γi(t)=H(γi(t))i=1,2,3,4Γ(t)=H(γ(t))=(Γ1⊕Γ2⊕Γ3⊕Γ4)(t)
+Let S be the image of D under H.  That
+∬S∇×𝐅dS=∮Γ𝐅dΓ
+follows immediately from Stokes' theorem. F is lamellar, so the left side vanishes, i.e.
+0=∮Γ𝐅dΓ=∑i=14∮Γi𝐅dΓ
+As H is tubular(satisfying [TLH3]),Γ2=⊖Γ4 and Γ2=⊖Γ4.  Thus the line integrals along Γ2(s) and Γ4(s) cancel, leaving
+0=∮Γ1𝐅dΓ+∮Γ3𝐅dΓ
+On the other hand, c1 = Γ1, c3=⊖Γ3, so that the desired equality follows almost immediately.
+
+
+=== Conservative forces ===
+Above Helmholtz's theorem gives an explanation as to why the work done by a conservative force in changing an object's position is path independent. First, we introduce the Lemma 2-2, which is a corollary of and a special case of Helmholtz's theorem.
+Lemma 2-2. Let U⊆ℝ3 be an open subset, with a Lamellar vector field F and a piecewise smooth loop c0: [0, 1] → U. Fix a point p ∈ U, if there is a homotopy H: [0, 1] × [0, 1] → U such that
+
+[SC0] H is piecewise smooth,
+[SC1] H(t, 0) = c0(t) for all t ∈ [0, 1],
+[SC2] H(t, 1) = p for all t ∈ [0, 1],
+[SC3] H(0, s) = H(1, s) = p for all s ∈ [0, 1].
+Then,
+∫c0𝐅dc0=0
+Above Lemma 2-2 follows from theorem 2–1. In Lemma 2-2, the existence of H satisfying [SC0] to [SC3] is crucial;the question is whether such a homotopy can be taken for arbitrary loops. If U is simply connected, such H exists. The definition of simply connected space follows:
+Definition 2-2 (simply connected space). Let M⊆ℝn be non-empty and path-connected.  M is called simply connected if and only if for any continuous loop, c: [0, 1] → M there exists a continuous tubular homotopy H: [0, 1] × [0, 1] → M from c to a fixed point p ∈ c; that is,
+
+[SC0'] H is continuous,
+[SC1] H(t, 0) = c(t) for all t ∈ [0, 1],
+[SC2] H(t, 1) = p for all t ∈ [0, 1],
+[SC3] H(0, s) = H(1, s) = p  for all s ∈ [0, 1].
+The claim that "for a conservative force, the work done in changing an object's position is path independent" might seem to follow immediately if the M is simply connected.　However, recall that simple-connection only guarantees the existence of a continuous homotopy satisfying [SC1-3]; we seek a piecewise smooth homotopy satisfying those conditions instead.
+Fortunately, the gap in regularity is resolved by the Whitney's approximation theorem. In other words, the possibility of finding a continuous homotopy, but not being able to integrate over it, is actually eliminated with the benefit of higher mathematics. We thus obtain the following theorem.
+Theorem 2-2. Let U⊆ℝ3 be open and simply connected with an irrotational vector field F. For all piecewise smooth loops c: [0, 1] → U
+∫c0𝐅dc0=0
+
+
+=== Maxwell's equations ===
+
+In the physics of electromagnetism, Stokes' theorem provides the justification for the equivalence of the differential form of the Maxwell–Faraday equation and the Maxwell–Ampère equation and the integral form of these equations. For Faraday's law, Stokes theorem is applied to the electric field, 𝐄:
+∮∂Σ𝐄⋅d𝒍=∬Σ𝜵×𝐄⋅d𝐒.
+For Ampère's law, Stokes' theorem is applied to the magnetic field, 𝐁:
+∮∂Σ𝐁⋅d𝒍=∬Σ𝜵×𝐁⋅d𝐒.

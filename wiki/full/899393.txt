@@ -1,0 +1,37 @@
+Stokes shift is the difference between positions (expressed in terms of energy, wavenumber or frequency) of the spectral band maxima of the absorption and emission spectra (fluorescence and Raman being two examples) of the same electronic transition. It is named after Irish physicist George Gabriel Stokes.
+
+When a system (be it a molecule or atom) absorbs a photon, it gains energy and enters an excited state. The system can relax by emitting a photon. The Stokes shift occurs when the energy of the emitted photon is lower than that of the absorbed photon, representing the difference in energy of the two photons.
+The Stokes shift is primarily the result of two phenomena: vibrational relaxation or dissipation and solvent reorganization. A fluorophore is a part of a molecule with a dipole moment that exhibits fluorescence. When a fluorophore enters an excited state, its dipole moment changes, but surrounding solvent molecules cannot adjust so quickly. Only after vibrational relaxation do their dipole moments realign.
+Stokes shifts can also be given in wavelength units, but this is less meaningful than energy, wavenumber or frequency units because it depends on the absorption wavelength. For instance, a 50 nm Stokes shift from absorption at 300 nm is larger in terms of energy than a 50 nm Stokes shift from absorption at 600 nm.
+
+
+== Stokes fluorescence ==
+
+Stokes fluorescence is the emission of a longer-wavelength photon (lower frequency or energy) by a molecule that has absorbed a photon of shorter wavelength (higher frequency or energy). Both absorption and radiation (emission) of energy are distinctive for a particular molecular structure. If a material has a direct bandgap in the range of visible light, the light shining on it is absorbed, which excites electrons to a higher-energy state. The electrons remain in the excited state for about 10−8 seconds. This number varies over several orders of magnitude, depending on the sample, and is known as the fluorescence lifetime of the sample. After losing a small amount of energy through vibrational relaxation, the molecule returns to the ground state, and energy is emitted. 
+
+
+== Anti-Stokes shift ==
+If the emitted photon has more energy than the absorbed photon, the energy difference is called an anti-Stokes shift; this extra energy comes from dissipation of thermal phonons in a crystal lattice, cooling the crystal in the process. Anti-Stokes shifts may also be due to triplet-triplet annihilation processes, resulting in the formation of higher singlet states that emit at higher energies.
+
+
+== Applications of Stokes and anti-Stokes shifts ==
+
+
+=== Raman spectroscopy ===
+In Raman spectroscopy, when a molecule is excited by incident radiation, it undergoes a Stokes shift as it emits radiation at a lower energy level than the incident radiation. Analyzing the intensity and frequency of the spectral shift provides valuable information about the vibrational modes of molecules, enabling the identification of chemical bonds, functional groups, and molecular conformations.
+
+
+=== Yttrium oxysulfide ===
+Yttrium oxysulfide (Y2O2S) doped with gadolinium oxysulfide (Gd2O2S) is a common industrial anti-Stokes pigment, absorbing in the near-infrared and emitting in the visible region of the spectrum. This composite material is often utilized in luminescent applications, where it absorbs lower-energy photons and emits higher-energy photons. This unique property makes it particularly valuable in various technological fields, including security printing, anti-counterfeiting measures, and luminescent displays. By harnessing anti-Stokes fluorescence, this pigment enables the creation of vibrant and durable inks, coatings, and materials with enhanced visibility and authentication capabilities.
+
+
+=== Photon upconversion ===
+Photon upconversion is an anti-Stokes process where lower-energy photons are converted into higher-energy photons. An example of this later process is demonstrated by upconverting nanoparticles. It is more commonly observed in Raman spectroscopy, where it can be used to determine the temperature of a material.
+
+
+=== Optoelectronic devices ===
+In direct-bandgap thin-film semiconducting layers Stokes shifted emission can originate from three main sources: doping, strain, and disorder. Each of these factors can introduce variations in the energy levels of the semiconductor material, leading to a shift in the emitted light towards longer wavelengths compared to the incident light. This phenomenon is particularly relevant in optoelectronic devices where controlling these factors can be crucial for optimizing device performance.
+
+
+=== Luminescent solar concentrators ===
+In luminescent solar concentrators (LSCs), the Stokes shift is essential for enhancing light-harvesting efficiency. LSCs use luminescent materials to absorb sunlight and re-emit it at longer wavelengths. A sufficiently large Stokes shift ensures that the emitted photons are not reabsorbed by the luminophore, minimizing losses due to self-absorption. This allows more of the emitted light to be guided by total internal reflection to the edges of the device, where photovoltaic cells convert it to electricity. The effectiveness of LSCs, especially in large-area or building-integrated applications, is therefore closely tied to the magnitude of the Stokes shift in the luminescent materials used.

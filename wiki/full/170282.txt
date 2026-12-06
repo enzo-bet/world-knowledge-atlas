@@ -1,0 +1,272 @@
+In physics, Hooke's law is an empirical law which states that the force (F) needed to extend or compress a spring by some distance (x) scales linearly with respect to that distance—that is, Fs = kx, where k is a constant factor characteristic of the spring (i.e., its stiffness), and x is small compared to the total possible deformation of the spring. 
+The law is named after 17th-century British physicist Robert Hooke. He first stated the law in 1676 as a Latin anagram, ceiiinosssttuv. He published the solution of his anagram in 1678 as: ut tensio, sic vis ("as the extension, so the force" or "the extension is proportional to the force"). Hooke states in the 1678 work that he was aware of the law since 1660. It is the fundamental principle behind the spring scale, the manometer, the galvanometer, and the balance wheel of the mechanical clock. 
+The equation holds in many situations where an elastic body is deformed. An elastic body or material for which this equation can be assumed is said to be linear-elastic or Hookean. Hooke's law is a first-order linear approximation to the real response of springs and other elastic bodies to applied forces. It fails once the forces exceed some limit, since no material can be compressed beyond a certain minimum size, or stretched beyond a maximum size, without some permanent deformation or change of state. Many materials will noticeably deviate from Hooke's law well before those elastic limits are reached.
+
+
+== Definition ==
+The modern theory of elasticity generalizes Hooke's law to say that the strain (deformation) of an elastic object or material is proportional to the stress applied to it. However, since general stresses and strains may have multiple independent components, the "proportionality factor" may no longer be just a single real number, but rather a linear map (a tensor) that can be represented by a matrix of real numbers.
+In this general form, Hooke's law makes it possible to deduce the relation between strain and stress for complex objects in terms of intrinsic properties of the materials they are made of. For example, one can deduce that a homogeneous rod with uniform cross section will behave like a simple spring when stretched, with a stiffness k directly proportional to its cross-section area and inversely proportional to its length.
+
+
+=== Linear springs ===
+
+Consider a simple helical spring that has one end attached to some fixed object, while the free end is being pulled by a force whose magnitude is Fs. Suppose that the spring has reached a state of equilibrium, where its length is not changing anymore. Let x be the amount by which the free end of the spring was displaced from its "relaxed" position (when it is not being stretched). Hooke's law states that 
+Fs=kx
+ or, equivalently, x=Fsk
+where k is a positive real number, characteristic of the spring. A spring with spaces between the coils can be compressed, and the same formula holds for compression, with Fs and x both negative in that case. 
+
+According to this formula, the graph of the applied force Fs as a function of the displacement x will be a straight line passing through the origin, whose slope is k.
+Hooke's law for a spring is also stated under the convention that Fs is the restoring force exerted by the spring on whatever is pulling its free end. In that case, the equation becomes Fs=−kx since the direction of the restoring force is opposite to that of the displacement.
+
+
+=== Torsional springs ===
+
+The torsional analog of Hooke's law applies to torsional springs. It states that the torque (τ) required to rotate an object is directly proportional to the angular displacement (θ) from the equilibrium position. It describes the relationship between the torque applied to an object and the resulting angular deformation due to torsion. Mathematically, it can be expressed as:
+τ=−kθ
+where:
+
+τ is the torque measured in Newton-meters or N·m.
+k is the torsional constant (measured in N·m/radian), which characterizes the stiffness of the torsional spring or the resistance to angular displacement.
+θ is the angular displacement (measured in radians) from the equilibrium position.
+Just as in the linear case, this law shows that the torque is proportional to the angular displacement, and the negative sign indicates that the torque acts in a direction opposite to the angular displacement, providing a restoring force to bring the system back to equilibrium.
+
+
+=== General "scalar" springs ===
+Hooke's spring law usually applies to any elastic object, of arbitrary complexity, as long as both the deformation and the stress can be expressed by a single number that can be both positive and negative.
+For example, when a block of rubber attached to two parallel plates is deformed by shearing, rather than stretching or compression, the shearing force Fs and the sideways displacement of the plates x obey Hooke's law (for small enough deformations).
+Hooke's law also applies when a straight steel bar or concrete beam (like the one used in buildings), supported at both ends, is bent by a weight F placed at some intermediate point. The displacement x in this case is the deviation of the beam, measured in the transversal direction, relative to its unloaded shape.
+
+
+=== Vector formulation ===
+In the case of a helical spring that is stretched or compressed along its axis, the applied (or restoring) force and the resulting elongation or compression have the same direction (which is the direction of said axis). Therefore, if Fs and x are defined as vectors, Hooke's equation still holds and says that the force vector is the elongation vector multiplied by a fixed scalar.
+
+
+=== General tensor form ===
+Some elastic bodies will deform in one direction when subjected to a force with a different direction. One example is a horizontal wood beam with non-square rectangular cross section that is bent by a transverse load that is neither vertical nor horizontal. In such cases, the magnitude of the displacement x will be proportional to the magnitude of the force Fs, as long as the direction of the latter remains the same (and its value is not too large); so the scalar version of Hooke's law Fs = −kx will hold. However, the force and displacement vectors will not be scalar multiples of each other, since they have different directions. Moreover, the ratio k between their magnitudes will depend on the direction of the vector Fs.
+Yet, in such cases there is often a fixed linear relation between the force and deformation vectors, as long as they are small enough. Namely, there is a function κ from vectors to vectors, such that F = κ(X), and κ(αX1 + βX2) = ακ(X1) + βκ(X2) for any real numbers α, β and any displacement vectors X1, X2. Such a function is called a (second-order) tensor.
+With respect to an arbitrary Cartesian coordinate system, the force and displacement vectors can be represented by 3 × 1 matrices of real numbers. Then the tensor κ connecting them can be represented by a 3 × 3 matrix κ of real coefficients, that, when multiplied by the displacement vector, gives the force vector:
+𝐅=[F1F2F3]=[κ11κ12κ13κ21κ22κ23κ31κ32κ33][X1X2X3]=𝜿𝐗
+That is, Fi=κi1X1+κi2X2+κi3X3 for i = 1, 2, 3. Therefore, Hooke's law F = κX can be said to hold also when X and F are vectors with variable directions, except that the stiffness of the object is a tensor κ, rather than a single real number k.
+
+
+=== Hooke's law for continuous media ===
+
+The stresses and strains of the material inside a continuous elastic material (such as a block of rubber, the wall of a boiler, or a steel bar) are connected by a linear relationship that is mathematically similar to Hooke's spring law, and is often referred to by that name.
+However, the strain state in a solid medium around some point cannot be described by a single vector. The same parcel of material, no matter how small, can be compressed, stretched, and sheared at the same time, along different directions. Likewise, the stresses in that parcel can be at once pushing, pulling, and shearing.
+In order to capture this complexity, the relevant state of the medium around a point must be represented by two-second-order tensors, the strain tensor ε (in lieu of the displacement X) and the stress tensor σ (replacing the restoring force F). The analogue of Hooke's spring law for continuous media is then 𝝈=𝐜𝜺, where c is a fourth-order tensor (that is, a linear map between second-order tensors) usually called the stiffness tensor or elasticity tensor. One may also write it as 𝜺=𝐬𝝈, where the tensor s, called the compliance tensor, represents the inverse of said linear map.
+In a Cartesian coordinate system, the stress and strain tensors can be represented by 3 × 3 matrices
+𝜺=[ε11ε12ε13ε21ε22ε23ε31ε32ε33];𝝈=[σ11σ12σ13σ21σ22σ23σ31σ32σ33]
+Being a linear mapping between the nine numbers σij and the nine numbers εkl, the stiffness tensor c is represented by a matrix of 3 × 3 × 3 × 3 = 81 real numbers cijkl. Hooke's law then says that
+σij=∑k=13∑l=13cijklεkl
+where i,j = 1,2,3.
+All three tensors generally vary from point to point inside the medium, and may vary with time as well. The strain tensor ε merely specifies the displacement of the medium particles in the neighborhood of the point, while the stress tensor σ specifies the forces that neighboring parcels of the medium are exerting on each other. Therefore, they are independent of the composition and physical state of the material. The stiffness tensor c, on the other hand, is a property of the material, and often depends on physical state variables such as temperature, pressure, and microstructure.
+Due to the inherent symmetries of σ, ε, and c, only 21 elastic coefficients of the latter are independent.  This number can be further reduced by the symmetry of the material: 9 for an orthorhombic crystal, 5 for an hexagonal structure, and 3 for a cubic symmetry. For isotropic media (which have the same physical properties in any direction), c can be reduced to only two independent numbers, the bulk modulus K and the shear modulus G, that quantify the material's resistance to changes in volume and to shearing deformations, respectively.
+
+
+== Analogous laws ==
+Since Hooke's law is a simple proportionality between two quantities, its formulas and consequences are mathematically similar to those of many other physical laws, such as those describing the motion of fluids, or the polarization of a dielectric by an electric field.
+In particular, the tensor equation σ = cε relating elastic stresses to strains is entirely similar to the equation τ = με̇ relating the viscous stress tensor τ and the strain rate tensor ε̇ in flows of viscous fluids; although the former pertains to static stresses (related to amount of deformation) while the latter pertains to dynamical stresses (related to the rate of deformation).
+
+
+== Units of measurement ==
+In SI units, displacements are measured in meters (m), and forces in newtons (N or kg·m/s2). Therefore, the spring constant k, and each element of the tensor κ, is measured in newtons per meter (N/m), or kilograms per second squared (kg/s2).
+For continuous media, each element of the stress tensor σ is a force divided by an area; it is therefore measured in units of pressure, namely pascals (Pa, or N/m2, or kg/(m·s2). The elements of the strain tensor ε are dimensionless (displacements divided by distances). Therefore, the entries of cijkl are also expressed in units of pressure.
+
+
+== General application to elastic materials ==
+
+Objects that quickly regain their original shape after being deformed by a force, with the molecules or atoms of their material returning to the initial state of stable equilibrium, often obey Hooke's law.
+Hooke's law only holds for some materials under certain loading conditions. Steel exhibits linear-elastic behavior in most engineering applications; Hooke's law is valid for it throughout its elastic range (i.e., for stresses below the yield strength). For some other materials, such as aluminium, Hooke's law is only valid for a portion of the elastic range. For these materials a proportional limit stress is defined, below which the errors associated with the linear approximation are negligible.
+Rubber is generally regarded as a "non-Hookean" material because its elasticity is stress dependent and sensitive to temperature and loading rate.
+Generalizations of Hooke's law for the case of large deformations is provided by models of neo-Hookean solids and Mooney–Rivlin solids.
+
+
+== Derived formulae ==
+
+
+=== Tensional stress of a uniform bar ===
+A rod of any elastic material may be viewed as a linear spring. The rod has length L and cross-sectional area A. Its tensile stress σ is linearly proportional to its fractional extension or strain ε by the modulus of elasticity E:
+σ=Eε.
+The modulus of elasticity may often be considered constant. In turn,
+ε=ΔLL
+(that is, the fractional change in length), and since
+σ=FA,
+it follows that:
+ε=σE=FAE.
+The change in length may be expressed as
+ΔL=εL=FLAE.
+
+
+=== Spring energy ===
+The potential energy Uel(x) stored in a spring is given by Uel(x)=12kx2 which comes from adding up the energy it takes to incrementally compress the spring. That is, the integral of force over displacement. Since the external force has the same general direction as the displacement, the potential energy of a spring is always non-negative. Substituting x=F/k gives Uel(F)=F22k.
+This potential Uel can be visualized as a parabola on the Ux-plane such that Uel(x) = ⁠1/2⁠kx2. As the spring is stretched in the positive x-direction, the potential energy increases parabolically (the same thing happens as the spring is compressed). Since the change in potential energy changes at a constant rate:
+d2Ueldx2=k.
+Note that the change in the change in U is constant even when the displacement and acceleration are zero.
+
+
+=== Relaxed force constants (generalized compliance constants) ===
+Relaxed force constants (the inverse of generalized compliance constants) are uniquely defined for molecular systems, in contradistinction to the usual "rigid" force constants, and thus their use allows meaningful correlations to be made between force fields calculated for reactants, transition states, and products of a chemical reaction. Just as the potential energy can be written as a quadratic form in the internal coordinates, so it can also be written in terms of generalized forces. The resulting coefficients are termed compliance constants. A direct method exists for calculating the compliance constant for any internal coordinate of a molecule, without the need to do the normal mode analysis. The suitability of relaxed force constants (inverse compliance constants) as covalent bond strength descriptors was demonstrated as early as 1980. Recently, the suitability as non-covalent bond strength descriptors was demonstrated too.
+
+
+=== Harmonic oscillator ===
+
+A mass m attached to the end of a spring is a classic example of a harmonic oscillator. By pulling slightly on the mass and then releasing it, the system will be set in sinusoidal oscillating motion about the equilibrium position. To the extent that the spring obeys Hooke's law, and that one can neglect friction and the mass of the spring, the amplitude of the oscillation will remain constant; and its frequency f will be independent of its amplitude, determined only by the mass and the stiffness of the spring:
+f=12πkm
+This phenomenon made possible the construction of accurate mechanical clocks and watches that could be carried on ships and people's pockets.
+
+
+=== Rotation in gravity-free space ===
+If the mass m were attached to a spring with force constant k (whose natural length is much less compared to the radius of the circle)  and rotating in free space, the spring tension (Ft) would supply the required centripetal force (Fc):
+Ft=kx;Fc=mω2r
+Since Ft = Fc and x = r, then:
+k=mω2
+Given that ω = 2πf, this leads to the same frequency equation as above:
+f=12πkm
+
+
+== Linear elasticity theory for continuous media ==
+
+
+=== Isotropic materials ===
+
+Isotropic materials are characterized by properties which are independent of direction in space. Physical equations involving isotropic materials must therefore be independent of the coordinate system chosen to represent them. The strain tensor is a symmetric tensor. Since the trace of any tensor is independent of any coordinate system, the most complete coordinate-free decomposition of a symmetric tensor is to represent it as the sum of a constant tensor and a traceless symmetric tensor. Thus in index notation:
+εij=(13εkkδij)+(εij−13εkkδij)
+where δij is the Kronecker delta. In direct tensor notation:
+𝜺=vol⁡(𝜺)+dev⁡(𝜺);vol⁡(𝜺)=13tr⁡(𝜺) 𝐈;dev⁡(𝜺)=𝜺−vol⁡(𝜺)
+where I is the second-order identity tensor.
+The first term on the right is the constant tensor, also known as the volumetric strain tensor, and the second term is the traceless symmetric tensor, also known as the deviatoric strain tensor or shear tensor.
+The most general form of Hooke's law for isotropic materials may now be written as a linear combination of these two tensors:
+σij=3K(13εkkδij)+2G(εij−13εkkδij);𝝈=3Kvol⁡(𝜺)+2Gdev⁡(𝜺)
+where K is the bulk modulus and G is the shear modulus.
+Using the relationships between the elastic moduli, these equations may also be expressed in various other ways. A common form of Hooke's law for isotropic materials, expressed in direct tensor notation, is
+
+𝝈=λtr⁡(𝜺)𝐈+2μ𝜺=𝖼:𝜺;𝖼=λ𝐈⊗𝐈+2μ𝖨
+where λ = K − ⁠2/3⁠G = c1111 − 2c1212 and μ = G = c1212 are the Lamé constants, I is the second-rank identity tensor, and I is the symmetric part of the fourth-rank identity tensor. In index notation:
+σij=λεkk δij+2μεij=cijklεkl;cijkl=λδijδkl+μ(δikδjl+δilδjk)
+The inverse relationship is
+𝜺=12μ𝝈−λ2μ(3λ+2μ)tr⁡(𝝈)𝐈=12G𝝈+(19K−16G)tr⁡(𝝈)𝐈
+Therefore, the compliance tensor in the relation ε = s : σ is
+𝗌=−λ2μ(3λ+2μ)𝐈⊗𝐈+12μ𝖨=(19K−16G)𝐈⊗𝐈+12G𝖨
+In terms of Young's modulus and Poisson's ratio, Hooke's law for isotropic materials can then be expressed as
+εij=1E(σij−ν(σkkδij−σij));𝜺=1E(𝝈−ν(tr⁡(𝝈)𝐈−𝝈))=1+νE𝝈−νEtr⁡(𝝈)𝐈
+This is the form in which the strain is expressed in terms of the stress tensor in engineering. The expression in expanded form is
+ε11=1E(σ11−ν(σ22+σ33))ε22=1E(σ22−ν(σ11+σ33))ε33=1E(σ33−ν(σ11+σ22))ε12=12Gσ12;ε13=12Gσ13;ε23=12Gσ23
+where E is Young's modulus and ν is Poisson's ratio. (See 3-D elasticity).
+
+In matrix form, Hooke's law for isotropic materials can be written as
+[ε11ε22ε332ε232ε132ε12]=[ε11ε22ε33γ23γ13γ12]=1E[1−ν−ν000−ν1−ν000−ν−ν10000002+2ν0000002+2ν0000002+2ν][σ11σ22σ33σ23σ13σ12]
+where γij = 2εij is the engineering shear strain. The inverse relation may be written as
+[σ11σ22σ33σ23σ13σ12]=E(1+ν)(1−2ν)[1−ννν000ν1−νν000νν1−ν0000001−2ν20000001−2ν20000001−2ν2][ε11ε22ε332ε232ε132ε12]
+which can be simplified thanks to the Lamé constants:
+[σ11σ22σ33σ23σ13σ12]=[2μ+λλλ000λ2μ+λλ000λλ2μ+λ000000μ000000μ000000μ][ε11ε22ε332ε232ε132ε12]
+In vector notation this becomes
+[σ11σ12σ13σ12σ22σ23σ13σ23σ33]=2μ[ε11ε12ε13ε12ε22ε23ε13ε23ε33]+λ𝐈(ε11+ε22+ε33)
+where I is the identity tensor.
+
+
+==== Plane stress ====
+Under plane stress conditions, σ31 = σ13 = σ32 = σ23 = σ33 = 0. In that case Hooke's law takes the form
+[σ11σ22σ12]=E1−ν2[1ν0ν10001−ν2][ε11ε222ε12]
+In vector notation this becomes
+[σ11σ12σ12σ22]=E1−ν2((1−ν)[ε11ε12ε12ε22]+ν𝐈(ε11+ε22))
+The inverse relation is usually written in the reduced form
+[ε11ε222ε12]=1E[1−ν0−ν10002+2ν][σ11σ22σ12]
+
+
+==== Plane strain ====
+Under plane strain conditions, ε31 = ε13 = ε32 = ε23 = ε33 = 0. In this case Hooke's law takes the form
+[σ11σ22σ12]=E(1+ν)(1−2ν)[1−νν0ν1−ν0001−2ν2][ε11ε222ε12]
+
+
+=== Anisotropic materials ===
+The symmetry of the Cauchy stress tensor (σij = σji) and the generalized Hooke's laws (σij = cijklεkl) implies that cijkl = cjikl. Similarly, the symmetry of the infinitesimal strain tensor implies that cijkl = cijlk. These symmetries are called the minor symmetries of the stiffness tensor c. This reduces the number of elastic constants from 81 to 36.
+If in addition, since the displacement gradient and the Cauchy stress are work conjugate, the stress–strain relation can be derived from a strain energy density functional (U), then
+σij=∂U∂εij⟹cijkl=∂2U∂εij∂εkl.
+The arbitrariness of the order of differentiation implies that cijkl = cklij. These are called the major symmetries of the stiffness tensor. This reduces the number of elastic constants from 36 to 21. The major and minor symmetries indicate that the stiffness tensor has only 21 independent components.
+
+
+==== Matrix representation (stiffness tensor) ====
+It is often useful to express the anisotropic form of Hooke's law in matrix notation, also called Voigt notation. To do this we take advantage of the symmetry of the stress and strain tensors and express them as six-dimensional vectors in an orthonormal coordinate system (e1,e2,e3) as
+[𝝈]=[σ11σ22σ33σ23σ13σ12]≡[σ1σ2σ3σ4σ5σ6];[𝜺]=[ε11ε22ε332ε232ε132ε12]≡[ε1ε2ε3ε4ε5ε6]
+Then the stiffness tensor (c) can be expressed as
+[𝖼]=[c1111c1122c1133c1123c1131c1112c2211c2222c2233c2223c2231c2212c3311c3322c3333c3323c3331c3312c2311c2322c2333c2323c2331c2312c3111c3122c3133c3123c3131c3112c1211c1222c1233c1223c1231c1212]≡[C11C12C13C14C15C16C12C22C23C24C25C26C13C23C33C34C35C36C14C24C34C44C45C46C15C25C35C45C55C56C16C26C36C46C56C66]
+and Hooke's law is written as
+[𝝈]=[𝖢][𝜺]orσi=Cijεj.
+Similarly the compliance tensor (s) can be written as
+[𝗌]=[s1111s1122s11332s11232s11312s1112s2211s2222s22332s22232s22312s2212s3311s3322s33332s33232s33312s33122s23112s23222s23334s23234s23314s23122s31112s31222s31334s31234s31314s31122s12112s12222s12334s12234s12314s1212]≡[S11S12S13S14S15S16S12S22S23S24S25S26S13S23S33S34S35S36S14S24S34S44S45S46S15S25S35S45S55S56S16S26S36S46S56S66]
+
+
+==== Change of coordinate system ====
+If a linear elastic material is rotated from a reference configuration to another, then the material is symmetric with respect to the rotation if the components of the stiffness tensor in the rotated configuration are related to the components in the reference configuration by the relation
+cpqrs=lpilqjlrklslcijkl
+where lab are the components of an orthogonal rotation matrix [L]. The same relation also holds for inversions.
+In matrix notation, if the transformed basis (rotated or inverted) is related to the reference basis by
+[𝐞i′]=[L][𝐞i]
+then
+Cijεiεj=Ci′j′ε'iε'j.
+In addition, if the material is symmetric with respect to the transformation [L] then
+Cij=C'ij⟹Cij(εiεj−ε'iε'j)=0.
+
+
+==== Orthotropic materials ====
+
+Orthotropic materials have three orthogonal planes of symmetry. If the basis vectors (e1,e2,e3) are normals to the planes of symmetry then the coordinate transformation relations imply that
+[σ1σ2σ3σ4σ5σ6]=[C11C12C13000C12C22C23000C13C23C33000000C44000000C55000000C66][ε1ε2ε3ε4ε5ε6]
+The inverse of this relation is commonly written as
+[εxxεyyεzz2εyz2εzx2εxy]=[1Ex−νyxEy−νzxEz000−νxyEx1Ey−νzyEz000−νxzEx−νyzEy1Ez0000001Gyz0000001Gzx0000001Gxy][σxxσyyσzzσyzσzxσxy]
+where
+
+Ei is the Young's modulus along axis i
+Gij is the shear modulus in direction j on the plane whose normal is in direction i
+νij is the Poisson's ratio that corresponds to a contraction in direction j when an extension is applied in direction i.
+Under plane stress conditions, σzz = σzx = σyz = 0, Hooke's law for an orthotropic material takes the form
+[εxxεyy2εxy]=[1Ex−νyxEy0−νxyEx1Ey0001Gxy][σxxσyyσxy].
+The inverse relation is
+[σxxσyyσxy]=11−νxyνyx[ExνyxEx0νxyEyEy000Gxy(1−νxyνyx)][εxxεyy2εxy].
+The transposed form of the above stiffness matrix is also often used.
+
+
+==== Transversely isotropic materials ====
+A transversely isotropic material is symmetric with respect to a rotation about an axis of symmetry. For such a material, if e3 is the axis of symmetry, Hooke's law can be expressed as
+[σ1σ2σ3σ4σ5σ6]=[C11C12C13000C12C11C13000C13C13C33000000C44000000C44000000C11−C122][ε1ε2ε3ε4ε5ε6]
+More frequently, the x ≡ e1 axis is taken to be the axis of symmetry and the inverse Hooke's law is written as
+
+[εxxεyyεzz2εyz2εzx2εxy]=[1Ex−νyxEy−νzxEz000−νxyEx1Ey−νzyEz000−νxzEx−νyzEy1Ez0000001Gyz0000001Gxz0000001Gxy][σxxσyyσzzσyzσzxσxy]
+
+
+==== Universal elastic anisotropy index ====
+To grasp the degree of anisotropy of any class, a universal elastic anisotropy index (AU) was formulated. It replaces the Zener ratio, which is suited for cubic crystals.
+
+
+== Thermodynamic basis ==
+Linear deformations of elastic materials can be approximated as adiabatic. Under these conditions and for quasistatic processes the first law of thermodynamics for a deformed body can be expressed as
+δW=δU
+where δU is the increase in internal energy and δW is the work done by external forces. The work can be split into two terms
+δW=δWs+δWb
+where δWs is the work done by surface forces while δWb is the work done by body forces. If δu is a variation of the displacement field u in the body, then the two external work terms can be expressed as
+δWs=∫∂Ω𝐭⋅δ𝐮dS;δWb=∫Ω𝐛⋅δ𝐮dV
+where t is the surface traction vector, b is the body force vector, Ω represents the body and ∂Ω represents its surface. Using the relation between the Cauchy stress and the surface traction, t = n · σ (where n is the unit outward normal to ∂Ω), we have
+δW=δU=∫∂Ω(𝐧⋅𝝈)⋅δ𝐮dS+∫Ω𝐛⋅δ𝐮dV.
+Converting the surface integral into a volume integral via the divergence theorem gives
+δU=∫Ω(∇⋅(𝝈⋅δ𝐮)+𝐛⋅δ𝐮)dV.
+Using the symmetry of the Cauchy stress and the identity
+∇⋅(𝐚⋅𝐛)=(∇⋅𝐚)⋅𝐛+12(𝐚𝖳:∇𝐛+𝐚:(∇𝐛)𝖳)
+we have the following
+δU=∫Ω(𝝈:12(∇δ𝐮+(∇δ𝐮)𝖳)+(∇⋅𝝈+𝐛)⋅δ𝐮)dV.
+From the definition of strain and from the equations of equilibrium we have
+δ𝜺=12(∇δ𝐮+(∇δ𝐮)𝖳);∇⋅𝝈+𝐛=𝟎.
+Hence we can write
+δU=∫Ω𝝈:δ𝜺dV
+and therefore the variation in the internal energy density is given by
+δU0=𝝈:δ𝜺.
+An elastic material is defined as one in which the total internal energy is equal to the potential energy of the internal forces (also called the elastic strain energy). Therefore, the internal energy density is a function of the strains, U0 = U0(ε) and the variation of the internal energy can be expressed as
+δU0=∂U0∂𝜺:δ𝜺.
+Since the variation of strain is arbitrary, the stress–strain relation of an elastic material is given by
+𝝈=∂U0∂𝜺.
+For a linear elastic material, the quantity ⁠∂U0/∂ε⁠ is a linear function of ε, and can therefore be expressed as
+𝝈=𝖼:𝜺
+where c is a fourth-rank tensor of material constants, also called the stiffness tensor. We can see why c must be a fourth-rank tensor by noting that, for a linear elastic material,
+∂∂𝜺𝝈(𝜺)=constant=𝖼.
+In index notation
+∂σij∂εkl=constant=cijkl.
+The right-hand side constant requires four indices and is a fourth-rank quantity. We can also see that this quantity must be a tensor because it is a linear transformation that takes the strain tensor to the stress tensor. We can also show that the constant obeys the tensor transformation rules for fourth-rank tensors.

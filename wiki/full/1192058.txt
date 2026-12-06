@@ -1,0 +1,116 @@
+The Stokes parameters are a set of values that describe the polarization state of electromagnetic radiation. They were defined by George Gabriel Stokes in 1851, as a mathematically convenient alternative to the more common description of incoherent or partially polarized radiation in terms of its total intensity (I), (fractional) degree of polarization (p), and the shape parameters of the polarization ellipse. The effect of an optical system on the polarization of light can be determined by constructing the Stokes vector for the input light and applying Mueller calculus, to obtain the Stokes vector of the light leaving the system. They can be determined from directly observable phenomena. The original Stokes paper was discovered independently by Francis Perrin in 1942 and by Subrahamanyan Chandrasekhar in 1947, who named it as the Stokes parameters.
+
+
+== Definitions ==
+
+The relationship of the Stokes parameters S0, S1, S2, S3 to intensity and polarization ellipse parameters is shown in the equations below and the figure on the right.
+
+S0=IS1=Ipcos⁡2ψcos⁡2χS2=Ipsin⁡2ψcos⁡2χS3=Ipsin⁡2χ
+Here Ip, 2ψ and 2χ are the spherical coordinates of the three-dimensional vector of cartesian coordinates (S1,S2,S3). I is the total intensity of the beam, and p is the degree of polarization, constrained by 0≤p≤1. The factor of two before ψ represents the fact that any polarization ellipse is indistinguishable from one rotated by 180°, while the factor of two before χ indicates that an ellipse is indistinguishable from one with the semi-axis lengths swapped accompanied by a 90° rotation. The phase information of the polarized light is not recorded in the Stokes parameters. The four Stokes parameters are sometimes denoted I, Q, U and V, respectively.
+Given the Stokes parameters, one can solve for the spherical coordinates with the following equations:
+
+I=S0p=S12+S22+S32S02ψ=arctanS2S12χ=arctanS3S12+S22
+
+
+=== Stokes vectors ===
+The Stokes parameters are often combined into a vector, known as the Stokes vector:
+
+S→ =(S0S1S2S3)=(IQUV)
+The Stokes vector can describe the state of unpolarized, partially polarized, and fully polarized light. For comparison, the Jones vector only describes fully polarized light, but is more useful for problems involving coherent light. 
+Note that there is an ambiguous sign for the V component depending on the physical convention used. In practice, there are two separate conventions used, either defining the Stokes parameters when looking down the beam towards the source (opposite the direction of light propagation) or looking down the beam away from the source (coincident with the direction of light propagation). These two conventions result in different signs for V, and a convention must be chosen and adhered to.
+
+
+==== Examples ====
+Below are shown some Stokes vectors for common states of polarization of light.
+
+
+== Alternative explanation ==
+
+A monochromatic plane wave is specified by its propagation vector, k→, and the complex amplitudes of the electric field, E1 and E2, in a basis (ϵ̂1,ϵ̂2). The pair (E1,E2) is called a Jones vector. Alternatively, one may specify the propagation vector, the phase, ϕ, and the polarization state, Ψ, where Ψ is the curve traced out by the electric field as a function of time in a fixed plane. The most familiar polarization states are linear and circular, which are degenerate cases of the most general state, an ellipse.
+One way to describe polarization is by giving the semi-major and semi-minor axes of the polarization ellipse, its orientation, and the direction of rotation (See the above figure). The Stokes parameters I, Q, U, and V, provide an alternative description of the polarization state which is experimentally convenient because each parameter corresponds to a sum or difference of measurable intensities. The next figure shows examples of the Stokes parameters in degenerate states.
+
+
+=== Definitions ===
+The Stokes parameters are defined by
+
+I≡⟨Ex2⟩+⟨Ey2⟩=⟨Ea2⟩+⟨Eb2⟩=⟨Er2⟩+⟨El2⟩,Q≡⟨Ex2⟩−⟨Ey2⟩,U≡⟨Ea2⟩−⟨Eb2⟩,V≡⟨Er2⟩−⟨El2⟩.
+where the subscripts refer to three different bases of the space of Jones vectors: the standard Cartesian basis (x̂,ŷ), a Cartesian basis rotated by 45° (â,b̂), and a circular basis (l̂,r̂). The circular basis is defined so that l̂=(x̂+iŷ)/2, r̂=(x̂−iŷ)/2.
+The symbols ⟨⋅⟩ represent expectation values. The light can be viewed as a random variable taking values in the space C2 of Jones vectors (E1,E2). Any given measurement yields a specific wave (with a specific phase, polarization ellipse, and magnitude), but it keeps flickering and wobbling between different outcomes. The expectation values are various averages of these outcomes. Intense, but unpolarized light will have I > 0 but 
+Q = U = V = 0, reflecting that no polarization type predominates. A convincing waveform is depicted at the article on coherence.
+The opposite would be perfectly polarized light which, in addition, has a fixed, nonvarying amplitude—a pure sine curve. This is represented by a random variable with only a single possible value, say (E1,E2). In this case one may replace the brackets by absolute value bars, obtaining a well-defined quadratic map
+
+I≡|Ex|2+|Ey|2=|Ea|2+|Eb|2=|Er|2+|El|2Q≡|Ex|2−|Ey|2,U≡|Ea|2−|Eb|2,V≡|Er|2−|El|2.
+from the Jones vectors to the corresponding Stokes vectors; more convenient forms are given below. The map takes its image in the cone defined by |I |2 = |Q |2 + |U |2 + |V |2, where the purity of the state satisfies p = 1 (see below).
+The next figure shows how the signs of the Stokes parameters are determined by the helicity and the orientation of the semi-major axis of the polarization ellipse. Note that the "handedness" of the V-parametre is accidentally reversed in the image below. Positive V is right-handed, negative V is left-handed (see e.g., pp. 46-53 of "Absorption and Scattering of Light by Small Particles" by Bohren & Huffman).
+
+
+=== Representations in fixed bases ===
+In a fixed (x̂,ŷ) basis, the Stokes parameters when using an increasing phase convention are
+
+I=|Ex|2+|Ey|2,Q=|Ex|2−|Ey|2,U=2Re(ExEy∗),V=−2Im(ExEy∗),
+while for (â,b̂), they are
+
+I=|Ea|2+|Eb|2,Q=−2Re(Ea∗Eb),U=|Ea|2−|Eb|2,V=2Im(Ea∗Eb).
+and for (l̂,r̂), they are
+
+I=|El|2+|Er|2,Q=2Re(El∗Er),U=−2Im(El∗Er),V=|Er|2−|El|2.
+
+
+== Properties ==
+For purely monochromatic coherent radiation, it follows from the above equations that
+
+Q2+U2+V2=I2,
+whereas for the whole (non-coherent) beam radiation, the Stokes parameters are defined as averaged quantities, and the previous equation becomes an inequality:
+
+Q2+U2+V2≤I2.
+However, we can define a total polarization intensity Ip, so that
+
+Q2+U2+V2=Ip2,
+where Ip/I is the total polarization fraction.
+Let us define the complex intensity of linear polarization to be
+
+L≡|L|ei2θ≡Q+iU.
+Under a rotation θ→θ+θ′ of the polarization ellipse, it can be shown that I and V are invariant, but
+
+L→ei2θ′L,Q→Re(ei2θ′L),U→Im(ei2θ′L).
+With these properties, the Stokes parameters may be thought of as constituting three generalized intensities:
+
+I≥0,V∈ℝ,L∈ℂ,
+where I is the total intensity, |V| is the intensity of circular polarization, and |L| is the intensity of linear polarization. The total intensity of polarization is Ip=|L|2+|V|2, and the orientation and sense of rotation are given by
+
+θ=12arg⁡(L),h=sgn⁡(V).
+Since Q=Re(L) and U=Im(L), we have
+
+|L|=Q2+U2,θ=12atan2⁡(U,Q).
+In the last formula, the two-argument arctangent function atan2 computes the principal argument of the complex number ⁠Q+iU⁠.
+
+
+== Relation to the polarization ellipse ==
+In terms of the parameters of the polarization ellipse, the Stokes parameters are
+
+Ip=A2+B2,Q=(A2−B2)cos⁡(2θ),U=(A2−B2)sin⁡(2θ),V=2ABh.
+Inverting the previous equation gives
+
+A=12(Ip+|L|)B=12(Ip−|L|)θ=12arg⁡(L)h=sgn⁡(V).
+
+
+== Measurement ==
+The Stokes parameters (and thus the polarization of some electromagnetic radiation) can be directly determined from observation. Using a linear polarizer and a quarter-wave plate, the following system of equations relating the Stokes parameters to measured intensity can be obtained:
+Il(0)=12(I+Q)Il(π4)=12(I+U)Il(π2)=12(I−Q)Iq(π4)=12(I+V),
+where Il(θ) is the irradiance of the radiation at a point when the linear polarizer is rotated at an angle of θ, and similarly Iq(θ) is the irradiance at a point when the quarter-wave plate is rotated at an angle of θ. A system can be implemented using both plates at once at different angles to measure the parameters. This can give a more accurate measure of the relative magnitudes of the parameters (which is often the main result desired) due to all parameters being affected by the same losses.
+
+
+== Relationship to Hermitian operators and quantum mixed states ==
+From a geometric and algebraic point of view, the Stokes parameters stand in one-to-one correspondence with the closed, convex, 4-real-dimensional cone of nonnegative Hermitian operators on the Hilbert space C2. The parameter I serves as the trace of the operator, whereas the entries of the matrix of the operator are simple linear functions of the four parameters I, Q, U, V, serving as coefficients in a linear combination of the Stokes operators. The eigenvalues and eigenvectors of the operator can be calculated from the polarization ellipse  parameters I, p, ψ, χ.
+The Stokes parameters with I set equal to 1 (i.e. the trace 1 operators) are in one-to-one correspondence with the closed unit 3-dimensional ball of mixed states (or density operators) of the quantum space C2, whose boundary is the Bloch sphere. The Jones vectors correspond to the underlying space C2, that is, the (unnormalized) pure states of the same system. Note that the overall phase (i.e. the common phase factor between the two component waves on the two perpendicular polarization axes) is lost when passing from a pure state |φ⟩ to the corresponding mixed state |φ⟩⟨φ|, just as it is lost when passing from a Jones vector to the corresponding Stokes vector.
+In the basis of horizontal polarization state |H⟩ and vertical polarization state |V⟩, the +45° linear polarization state is |+⟩=12(|H⟩+|V⟩), the -45° linear polarization state is |−⟩=12(|H⟩−|V⟩), the left hand circular polarization state is |L⟩=12(|H⟩+i|V⟩), and the right hand circular polarization state is |R⟩=12(|H⟩−i|V⟩). It's easy to see that these states are the eigenvectors of Pauli matrices, and that the normalized Stokes parameters (U/I, V/I, Q/I) correspond to the coordinates of the Bloch vector (ax, ay, az). Equivalently, we have U/I=tr(ρσx), V/I=tr(ρσy), Q/I=tr(ρσz), where ρ is the density matrix of the mixed state. 
+Generally, a linear polarization at angle θ has a pure quantum state |θ⟩=cos⁡θ|H⟩+sin⁡θ|V⟩; therefore, the transmittance of a linear polarizer/analyzer at angle θ for a mixed state light source with density matrix ρ=12(I+axσx+ayσy+azσz) is tr(ρ|θ⟩⟨θ|)=12(1+axsin⁡2θ+azcos⁡2θ), with a maximum transmittance of 12(1+ax2+az2) at θ0=12arctan⁡(ax/az) if az>0, or at θ0=12arctan⁡(ax/az)+π2 if az<0; the minimum transmittance of 12(1−ax2+az2) is reached at the perpendicular to the maximum transmittance direction. Here, the ratio of maximum transmittance to minimum transmittance is defined as the extinction ratio ER=(1+DOLP)/(1−DOLP), where the degree of linear polarization is DOLP=ax2+az2. Equivalently, the formula for the transmittance can be rewritten as Acos2(θ−θ0)+B, which is an extended form of Malus's law; here, A,B are both non-negative, and is related to the extinction ratio by ER=(A+B)/B. Two of the normalized Stokes parameters can also be calculated by ax=DOLPsin⁡2θ0,az=DOLPcos⁡2θ0,DOLP=(ER−1)/(ER+1).
+It's also worth noting that a rotation of polarization axis by angle θ corresponds to the Bloch sphere rotation operator Ry(2θ)=[cos⁡θ−sin⁡θsin⁡θcos⁡θ]. For example, the horizontal polarization state |H⟩ would rotate to |θ⟩=cos⁡θ|H⟩+sin⁡θ|V⟩. The effect of a quarter-wave plate aligned to the horizontal axis is described by Rz(π/2)=[e−iπ/400e+iπ/4], or equivalently the Phase gate S, and the resulting Bloch vector becomes (−ay,ax,az). With this configuration, if we perform the rotating analyzer method to measure the extinction ratio, we will be able to calculate ay and also verify az. For this method to work, the fast axis and the slow axis of the waveplate must be aligned with the reference directions for the basis states.
+The effect of a quarter-wave plate rotated by angle θ can be determined by Rodrigues' rotation formula as Rn(π/2)=12I−i12(n̂⋅σ→), with n̂=ẑcos⁡2θ+x̂sin⁡2θ. The transmittance of the resulting light through a linear polarizer (analyzer plate) along the horizontal axis can be calculated using the same Rodrigues' rotation formula and focusing on its components on I and σz:
+
+T=tr[Rn(π/2)ρRn(−π/2)|H⟩⟨H|]=12[1+aysin⁡2θ+(n̂⋅a→)cos⁡2θ]=12[1+aysin⁡2θ+(axsin⁡2θ+azcos⁡2θ)cos⁡2θ]=12(1+aysin⁡2θ+DOLP×cos⁡(4θ−2θ0)+cos⁡(2θ0)2)
+The above expression is the theory basis of many polarimeters. For unpolarized light, T=1/2 is a constant. For purely circularly polarized light, T has a sinusoidal dependence on angle θ with a period of 180 degrees, and can reach absolute extinction where T=0. For purely linearly polarized light, T has a sinusoidal dependence on angle θ with a period of 90 degrees, and absolute extinction is only reachable when the original light's polarization is at 90 degrees from the polarizer (i.e. az=−1). In this configuration, θ0=π2 and T=1−cos⁡(4θ)4, with a maximum of 1/2 at θ=45°, and an extinction point at θ=0°. This result can be used to precisely determine the fast or slow axis of a quarter-wave plate, for example, by using a polarizing beam splitter to obtain a linearly polarized light aligned to the analyzer plate and rotating the quarter-wave plate in between.
+Similarly, the effect of a half-wave plate rotated by angle θ is described by Rn(π)=−i(n̂⋅σ→), which transforms the density matrix to:
+
+Rn(π)ρRn(−π)=12(I+a→⋅[−σ→+2n̂(n̂⋅σ→)])=12[I−a→⋅σ→+2(n̂⋅a→)(n̂⋅σ→)]
+The above expression demonstrates that if the original light is of pure linear polarization (i.e. ay=0), the resulting light after the half-wave plate is still of pure linear polarization (i.e. without σy component) with a rotated major axis. Such rotation of the linear polarization has a sinusoidal dependence on angle θ with a period of 90 degrees.

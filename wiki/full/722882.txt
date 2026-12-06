@@ -1,0 +1,87 @@
+In mathematics, specifically in the theory of Markovian stochastic processes in probability theory, the Chapman–Kolmogorov equation (CKE) is an identity relating the joint probability distributions of different sets of coordinates on a stochastic process.   The equation was derived independently by both the British mathematician Sydney Chapman and the Russian mathematician Andrey Kolmogorov. The CKE is prominently used in recent variational Bayesian methods.
+
+
+== Mathematical description ==
+Suppose that { fi } is an indexed collection of random variables, that is, a stochastic process. Let
+
+pi1,…,in(f1,…,fn)
+be the joint probability density function of the values of the random variables f1 to fn. Then, the Chapman–Kolmogorov equation is
+
+pi1,…,in−1(f1,…,fn−1)=∫−∞∞pi1,…,in(f1,…,fn)dfn
+i.e. a straightforward marginalization over the nuisance variable.
+(Note that nothing yet has been assumed about the temporal (or any other) ordering of the random variables—the above equation applies equally to the marginalization of any of them.)
+
+
+=== In terms of Markov kernels ===
+If we consider the Markov kernels induced by the transitions of a Markov process, the Chapman-Kolmogorov equation can be seen as giving a way of composing the kernel, generalizing the way stochastic matrices compose. Given a measurable space (X,𝒜) and a Markov kernel k:(X,𝒜)→(X,𝒜), the two-step transition kernel k2:(X,𝒜)→(X,𝒜) is given by 
+
+k2(A|x)=∫Xk(A|x′)k(dx′|x)
+for all x∈X and A∈𝒜.
+One can interpret this as a sum, over all intermediate states, of pairs of independent probabilistic transitions.
+More generally, given measurable spaces (X,𝒜), (Y,ℬ) and (Z,𝒞), and Markov kernels k:(X,𝒜)→(Y,ℬ) and h:(Y,ℬ)→(Z,𝒞), we get a composite kernel h∘k:(X,𝒜)→(Z,𝒞) by
+
+(h∘k)(C|x)=∫Yh(C|y)k(dy|x)
+for all x∈X and C∈𝒞.
+Because of this, Markov kernels, like stochastic matrices, form a category.
+
+
+== Application to time-dilated Markov chains ==
+When the stochastic process under consideration is Markovian, the Chapman–Kolmogorov equation is equivalent to an identity on transition densities. In the Markov chain setting, one assumes that i1 < ... < in. Then, because of the Markov property,
+
+pi1,…,in(f1,…,fn)=pi1(f1)pi2;i1(f2∣f1)⋯pin;in−1(fn∣fn−1),
+where the conditional probability pi;j(fi∣fj) is the transition probability between the times i>j. So, the Chapman–Kolmogorov equation takes the form
+
+pi3;i1(f3∣f1)=∫−∞∞pi3;i2(f3∣f2)pi2;i1(f2∣f1)df2.
+Informally, this says that the probability of going from state 1 to state 3 can be found from the probabilities of going from 1 to an intermediate state 2 and then from 2 to 3, by adding up over all the possible intermediate states 2.
+When the probability distribution on the state space of a Markov chain is discrete and the Markov chain is homogeneous, the Chapman–Kolmogorov equations can be expressed in terms of (possibly infinite-dimensional) matrix multiplication, thus:
+
+P(t+s)=P(t)P(s)
+where P(t) is the transition matrix of jump t, i.e., P(t) is the matrix such that entry (i,j) contains the probability of the chain moving from state i to state j in t steps.
+As a corollary, it follows that to calculate the transition matrix of jump t, it is sufficient to raise the transition matrix of jump one to the power of t, that is
+
+P(t)=Pt.
+
+
+== Chapman-Kolmogorov in differential form ==
+The differential form of the Chapman–Kolmogorov equation is a representation of the master equation associated with a time-continuous Markov process on a continuous state space.
+It is obtained under the assumption that the transition dynamics can be decomposed into:
+
+continuous transitions, corresponding to infinitesimal state increments |x−x′|≪1;
+discontinuous transitions, corresponding to finite jumps |x−x′|=O(1).
+
+Starting from the general master equation, the contribution of infinitesimal transitions can be expanded using the Kramers–Moyal expansion.
+If this expansion is truncated at second order, while finite jumps are retained explicitly, one obtains the following differential equation:
+∂∂tP(x,t|x0,t0)=−∑i∂∂xi[Ai(x,t)P(x,t|x0,t0)]⏟Drift term (continuous)+12∑i,j∂2∂xi∂xj[Bij(x,t)P(x,t|x0,t0)]⏟Diffusion term (continuous)+∫dx′[W(x|x′,t)P(x′,t|x0,t0)−W(x′|x,t)P(x,t|x0,t0)]⏟Jump term (discontinuous)
+The first two terms describe the continuous component of the dynamics and correspond to a generalized Fokker–Planck equation.
+The integral term accounts for discontinuous transitions and has the standard gain–loss structure of a master equation.
+Here:
+
+Ai(x,t) are the drift coefficients,
+Bij(x,t) is the diffusion matrix (symmetric and positive semi-definite),
+W(x|x′,t) is the transition rate density for a jump from state x′ to x.
+
+
+=== Special cases ===
+Several well-known evolution equations arise as special cases of the Chapman–Kolmogorov differential form, depending on which continuous contributions—drift or diffusion—are present.
+
+
+==== Wiener process ====
+The Wiener process is a continuous Markov process characterized by pure diffusion, with zero drift and no jumps.
+Its transition probability density satisfies the diffusion equation
+∂∂tP(x,t)=D2∂2∂x2P(x,t),
+which is obtained from the Chapman–Kolmogorov differential form by setting
+A(x,t)=0 and suppressing the jump term.
+
+
+==== Fokker–Planck equation ====
+The Fokker–Planck equation describes a Markov process with drift and diffusion, but without jumps.
+It corresponds to the Chapman–Kolmogorov differential form with nonzero drift coefficient
+A(x,t)=μ(x,t) and diffusion coefficient
+B(x,t)=2D(x,t), and with the jump term suppressed:
+∂∂tP(x,t)=−∂∂x[μ(x,t)P(x,t)]+∂2∂x2[D(x,t)P(x,t)].
+
+
+==== Continuity (deterministic) equation ====
+The Continuity equation describes a deterministic Markov process in which the probability density is transported by a drift field and no stochastic fluctuations are present. It is obtained from the Chapman–Kolmogorov differential form by retaining only the drift term:
+∂∂tP(x,t)=−∂∂x[μ(x,t)P(x,t)].
+This equation expresses probability conservation along deterministic trajectories.

@@ -1,0 +1,68 @@
+Mohr–Coulomb theory is a mathematical model (see yield surface) describing the response of brittle materials such as concrete, or rubble piles, to shear stress as well as normal stress. Most of the classical engineering materials follow this rule in at least a portion of their shear failure envelope. Generally the theory applies to materials for which the compressive strength far exceeds the tensile strength.
+In geotechnical engineering it is used to define  shear strength of soils and rocks at different effective stresses.
+In structural engineering it is used to determine failure load as well as the angle of fracture of a displacement fracture in concrete and similar materials.  Coulomb's friction hypothesis is used to determine the combination of shear and normal stress that will cause a fracture of the material. Mohr's circle is used to determine which principal stresses will produce this combination of shear and normal stress, and the angle of the plane in which this will occur. According to the principle of normality the stress introduced at failure will be perpendicular to the line describing the fracture condition.
+It can be shown that a material failing according to Coulomb's friction hypothesis will show the displacement introduced at failure forming an angle to the line of fracture equal to the angle of friction. This makes the strength of the material determinable by comparing the external mechanical work introduced by the displacement and the external load with the internal mechanical work introduced by the  strain and stress at the line of failure. By conservation of energy the sum of these must be zero and this will make it possible to calculate the failure load of the construction.
+A common improvement of this model is to combine Coulomb's friction hypothesis with Rankine's principal stress hypothesis to describe a separation fracture. An alternative view derives the Mohr-Coulomb criterion as extension failure.
+
+
+== History of the development ==
+The Mohr–Coulomb theory is named in honour of Charles-Augustin de Coulomb and Christian Otto Mohr.  Coulomb's contribution was a 1776 essay entitled "Essai sur une application des règles des maximis et minimis à quelques problèmes de statique relatifs à l'architecture"
+.
+Mohr developed a generalised form of the theory around the end of the 19th century.
+As the generalised form affected the interpretation of the criterion, but not the substance of it, some texts continue to refer to the criterion as simply the 'Coulomb criterion'.
+
+
+== Mohr–Coulomb failure criterion ==
+
+The Mohr–Coulomb failure criterion represents the linear envelope that is obtained from a plot of the shear strength of a material versus the applied normal stress. This relation is expressed as
+
+τ=σ tan⁡(ϕ)+c
+where τ is the shear strength, σ is the normal stress, c is the intercept of the failure envelope with the τ axis, and tan⁡(ϕ) is the slope of the failure envelope. The quantity c is often called the cohesion and the angle ϕ is called the angle of internal friction. Compression is assumed to be positive in the following discussion. If compression is assumed to be negative then σ should be replaced with −σ.
+If ϕ=0, the Mohr–Coulomb criterion reduces to the Tresca criterion. On the other hand, if ϕ=90∘ the Mohr–Coulomb model is equivalent to the Rankine model. Higher values of ϕ are not allowed.
+From Mohr's circle we have
+σ=σm−τmsin⁡ϕ ;  τ=τmcos⁡ϕ
+where
+τm=σ1−σ32 ;  σm=σ1+σ32
+and σ1 is the maximum principal stress and σ3 is the minimum principal stress.
+Therefore, the Mohr–Coulomb criterion may also be expressed as
+τm=σmsin⁡ϕ+ccos⁡ϕ .
+This form of the Mohr–Coulomb criterion is applicable to failure on a plane that is parallel to the σ2 direction.
+
+
+=== Mohr–Coulomb failure criterion in three dimensions ===
+The Mohr–Coulomb criterion in three dimensions is often expressed as
+
+{±σ1−σ22=[σ1+σ22]sin⁡(ϕ)+ccos⁡(ϕ)±σ2−σ32=[σ2+σ32]sin⁡(ϕ)+ccos⁡(ϕ)±σ3−σ12=[σ3+σ12]sin⁡(ϕ)+ccos⁡(ϕ).
+The Mohr–Coulomb failure surface is a cone with a hexagonal cross section in deviatoric stress space.
+The expressions for τ and σ can be generalized to three dimensions by developing expressions for the normal stress and the resolved shear stress on a plane of arbitrary orientation with respect to the coordinate axes (basis vectors). If the unit normal to the plane of interest is
+
+𝐧=n1 𝐞1+n2 𝐞2+n3 𝐞3
+where 𝐞i,  i=1,2,3 are three orthonormal unit basis vectors, and if the principal stresses σ1,σ2,σ3 are aligned with the basis vectors 𝐞1,𝐞2,𝐞3, then the expressions for σ,τ are
+
+σ=n12σ1+n22σ2+n32σ3τ=(n1σ1)2+(n2σ2)2+(n3σ3)2−σ2=n12n22(σ1−σ2)2+n22n32(σ2−σ3)2+n32n12(σ3−σ1)2.
+The Mohr–Coulomb failure criterion can then be evaluated using the usual expression
+τ=σ tan⁡(ϕ)+c
+for the six planes of maximum shear stress.
+
+
+== Mohr–Coulomb failure surface in Haigh–Westergaard space ==
+The Mohr–Coulomb failure (yield) surface is often expressed in Haigh–Westergaad coordinates. For example, the function
+σ1−σ32=σ1+σ32 sin⁡ϕ+ccos⁡ϕ
+can be expressed as
+
+[3 sin⁡(θ+π3)+sin⁡ϕcos⁡(θ+π3)]ρ−2sin⁡(ϕ)ξ=6ccos⁡ϕ.
+Alternatively, in terms of the invariants p,q,r we can write
+
+[13 cos⁡ϕ sin⁡(θ+π3)+13tan⁡ϕ cos⁡(θ+π3)]q−p tan⁡ϕ=c
+where θ=13arccos⁡[(rq)3] .
+
+
+== Mohr–Coulomb yield and plasticity ==
+The Mohr–Coulomb yield surface is often used to model the plastic flow of geomaterials (and other cohesive-frictional materials). Many such materials show dilatational behavior under triaxial states of stress which the Mohr–Coulomb model does not include. Also, since the yield surface has corners, it may be inconvenient to use the original Mohr–Coulomb model to determine the direction of plastic flow (in the flow theory of plasticity).
+A common approach is to use a non-associated plastic flow potential that is smooth. An example of such a potential is the function
+g:=(αcytan⁡ψ)2+G2(ϕ,θ) q2−ptan⁡ϕ
+where α is a parameter, cy is the value of c when the plastic strain is zero (also called the initial cohesion yield stress), ψ is the angle made by the yield surface in the Rendulic plane at high values of p (this angle is also called the dilation angle), and G(ϕ,θ) is an appropriate function that is also smooth in the deviatoric stress plane.
+
+
+== Typical values of cohesion and angle of internal friction ==
+Cohesion (alternatively called the cohesive strength) and friction angle values for rocks and some common soils are listed in the tables below.

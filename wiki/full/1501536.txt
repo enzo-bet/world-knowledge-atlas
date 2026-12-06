@@ -1,0 +1,235 @@
+In mathematics, a Sobolev space is a vector space of functions equipped with a norm that is a combination of Lp-norms of the function together with its derivatives up to a given order. The derivatives are understood in a suitable weak sense to make the space complete, i.e. a Banach space. Intuitively, a Sobolev space is a space of functions possessing sufficiently many derivatives for some application domain, such as partial differential equations, and equipped with a norm that measures both the size and regularity of a function.
+Sobolev spaces are named after the Russian mathematician Sergei Sobolev. Their importance comes from the fact that weak solutions of some important partial differential equations exist in appropriate Sobolev spaces, even when there are no strong solutions in spaces of continuous functions with the derivatives understood in the classical sense.
+
+
+== Motivation ==
+Throughout the article, Ω is an open subset of ℝn.
+There are many criteria for smoothness of mathematical functions. The most basic criterion may be that of continuity. A stronger notion of smoothness is that of differentiability (because functions that are differentiable are also continuous) and a yet stronger notion of smoothness is that the derivative also be continuous (these functions are said to be of class C1 — see Differentiability classes). Differentiable functions are important in many areas, and in particular for differential equations. In the twentieth century, however, it was observed that the space C1 (or C2, etc.) was not exactly the right space to study solutions of differential equations. The Sobolev spaces are the modern replacement for these spaces in which to look for solutions of partial differential equations.
+Quantities or properties of the underlying model of the differential equation are usually expressed in terms of integral norms. A typical example is measuring the energy of a temperature or velocity distribution by an L2-norm. It is therefore important to develop a tool for differentiating Lebesgue space functions.
+The integration by parts formula yields that for every u∈Ck(Ω), where k is a natural number, and for all infinitely differentiable functions with compact support φ∈Cc∞(Ω),
+
+∫ΩuDαφdx=(−1)|α|∫ΩφDαudx,
+where α=(α1,...,αn) is a multi-index of order |α|=k and we are using the notation:
+
+Dαf=∂|α|f∂x1α1…∂xnαn.
+The left-hand side of this equation still makes sense if we assume u to be only locally integrable. If there exists a locally integrable function v, such that
+
+∫ΩuDαφdx=(−1)|α|∫Ωφvdxfor all φ∈Cc∞(Ω),
+then we call v the weak α-th partial derivative of u. If there exists a weak α-th partial derivative of u, then it is uniquely defined almost everywhere, and thus it is uniquely determined as an element of a Lebesgue space. On the other hand, if u∈Ck(Ω), then the classical and the weak derivative coincide. Thus, if v is a weak α-th partial derivative of u, we may denote it by Dαu:=v.
+For example, the function
+
+u(x)={1+x−1<x<010x=01−x0<x<10else
+is not continuous at zero, and not differentiable at −1, 0, or 1. Yet the function
+
+v(x)={1−1<x<0−10<x<10else
+satisfies the definition for being the weak derivative of u(x), which then qualifies as being in the Sobolev space W1,p (for any allowed p, see definition below).
+The Sobolev spaces Wk,p(Ω) combine the concepts of weak differentiability and Lebesgue norms.
+
+
+== Sobolev spaces with integer k ==
+
+
+=== One-dimensional case ===
+In the one-dimensional case the Sobolev space Wk,p(ℝ) for 1≤p≤∞ is defined as the subset of functions f in Lp(ℝ) such that f and its weak derivatives up to order k have a finite Lp norm. As mentioned above, some care must be taken to define derivatives in the proper sense. In the one-dimensional problem it is enough to assume that the (k−1)-th derivative f(k−1) is differentiable almost everywhere and is equal almost everywhere to the Lebesgue integral of its derivative (this excludes irrelevant examples such as Cantor's function).
+With this definition, the Sobolev spaces admit a natural norm,
+
+‖f‖k,p=(∑i=0k‖f(i)‖pp)1p=(∑i=0k∫|f(i)(t)|pdt)1p.
+One can extend this to the case p=∞, with the norm then defined using the essential supremum by
+
+‖f‖k,∞=maxi=0,…,k‖f(i)‖∞=maxi=0,…,k(esssupt|f(i)(t)|).
+Equipped with the norm ‖⋅‖k,p,Wk,p becomes a Banach space. It turns out that it is enough to take only the first and last in the sequence, i.e., the norm defined by
+
+‖f(k)‖p+‖f‖p
+is equivalent to the norm above (i.e., the induced topologies of the norms are the same).
+
+
+==== The case p = 2 ====
+Sobolev spaces with p = 2 are especially important because of their connection with Fourier series and because they form a Hilbert space. A special notation has arisen to cover this case, since the space is a Hilbert space:
+
+Hk=Wk,2.
+The space Hk can be defined naturally in terms of Fourier series whose coefficients decay sufficiently rapidly, namely,
+
+Hk(𝕋)={f∈L2(𝕋):∑n=−∞∞(1+n2+n4+⋯+n2k)|f^(n)|2<∞},
+where f^ is the Fourier series of f, and 𝕋 denotes the 1-torus. As above, one can use the equivalent norm
+
+‖f‖k,22=∑n=−∞∞(1+|n|2)k|f^(n)|2.
+Both representations follow easily from Parseval's theorem and the fact that differentiation is equivalent to multiplying the Fourier coefficient by in.
+Furthermore, the space Hk admits an inner product, like the space H0=L2. In fact, the Hk inner product is defined in terms of the L2 inner product:
+
+⟨u,v⟩Hk=∑i=0k⟨Diu,Div⟩L2.
+The space Hk becomes a Hilbert space with this inner product.
+
+
+==== Other examples ====
+In one dimension, some other Sobolev spaces permit a simpler description. For example, W1,1(0,1) is the space of absolutely continuous functions on (0, 1) (or rather, equivalence classes of functions that are equal almost everywhere to such), while W1,∞(I) is the space of bounded Lipschitz functions on I, for every interval I. However, these properties are lost or not as simple for functions of more than one variable.
+All spaces Wk,∞ are (normed) algebras, i.e. the product of two elements is once again a function of this Sobolev space, which is not the case for p<∞. (E.g., functions behaving like |x|−1/3 at the origin are in L2, but the product of two such functions is not in L2).
+
+
+=== Multidimensional case ===
+The transition to multiple dimensions brings more difficulties, starting from the very definition. The requirement that f(k−1) be the integral of f(k) does not generalize, and the simplest solution is to consider derivatives in the sense of distribution theory.
+A formal definition now follows. Let k∈ℕ,1⩽p⩽∞. The Sobolev space Wk,p(Ω) is defined to be the set of all functions f on Ω such that for every multi-index α with |α|⩽k, the mixed partial derivative
+
+f(α)=∂|α|f∂x1α1…∂xnαn
+exists in the weak sense and is in Lp(Ω), i.e.
+
+‖f(α)‖Lp<∞.
+That is, the Sobolev space Wk,p(Ω) is defined as
+
+Wk,p(Ω)={u∈Lp(Ω):Dαu∈Lp(Ω)∀|α|⩽k}.
+The natural number k is called the order of the Sobolev space Wk,p(Ω).
+There are several choices for a norm for Wk,p(Ω). The following two are common and are equivalent in the sense of equivalence of norms:
+
+‖u‖Wk,p(Ω):={(∑|α|⩽k‖Dαu‖Lp(Ω)p)1p1⩽p<∞;max|α|⩽k‖Dαu‖L∞(Ω)p=∞;
+and
+
+‖u‖'Wk,p(Ω):={∑|α|⩽k‖Dαu‖Lp(Ω)1⩽p<∞;∑|α|⩽k‖Dαu‖L∞(Ω)p=∞.
+With respect to either of these norms, Wk,p(Ω) is a Banach space. For p<∞,Wk,p(Ω) is also a separable space. It is conventional to denote Wk,2(Ω) by Hk(Ω) for it is a Hilbert space with the norm ‖⋅‖Wk,2(Ω).
+
+
+==== Approximation by smooth functions ====
+It is rather hard to work with Sobolev spaces relying only on their definition. It is therefore interesting to know that by the Meyers–Serrin theorem a function u∈Wk,p(Ω) can be approximated by smooth functions. This fact often allows us to translate properties of smooth functions to Sobolev functions. If p is finite and Ω is open, then there exists for any u∈Wk,p(Ω) an approximating sequence of functions um∈C∞(Ω) such that:
+
+‖um−u‖Wk,p(Ω)→0.
+If Ω has Lipschitz boundary, we may even assume that the um are the restriction of smooth functions with compact support on all of ℝn.
+
+
+==== Examples ====
+In higher dimensions, it is no longer true that, for example, W1,1 contains only continuous functions. For example, |x|−1∈W1,1(𝔹3) where 𝔹3 is the unit ball in three dimensions. For k>n/p, the space Wk,p(Ω) will contain only continuous functions, but for which k this is already true depends both on p and on the dimension. For example, as can be easily checked using spherical polar coordinates for the function f:𝔹n→ℝ∪{∞} defined on the n-dimensional unit ball we have:
+
+f(x)=|x|−α∈Wk,p(𝔹n)⟺α<np−k.
+Intuitively, the blow-up of f at 0 "counts for less" when n is large since the unit ball has "more outside and less inside" in higher dimensions.
+
+
+==== Absolutely continuous on lines (ACL) characterization of Sobolev functions ====
+Let 1⩽p⩽∞. If a function is in W1,p(Ω), then, possibly after modifying the function on a set of measure zero, the restriction to almost every line parallel to the coordinate directions in ℝn is absolutely continuous; what's more, the classical derivative along the lines that are parallel to the coordinate directions are in Lp(Ω). Conversely, if the restriction of f to almost every line parallel to the coordinate directions is absolutely continuous, then the pointwise gradient ∇f exists almost everywhere, and f is in W1,p(Ω) provided f,|∇f|∈Lp(Ω). In particular, in this case the weak partial derivatives of f and pointwise partial derivatives of f agree almost everywhere. The ACL characterization of the Sobolev spaces was established by Otto M. Nikodym (1933); see (Maz'ya 2011, §1.1.3).
+A stronger result holds when p>n. A function in W1,p(Ω) is, after modifying on a set of measure zero, Hölder continuous of exponent γ=1−np, by Morrey's inequality. In particular, if p=∞ and Ω has Lipschitz boundary, then the function is Lipschitz continuous.
+
+
+==== Functions vanishing at the boundary ====
+
+The Sobolev space W1,2(Ω) is also denoted by H1(Ω). It is a Hilbert space, with an important subspace H01(Ω) defined to be the closure of the infinitely differentiable functions compactly supported in Ω in H1(Ω). The Sobolev norm defined above reduces here to
+
+‖f‖H1=(∫Ω|f|2+|∇f|2)12.
+When Ω has a regular boundary, H01(Ω) can be described as the space of functions in H1(Ω) that vanish at the boundary, in the sense of traces (see below). When n=1, if Ω=(a,b) is a bounded interval, then H01(a,b) consists of continuous functions on [a,b] of the form
+
+f(x)=∫axf′(t)dt,x∈[a,b]
+where the generalized derivative f′ is in L2(a,b) and has 0 integral, so that f(b)=f(a)=0.
+When Ω is bounded, the Poincaré inequality states that there is a constant C=C(Ω) such that:
+
+∫Ω|f|2⩽C2∫Ω|∇f|2,f∈H01(Ω).
+When Ω is bounded, the injection from H01(Ω) to L2(Ω), is compact. This fact plays a role in the study of the Dirichlet problem, and in the fact that there exists an orthonormal basis of L2(Ω) consisting of eigenvectors of the Laplace operator (with Dirichlet boundary condition).
+
+
+== Traces ==
+
+Sobolev spaces are often considered when investigating partial differential equations. It is essential to consider boundary values of Sobolev functions. If u∈C(Ω), those boundary values are described by the restriction u|∂Ω. However, it is not clear how to describe values at the boundary for u∈Wk,p(Ω), as the n-dimensional measure of the boundary is zero. The following theorem resolves the problem:
+
+Tu is called the trace of u. Roughly speaking, this theorem extends the restriction operator to the Sobolev space W1,p(Ω) for well-behaved Ω. Note that the trace operator T is in general not surjective, but for 1 < p < ∞ it maps continuously onto the Sobolev–Slobodeckij space W1−1p,p(∂Ω).
+Intuitively, taking the trace costs 1/p of a derivative. The functions u in W1,p(Ω) with zero trace, i.e. Tu = 0, can be characterized by the equality
+
+W01,p(Ω)={u∈W1,p(Ω):Tu=0},
+where
+
+W01,p(Ω):={u∈W1,p(Ω):∃{um}m=1∞⊂Cc∞(Ω), such that um→u in W1,p(Ω)}.
+In other words, for Ω bounded with Lipschitz boundary, trace-zero functions in W1,p(Ω) can be approximated by smooth functions with compact support.
+
+
+== Sobolev spaces with non-integer k ==
+
+
+=== Bessel potential spaces ===
+For a natural number k and 1 < p < ∞ one can show (by using Fourier multipliers) that the space Wk,p(ℝn) can equivalently be defined as
+
+Wk,p(ℝn)=Hk,p(ℝn):={f∈Lp(ℝn):ℱ−1[(1+|ξ|2)k2ℱf]∈Lp(ℝn)},
+with the norm
+
+‖f‖Hk,p(ℝn):=‖ℱ−1[(1+|ξ|2)k2ℱf]‖Lp(ℝn).
+This motivates Sobolev spaces with non-integer order since in the above definition we can replace k by any real number s. The resulting spaces
+
+Hs,p(ℝn):={f∈𝒮′(ℝn):ℱ−1[(1+|ξ|2)s2ℱf]∈Lp(ℝn)}
+are called Bessel potential spaces (named after Friedrich Bessel). They are Banach spaces in general and Hilbert spaces in the special case p = 2.
+For s≥0,Hs,p(Ω) is the set of restrictions of functions from Hs,p(ℝn) to Ω equipped with the norm
+
+‖f‖Hs,p(Ω):=inf⁡{‖g‖Hs,p(ℝn):g∈Hs,p(ℝn),g|Ω=f}.
+Again, Hs,p(Ω) is a Banach space and in the case p = 2 a Hilbert space.
+Using extension theorems for Sobolev spaces, it can be shown that also Wk,p(Ω) = Hk,p(Ω) holds in the sense of equivalent norms, if Ω a is domain with uniform Ck-boundary, k a natural number and 1 < p < ∞. By the embeddings
+
+Hk+1,p(ℝn)↪Hs′,p(ℝn)↪Hs,p(ℝn)↪Hk,p(ℝn),k⩽s⩽s′⩽k+1
+the Bessel potential spaces Hs,p(ℝn) form a continuous scale between the Sobolev spaces Wk,p(ℝn). From an abstract point of view, the Bessel potential spaces occur as complex interpolation spaces of Sobolev spaces, i.e. in the sense of equivalent norms it holds that
+
+[Wk,p(ℝn),Wk+1,p(ℝn)]θ=Hs,p(ℝn),
+where:
+
+1⩽p⩽∞, 0<θ<1, s=(1−θ)k+θ(k+1)=k+θ.
+
+
+=== Sobolev–Slobodeckij spaces ===
+Another approach to define fractional order Sobolev spaces arises from the idea to generalize the Hölder condition to the Lp-setting. For 1⩽p<∞,θ∈(0,1) and f∈Lp(Ω), the Slobodeckij seminorm (roughly analogous to the Hölder seminorm) is defined by
+
+[f]θ,p,Ω:=(∫Ω∫Ω|f(x)−f(y)|p|x−y|θp+ndxdy)1p.
+Let s > 0 be not an integer and set θ=s−⌊s⌋∈(0,1). Using the same idea as for the Hölder spaces, the Sobolev–Slobodeckij space Ws,p(Ω) is defined as
+
+Ws,p(Ω):={f∈W⌊s⌋,p(Ω):sup|α|=⌊s⌋[Dαf]θ,p,Ω<∞}.
+It is a Banach space for the norm
+
+‖f‖Ws,p(Ω):=‖f‖W⌊s⌋,p(Ω)+sup|α|=⌊s⌋[Dαf]θ,p,Ω.
+If Ω is suitably regular in the sense that there exist certain extension operators, then also the Sobolev–Slobodeckij spaces form a scale of Banach spaces, i.e. one has the continuous injections or embeddings
+
+Wk+1,p(Ω)↪Ws′,p(Ω)↪Ws,p(Ω)↪Wk,p(Ω),k⩽s⩽s′⩽k+1.
+There are examples of irregular Ω such that W1,p(Ω) is not even a vector subspace of Ws,p(Ω) for 0 < s < 1 (see Example 9.1 of )
+From an abstract point of view, the spaces Ws,p(Ω) coincide with the real interpolation spaces of Sobolev spaces, i.e. in the sense of equivalent norms the following holds:
+
+Ws,p(Ω)=(Wk,p(Ω),Wk+1,p(Ω))θ,p,k∈ℕ,s∈(k,k+1),θ=s−⌊s⌋.
+Sobolev–Slobodeckij spaces play an important role in the study of traces of Sobolev functions. They are special cases of Besov spaces.
+The constant arising in the characterization of the fractional Sobolev space Ws,p(Ω) can be characterized through the Bourgain-Brezis-Mironescu formula:
+
+lims↗1(1−s)∫Ω∫Ω|f(x)−f(y)|p|x−y|sp+ndxdy=2πn−12Γ(p+12)pΓ(p+n2)∫Ω|∇f|p;
+and the condition 
+
+lim sups↗1(1−s)∫Ω∫Ω|f(x)−f(y)|p|x−y|sp+ndxdy<∞
+characterizes those functions of Lp(Ω) that are in the first-order Sobolev space W1,p(Ω).
+
+
+== Extension operators ==
+If Ω is a domain whose boundary is not too poorly behaved (e.g., if its boundary is a manifold, or satisfies the more permissive "cone condition") then there is an operator A mapping functions of Ω to functions of ℝn such that:
+
+Au(x) = u(x) for almost every x in Ω and
+A:Wk,p(Ω)→Wk,p(ℝn) is continuous for any 1 ≤ p ≤ ∞ and integer k.
+We will call such an operator A an extension operator for Ω.
+
+
+=== Case of p = 2 ===
+Extension operators are the most natural way to define Hs(Ω) for non-integer s (we cannot work directly on Ω since taking Fourier transform is a global operation). We define Hs(Ω) by saying that u∈Hs(Ω) if and only if Au∈Hs(ℝn). Equivalently, complex interpolation yields the same Hs(Ω) spaces so long as Ω has an extension operator. If Ω does not have an extension operator, complex interpolation is the only way to obtain the Hs(Ω) spaces.
+As a result, the interpolation inequality still holds.
+
+
+=== Extension by zero ===
+Like above, we define H0s(Ω) to be the closure in Hs(Ω) of the space Cc∞(Ω) of infinitely differentiable compactly supported functions. Given the definition of a trace, above, we may state the following
+
+If u∈H0s(Ω) we may define its extension by zero u~∈L2(ℝn) in the natural way, namely
+
+u~(x)={u(x)x∈Ω0else
+
+For f ∈ Lp(Ω) its extension by zero,
+
+Ef:={fon Ω,0otherwise
+is an element of Lp(ℝn). Furthermore,
+
+‖Ef‖Lp(ℝn)=‖f‖Lp(Ω).
+In the case of the Sobolev space W1,p(Ω) for 1 ≤ p ≤ ∞, extending a function u by zero will not necessarily yield an element of W1,p(ℝn). But if Ω is bounded with Lipschitz boundary (e.g. ∂Ω is C1), then for any bounded open set O such that Ω⊂⊂O (i.e. Ω is compactly contained in O), there exists a bounded linear operator
+
+E:W1,p(Ω)→W1,p(ℝn),
+such that for each u∈W1,p(Ω):Eu=u a.e. on Ω, Eu has compact support within O, and there exists a constant C depending only on p, Ω, O and the dimension n, such that
+
+‖Eu‖W1,p(ℝn)⩽C‖u‖W1,p(Ω).
+We call Eu an extension of u to ℝn.
+
+
+== Sobolev embeddings ==
+
+It is a natural question to ask if a Sobolev function is continuous or even continuously differentiable. Roughly speaking, sufficiently many weak derivatives (i.e. large k) result in a classical derivative. This idea is generalized and made precise in the Sobolev embedding theorem.
+Write Wk,p for the Sobolev space of some compact Riemannian manifold of dimension n. Here k can be any real number, and 1 ≤ p ≤ ∞. (For p = ∞ the Sobolev space Wk,∞ is defined to be the Hölder space Cn,α where k = n + α and 0 < α ≤ 1.) The Sobolev embedding theorem states that if k⩾m and k−np⩾m−nq then
+
+Wk,p⊆Wm,q
+and the embedding is continuous. Moreover, if k>m and k−np>m−nq then the embedding is completely continuous (this is sometimes called Kondrachov's theorem or the Rellich–Kondrachov theorem). Functions in Wm,∞ have all derivatives of order less than m continuous, so in particular this gives conditions on Sobolev spaces for various derivatives to be continuous. Informally these embeddings say that to convert an Lp estimate to a boundedness estimate costs 1/p derivatives per dimension.
+There are similar variations of the embedding theorem for non-compact manifolds such as ℝn (Stein 1970). Sobolev embeddings on ℝn that are not compact often have a related, but weaker,  property of cocompactness.

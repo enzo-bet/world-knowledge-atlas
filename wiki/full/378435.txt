@@ -1,0 +1,177 @@
+In mathematics, a Green's function (or Green function) is the impulse response of an inhomogeneous linear differential operator defined on a domain with specified initial conditions or boundary conditions.
+This means that if L is a linear differential operator, then
+
+the Green's function G is the solution of the equation LG=δ, where δ is Dirac's delta function;
+the solution of the inhomogeneous problem Ly=f is the convolution, y=(G∗f).
+By the superposition principle, given a linear ordinary differential equation (ODE), Ly=f, one can first solve LG=δs, for each s. If the source is a sum of delta functions, then the solution is a sum of Green's functions as well due to linearity of L. This means that the integral, viewed as a continuous sum, can reconstruct a wide class of sources, f, through the convolution integral. Whenever the integral of f with G converges, then the solution to the inhomogeneous equation, Ly=f, is given by y=G∗f.
+Green's functions are named after the British mathematician George Green, who first developed the concept in the 1820s. In the modern study of linear partial differential equations, Green's functions are studied largely from the point of view of fundamental solutions instead, which take into account the modern language of the theory of distributions or generalized functions.
+Building off of the superposition principle in many-body theory, the term is also used in physics and engineering, specifically in quantum field theory, aerodynamics, aeroacoustics, electrodynamics, seismology and statistical field theory, to refer to various types of correlation functions, even those that do not fit the mathematical definition. In quantum field theory, Green's functions take the role of propagators, also referred to as two-point (correlation) functions.
+
+
+== Definition and uses ==
+A Green's function, G(x,s), of a linear differential operator L = L(x) acting on distributions over a subset of the Euclidean space ℝn, at a point s, is any solution of
+
+where δ is the Dirac delta function. This property of a Green's function can be exploited to solve differential equations of the form
+
+If the kernel of L is non-trivial, then the Green's function is not unique. However, in practice, some combination of symmetry, boundary conditions and/or other externally imposed criteria will give a unique Green's function. Green's functions may be categorized by a Green's function number according to the type of boundary conditions being satisfied. Green's functions are not necessarily functions of a real variable but are generally understood in the sense of distributions.
+Green's functions are also useful tools in solving wave equations and diffusion equations. In quantum mechanics, Green's function of the Hamiltonian is a key concept with important links to the concept of density of states.
+The Green's function as used in physics is usually defined with the opposite sign, instead. That is,
+LG(x,s)=δ(x−s).
+This definition does not significantly change any of the properties of Green's function due to the evenness of the Dirac delta function.
+If the operator is translation invariant, that is, when L has constant coefficients with respect to x, then the Green's function can be taken to be a convolution kernel, that is,
+G(x,s)=G(x−s).
+In this case, Green's function is the same as the impulse response of linear time-invariant system theory.
+
+
+== Motivation ==
+
+Loosely speaking, if such a function G can be found for the operator L, then, if we multiply equation 1 for the Green's function by f(s), and then integrate with respect to s, we obtain,
+∫LG(x,s)f(s)ds=∫δ(x−s)f(s)ds=f(x).
+Because the operator L=L(x) is linear and acts only on the variable x (and not on the variable of integration s), one may take the operator L outside of the integration, yielding
+L(∫G(x,s)f(s)ds)=f(x).
+This means that
+
+is a solution to the equation Lu(x)=f(x).
+Thus, one may obtain the function u(x) through knowledge of the Green's function in equation 1 and the source term on the right-hand side in equation 2. This process relies upon the linearity of the operator L.
+In other words, the solution of equation 2,  u(x), can be determined by the integration given in equation 3. Although f(x) is known, this integration cannot be performed unless G is also known. The problem now lies in finding the Green's function G that satisfies equation 1. For this reason, the Green's function is also sometimes called the fundamental solution associated to the operator L.
+Not every operator L admits a Green's function. A Green's function can also be thought of as a right inverse of L. Aside from the difficulties of finding a Green's function for a particular operator, the integral in equation 3 may be quite difficult to evaluate. However the method gives a theoretically exact result.
+This can be thought of as an expansion of f according to a Dirac delta function basis (projecting f over δ(x−s); and a superposition of the solution on each projection. Such an integral equation is known as a Fredholm integral equation, the study of which constitutes Fredholm theory.
+
+
+== Green's functions for solving non-homogeneous boundary value problems ==
+The primary use of Green's functions in mathematics is to solve non-homogeneous boundary value problems. In modern theoretical physics, Green's functions are also usually used as propagators in Feynman diagrams; the term Green's function is often further used for any correlation function.
+
+
+=== Framework ===
+Let L be a Sturm–Liouville operator, a linear differential operator of the form
+L=ddx[p(x)ddx]+q(x)
+and let 𝐃 be the vector-valued boundary conditions operator
+𝐃u=[α1u′(0)+β1u(0)α2u′(ℓ)+β2u(ℓ)].
+Let f(x) be a continuous function in [0,ℓ]. Further suppose that the problem
+Lu=f𝐃u=𝟎
+is regular, i.e., the only solution for f(x)=0 for all x is u(x)=0.
+
+
+=== Theorem ===
+There is one and only one solution u(x) that satisfies
+Lu=f𝐃u=𝟎
+and it is given by
+u(x)=∫0ℓf(s)G(x,s)ds,
+where G(x,s) is a Green's function satisfying the following conditions:
+
+G(x,s) is continuous in x and s.
+For x≠s,   LG(x,s)=0.
+For s≠0,   𝐃G(x,s)=𝟎.
+Derivative "jump":   G′(s0+,s)−G′(s0−,s)=1/p(s).
+Symmetry:   G(x,s)=G(s,x).
+
+
+=== Advanced and retarded Green's functions ===
+
+Green's function is not necessarily unique since the addition of any solution of the homogeneous equation to one Green's function results in another Green's function. Therefore, if the homogeneous equation has nontrivial solutions, multiple Green's functions exist. Certain boundary value or initial value problems involve finding a Green's function that is nonvanishing only for s≤x; in this case, the solution is sometimes called a retarded Green's function. Similarly, a Green's function that is nonvanishing only for s≥x is called an advanced Green's function. In such cases, any linear combination of the two Green's functions is also a valid Green's function. Both the advanced and retarded Green's functions are called one-sided, while a Green's function that is nonvanishing for all x in the domain of definition is called two-sided.
+The terminology advanced and retarded is especially useful when the variable x corresponds to time. In such cases, the solution provided by the use of the retarded Green's function depends only on the past sources and is causal whereas the solution provided by the use of the advanced Green's function depends only on the future sources and is acausal. In these problems, it is often the case that the causal solution is the physically important one. However, the advanced Green's function is useful in finding solutions to certain inverse problems where sources are to be found from boundary data. The use of advanced and retarded Green's function is especially common for the analysis of solutions of the inhomogeneous electromagnetic wave equation.
+
+
+== Finding Green's functions ==
+
+
+=== Eigenvalue expansions ===
+If a differential operator L admits a set of eigenvectors Ψn(x) (i.e., a set of functions Ψn and scalars λn such that LΨn = λn Ψn ) that is complete, then it is possible to construct a Green's function from these eigenvectors and eigenvalues.
+"Complete" means that the set of functions {Ψn} satisfies the following completeness relation,
+δ(x−x′)=∑n=0∞Ψn†(x′)Ψn(x).
+Then the following holds, 
+
+where † represents complex conjugation.
+Applying the operator L to each side of this equation results in the completeness relation, which was assumed.
+The general study of Green's function written in the above form, and its relationship to the function spaces formed by the eigenvectors, is known as Fredholm theory.
+There are several other methods for finding Green's functions, including the method of images, separation of variables, and Laplace transforms.
+
+
+=== Representations in terms of the Wronskian ===
+Let L be the general linear second-order differential operator defined on [a,b]∈ℝ. We write
+Lu(x)=α(x)d2dx2u(x)+β(x)ddxu(x)+γ(x)u(x)=f(x).
+Suppose that u1 and u2 together form a basis of linearly independent solutions to the homogeneous problem Lu=0. Given homogeneous boundary conditions for the Green's function G(a,s)=G(b,s)=0, we may construct G(x,s) by requiring u1(a)=0 and u2(b)=0. The Green's function satisfying these conditions, alongside the continuity of G and its derivative "jump", can be written as
+G(x,s)={u1(x)u2(s)α(s)𝒲(𝓈),a≤x<su2(x)u1(s)α(s)𝒲(s),s<x≤b
+where 𝒲(x)=u1(x)u'2(x)−u1′(x)u2(x) is known as the Wronskian determinant of u1 and u2. Though this is a somewhat limited case, the Wronskian frequently appears in other sets of boundary value problems that require a one-sided (advanced/retarded) Green's function as well, including those with conditions on boundary derivatives (Neumann conditions) or a pair of conditions on a function and its normal derivative on a single boundary (Cauchy conditions).
+
+
+=== Combining Green's functions ===
+If the differential operator L can be factored as L=L1L2 then the Green's function of L can be constructed from the Green's functions for L1 and L2:
+G(x,s)=∫G2(x,s1)G1(s1,s)ds1.
+The above identity follows immediately from taking G(x,s) to be the representation of the right operator inverse of L, analogous to how for the invertible linear operator C, defined by C=(AB)−1=B−1A−1, is represented by its matrix elements Ci,j.
+A further identity follows for differential operators that are scalar polynomials of the derivative, L=PN(∂x). The fundamental theorem of algebra, combined with the fact that ∂x commutes with itself, guarantees that the polynomial can be factored, putting L in the form:
+L=∏i=1N(∂x−zi),
+where zi are the zeros of PN(z). Taking the Fourier transform of LG(x,s)=δ(x−s) with respect to both x and s gives:
+G^(kx,ks)=δ(kx−ks)∏i=1N(ikx−zi).
+The fraction can then be split into a sum using a partial fraction decomposition before Fourier transforming back to x and s space. This process yields identities that relate integrals of Green's functions and sums of the same. For example, if L=(∂x+γ)(∂x+α)2 then one form for its Green's function is:
+G(x,s)=1(γ−α)2Θ(x−s)e−γ(x−s)−1(γ−α)2Θ(x−s)e−α(x−s)+1γ−αΘ(x−s)(x−s)e−α(x−s)=∫Θ(x−s1)(x−s1)e−α(x−s1)Θ(s1−s)e−γ(s1−s)ds1.
+While the example presented is tractable analytically, it illustrates a process that works when the integral is not trivial (for example, when ∇2 is the operator in the polynomial).
+
+
+=== Table of Green's functions ===
+
+The following table gives an overview of Green's functions of frequently appearing differential operators, where r=x2+y2+z2, ρ=x2+y2, Θ(t) is the Heaviside step function, Jν(z) is a Bessel function, Iν(z) is a modified Bessel function of the first kind, and Kν(z) is a modified Bessel function of the second kind. Where time (t) appears in the first column, the retarded (causal) Green's function is listed.
+
+
+== Green's functions for the Laplacian ==
+Green's functions for linear differential operators involving the Laplacian may be readily put to use using the second of Green's identities.
+To derive Green's theorem, begin with the divergence theorem (otherwise known as Gauss's theorem),
+∫V∇⋅𝐀dV=∫S𝐀⋅d𝝈̂.
+Let 𝐀=φ∇ψ−ψ∇φ and substitute into Gauss' law.
+Compute ∇⋅𝐀 and apply the product rule for the ∇ operator,
+∇⋅𝐀=∇⋅(φ∇ψ−ψ∇φ)=(∇φ)⋅(∇ψ)+φ∇2ψ−(∇φ)⋅(∇ψ)−ψ∇2φ=φ∇2ψ−ψ∇2φ.
+Plugging this into the divergence theorem produces Green's theorem,
+∫V(φ∇2ψ−ψ∇2φ)dV=∫S(φ∇ψ−ψ∇φ)⋅d𝝈̂.
+Suppose that the linear differential operator L is the Laplacian, ∇2, and that there is a Green's function G for the Laplacian. The defining property of the Green's function still holds,
+LG(𝐱,𝐱′)=∇2G(𝐱,𝐱′)=δ(𝐱−𝐱′).
+Let ψ=G in Green's second identity, see Green's identities. Then,
+∫V[φ(𝐱′)δ(𝐱−𝐱′)−G(𝐱,𝐱′)∇′2φ(𝐱′)]d3𝐱′=∫S[φ(𝐱′)∇′G(𝐱,𝐱′)−G(𝐱,𝐱′)∇′φ(𝐱′)]⋅d𝝈̂′.
+Using this expression, it is possible to solve Laplace's equation ∇2φ(x) = 0 or Poisson's equation ∇2φ(x) = −ρ(x), subject to either Neumann or Dirichlet boundary conditions. In other words, we can solve for φ(x) everywhere inside a volume where either (1) the value of φ(x) is specified on the bounding surface of the volume (Dirichlet boundary conditions), or (2) the normal derivative of φ(x) is specified on the bounding surface (Neumann boundary conditions).
+Suppose the problem is to solve for φ(x) inside the region. Then the integral
+∫Vφ(𝐱′)δ(𝐱−𝐱′)d3𝐱′
+reduces to simply φ(x) due to the defining property of the Dirac delta function and we have
+φ(𝐱)=−∫VG(𝐱,𝐱′)ρ(𝐱′)d3𝐱′+∫S[φ(𝐱′)∇′G(𝐱,𝐱′)−G(𝐱,𝐱′)∇′φ(𝐱′)]⋅d𝝈̂′.
+This form expresses the well-known property of harmonic functions, that if the value or normal derivative is known on a bounding surface, then the value of the function inside the volume is known everywhere.
+In electrostatics, φ(x) is interpreted as the electric potential, ρ(x) as electric charge density, and the normal derivative ∇φ(𝐱′)⋅d𝝈̂′ as the normal component of the electric field.
+If the problem is to solve a Dirichlet boundary value problem, the Green's function should be chosen such that G(x,x′) vanishes when either x or x′ is on the bounding surface. Thus only one of the two terms in the surface integral remains. If the problem is to solve a Neumann boundary value problem, it might seem logical to choose Green's function so that its normal derivative vanishes on the bounding surface. However, application of Gauss's theorem to the differential equation defining the Green's function yields
+∫S∇′G(𝐱,𝐱′)⋅d𝝈̂′=∫V∇'2G(𝐱,𝐱′)d3𝐱′=∫Vδ(𝐱−𝐱′)d3𝐱′=1,
+meaning the normal derivative of G(x,x′) cannot vanish on the surface, because it must integrate to 1 on the surface.
+The simplest form the normal derivative can take is that of a constant, namely 1/S, where S is the surface area of the surface. The surface term in the solution becomes
+∫Sφ(𝐱′)∇′G(𝐱,𝐱′)⋅d𝝈̂′=⟨φ⟩S
+where ⟨φ⟩S is the average value of the potential on the surface. This number is not known in general, but is often unimportant, as the goal is often to obtain the electric field given by the gradient of the potential, rather than the potential itself.
+With no boundary conditions, the Green's function for the Laplacian (Green's function for the three-variable Laplace equation) is
+G(𝐱,𝐱′)=−14π|𝐱−𝐱′|.
+Supposing that the bounding surface goes out to infinity and plugging in this expression for the Green's function finally yields the standard expression for electric potential in terms of electric charge density as
+
+
+== Example ==
+Find the Green function for the following problem, whose Green's function number is X11:
+Lu=u″+k2u=f(x)u(0)=0,u(π2k)=0.
+First step: The Green's function for the linear operator at hand is defined as the solution to
+
+If x≠s, then the delta function gives zero, and the general solution is
+G(x,s)=c1cos⁡kx+c2sin⁡kx.
+For x<s, the boundary condition at x=0 implies
+G(0,s)=c1⋅1+c2⋅0=0,c1=0
+if x<s and s≠π2k.
+For x>s, the boundary condition at x=π2k implies
+G(π2k,s)=c3⋅0+c4⋅1=0,c4=0
+The equation of G(0,s)=0 is skipped for similar reasons.
+To summarize the results thus far:
+G(x,s)={c2sin⁡kx,for x<s,c3cos⁡kx,for s<x.
+
+Second step: The next task is to determine c2 and c3.
+Ensuring continuity in the Green's function at x=s implies
+c2sin⁡ks=c3cos⁡ks
+One can ensure proper discontinuity in the first derivative by integrating the defining differential equation (i.e., Eq. *) from x=s−ε to x=s+ε and taking the limit as ε goes to zero. Note that we only integrate the second derivative as the remaining term will be continuous by construction.
+c3⋅(−ksin⁡ks)−c2⋅(kcos⁡ks)=1
+The two (dis)continuity equations can be solved for c2 and c3 to obtain
+c2=−cos⁡ksk;c3=−sin⁡ksk
+So Green's function for this problem is:
+G(x,s)={−cos⁡ksksin⁡kx,x<s,−sin⁡kskcos⁡kx,s<x.
+
+
+== Further examples ==
+Let n = 1 and let the subset be all of R. Let L be ddx. Then, the Heaviside step function Θ(x − x0) is a Green's function of L at x0.
+Let n = 2 and let the subset be the quarter-plane {(x, y) : x, y ≥ 0} and L be the Laplacian. Also, assume a Dirichlet boundary condition is imposed at x = 0 and a Neumann boundary condition is imposed at y = 0. Then the X10Y20 Green's function is G(x,y,x0,y0)=12π[ln⁡(x−x0)2+(y−y0)2−ln⁡(x+x0)2+(y−y0)2+ln⁡(x−x0)2+(y+y0)2−ln⁡(x+x0)2+(y+y0)2].
+Let a<x<b, and all three are elements of the real numbers. Then, for any function f:ℝ→ℝ with an n-th derivative that is integrable over the interval [a,b]: f(x)=∑m=0n−1(x−a)mm![dmfdxm]x=a+∫ab[(x−s)n−1(n−1)!Θ(x−s)][dnfdxn]x=sds. The Green's function in the above equation, G(x,s)=(x−s)n−1(n−1)!Θ(x−s), is not unique. How is the equation modified if g(x−s) is added to G(x,s), where g(x) satisfies dngdxn=0 for all x∈[a,b] (for example, g(x)=−x/2 with n=2)? Also, compare the above equation to the form of a Taylor series centered at x=a.

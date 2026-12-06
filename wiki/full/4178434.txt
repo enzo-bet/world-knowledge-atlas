@@ -1,0 +1,183 @@
+The Cauchy momentum equation is a vector partial differential equation put forth by Augustin-Louis Cauchy that describes the non-relativistic momentum transport in any continuum.
+
+
+== Main equation ==
+In convective (or Lagrangian) form the Cauchy momentum equation is written as:
+D𝐮Dt=1ρ∇⋅𝝈+𝐚
+where 
+
+𝐮 is the flow velocity vector field, which depends on time and space, (unit: m/s)
+t is time, (unit: s)
+D𝐮Dt is the material derivative of 𝐮, equal to ∂t𝐮+𝐮⋅∇𝐮, (unit: m/s2)
+ρ is the density at a given point of the continuum (for which the continuity equation holds), (unit: kg/m3)
+𝝈 is the stress tensor, (unit: Pa=N/m2=kg⋅m−1⋅s−2)
+𝐚=[fxfyfz] is a vector containing all of the body accelerations (sometimes simply gravitational acceleration), (unit: m/s2)
+∇⋅𝝈=[∂σxx∂x+∂σyx∂y+∂σzx∂z∂σxy∂x+∂σyy∂y+∂σzy∂z∂σxz∂x+∂σyz∂y+∂σzz∂z] is the divergence of stress tensor. (unit: Pa/m=kg⋅m−2⋅s−2)
+Commonly used SI units are given in parentheses although the equations are general in nature and other units can be entered into them or units can be removed at all by nondimensionalization.
+Note that only we use column vectors (in the Cartesian coordinate system) above for clarity, but the equation is written using physical components (which are neither covariants ("column") nor contravariants ("row") ). However, if we chose a non-orthogonal curvilinear coordinate system, then we should calculate and write equations in covariant ("row vectors") or contravariant ("column vectors") form.
+After an appropriate change of variables, it can also be written in conservation form:
+∂𝐣∂t+∇⋅𝐅=𝐟
+where j is the momentum density at a given space-time point, F is the flux associated to the momentum density, and f contains all of the body forces per unit volume.
+
+
+== Differential derivation ==
+Let us start with the generalized momentum conservation principle which can be written as follows: "The change in system momentum is proportional to the resulting force acting on this system". It is expressed by the formula:
+𝐩(t+Δt)−𝐩(t)=Δt𝐅¯
+where 𝐩(t) is momentum at time t, and 𝐅¯ is force averaged over Δt. After dividing by Δt and passing to the limit Δt→0 we get (derivative):
+d𝐩dt=𝐅
+Let us analyse each side of the equation above.
+
+
+=== Right side ===
+
+We split the forces into body forces 𝐅m and surface forces 𝐅p
+𝐅=𝐅p+𝐅m
+Surface forces act on walls of the cubic fluid element. For each wall, the X component of these forces was marked in the figure with a cubic element (in the form of a product of stress and surface area e.g. −σxxdydz with unit Pa⋅m⋅m=Nm2⋅m2=N).
+
+Adding forces (their x-components) acting on each of the cube walls, we get:
+Fpx=(σxx+∂σxx∂xdx)dydz−σxxdydz+(σyx+∂σyx∂ydy)dxdz−σyxdxdz+(σzx+∂σzx∂zdz)dxdy−σzxdxdy
+After ordering Fpx and performing similar reasoning for components Fpy,Fpz (they have not been shown in the figure, but these would be vectors parallel to the Y and Z axes, respectively) we get:
+Fpx=∂σxx∂xdxdydz+∂σyx∂ydydxdz+∂σzx∂zdzdxdyFpy=∂σxy∂xdxdydz+∂σyy∂ydydxdz+∂σzy∂zdzdxdyFpz=∂σxz∂xdxdydz+∂σyz∂ydydxdz+∂σzz∂zdzdxdy
+We can then write it in the symbolic operational form:
+𝐅p=(∇⋅𝝈)dxdydz
+There are mass forces acting on the inside of the control volume. We can write them using the body force field 𝐟 (e.g. gravitational acceleration):
+𝐅m=ρ𝐚dxdydz
+
+
+=== Left side ===
+Let us calculate momentum of the cube:
+𝐩=𝐮m=𝐮ρdxdydz
+Because we assume that tested mass (cube) m=ρdxdydz is constant in time, so
+d𝐩dt=d𝐮dtρdxdydz
+
+
+=== Left and right side comparison ===
+We have
+d𝐩dt=𝐅
+then
+d𝐩dt=𝐅p+𝐅m
+then
+d𝐮dtρdxdydz=(∇⋅𝝈)dxdydz+𝐟dxdydz
+Divide both sides by ρdxdydz, and because d𝐮dt=D𝐮Dt we get:
+D𝐮Dt=1ρ∇⋅𝝈+𝐚
+which finishes the derivation.
+
+
+== Integral derivation ==
+Applying Newton's second law (ith component) to a control volume in the continuum being modeled gives:
+mai=Fi
+Then, based on the Reynolds transport theorem and using material derivative notation, one can write
+∫ΩρDuiDtdV=∫Ω∇jσijdV+∫ΩfidV∫Ω(ρDuiDt−∇jσij−fi)dV=0ρDuiDt−∇jσij−fi=0DuiDt−∇jσijρ−fiρ=0
+where Ω represents the control volume. Since this equation must hold for any control volume, it must be true that the integrand is zero, from this the Cauchy momentum equation follows. The main step (not done above) in deriving this equation is establishing that the derivative of the stress tensor is one of the forces that constitutes Fi.
+
+
+== Conservation form ==
+
+The Cauchy momentum equation can also be put in the following form:
+
+simply by defining:
+𝐣=ρ𝐮𝐅=ρ𝐮⊗𝐮−𝝈𝐟=ρ𝐚
+where j is the momentum density at the point considered in the continuum (for which the continuity equation holds), F is the flux associated to the momentum density, and f contains all of the body forces per unit volume. u ⊗ u is the outer product of the velocity with itself.
+Here j and f have same number of dimensions N as the flow speed and the body acceleration, while F, being a tensor, has N2.
+In the Eulerian forms it is apparent that the assumption of no deviatoric stress brings Cauchy equations to the Euler equations.
+
+
+== Convective acceleration ==
+
+A significant feature of the Navier–Stokes equations is the presence of convective acceleration: the effect of time-independent acceleration of a flow with respect to space. While individual continuum particles indeed experience time dependent acceleration, the convective acceleration of the flow field is a spatial effect, one example being fluid speeding up in a nozzle.
+Regardless of what kind of continuum is being dealt with, convective acceleration is a nonlinear effect. Convective acceleration is present in most flows (exceptions include one-dimensional incompressible flow), but its dynamic effect is disregarded in creeping flow (also called Stokes flow). Convective acceleration is represented by the nonlinear quantity u ⋅ ∇u, which may be interpreted either as (u ⋅ ∇)u or as u ⋅ (∇u), with ∇u the tensor derivative of the velocity vector u. Both interpretations give the same result.
+
+
+=== Advection operator vs tensor derivative ===
+The convective acceleration (u ⋅ ∇)u can be thought of as the advection operator u ⋅ ∇ acting on the velocity field u. This contrasts with the expression in terms of tensor derivative ∇u, which is the component-wise derivative of the velocity vector defined by [∇u]mi = ∂m vi, so that
+[𝐮⋅(∇𝐮)]i=∑mvm∂mvi=[(𝐮⋅∇)𝐮]i.
+
+
+=== Lamb form ===
+The vector calculus identity of the cross product of a curl holds:
+𝐯×(∇×𝐚)=∇a(𝐯⋅𝐚)−𝐯⋅∇𝐚
+where the Feynman subscript notation ∇a is used, which means the subscripted gradient operates only on the factor a.
+Lamb in his famous classical book Hydrodynamics (1895), used this identity to change the convective term of the flow velocity in rotational form, i.e. without a tensor derivative:
+𝐮⋅∇𝐮=∇(‖𝐮‖22)+(∇×𝐮)×𝐮
+where the vector 𝐥=𝐮×(∇×𝐮) is called the Lamb vector. The Cauchy momentum equation becomes:
+∂𝐮∂t+12∇(u2)+(∇×𝐮)×𝐮=1ρ∇⋅𝝈+𝐚
+Using the identity:
+∇⋅(𝝈ρ)=1ρ∇⋅𝝈−1ρ2𝝈⋅∇ρ
+the Cauchy equation becomes:
+∇⋅(12u2−𝝈ρ)−𝐚=1ρ2𝝈⋅∇ρ+𝐮×(∇×𝐮)−∂𝐮∂t
+In fact, in case of an external conservative field, by defining its potential φ:
+∇⋅(12u2+ϕ−𝝈ρ)=1ρ2𝝈⋅∇ρ+𝐮×(∇×𝐮)−∂𝐮∂t
+In case of a steady flow the time derivative of the flow velocity disappears, so the momentum equation becomes:
+∇⋅(12u2+ϕ−𝝈ρ)=1ρ2𝝈⋅∇ρ+𝐮×(∇×𝐮)
+And by projecting the momentum equation on the flow direction, i.e. along a streamline, the cross product disappears due to a vector calculus identity of the triple scalar product:
+𝐮⋅∇⋅(12u2+ϕ−𝝈ρ)=1ρ2𝐮⋅(𝝈⋅∇ρ)
+If the stress tensor is isotropic, then only the pressure enters: 𝝈=−p𝐈 (where I is the identity tensor), and the Euler momentum equation in the steady incompressible case becomes:
+𝐮⋅∇(12u2+ϕ+pρ)+pρ2𝐮⋅∇ρ=0
+In the steady incompressible case the mass equation is simply:
+𝐮⋅∇ρ=0,
+that is, the mass conservation for a steady incompressible flow states that the density along a streamline is constant. This leads to a considerable simplification of the Euler momentum equation:
+𝐮⋅∇(12u2+ϕ+pρ)=0
+The convenience of defining the total head for an inviscid liquid flow is now apparent:
+bl≡12u2+ϕ+pρ,
+in fact, the above equation can be simply written as:
+𝐮⋅∇bl=0
+That is, the momentum balance for a steady inviscid and incompressible flow in an external conservative field states that the total head along a streamline is constant.
+
+
+=== Irrotational flows ===
+The Lamb form is also useful in irrotational flow, where the curl of the velocity (called vorticity) ω = ∇ × u is equal to zero. In that case, the convection term in D𝐮/Dt reduces to
+𝐮⋅∇𝐮=∇(‖𝐮‖22).
+
+
+== Stresses ==
+The effect of stress in the continuum flow is represented by the ∇p and ∇ ⋅ τ terms; these are gradients of surface forces, analogous to stresses in a solid. Here ∇p is the pressure gradient and arises from the isotropic part of the Cauchy stress tensor. This part is given by the normal stresses that occur in almost all situations. The anisotropic part of the stress tensor gives rise to ∇ ⋅ τ, which usually describes viscous forces; for incompressible flow, this is only a shear effect. Thus, τ is the deviatoric stress tensor, and the stress tensor is equal to:
+𝝈=−p𝐈+𝝉
+where I is the identity matrix in the space considered and τ the shear tensor.
+All non-relativistic momentum conservation equations, such as the Navier–Stokes equation, can be derived by beginning with the Cauchy momentum equation and specifying the stress tensor through a constitutive relation. By expressing the shear tensor in terms of viscosity and fluid velocity, and assuming constant density and viscosity, the Cauchy momentum equation will lead to the Navier–Stokes equations. By assuming inviscid flow, the Navier–Stokes equations can further simplify to the Euler equations.
+The divergence of the stress tensor can be written as
+∇⋅𝝈=−∇p+∇⋅𝝉.
+The effect of the pressure gradient on the flow is to accelerate the flow in the direction from high pressure to low pressure.
+As written in the Cauchy momentum equation, the stress terms p and τ are yet unknown, so this equation alone cannot be used to solve problems. Besides the equations of motion—Newton's second law—a force model is needed relating the stresses to the flow motion.  For this reason, assumptions based on natural observations are often applied to specify the stresses in terms of the other flow variables, such as velocity and density.
+
+
+== External forces ==
+The vector field a represents body forces per unit mass. Typically, these consist of only gravity acceleration, but may include others, such as electromagnetic forces. In non-inertial coordinate frames, other "inertial accelerations" associated with rotating coordinates may arise.
+Often, these forces may be represented as the gradient of some scalar quantity χ, with a = ∇χ in which case they are called conservative forces. Gravity in the z direction, for example, is the gradient of −ρgz. Because pressure from such gravitation arises only as a gradient, we may include it in the pressure term as a body force h = p − χ. The pressure and force terms on the right-hand side of the Navier–Stokes equation become
+−∇p+𝐚=−∇p+∇χ=−∇(p−χ)=−∇h.
+It is also possible to include external influences into the stress term 𝝈 rather than the body force term. This may even include antisymmetric stresses (inputs of angular momentum), in contrast to the usually symmetrical internal contributions to the stress tensor.
+
+
+== Nondimensionalisation ==
+In order to make the equations dimensionless, a characteristic length r0 and a characteristic velocity u0 need to be defined. These should be chosen such that the dimensionless variables are all of order one. The following dimensionless variables are thus obtained:
+ρ∗≡ρρ0u∗≡uu0r∗≡rr0t∗≡u0r0t∇∗≡r0∇𝐚∗≡𝐚a0p∗≡pp0𝝉∗≡𝝉τ0
+Substitution of these inverted relations in the Euler momentum equations yields:
+ρ0u02r0∂ρ∗𝐮∗∂t∗+∇∗r0⋅(ρ0u02ρ∗𝐮∗⊗𝐮∗+p0p∗)=−τ0r0∇∗⋅𝝉∗+a0𝐚∗
+and by dividing for the first coefficient:
+∂𝝆∗u∗∂t∗+∇∗⋅(ρ∗𝐮∗⊗𝐮∗+p0ρ0u02p∗)=−τ0ρ0u02∇∗⋅𝝉∗+a0r0u02𝐚∗
+Now defining the Froude number:
+Fr=u02a0r0,
+the Euler number:
+Eu=p0ρ0u02,
+and the coefficient of skin-friction or the one usually referred as 'drag coefficient' in the field of aerodynamics:
+Cf=2τ0ρ0u02,
+by passing respectively to the conservative variables, i.e. the momentum density and the force density:
+𝐣=ρ𝐮𝐟=ρ𝐚
+the equations are finally expressed (now omitting the indexes):
+
+Cauchy equations in the Froude limit Fr → ∞ (corresponding to negligible external field) are named free Cauchy equations:
+
+and can be eventually conservation equations. The limit of high Froude numbers (low external field) is thus notable for such equations and is studied with perturbation theory.
+Finally in convective form the equations are:
+
+
+== 3D explicit convective forms ==
+
+
+=== Cartesian 3D coordinates ===
+For asymmetric stress tensors, equations in general take the following forms:
+x:∂ux∂t+ux∂ux∂x+uy∂ux∂y+uz∂ux∂z=1ρ(∂σxx∂x+∂σyx∂y+∂σzx∂z)+axy:∂uy∂t+ux∂uy∂x+uy∂uy∂y+uz∂uy∂z=1ρ(∂σxy∂x+∂σyy∂y+∂σzy∂z)+ayz:∂uz∂t+ux∂uz∂x+uy∂uz∂y+uz∂uz∂z=1ρ(∂σxz∂x+∂σyz∂y+∂σzz∂z)+az
+
+
+=== Cylindrical 3D coordinates ===
+Below, we write the main equation in pressure-tau form assuming that the stress tensor is symmetrical (σij=σji⟹τij=τji):
+r:∂ur∂t+ur∂ur∂r+uϕr∂ur∂ϕ+uz∂ur∂z−uϕ2r=−1ρ∂P∂r+1rρ∂(rτrr)∂r+1rρ∂τϕr∂ϕ+1ρ∂τzr∂z−τϕϕrρ+arϕ:∂uϕ∂t+ur∂uϕ∂r+uϕr∂uϕ∂ϕ+uz∂uϕ∂z+uruϕr=−1rρ∂P∂ϕ+1rρ∂τϕϕ∂ϕ+1r2ρ∂(r2τrϕ)∂r+1ρ∂τzϕ∂z+aϕz:∂uz∂t+ur∂uz∂r+uϕr∂uz∂ϕ+uz∂uz∂z=−1ρ∂P∂z+1ρ∂τzz∂z+1rρ∂τϕz∂ϕ+1rρ∂(rτrz)∂r+az

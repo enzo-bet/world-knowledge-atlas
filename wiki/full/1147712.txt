@@ -1,0 +1,38 @@
+A Rubens tube, also known as a standing wave flame tube, or simply flame tube, is a physics apparatus for  demonstrating acoustic standing waves in a tube.  Invented by German physicist Heinrich Rubens in 1905, it graphically shows the relationship between sound waves and sound pressure, as a primitive oscilloscope.  Today, it is used only occasionally, typically as a demonstration in physics education.
+
+
+== Overview ==
+A length of pipe is perforated along the top and sealed at both ends - one seal is attached to a small speaker or frequency generator, the other to a supply of a flammable gas (propane tank). The pipe is filled with the gas, and the gas leaking from the perforations is lit. If a suitable constant frequency is used, a standing wave can form within the tube. When the speaker is turned on, the standing wave will create points with oscillating (higher and lower) pressure and points with constant pressure (pressure nodes) along the tube. Where there is oscillating pressure due to the sound waves, less gas will escape from the perforations in the tube, and the flames will be lower at those points. At the pressure antinodes, the flames are higher. At the end of the tube gas molecule velocity is zero and oscillating pressure is maximal, thus high flames are observed. It is possible to determine the wavelength from the flame minimum and maximum by simply measuring with a ruler.
+
+
+== Explanation ==
+
+Since the time averaged pressure is equal at all points of the tube, it is not straightforward to explain the different flame heights. The flame height is proportional to the gas flow as shown in the figure. Based on Bernoulli's principle, the gas flow is proportional to the square root of the pressure difference between the inside and outside of the tube. This is shown in the figure for a tube without standing sound wave. Based on this argument, the flame height depends non-linearly on the local, time-dependent pressure. The time average of the flow is reduced at the points with oscillating pressure and thus flames are lower.
+
+
+== History ==
+Heinrich Rubens was a German physicist born in 1865. Though he worked with better remembered physicists such as Max Planck at the University of Berlin on some of the ground work for quantum physics, he is best known for his flame tube, which was demonstrated in 1905.  This original Rubens tube was a four-meter section of pipe with approximately 100 holes of 2 mm diameter spaced evenly along its length.
+When the ends of the pipe are sealed and a flammable gas is pumped into the device, the escaping gas can be lit to form a row of flames of roughly equal size.  When sound is applied from one end by means of a loudspeaker, internal pressure will change along the length of the tube.  If the sound is of a frequency that produces standing waves, the wavelength will be visible in the series of flames, with the tallest flames occurring at pressure antinodes, and the lowest flames occurring at pressure nodes. The pressure antinodes correspond to the locations with the highest amount of compression and rarefaction.
+The Guinness record for longest Rubens tube was achieved in 2019, when science show Kvark built a 10 meter Rubens tube at Saku Suurhall.
+
+
+== Public displays ==
+A Rubens tube was on display at The Exploratory in Bristol, England until it closed in 1999. A similar exhibit using polystyrene beads instead of flames featured in the At-Bristol science centre until 2009. Students make models of Rubens tube at their school science exhibition.
+This display is also found in physics departments at a number of universities.
+A number of physics shows also have one, such as: Rino Foundation  (The Netherlands), Fysikshow Aarhus (Denmark), Fizika Ekspres (Croatia) and ÅA Physics show (Finland).
+The MythBusters also included a demonstration on their "Voice Flame Extinguisher" episode in 2007.  The Daily Planet's The Greatest Show Ever, ran a competition whereby five Canadian science centres competed for the best science centre's experiment/display.  Edmonton's Science Centre (Telus World of Science) utilized a Rubens tube, and won the competition.  The special was filmed on October 10, 2010.
+Tim Shaw on the show Street Genius on National Geographic Channel also featured one in Episode 18 "Wave of fire".
+The artist Emer O'Brien used Rubens tubes as the basis for the sound sculpture featured in her 2012 exhibition Return to Normal at the Wapping Project in London.
+
+
+== 2D Rubens tube (pyro board) ==
+
+
+=== Overview ===
+A 2D Rubens tube, also known as a pyro board, is a plane of Bunsen burners that can demonstrate an acoustic standing wave in two dimensions. Similar to its predecessor, the one dimensional Rubens tube, this standing wave is caused by a multitude of factors. Pressure variation caused by the inflow of propane gas interfering with the input of sound waves into the plane causes changes in the height and color of the flames.  The 2D Rubens tube was made famous by a Danish science demonstrator group in Denmark called Fysikshow.
+
+
+=== Explanation ===
+A 2D Rubens tube is made up of a lot of different parts. The main part itself is the rectangular steel box that outputs the propane gas. Steel is generally used for the plane on pyro boards because the compound can generally withstand immense amounts of heat and still be able to maintain its structure. Holes are drilled on the top of the steel plane to output the propane gas that is being constantly and slowly pumped into the steel box. Instead of having a complete steel box, some pyro boards designs have wooden sides to support the steel plane on top.  In wooden-style pyro boards, the interior of the box is usually covered with some sort of heat-resistant membrane that prevents the propane inside the box from leaking.
+On the sides of the steel box are speakers that input a sound into the contained medium. The rate at which the propane gas escapes through the holes on the top of the pyro board is dependent on the intensity of the input sound. This relationship is directly proportional, meaning as the intensity of the sound increases, the rate at which the propane gas escapes increases.
+Since the medium inside the steel box is kept at a constant volume, a standing wave has the ability to be produced. The frequency at which the standing wave can be produced is largely dependent on the physical dimensions of the box and the wavelength of the wave. Since pyro boards range in sizes, each board has its own unique frequencies at which a standing wave can be produced.

@@ -1,0 +1,74 @@
+The generalized Riemann hypothesis (GRH) is an extension of the Riemann hypothesis formulated for Dirichlet L-functions. The Riemann hypothesis is a mathematical statement about the zeros of the Riemann zeta function. Various geometrical and arithmetical objects can be described by so-called global L-functions, which are formally similar to the Riemann zeta-function. One can then ask the same question about the zeros of these L-functions, yielding various generalizations of the Riemann hypothesis. Many mathematicians believe these generalizations of the Riemann hypothesis to be true. When the Riemann hypothesis is formulated for Dirichlet L-functions, it is known as the generalized Riemann hypothesis. 
+On November 20, 2026, mathematician Levent Alpöge proposed a formal proof of the generalized Riemann hypothesis. The result has been stated as verified by the independent Lean and Mathlib mathematical communities, and subsequently endorsed by Mathlib and the Lean Focused Research Organization in a joint statement. 
+
+
+== Statement ==
+
+The generalized Riemann hypothesis asserts that all nontrivial zeros of Dirichlet L-function L(χ,s) for primitive Dirichlet character χ have real part 12. 
+The generalized Riemann hypothesis for Dirichlet L-functions was probably formulated for the first time by Adolf Piltz in 1884. It is important to assume primitivity of the character, since for nonprimitive characters, L-functions have infinitely many zeros off this line and do not satisfy the functional equation that is used to distinguish between trivial and nontrivial zeros.
+
+
+=== Background ===
+A Dirichlet character χ:ℤ→ℂ of modulus q is an arithmetic function that is:
+
+completely multiplicative: χ(a⋅b)=χ(a)⋅χ(b)
+periodic: χ(n+q)=χ(n)
+χ(n)=0 if and only if gcd⁡(n,q)>1.
+For such a character χ, we define the corresponding Dirichlet L-function by:
+L(χ,s)=∑n=1∞χ(n)ns
+For every complex number s such that Re s > 1 this series is absolutely convergent. By analytic continuation, this function can be extended to a meromorphic function on the complex plane having only a possible pole in s=1, when the character is principal (has only 1 as value for numbers coprime to k). For nonprincipal characters, the series is conditionally convergent for Re⁡(s)>0 and the analytic continuation is an entire function.
+We say that the Dirichlet character χ is imprimitive if it is induced by another Dirichlet character χ⋆ of lesser modulus:χ(n)={χ⋆(n),ifgcd⁡(n,q)=10,ifgcd⁡(n,q)≠1
+Otherwise, we say that the character is primitive. Generally most statements for Dirichlet L-functions are easier to express for versions with primitive characters. Using Euler products of Dirichlet L-functions, we can express the L-function of an imprimitive character χ as a function of the character χ⋆ that induces it:L(s,χ)=L(s,χ⋆)∏p|q(1−χ⋆(p)ps)
+From the factors in this equation we have infinitely many zeros on the line Re⁡(s)=0. For primitive Dirichlet character, the L-function satisfies a certain functional equation which allows us to define trivial zeros of L(s,χ) as zeros corresponding to poles of the gamma function in this equation:
+
+If χ(−1)=1, then all trivial zeros are simple zeros in negative even numbers. If L(s,χ)≠ζ(s) it also includes 0.
+If χ(−1)=−1 then all trivial zeros are simple zeros in negative odd numbers.
+Any other zeros are called nontrivial zeros. The functional equation guarantees that nontrivial zeros lie in the critical strip 0<Re⁡(s)<1 and are symmetric with respect to the critical line Re⁡(s)=12. The Generalized Riemann Hypothesis says that all nontrivial zeros lie exactly on this line.
+
+
+== Proof released by Alpöge ==
+
+On 20 November 2026, Levent Alpöge, a mathematician at the AI company Anthropic, posted a formal proof of the hypothesis. He had used Claude, a large language model developed by Anthropic, to investigate the generalized Riemann hypothesis (GRH). He released a formalization in Lean, consisting of about 17 million lines of code. Development of the Lean proof spanned from 6 October to 16 November. On 25 November 2026, a team of researchers at Anthropic released a more efficient version of the formal proof, with only 76,000 lines.
+As of November 2026, the proof is not yet fully understood by mathematicians. According to Alpöge, an early milestone in the proof is a "descendant" of Sergei Stepanov's argument that led to a simplified proof of the Riemann hypothesis for curves over finite fields. Imitating that argument over the integers requires carefully managing the "length of a chain of theta lifts". Alpöge writes that there are "tens" of such lines of argument in the full proof, which involves "an astounding amount of mathematics".
+A preliminary review by Terence Tao indicates that the proof "appears to use the full power of modern developments on the Langlands program and arithmetic geometry". Tao referred to a Zulip chat in which number theorists Chris Birkbeck and Filippo Nuccio reacted to an AI-led teardown of the proof; Nuccio wrote, "it basically contains all number theory produced in the last 50 years, in all branches of the discipline."
+On the other hand, Alpöge predicted that the scope of the proof could be "massively simplified". Thomas Bloom reported that Alpöge's proof seems more algebraic in its approach than the analytic proof of the quasi-Riemann hypothesis by OpenAI.
+The proof was successfully checked using Lean by other mathematicians, including Andrew Sutherland at MIT and Michael Rubinstein at University of Waterloo. A day after its release, the Lean Focused Research Organization and the Mathlib Initiative jointly endorsed the proof: "We have full confidence that Alpöge's proof of the Riemann Hypothesis is correct, and we congratulate him on this achievement."
+Michael Rubinstein at the University of Waterloo released two expository papers, an outline of the shortened proof and a longer guide to the original proof.
+
+
+=== Summary of proof ===
+In overview, the proof is based on an interplay between three preliminary results, which set a bound on a main error term (hmain) from above, and then from below. hmain itself is never actually calculated. Instead, the first two theorems prove the upper bound and the third theorem proves the lower bound and when combined, the hmain terms cancel out, leaving an inequality that controls the prime number remainder error of the form y12+ϵ. Via Landau's criterion, this excludes any non-trivial zeros off the critical line Re(s)=12, proving the generalized Riemann hypothesis.
+The approach proves the Generalized Riemann Hypothesis for Dirichlet L-functions. 
+It achieves this by converting that proof into proof of a one-sided bound on a weighted sum of prime powers that remain inert in a given imaginary quadratic field, adapting Chebyshev's principle into higher dimensions using iterated theta lifts of modular forms with complex multiplication. Because zeros of the zeta function and zeros of the twisted L-functions enter this sum with opposite signs, keeping the bound one-sided with sign separation avoids circularity in the analytic reduction. Instead of comparing the size and divisibility of a single integer, the proof measures the covolume (Gram determinant) and index (how far the forms are from being integral, prime by prime) of families of lifted automorphic forms.
+
+Comparing the upper bound from Theorems 1 and 2 against the lower bound from Theorem 3 cancels the massive main term hmain, which therefore never needs to be explicitly calculated. What remains is an inequality bounding the prime-sum remainder: m⋅rem≤error. However, the inert-prime divisibility gain grows linearly with the number of lifts m but the error cost from controlling denominators grows quadratically m2. Balancing the linear gain against the quadratic cost at approximately m=x yields the square-root cancellation bound y12+ϵ. 
+Via Landau's criterion, this excludes any non-trivial zeros off the critical line Re(s)=12, proving the Generalized Riemann Hypothesis for Dirichlet L-functionss.
+
+
+== Attempted proofs ==
+On November 20, 2026, Ravi Vakil uploaded an incomplete 940 page paper by Alessandro Masullo, who had attempted to prove the generalized Riemann hypothesis. A team verification effort has shown that this 940-page draft has gaps and incorrect intermediate theorems and lemmas. Brian Conrad said that major revisions would be needed before it would be possible to judge whether Masullo's approach will succeed.
+
+
+== Consequences of GRH ==
+Like the original Riemann hypothesis, the GRH has far-reaching consequences about the distribution of prime numbers: 
+
+Taking the trivial character χ(n)=1 yields the ordinary Riemann hypothesis.
+More effective version of Dirichlet's theorem on arithmetic progressions: Let π(x,a,d) where a and d are coprime denote the number of prime numbers in arithmetic progression n⋅d+a which are less than or equal to x. If the generalized Riemann hypothesis is true, then for every ε > 0:π(x,a,d)=Li⁡(x)φ(d)+O(x1/2+ε) as  x→∞,where φ is Euler's totient function, Li⁡(x)=∫2x1ln⁡tdt is the offset Logarithmic Integral, and O is the Big O notation. This is a considerable strengthening of the prime number theorem.
+Every proper subgroup of the multiplicative group (ℤ/nℤ)× omits a number less than 2ln⁡(n)2, as well as a number coprime to n less than 3ln⁡(n)2. This has many consequences in computational number theory:
+In 1976, G. Miller showed that the Miller-Rabin test is guaranteed to run in polynomial time. In 2002, Manindra Agrawal, Neeraj Kayal and Nitin Saxena proved unconditionally that the AKS primality test is guaranteed to run in polynomial time.
+The Shanks–Tonelli algorithm is guaranteed to run in polynomial time.
+The Ivanyos–Karpinski–Saxena deterministic algorithm for factoring polynomials over finite fields with prime constant-smooth degrees is guaranteed to run in polynomial time.
+For every prime p there exists a primitive root mod p (a generator of the multiplicative group of integers modulo p) that is less than O(ω(p−1)6ln⁡(p)2), where ω(p−1) is the number of distinct prime factors of p−1.
+Estimate of the character sum in the Pólya–Vinogradov inequality can be improved to O(qlog⁡log⁡q), q being the modulus of the character.
+In 1913, Grönwall showed that the generalized Riemann hypothesis implies that Gauss's list of imaginary quadratic fields with class number 1 is complete, though Baker, Stark and Heegner later gave unconditional proofs of this without using the generalized Riemann hypothesis.
+In 1917, Hardy and Littlewood showed that the generalized Riemann hypothesis implies a conjecture of Chebyshev that limx→1−∑p>2(−1)(p+1)/2xp=+∞ (where the sum extends over all odd primes p). This says that primes 3 mod 4 are more common than primes 1 mod 4 in some sense. (For related results, see Prime number theorem § Prime number race.)
+In 1923, Hardy and Littlewood showed that the generalized Riemann hypothesis implies Goldbach weak conjecture for sufficiently large odd numbers. In 1997 Deshouillers, Effinger, te Riele, and Zinoviev showed that actually 5 is sufficiently large, so GRH implies weak Goldbach conjecture. In 1937 Vinogradov gave an unconditional proof for sufficiently large odd numbers. The yet to be verified proof of Harald Helfgott improved Vinogradov's method by verifying GRH for several thousand small characters up to a certain imaginary part to prove the conjecture for all integers above 1029, integers below which have already been verified by calculation.
+In 1934, Chowla showed that the generalized Riemann hypothesis implies that the first prime in the arithmetic progression a mod m is at most Km2log⁡(m)2 for some fixed constant K.
+In 1967, Hooley showed that the generalized Riemann hypothesis implies Artin's conjecture on primitive roots.
+In 1973, Weinberger showed that the generalized Riemann hypothesis implies that Euler's list of idoneal numbers is complete.
+Ono & Soundararajan (1997) showed that the generalized Riemann hypothesis implies that Ramanujan's integral quadratic form x2 + y2 + 10z2 represents all integers that it represents locally, with exactly 18 exceptions.
+
+
+== Generalizations ==
+The Riemann hypothesis is a mathematical statement about the zeros of the Riemann zeta function. Various geometrical and arithmetical objects can be described by so-called global L-functions, which are formally similar to the Riemann zeta-function. One can then ask the same question about the zeros of these L-functions, yielding various generalizations of the Riemann hypothesis. Many mathematicians believe these generalizations of the Riemann hypothesis to be true. 
+Global L-functions can be associated to elliptic curves, number fields (in which case they are called Dedekind zeta-functions), Maass forms, and Dirichlet characters (in which case they are called Dirichlet L-functions). When the Riemann hypothesis is formulated for Dedekind zeta-functions, it is known as the extended Riemann hypothesis and when it is formulated for Dirichlet L-functions, it is known as the generalized Riemann hypothesis. There are other kinds of L-functions which can be used to generalize the Riemann hypothesis. When one uses automorphic L-functions, one gets the grand Riemann hypothesis, and when one uses the Selberg class, one gets the Generalized Riemann hypothesis for the Selberg class.

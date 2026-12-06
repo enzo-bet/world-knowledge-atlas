@@ -1,0 +1,63 @@
+In number theory, Brocard's conjecture is the conjecture that there are at least four prime numbers between (pn)2 and (pn+1)2, where pn is the nth prime number, for every n ≥ 2.  The conjecture is named after Henri Brocard.  It is widely believed that this conjecture is true. However, it remains unproven as of 2025. Legendre's conjecture, which states that there is a prime between consecutive integer squares, directly implies that there are at least two primes between prime squares for pn ≥ 3 since pn+1 − pn ≥ 2.
+
+
+== Mathematical statement ==
+Let pn be the n-th prime, and let π(x) be the number of prime numbers ≤x. Formally, Brocard's conjecture claims:
+π((pn+1)2)−π((pn)2)≥4for n≥2
+This is equivalent to saying that there are at least four primes between squared consecutive primes other than 2 and 3.
+
+
+== Relation to other open problems in mathematics ==
+
+
+=== Legendre's conjecture ===
+Legendre's conjecture claims that there is a prime number between (n)2 and (n+1)2 for all natural number n. It is an unsolved problem in mathematics as of 2025. If Legendre's conjecture is true, it immediately implies a weak version of Brocard's conjecture:
+π((pn+1)2)−π((pn)2)≥2for n≥3
+
+
+=== Cramér's conjecture ===
+Cramér's conjecture claims that pn+1−pn=O((log⁡pn)2), which gives a bound on how far apart primes can be. Cramér's conjecture implies Brocard's conjecture for sufficiently large n.
+
+
+=== Oppermann's conjecture ===
+Oppermann's conjecture claims that there is a prime in the interval (n2,n(n+1)) and in the interval (n(n+1),(n+1)2). This unsolved problem directly implies Brocard's conjecture.
+
+
+== Examples ==
+
+It is easy to verify the conjecture for small n:
+π(52)−π(32)=9−4≥4,π(72)−π(52)=15−9≥4
+The number of primes between prime squares is 2, 5, 6, 15, 9, 22, 11, 27, ... OEIS: A050216. See the table (right) for a list of primes sorted by the difference. See the animation (right) for the first 30 differences.
+
+
+== Current research and results ==
+
+
+=== Unconditional results ===
+
+
+==== Bertrand's postulate ====
+A trivial result from Bertrand's postulate, a proven theorem, states that because there is a prime in the interval (n,2n), and the length of the interval ((pn)2,(pn+1)2) is much greater than (pn,2pn), Bertrand's postulate suggests many primes in the interval ((pn)2,(pn+1)2), though not a sharp bound.
+
+
+==== Baker-Harman-Pintz bound ====
+Using the bound proven by Baker et al., that  pn+1−pn<pn0.525, one can show that there exist infinitely many pn such that there is at least one prime in the interval ((pn)2,(pn+1)2), which is a much weaker result than Brocard's conjecture.
+
+
+=== Conditional results ===
+
+
+==== Legendre's Conjecture - weak version of Brocard's conjecture ====
+As shown above, Legendre's conjecture implies a weak version of Brocard's conjecture but is a strictly weaker conjecture.
+
+
+==== Oppermann's Conjecture - full proof of Brocard's conjecture ====
+As shown above, Oppermann's conjecture directly implies Brocard's conjecture for large enough n, which constitutes a proof of Brocard's conjecture.
+
+
+==== Cramér's Conjecture - full proof of Brocard's conjecture ====
+As shown above, Cramér's conjecture implies Brocard's conjecture directly.
+
+
+==== The Riemann Hypothesis - full proof of Brocard's conjecture ====
+The Riemann Hypothesis implies the bound pn+1−pn=O(pnlog⁡(pn)), which implies Brocard's conjecture for sufficiently large n, similarly to Cramér's conjecture.

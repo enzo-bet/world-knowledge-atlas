@@ -1,0 +1,82 @@
+The square root of 5, denoted ⁠5⁠, is the positive real number that, when multiplied by itself, gives the natural number 5. Along with its conjugate ⁠−5⁠, it solves the quadratic equation ⁠x2−5=0⁠, making it a quadratic integer, a type of algebraic number. ⁠5⁠ is an irrational number, meaning it cannot be written as a fraction of integers. The first thirty significant digits of its decimal expansion are:
+
+A length of ⁠5⁠ can be constructed as the diagonal of a ⁠2×1⁠ unit rectangle. ⁠5⁠ also appears throughout in the metrical geometry of shapes with fivefold symmetry; the ratio between diagonal and side of a regular pentagon is the golden ratio ⁠φ=12(1+5 )⁠.
+
+
+== Rational approximations ==
+
+The square root of 5 is an irrational number, meaning it can not be exactly represented as a fraction ⁠x/y⁠ where ⁠x⁠ and ⁠y⁠ are integers. However, it can be approximated arbitrarily closely by such rational numbers.
+Particularly good approximations are the integer solutions of Pell's equations,
+
+x2−5y2=1andx2−5y2=−1,
+which can be algebraically rearranged into the form
+
+xy=5±1y2.
+For example, the approximation ⁠2=5−1⁠, which is accurate to about 10%, satisfies the negative Pell's equation, ⁠22−5⋅12=4−5=−1⁠; likewise, the approximation ⁠94=5+116=2.25⁠, which is accurate within 1%, satisfies the positive equation, ⁠92−5⋅42=81−80=1⁠. These two approximations are the respective fundamental solutions of each Pell's equation, to which additional solutions are algebraically related.
+Solutions to both Pell's equations can also be found systematically by following the Euclidean algorithm, resulting in the simple continued fraction for ⁠5⁠,
+
+5=[2;4,4,4,…]=2+14+14+14+x⋱.
+Each step ⁠n⁠ of the algorithm produces a better approximation ⁠xn/yn⁠, one of the convergents (partial evaluations) of this continued fraction. These are a sequence of best rational approximations to ⁠5⁠, each more accurate than any other rational approximation with the same or smaller denominator. They give all of the solutions to Pell's equations, satisfying ⁠xn2−5yn2=(−1)n⁠. The first several convergents to the continued fraction are:
+
+In the limit, these approximations converge to ⁠5⁠. That is, ⁠limn→∞xn/yn=5⁠.
+One of the oldest methods of calculating a square root of a number ⁠d⁠, the Babylonian method, starts with an initial guess ⁠x0⁠, and at each step finds a new approximation by averaging the previous approximation and ⁠d⁠ times its reciprocal, ⁠xn+1=12(xn+d/xn)⁠. This is the special case, for the function ⁠f(x)=x2−d⁠, of Newton's method for finding the root of an arbitrary function. For a typical guess, the approximation converges quadratically (roughly doubles the number of correct digits at each step).
+The initial guess is somewhat arbitrary, but when approximating ⁠5⁠ by this method, usually ⁠x0=2⁠ is chosen. With this choice, the ⁠n⁠th approximation is equal to the ⁠2n⁠th convergent of the continued fraction for ⁠5⁠.
+
+x0=21x1=94x2=16172x3=5184123184=2.0,=2.25,≈2.2361,≈2.2360679779,…,
+with digits that differ from the decimal expansion of ⁠5⁠ highlighted in red.
+
+
+== Relation to the golden ratio and Fibonacci numbers ==
+
+The golden ratio ⁠φ⁠ is the arithmetic mean of 1 and 5. 5 has a relationship to the golden ratio and its algebraic conjugate ⁠φ‾⁠ as is expressed in the following formulae:
+5=φ−φ‾=2φ−1=1−2φ‾,φ=1+52=φ‾+5=−1 φ‾ =1−φ‾,φ‾=1−52=φ−5=−1φ=1−φ.
+5  then figures in the closed form expression for the Fibonacci numbers:
+F(n)=φn−φ‾n5.
+The quotient ⁠5/φ⁠ provides an interesting pattern of continued fractions and are related to the ratios between the Fibonacci numbers and the Lucas numbers:
+5φ=5−52=1.381966⋯=[1;2,1,1,1,…]
+The convergents feature the Lucas numbers as numerators and the Fibonacci numbers as denominators:
+11,32,43,75,118,1813,2921,…,LnFn+1,…
+In the limit,
+limn→∞Fn+1Fn=Ln+1Ln=φ,limn→∞LnFn=5.
+More precisely, the convergents to the continued fraction for ⁠5⁠ (see § Rational approximations above) are:
+
+21,94,3817,16172,682305,…,12L3n12F3n,….
+
+
+== Geometry ==
+
+Geometrically, 5 corresponds to the diagonal of a rectangle whose sides are of length 1 and 2, as is evident from the Pythagorean theorem. Such a rectangle can be obtained by halving a square, or by placing two equal squares side by side. This can be used to subdivide a square grid into a tilted square grid with five times as many squares, forming the basis for a subdivision surface. Together with the algebraic relationship between 5 and ⁠φ⁠, this forms the basis for the geometrical construction of a golden rectangle from a square, and for the construction of a regular pentagon given its side (since the side-to-diagonal ratio in a regular pentagon is ⁠φ⁠).
+Since two adjacent faces of a cube would unfold into a ⁠1:2⁠ rectangle, the ratio between the length of the cube's edge and the shortest distance from one of its vertices to the opposite one, when traversing the cube surface, is 5. By contrast, the shortest distance when traversing through the inside of the cube corresponds to the length of the cube diagonal, which is the square root of three times the edge.
+A rectangle with side proportions 1:5 is part of the series of dynamic rectangles, which are based on proportions ⁠1⁠, ⁠2⁠, ⁠3⁠, ⁠4⁠, ⁠5⁠, ... and successively constructed using the diagonal of the previous root rectangle, starting from a square. A root-5 rectangle is particularly notable in that it can be split into a square and two equal golden rectangles or into two golden rectangles of different sizes. It can also be decomposed as the union of two equal golden rectangles whose intersection forms a square. These shapes pictorially represent the algebraic relationships between 5, ⁠φ⁠ and ⁠φ−1⁠ mentioned above.
+
+
+== Trigonometry ==
+The square root of 5 appears in trigonometric constants related to the angles in a regular pentagon and decagon, which when combined which can be combined with other angles involving 2 and 3 to describe sines and cosines of every angle whose measure in degrees is divisible by 3 but not by 15. The simplest of these are
+
+sin⁡π10=sin⁡18∘=14(5−1)=15+1,sin⁡π5=sin⁡36∘=142(5−5),sin⁡3π10=sin⁡54∘=14(5+1)=15−1,sin⁡2π5=sin⁡72∘=142(5+5).
+Computing its value was therefore historically important for generating trigonometric tables. Since 5 is geometrically linked to half-square rectangles and to pentagons, it also appears frequently in formulae for the geometric properties of figures derived from them, such as in the formula for the volume of a dodecahedron.
+
+
+== Diophantine approximations ==
+Hurwitz's theorem in Diophantine approximations states that every irrational number x can be approximated by infinitely many rational numbers ⁠m/n⁠ in lowest terms in such a way that
+
+|x−mn|<15n2
+and that 5 is best possible, in the sense that for any larger constant than 5, there are some irrational numbers x for which only finitely many such approximations exist.
+Closely related to this is the theorem that of any three consecutive convergents ⁠pi/qi⁠, ⁠pi+1/qi+1⁠, ⁠pi+2/qi+2⁠, of a number α, at least one of the three inequalities holds:
+
+|α−piqi|<15qi2,|α−pi+1qi+1|<15qi+12,|α−pi+2qi+2|<15qi+22.
+And the 5 in the denominator is the best bound possible since the convergents of the golden ratio make the difference on the left-hand side arbitrarily close to the value on the right-hand side.  In particular, one cannot obtain a tighter bound by considering sequences of four or more consecutive convergents.
+Aleksandr Korkin and Yegor Ivanovich Zolotaryov proved in 1873 that the first two Lagrange numbers are the square root of 5 and the square root of 8, which later inspired the work of Andrey Markov on what became known as Markov's theorem.
+
+
+== Algebra ==
+The two quadratic fields ⁠ℚ(5)⁠ and ⁠ℚ(−5)⁠, field extensions of the rational numbers, and their associated rings of integers, ⁠ℤ[12+125]⁠ and ⁠ℤ[−5]⁠, respectively, are basic examples and have been studied extensively.
+The ring ℤ[−5] contains numbers of the form a+b−5, where a and b are integers and −5 is the imaginary number i5. This ring is a frequently cited example of an integral domain that is not a unique factorization domain. For example, the number 6 has two inequivalent factorizations within this ring: 6=2⋅3=(1−−5)(1+−5).
+On the other hand, the real quadratic integer ring of golden integers ℤ[φ], adjoining the golden ratio φ=12(1+5), was shown to be Euclidean, and hence a unique factorization domain, by Richard Dedekind. This is the ring of integers in the golden field ⁠ℚ(5)⁠.
+The field ⁠ℚ(−5)⁠, like any other quadratic field, is an abelian extension of the rational numbers. The Kronecker–Weber theorem therefore guarantees that the square root of five can be written as a rational linear combination of roots of unity:
+
+5=e2πi/5−e4πi/5−e6πi/5+e8πi/5.
+
+
+== Decimal calculation ==
+As of January 2022, the numerical value in decimal of the square root of 5 has been computed to at least 2.25 trillion digits.

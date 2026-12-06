@@ -1,0 +1,205 @@
+In mathematical analysis, the inverse function theorem gives sufficient conditions for a function to have an inverse function. The essential idea is that if the best linear approximation to the function at a point is invertible, then with sufficient regularity assumptions, the function should also be invertible near that point. In its simplest form, the theorem states that if a real function f is differentiable in an open interval, with a continuous derivative, then in a neighborhood of any point where the derivative is not zero, f has an inverse function. The inverse function is also continuously differentiable, and the inverse function rule expresses its derivative as the multiplicative inverse of the derivative of f.
+The theorem applies verbatim to complex-valued functions of a complex variable. It generalizes to functions from n-tuples (of real or complex numbers) to n-tuples, and to functions between vector spaces of the same finite dimension, by replacing "derivative" with "Jacobian matrix" and "nonzero derivative" with "nonzero Jacobian determinant".
+If the function of the theorem belongs to a higher differentiability class, the same is true for the inverse function. There are also versions of the inverse function theorem for holomorphic functions, for differentiable maps between manifolds, for differentiable functions between Banach spaces, and so forth.
+The theorem was first established by Picard and Goursat using an iterative scheme: the basic idea is to prove a fixed point theorem using the contraction mapping theorem.
+
+
+== Statements ==
+
+
+=== One variable ===
+The inverse function theorem is not often stated separately for one variable, because a stronger result is true: if a real-valued function of a single real variable has a derivative which is nonzero on an interval, then the function has an inverse throughout the interval.  More precisely, suppose that f is a real-valued differentiable function on an open interval I, and f′ is non-zero throughout I. Then the image of the interval I is another open interval J, f:I→J is a bijection, and has a differentiable inverse function f−1:J→I. This theorem is true because the non-vanishing of the derivative implies that it must be entirely of one sign (positive or negative) according to Darboux's theorem, and therefore the function must be strictly monotone, and thus one-to-one.
+The inverse function theorem is a weaker local statement. The statement of the inverse function theorem is, roughly speaking, that if a real-valued function f of a single real variable has a continuous derivative on an open interval I, then it is locally invertible near each point where its derivative is non-zero.  More precisely, around any point x in I where f′(x)≠0, there is a smaller interval I′ on which the function f is one-to-one and the image of the interval I′ under f is also an open interval J′. Thus f maps the interval I′ bijectively onto the interval J′.  The inverse function theorem in this form follows at once from the stronger global result, by restricting the interval I to a smaller interval I′ around x on which the derivative is non-zero throughout.
+When f is continuously differentiable, the inverse function f−1:J′→I′ is also continuously differentiable, and its derivative at any point y in the interval J′ is given by the inverse function rule:
+ddyf−1(y)=1f′(f−1(y)).
+The derivative being non-zero at a point is a sufficient condition for the function to have a local inverse, but it is not necessary. A function f may be injective near a point a while f′(a)=0. An example is f(x)=(x−a)3. But, for such a function, the inverse cannot be differentiable at b=f(a), since if f−1 were differentiable at b, then, by the chain rule, 1=(f−1∘f)′(a)=(f−1)′(b)f′(a), which implies f′(a)≠0. (The situation is different for holomorphic functions; see Holomorphic inverse function theorem below.)
+
+
+=== Several variables ===
+For functions of more than one variable, the theorem states that if f is a continuously differentiable function from an open subset A of ℝn into ℝn, and the derivative f′(a) is invertible at a point a (that is, the determinant of the Jacobian matrix of f at a is non-zero), then there exist open neighborhoods U of a in A and V of b=f(a) such that f(U)=V and f:U→V is bijective. Writing f=(f1,…,fn), this means that the system of n equations yi=fi(x1,…,xn) has a unique solution for x1,…,xn in terms of y1,…,yn when x∈U,y∈V. Note that, unlike the case of a single variable, the theorem does not say f is bijective onto the image where f′ is invertible but that it is locally bijective where f′ is invertible.
+Moreover, the theorem says that the inverse function f−1:V→U is continuously differentiable, and its derivative at b=f(a) is the inverse map of f′(a); i.e.,
+(f−1)′(b)=f′(a)−1.
+In other words, if Jf−1(b),Jf(a) are the Jacobian matrices representing (f−1)′(b),f′(a), this means:
+Jf−1(b)=Jf(a)−1.
+The hard part in this formula is the existence and differentiability of f−1. Assuming this, the inverse derivative formula follows from the chain rule applied to f−1∘f=I. (Indeed, 1=I′(a)=(f−1∘f)′(a)=(f−1)′(b)∘f′(a).) Since taking the inverse is infinitely differentiable, the formula for the derivative of the inverse shows that if f is continuously k times differentiable, with invertible derivative at the point a, then the inverse is also continuously k times differentiable. Here k is a positive integer or ∞.
+There are two variants of the inverse function theorem. Given a continuously differentiable map f:U→ℝm, the first is
+
+The derivative f′(a) is surjective (i.e., the Jacobian matrix representing it has rank m) if and only if there exists a continuously differentiable function g on a neighborhood V of b=f(a) such that f∘g=I near b,
+and the second is
+
+The derivative f′(a) is injective if and only if there exists a continuously differentiable function g on a neighborhood V of b=f(a) such that g∘f=I near a.
+In the first case (when f′(a) is surjective), the point b=f(a) is called a regular value. Since m=dim⁡ker⁡(f′(a))+dim⁡im⁡(f′(a)), the first case is equivalent to saying b=f(a) is not in the image of critical points a (a critical point is a point a such that the kernel of f′(a) is nonzero). The statement in the first case is a special case of the submersion theorem.
+These variants are restatements of the inverse functions theorem. Indeed, in the first case when f′(a) is surjective, we can find an (injective) linear map T such that f′(a)∘T=I. Define h(x)=a+Tx so that we have:
+(f∘h)′(0)=f′(a)∘T=I.
+Thus, by the inverse function theorem, f∘h has inverse near 0; i.e., f∘h∘(f∘h)−1=I near b. The second case (f′(a) is injective) is seen in the similar way.
+
+
+== Example ==
+Consider the vector-valued function F:ℝ2→ℝ2 defined by:
+F(x,y)=[excos⁡yexsin⁡y].
+The Jacobian matrix of it at (x,y) is:
+JF(x,y)=[excos⁡y−exsin⁡yexsin⁡yexcos⁡y]
+with the determinant:
+det⁡JF(x,y)=e2xcos2y+e2xsin2y=e2x.
+The determinant e2x is nonzero everywhere.  Thus the theorem guarantees that, for every point p in ℝ2, there exists a neighborhood about p over which F is invertible. This does not mean F is invertible over its entire domain: in this case F is not even injective since it is periodic: F(x,y)=F(x,y+2π).
+
+
+== Counter-example ==
+
+If one drops the assumption that the derivative is continuous, the function is no longer necessarily locally injective. For example f(x)=x+2x2sin⁡(1x) and f(0)=0 has discontinuous derivative
+f′(x)=1−2cos⁡(1x)+4xsin⁡(1x) and f′(0)=1, which vanishes arbitrarily close to x=0. These critical points are local max/min points of f, so f is not one-to-one (and not invertible) on any interval containing x=0. Intuitively, the slope f′(0)=1 does not propagate to nearby points, where the slopes rapidly oscillate between -1 and 3 (approximately).
+If the derivative is continuous but zero at a point, the function is no longer necessarily locally injective. A real function that is locally constant at a point x∈ℝ in the interior of its domain is not locally injective at x but is trivially continuously differentiable at x.
+
+
+== Methods of proof ==
+As an important result, the inverse function theorem has been given numerous proofs. The proof most commonly seen in textbooks relies on the contraction mapping principle, also known as the Banach fixed-point theorem (which can also be used as the key step in the proof of existence and uniqueness of solutions to ordinary differential equations).
+Since the fixed point theorem applies in infinite-dimensional (Banach space) settings, this proof generalizes immediately to the infinite-dimensional version of the inverse function theorem (see Generalizations below).
+An alternate proof in finite dimensions hinges on the extreme value theorem for functions on a compact set. This approach has an advantage that the proof generalizes to a situation where there is no Cauchy completeness (see § Over a real closed field).
+Yet another proof uses Newton's method, which has the advantage of providing an effective version of the theorem: bounds on the derivative of the function imply an estimate of the size of the neighborhood on which the function is invertible.
+
+
+=== Proof for single-variable functions ===
+We want to prove the following: Let D⊆ℝ be an open set with x0∈D,f:D→ℝ a continuously differentiable function defined on D, and suppose that f′(x0)≠0. Then there exists an open interval I with x0∈I such that f maps I bijectively onto the open interval J=f(I), and such that the inverse function f−1:J→I is continuously differentiable, and for any y∈J, if x∈I is such that f(x)=y, then (f−1)′(y)=1f′(x).
+We may without loss of generality assume that f′(x0)>0. Given that D is an open set and f′ is continuous at x0, there exists r>0 such that (x0−r,x0+r)⊆D and|f′(x)−f′(x0)|<f′(x0)2for all |x−x0|<r.
+In particular,f′(x)>f′(x0)2>0for all |x−x0|<r.
+This shows that f is strictly increasing for all |x−x0|<r. Let δ>0 be such that δ<r. Then [x−δ,x+δ]⊆(x0−r,x0+r). By the intermediate value theorem, we find that f maps the interval [x−δ,x+δ] bijectively onto [f(x−δ),f(x+δ)]. Denote by I=(x−δ,x+δ) and J=(f(x−δ),f(x+δ)). Then f:I→J is a bijection and the inverse f−1:J→I exists. The fact that f−1:J→I is differentiable follows from the differentiability of f. In particular, the result follows from the fact that if f:I→ℝ is a strictly monotonic and continuous function that is differentiable at x0∈I with f′(x0)≠0, then f−1:f(I)→ℝ is differentiable with (f−1)′(y0)=1f′(x0), where y0=f(x0) (a standard result in analysis). This completes the proof.
+
+
+=== A proof using successive approximation ===
+To prove existence, it can be assumed after an affine transformation that f(0)=0 and f′(0)=I, so that a=b=0.
+By the mean value theorem for vector-valued functions, for a differentiable function u:[0,1]→ℝm, ‖u(1)−u(0)‖≤sup0≤t≤1‖u′(t)‖. Setting u(t)=f(x+t(x′−x))−x−t(x′−x), it follows that
+‖f(x)−f(x′)−x+x′‖≤‖x−x′‖sup0≤t≤1‖f′(x+t(x′−x))−I‖.
+Now choose δ>0 so that ‖f′(x)−I‖<12 for ‖x‖<δ. Suppose that ‖y‖<δ/2 and define xn inductively by x0=0 and xn+1=xn+y−f(xn). The assumptions show that if ‖x‖,‖x′‖<δ then
+‖f(x)−f(x′)−x+x′‖≤‖x−x′‖/2.
+In particular f(x)=f(x′) implies x=x′. In the inductive scheme ‖xn‖<δ
+and ‖xn+1−xn‖<δ/2n. Thus (xn) is a Cauchy sequence tending to x. By construction f(x)=y as required.
+To check that g=f−1 is C1, write g(y+k)=x+h so that
+f(x+h)=f(x)+k. By the inequalities above, ‖h−k‖<‖h‖/2 so that ‖h‖/2<‖k‖<2‖h‖.
+On the other hand, if A=f′(x), then ‖A−I‖<1/2. Using the geometric series for B=I−A, it follows that ‖A−1‖<2. But then
+‖g(y+k)−g(y)−f′(g(y))−1k‖‖k‖=‖h−f′(x)−1[f(x+h)−f(x)]‖‖k‖≤4‖f(x+h)−f(x)−f′(x)h‖‖h‖
+tends to 0 as k and h tend to 0, proving that g is C1 with g′(y)=f′(g(y))−1.
+The proof above is presented for a finite-dimensional space, but applies equally well for Banach spaces.  If an invertible function f is Ck with k>1, then so too is its inverse. This follows by induction using the fact that the map F(A)=A−1 on operators is Ck for any k (in the finite-dimensional case this is an elementary fact because the inverse of a matrix is given as the adjugate matrix divided by its determinant).
+ The method of proof here can be found in the books of Henri Cartan, Jean Dieudonné, Serge Lang, Roger Godement and Lars Hörmander.
+
+
+=== A proof using the contraction mapping principle ===
+Here is a proof based on the contraction mapping theorem. Specifically, following T. Tao, it uses the following consequence of the contraction mapping theorem.
+
+Basically, the lemma says that a small perturbation of the identity map by a contraction map is injective and preserves a ball in some sense. Assuming the lemma for a moment, we prove the theorem first. As in the above proof, it is enough to prove the special case when a=0,b=f(a)=0 and f′(0)=I. Let g=f−I. The mean value inequality applied to t↦g(x+t(y−x)) says:
+|g(y)−g(x)|≤|y−x|sup0<t<1|g′(x+t(y−x))|.
+Since g′(0)=I−I=0 and g′ is continuous, we can find an r>0 such that
+|g(y)−g(x)|≤2−1|y−x|
+for all x,y in B(0,r). Then the early lemma says that f=g+I is injective on B(0,r) and B(0,r/2)⊂f(B(0,r)). Then
+f:U=B(0,r)∩f−1(B(0,r/2))→V=B(0,r/2)
+is bijective and thus has an inverse. Next, we show the inverse f−1 is continuously differentiable (this part of the argument is the same as that in the previous proof). This time, let g=f−1 denote the inverse of f and A=f′(x). For x=g(y), we write g(y+k)=x+h or y+k=f(x+h). Now, by the early estimate, we have
+|h−k|=|f(x+h)−f(x)−h|≤|h|/2
+and so |h|/2≤|k|. Writing ‖⋅‖ for the operator norm,
+|g(y+k)−g(y)−A−1k|=|h−A−1(f(x+h)−f(x))|≤‖A−1‖|Ah−f(x+h)+f(x)|.
+As k→0, we have h→0 and |h|/|k| is bounded. Hence, g is differentiable at y with the derivative g′(y)=f′(g(y))−1. Also, g′ is the same as the composition ι∘f′∘g where ι:T↦T−1; so g′ is continuous.
+It remains to show the lemma. First, we have:
+|x−y|−|f(x)−f(y)|≤|g(x)−g(y)|≤c|x−y|,
+which is to say
+(1−c)|x−y|≤|f(x)−f(y)|.
+This proves the first part. Next, we show f(B(0,r))⊃B(0,(1−c)r). The idea is to note that this is equivalent to, given a point y in B(0,(1−c)r), find a fixed point of the map
+F:B‾(0,r′)→B‾(0,r′),x↦y−g(x)
+where 0<r′<r such that |y|≤(1−c)r′ and the bar means a closed ball. To find a fixed point, we use the contraction mapping theorem and checking that F is a well-defined strict-contraction mapping is straightforward. Finally, we have: f(B(0,r))⊂B(0,(1+c)r) since
+|f(x)|=|x+g(x)−g(0)|≤(1+c)|x|.◻
+As might be clear, this proof is not substantially different from the previous one, as the proof of the contraction mapping theorem is by successive approximation.
+
+
+== Applications ==
+
+
+=== Implicit function theorem ===
+
+The inverse function theorem can be used to solve a system of equations
+f1(x)=y1⋮fn(x)=yn,
+i.e., expressing y1,…,yn as functions of x=(x1,…,xn), provided the Jacobian matrix is invertible. The implicit function theorem allows to solve a more general system of equations:
+f1(x,y)=0⋮fn(x,y)=0
+for y in terms of x. Though more general, the theorem is actually a consequence of the inverse function theorem. First, the precise statement of the implicit function theorem is as follows:
+
+given a map f:ℝn×ℝm→ℝm, if f(a,b)=0, f is continuously differentiable in a neighborhood of (a,b) and the derivative of y↦f(a,y) at b is invertible, then there exists a differentiable map g:U→V for some neighborhoods U,V of a,b such that f(x,g(x))=0. Moreover, if f(x,y)=0,x∈U,y∈V, then y=g(x); i.e., g(x) is a unique solution.
+To see this, consider the map F(x,y)=(x,f(x,y)). By the inverse function theorem, F:U×V→W has the inverse G for some neighborhoods U,V,W. We then have:
+(x,y)=F(G1(x,y),G2(x,y))=(G1(x,y),f(G1(x,y),G2(x,y))),
+implying x=G1(x,y) and y=f(x,G2(x,y)). Thus g(x)=G2(x,0) has the required property. ◻
+
+
+=== Giving a manifold structure ===
+In differential geometry, the inverse function theorem is used to show that the pre-image of a regular value under a smooth map is a manifold. Indeed, let f:U→ℝr be such a smooth map from an open subset of ℝn (since the result is local, there is no loss of generality with considering such a map). Fix a point a in f−1(b) and then, by permuting the coordinates on ℝn, assume the matrix [∂fi∂xj(a)]1≤i,j≤r has rank r. Then the map F:U→ℝr×ℝn−r=ℝn,x↦(f(x),xr+1,…,xn) is such that F′(a) has rank n. Hence, by the inverse function theorem, we find the smooth inverse G of F defined in a neighborhood V×W of (b,ar+1,…,an). We then have
+x=(F∘G)(x)=(f(G(x)),Gr+1(x),…,Gn(x)),
+which implies
+(f∘G)(x1,…,xn)=(x1,…,xr).
+That is, after the change of coordinates by G, f is a coordinate projection (this fact is known as the submersion theorem). Moreover, since G:V×W→U′=G(V×W) is bijective, the map
+g=G(b,⋅):W→f−1(b)∩U′,(xr+1,…,xn)↦G(b,xr+1,…,xn)
+is bijective with the smooth inverse. That is to say, g gives a local parametrization of f−1(b) around a. Hence, f−1(b) is a manifold. ◻ (Note the proof is quite similar to the proof of the implicit function theorem and, in fact, the implicit function theorem can be also used instead.)
+More generally, the theorem shows that if a smooth map f:P→E is transversal to a submanifold M⊂E, then the pre-image f−1(M)↪P is a submanifold.
+
+
+== Global version ==
+The inverse function theorem is a local result; it applies to each point. A priori, the theorem thus only shows the function f is locally bijective (or locally diffeomorphic of some class). The next topological lemma can be used to upgrade local injectivity to injectivity that is global to some extent.
+
+Proof: First assume X is compact. If the conclusion of the theorem is false, we can find two sequences xi≠yi such that f(xi)=f(yi) and xi,yi each converge to some points x,y in A. Since f is injective on A, x=y. Now, if i is large enough, xi,yi are in a neighborhood of x=y where f is injective; thus, xi=yi, a contradiction.
+In general, consider the set E={(x,y)∈X2∣x≠y,f(x)=f(y)}. It is disjoint from S×S for any subset S⊂X where f is injective. Let X1⊂X2⊂⋯ be an increasing sequence of compact subsets with union X and with Xi contained in the interior of Xi+1. Then, by the first part of the proof, for each i, we can find a neighborhood Ui of A∩Xi such that Ui2⊂X2−E. Then U=⋃iUi has the required property. ◻ (See also  for an alternative approach.)
+The lemma implies the following (a sort of) global version of the inverse function theorem:
+
+Note that if A is a point, then the above is the usual inverse function theorem.
+
+
+== Holomorphic inverse function theorem ==
+There is a version of the inverse function theorem for holomorphic maps.
+
+The theorem follows from the usual inverse function theorem. Indeed, let Jℝ(f) denote the Jacobian matrix of f in variables xi,yi and J(f) for that in zj,z‾j. Then we have det⁡Jℝ(f)=|det⁡J(f)|2, which is nonzero by assumption. Hence, by the usual inverse function theorem, f is injective near 0 with continuously differentiable inverse. By chain rule, with w=f(z),
+∂∂z‾j(fj−1∘f)(z)=∑k∂fj−1∂wk(w)∂fk∂z‾j(z)+∑k∂fj−1∂w‾k(w)∂f‾k∂z‾j(z)
+where the left-hand side and the first term on the right vanish since fj−1∘f and fk are holomorphic. Thus, ∂fj−1∂w‾k(w)=0 for each k. ◻
+Similarly, there is the implicit function theorem for holomorphic functions.
+As already noted earlier, it can happen that an injective smooth function has the inverse that is not smooth (e.g., f(x)=x3 in a real variable). This is not the case for holomorphic functions because of:
+
+
+== Formulations for manifolds ==
+The inverse function theorem can be rephrased in terms of differentiable maps between differentiable manifolds. In this context the theorem states that for a differentiable map F:M→N (of class C1), if the differential of F,
+dFp:TpM→TF(p)N
+is a linear isomorphism at a point p in M then there exists an open neighborhood U of p such that
+F|U:U→F(U)
+is a diffeomorphism. Note that this implies that the connected components of M and N containing p and F(p) have the same dimension, as is already directly implied from the assumption that dFp is an isomorphism.
+If the derivative of F is an isomorphism at all points p in M then the map F is a local diffeomorphism.
+
+
+== Banach spaces ==
+The inverse function theorem can be generalized to differentiable maps between Banach spaces X and Y.
+Let U be an open neighbourhood of the origin in X and F:U→Y a continuously differentiable function, and assume that the Fréchet derivative dF0:X→Y of F at 0 is a bounded linear isomorphism of X onto Y. Then there exists an open neighbourhood V of F(0) in Y and a continuously differentiable map G:V→X such that F(G(y))=y for all y in V. Moreover, G(y) is the only sufficiently small solution x of the equation F(x)=y.
+There is also the inverse function theorem for Banach manifolds.
+
+
+=== Example ===
+Consider the Banach spaces  X⊂C1([0,1]) of continuously differentiable real-valued functions on the unit interval such that f(0)=0, and Y=C([0,1]) of continuous functions on the unit interval. Define
+F:X→Y,F(u)=u′+u2.
+Then ⁠F⁠ is continuously Fréchet differentiable, and
+DF(u)h=h′+2uh.
+At u=0, the derivative is the operator ⁠h↦h′⁠. This is an isomorphism from ⁠X⁠ to ⁠Y⁠, with inverse
+g↦(t↦∫0tg(s)ds).
+Therefore the inverse function theorem for Banach spaces implies that ⁠F⁠ is locally invertible near ⁠0⁠. In particular, for every sufficiently small ⁠g∈C([0,1])⁠, the initial-value problem
+u′(t)+u(t)2=g(t),u(0)=0,
+has a unique small solution ⁠u∈C1([0,1])⁠, and this solution depends continuously differentiably on ⁠g⁠.
+
+
+== Generalizations ==
+
+
+=== Constant rank theorem ===
+The inverse function theorem (and the implicit function theorem) can be seen as a special case of the constant rank theorem, which states that a smooth map with constant rank near a point can be put in a particular normal form near that point. Specifically, if F:M→N has constant rank near a point p∈M, then there are open neighborhoods U of p and V of F(p) and there are diffeomorphisms u:TpM→U and v:TF(p)N→V such that F(U)⊆V and such that the derivative dFp:TpM→TF(p)N is equal to v−1∘F∘u. That is, F "looks like" its derivative near p.  The set of points p∈M such that the rank is constant in a neighborhood of p is an open dense subset of M; this is a consequence of semicontinuity of the rank function. Thus the constant rank theorem applies to a generic point of the domain.
+When the derivative of F is injective (resp. surjective) at a point p, it is also injective (resp. surjective) in a neighborhood of p, and hence the rank of F is constant on that neighborhood, and the constant rank theorem applies.
+
+
+=== Polynomial functions ===
+
+If it were true, the Jacobian conjecture would be a variant of the inverse function theorem for polynomials. It states that if a vector-valued polynomial function has a Jacobian determinant that is an invertible polynomial (that is a nonzero constant), then it has an inverse that is also a polynomial function. In July 2026, a counterexample has been provided that shows that the conjecture is false for three variables or more. For two variables, it remains unknown whether the conjecture is true or false. For a single variable, the conjecture is trivially true.
+
+
+=== Selections ===
+When f:ℝn→ℝm with m≤n, f is k times continuously differentiable, and the Jacobian A=∇f(x‾) at a point x‾ is of rank m, the inverse of f may not be unique. However, there exists a local selection function s such that f(s(y))=y for all y in a neighborhood of y‾=f(x‾), s(y‾)=x‾, s is k times continuously differentiable in this neighborhood, and ∇s(y‾)=AT(AAT)−1 (∇s(y‾) is the Moore–Penrose pseudoinverse of A).
+
+
+=== Over a real closed field ===
+The inverse function theorem also holds over a real closed field k (or an o-minimal structure). Precisely, the theorem holds for a semialgebraic (or definable) map between open subsets of kn that is continuously differentiable.
+The usual proof of the IFT uses Banach's fixed point theorem, which relies on the Cauchy completeness. That part of the argument is replaced by the use of the extreme value theorem, which does not need completeness. Explicitly, in § A proof using the contraction mapping principle, the Cauchy completeness is used only to establish the inclusion B(0,r/2)⊂f(B(0,r)). Here, we shall directly show B(0,r/4)⊂f(B(0,r)) instead (which is enough). Given a point y in B(0,r/4), consider the function P(x)=|f(x)−y|2 defined on a neighborhood of B‾(0,r). If P′(x)=0, then 0=P′(x)=2[f1(x)−y1⋯fn(x)−yn]f′(x) and so f(x)=y, since f′(x) is invertible. Now, by the extreme value theorem, P admits a minimal at some point x0 on the closed ball B‾(0,r), which can be shown to lie in B(0,r) using 2−1|x|≤|f(x)|. Since P′(x0)=0, f(x0)=y, which proves the claimed inclusion. ◻
+Alternatively, one can deduce the theorem from the one over real numbers by Tarski's principle.

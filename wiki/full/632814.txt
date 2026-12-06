@@ -1,0 +1,321 @@
+In differential geometry, a Riemann space (or Riemannian manifold) is a geometric space on which many geometric notions such as distance, angles, length, volume, and curvature are defined. Euclidean space, the n-sphere, hyperbolic space, and smooth surfaces, such as ellipsoids and paraboloids, are all examples of Riemannian manifolds.
+Formally, a Riemannian metric (or just a metric) on a smooth manifold is a smoothly varying choice of inner product for each tangent space of the manifold. A Riemannian manifold is a smooth manifold together with a Riemannian metric. The techniques of differential and integral calculus are used to pull geometric data out of the Riemannian metric. For example, integration leads to the Riemannian distance function, whereas differentiation is used to define curvature and parallel transport.
+Any smooth surface in three-dimensional Euclidean space is a Riemannian manifold with a Riemannian metric coming from the way it sits inside the ambient space. The same is true for any submanifold of Euclidean space of any dimension. Although John Nash proved that every Riemannian manifold arises as a submanifold of Euclidean space, and although some Riemannian manifolds are naturally exhibited or defined in that way, the idea of a Riemannian manifold emphasizes the intrinsic point of view, which defines geometric notions directly on the abstract space itself without referencing an ambient space. In many instances, such as for hyperbolic space and projective space, Riemannian metrics are more naturally defined or constructed using the intrinsic point of view. Additionally, many metrics on Lie groups and homogeneous spaces are defined intrinsically by using group actions to transport an inner product on a single tangent space to the entire manifold, and many special metrics such as constant scalar curvature metrics and Kähler–Einstein metrics are constructed intrinsically using tools from partial differential equations.
+Riemannian geometry, the study of Riemannian manifolds, has deep connections to other areas of mathematics, including geometric topology, complex geometry, and algebraic geometry. Applications include physics (especially general relativity and gauge theory), computer graphics, machine learning, and cartography. Generalizations of Riemannian manifolds include pseudo-Riemannian manifolds, Finsler manifolds, and sub-Riemannian manifolds.
+
+
+== History ==
+
+Riemannian manifolds take their name from German mathematician Bernhard Riemann (1826-1866). Riemann had studied under Carl Friedrich Gauss. In 1827, Gauss discovered that the curvature of a surface embedded in 3-dimensional space only depends on local measurements made within the surface (the first fundamental form). This result is known as the Theorema Egregium ("remarkable theorem" in Latin). A map that preserves the local measurements of a surface is called a local isometry. A property of a surface is called an intrinsic property if it is preserved by local isometries and it is called an extrinsic property if it is not. In this language, the Theorema Egregium says that the Gaussian curvature is an intrinsic property of surfaces.
+After studying under Gauss (1777-1855), Riemann had begun to do highly original work on the formulation of the concept of a higher-dimensional manifold (as well as the important notion of a Riemannian metric on such a manifold). In 1854, he began giving lectures. Riemann first described Riemannian manifolds during his June 10, 1854 inaugural lecture before the faculty of Göttingen University. Entitled "Über die Hypothesen, welche der Geometrie zu Grunde liegen" (in English, "On the Hypotheses which lie at the Foundations of Geometry"), the lecture included a workable definition of how one might measure the curvature of space. This lecture would lay the groundwork for Riemannian geometry, including curvature of Riemannian manifolds.
+The 1854 lecture, itself, would not be published in Riemann's lifetime. A German version wasn't published until 1868, two years after Riemann's death, or in English until the 1870s. This lecture remains relevant and oft-referred to, to this day.
+Riemann's introductor work was formalized and made more rigorous only much later. The more primitive concept of a smooth manifold was first explicitly defined only in 1913 in a book by Hermann Weyl.
+Élie Cartan introduced the Cartan connection, one of the first concepts of a connection. Levi-Civita defined the Levi-Civita connection, a special connection on a Riemannian manifold. 
+Albert Einstein used the theory of pseudo-Riemannian manifolds (a generalization of Riemannian manifolds) to develop general relativity. Specifically, the Einstein field equations are constraints on the curvature of spacetime, which is a 4-dimensional pseudo-Riemannian manifold.
+
+
+== Definition ==
+
+
+=== Riemannian metrics and Riemannian manifolds ===
+
+Let M be a smooth manifold. For each point p∈M, there is an associated vector space TpM called the tangent space of M at p. Vectors in TpM are thought of as the vectors tangent to M at p.
+However, TpM does not come equipped with an inner product, a "measuring stick" that gives tangent vectors a concept of length and angle. This is an important deficiency because calculus teaches that to calculate the length of a curve, the length of vectors tangent to the curve must be defined. A Riemannian metric puts such a "measuring stick" on every tangent space. 
+A Riemannian metric g on M assigns to each p a positive-definite symmetric bilinear form (i.e. an inner product) gp:TpM×TpM→ℝ in a smooth way (see the section on regularity below). This induces a  norm ‖⋅‖p:TpM→ℝ defined by ‖v‖p=gp(v,v). A smooth manifold M endowed with a Riemannian metric g is a Riemannian manifold, denoted (M,g). A Riemannian metric is a special case of a metric tensor.
+A Riemannian metric is not to be confused with the distance function of a metric space, which is also called a metric.
+
+
+==== The Riemannian metric in coordinates ====
+If (x1,…,xn):U→ℝn are smooth local coordinates on M, the vectors
+
+{∂∂x1|p,…,∂∂xn|p}
+form a basis of the vector space TpM for any p∈U. Relative to this basis, one can define the Riemannian metric's components at each point p by
+
+gij|p:=gp(∂∂xi|p,∂∂xj|p).
+These n2 functions gij:U→ℝ can be put together into an n×n matrix-valued function on U. The requirement that gp is a positive-definite inner product then says exactly that this matrix-valued function is a symmetric positive-definite matrix at p.
+In terms of the tensor algebra, the Riemannian metric can be written in terms of the dual basis {dx1,…,dxn} of the cotangent bundle as
+
+g=∑i,jgijdxi⊗dxj.
+
+
+==== Regularity of the Riemannian metric ====
+The Riemannian metric g is continuous if its components gij:U→ℝ are continuous in any smooth coordinate chart (U,x). The Riemannian metric g is smooth if its components gij are smooth in any smooth coordinate chart. One can consider many other types of Riemannian metrics in this spirit, such as Lipschitz Riemannian metrics or measurable Riemannian metrics.
+There are situations in geometric analysis in which one wants to consider non-smooth Riemannian metrics. See for instance (Gromov 1999) and (Shi and Tam 2002). However, in this article, g is assumed to be smooth unless stated otherwise.
+
+
+==== Musical isomorphism ====
+
+In analogy to how an inner product on a vector space induces an isomorphism between a vector space and its dual given by v↦⟨v,⋅⟩, a Riemannian metric induces an isomorphism of bundles between the tangent bundle and the cotangent bundle. Namely, if g is a Riemannian metric, then
+
+(p,v)↦gp(v,⋅)
+is a isomorphism of smooth vector bundles from the tangent bundle TM to the cotangent bundle T∗M.
+
+
+=== Isometries ===
+An isometry is a function between Riemannian manifolds which preserves all of the structure of Riemannian manifolds. If two Riemannian manifolds have an isometry between them, they are called isometric, and they are considered to be the same manifold for the purpose of Riemannian geometry.
+Specifically, if (M,g) and (N,h) are two Riemannian manifolds, a diffeomorphism f:M→N is called an isometry if g=f∗h, that is, if
+
+gp(u,v)=hf(p)(dfp(u),dfp(v))
+for all p∈M and u,v∈TpM. For example, translations and rotations are both isometries from Euclidean space (to be defined soon) to itself.
+One says that a smooth map f:M→N, not assumed to be a diffeomorphism, is a local isometry if every p∈M has an open neighborhood U such that f:U→f(U) is an isometry (and thus a diffeomorphism).
+
+
+=== Volume ===
+An oriented n-dimensional Riemannian manifold (M,g) has a unique n-form dVg called the Riemannian volume form. The Riemannian volume form is preserved by orientation-preserving isometries. The volume form gives rise to a measure on M which allows measurable functions to be integrated. If M is compact, the volume of M is ∫MdVg.
+
+
+== Examples ==
+
+
+=== Euclidean space ===
+Let x1,…,xn denote the standard coordinates on ℝn. The (canonical) Euclidean metric gcan is given by
+
+gcan(∑iai∂∂xi,∑jbj∂∂xj)=∑iaibi
+or equivalently
+
+gcan=(dx1)2+⋯+(dxn)2
+or equivalently by its coordinate functions
+
+gijcan=δij where δij is the Kronecker delta
+which together form the matrix
+
+(gijcan)=(10⋯001⋯0⋮⋮⋱⋮00⋯1).
+The Riemannian manifold (ℝn,gcan) is called Euclidean space.
+
+
+=== Submanifolds ===
+
+Let (M,g) be a Riemannian manifold and let i:N→M be an immersed submanifold or an embedded submanifold of M. The pullback i∗g of g is a Riemannian metric on N, called the induced metric, and (N,i∗g) is said to be a Riemannian submanifold of (M,g).
+In the case where N⊆M, the map i:N→M is given by i(x)=x and the metric i∗g is just the restriction of g to vectors tangent along N. In general, the formula for i∗g is
+
+i∗gp(v,w)=gi(p)(dip(v),dip(w)),
+where dip(v) is the pushforward of v by i.
+Examples:
+
+The n-sphere
+Sn={x∈ℝn+1:(x1)2+⋯+(xn+1)2=1}
+is a smooth embedded submanifold of Euclidean space ℝn+1. The Riemannian metric this induces on Sn is called the round metric or standard metric.
+Fix real numbers a,b,c. The ellipsoid
+{(x,y,z)∈ℝ3:x2a2+y2b2+z2c2=1}
+is a smooth embedded submanifold of Euclidean space ℝ3.
+The graph of a smooth function f:ℝn→ℝ is a smooth embedded submanifold of ℝn+1 with its standard metric.
+If (M,g) is not simply connected, there is a covering map M~→M, where M~ is the universal cover of M. This is an immersion (since it is locally a diffeomorphism), so M~ automatically inherits a Riemannian metric. By the same principle, any smooth covering space of a Riemannian manifold inherits a Riemannian metric.
+On the other hand, if N already has a Riemannian metric g~, then the immersion (or embedding) i:N→M is called an isometric immersion (or isometric embedding) if g~=i∗g. Hence isometric immersions and isometric embeddings are Riemannian submanifolds.
+
+
+=== Products ===
+
+Let (M,g) and (N,h) be two Riemannian manifolds, and consider the product manifold M×N. The Riemannian metrics g and h naturally put a Riemannian metric g~ on M×N, which can be described in a few ways.
+
+Considering the decomposition T(p,q)(M×N)≅TpM⊕TqN, one may define
+g~p,q((u1,u2),(v1,v2))=gp(u1,v1)+hq(u2,v2).
+If (U,x) is a smooth coordinate chart on M and (V,y) is a smooth coordinate chart on N, then (U×V,(x,y)) is a smooth coordinate chart on M×N. Let gU be the representation of g in the chart (U,x) and let hV be the representation of h in the chart (V,y). The representation of g~ in the coordinates (U×V,(x,y)) is
+g~=∑ijg~ijdxidxj where (g~ij)=(gU00hV).
+For example, consider the n-torus Tn=S1×⋯×S1. If each copy of S1 is given the round metric, the product Riemannian manifold Tn is called the flat torus. As another example, the Riemannian product ℝ×⋯×ℝ, where each copy of ℝ has the Euclidean metric, is isometric to ℝn with the Euclidean metric.
+
+
+=== Positive combinations of metrics ===
+Let g1,…,gk be Riemannian metrics on M. If f1,…,fk are any positive smooth functions on M, then f1g1+…+fkgk is another Riemannian metric on M.
+
+
+== Every smooth manifold admits a Riemannian metric ==
+Theorem: Every smooth manifold admits a (non-canonical) Riemannian metric.
+This is a fundamental result. Although much of the basic theory of Riemannian metrics can be developed using only that a smooth manifold is a locally Euclidean topological space, for this result it is necessary to use that smooth manifolds are Hausdorff and paracompact. The reason is that the proof makes use of a partition of unity. 
+
+An alternative proof uses the Whitney embedding theorem to embed M into Euclidean space and then pulls back the metric from Euclidean space to M. On the other hand, the Nash embedding theorem states that, given any smooth Riemannian manifold (M,g), there is an embedding F:M→ℝN for some N such that the pullback by F of the standard Riemannian metric on ℝN is g. That is, the entire structure of a smooth Riemannian manifold can be encoded by a diffeomorphism to a certain embedded submanifold of some Euclidean space. Therefore, one could argue that nothing can be gained from the consideration of abstract smooth manifolds and their Riemannian metrics. However, there are many natural smooth Riemannian manifolds, such as the set of rotations of three-dimensional space and hyperbolic space, of which any representation as a submanifold of Euclidean space will fail to represent their remarkable symmetries and properties as clearly as their abstract presentations do.
+
+
+== Metric space structure ==
+An admissible curve is a piecewise smooth curve γ:[0,1]→M whose velocity γ′(t)∈Tγ(t)M is nonzero everywhere it is defined. The nonnegative function t↦‖γ′(t)‖γ(t) is defined on the interval [0,1] except for at finitely many points. The length L(γ) of an admissible curve γ:[0,1]→M is defined as
+
+L(γ)=∫01‖γ′(t)‖γ(t)dt.
+The integrand is bounded and continuous except at finitely many points, so it is integrable. For (M,g) a connected Riemannian manifold, define dg:M×M→[0,∞) by
+
+dg(p,q)=inf⁡{L(γ):γ an admissible curve with γ(0)=p,γ(1)=q}.
+Theorem: (M,dg) is a metric space, and the metric topology on (M,dg) coincides with the topology on M.
+
+Although the length of a curve is given by an explicit formula, it is generally impossible to write out the distance function dg by any explicit means. In fact, if M is compact, there always exist points where dg:M×M→ℝ is non-differentiable, and it can be remarkably difficult to even determine the location or nature of these points, even in seemingly simple cases such as when (M,g) is an ellipsoid.
+If one works with Riemannian metrics that are merely continuous but possibly not smooth, the length of an admissible curve and the Riemannian distance function are defined exactly the same, and, as before, (M,dg) is a metric space and the metric topology on (M,dg) coincides with the topology on M.
+
+
+=== Diameter ===
+The diameter of the metric space (M,dg) is
+
+diam⁡(M,dg)=sup⁡{dg(p,q):p,q∈M}.
+The Hopf–Rinow theorem shows that if (M,dg) is complete and has finite diameter, it is compact. Conversely, if (M,dg) is compact, then the function dg:M×M→ℝ has a maximum, since it is a continuous function on a compact metric space. This proves the following.
+
+If (M,dg) is complete, then it is compact if and only if it has finite diameter.
+This is not the case without the completeness assumption; for counterexamples one could consider any open bounded subset of a Euclidean space with the standard Riemannian metric. It is also not true that any complete metric space of finite diameter must be compact; it matters that the metric space came from a Riemannian manifold.
+
+
+== Connections, geodesics, and curvature ==
+
+
+=== Connections ===
+
+An (affine) connection is an additional structure on a Riemannian manifold that defines differentiation of one vector field with respect to another. Connections contain geometric data, and two Riemannian manifolds with different connections have different geometry.
+Let 𝔛(M) denote the space of vector fields on M. An (affine) connection
+
+∇:𝔛(M)×𝔛(M)→𝔛(M)
+on M is a bilinear map
+(X,Y)↦∇XY such that
+
+For every function f∈C∞(M), ∇f1X1+f2X2Y=f1∇X1Y+f2∇X2Y,
+The product rule ∇XfY=X(f)Y+f∇XY holds.
+The expression ∇XY is called the covariant derivative of Y with respect to X.
+
+
+=== Levi-Civita connection ===
+
+Two Riemannian manifolds with different connections have different geometry. Thankfully, there is a natural connection associated to a Riemannian manifold called the Levi-Civita connection.
+A connection ∇ is said to preserve the metric if
+
+X(g(Y,Z))=g(∇XY,Z)+g(Y,∇XZ)
+A connection ∇ is torsion-free if
+
+∇XY−∇YX=[X,Y],
+where [⋅,⋅] is the Lie bracket.
+A Levi-Civita connection is a torsion-free connection that preserves the metric. Once a Riemannian metric is fixed, there exists a unique Levi-Civita connection. Note that the definition of preserving the metric uses the regularity of g.
+
+
+=== Covariant derivative along a curve ===
+If γ:[0,1]→M is a smooth curve, a smooth vector field along γ is a smooth map X:[0,1]→TM such that X(t)∈Tγ(t)M for all t∈[0,1]. The set 𝔛(γ) of smooth vector fields along γ is a vector space under pointwise vector addition and scalar multiplication. One can also pointwise multiply a smooth vector field along γ by a smooth function f:[0,1]→ℝ:
+
+(fX)(t)=f(t)X(t) for X∈𝔛(γ).
+Let X be a smooth vector field along γ. If X~ is a smooth vector field on a neighborhood of the image of γ such that X(t)=X~γ(t), then X~ is called an extension of X.
+Given a fixed connection ∇ on M and a smooth curve γ:[0,1]→M, there is a unique operator Dt:𝔛(γ)→𝔛(γ), called the covariant derivative along γ, such that:
+
+Dt(aX+bY)=aDtX+bDtY,
+Dt(fX)=f′X+fDtX,
+If X~ is an extension of X, then DtX(t)=∇γ′(t)X~.
+
+
+=== Geodesics ===
+
+Geodesics are curves with no intrinsic acceleration. Equivalently, geodesics are curves that locally take the shortest path between two points. They are the generalization of straight lines in Euclidean space to arbitrary Riemannian manifolds. An ant living in a Riemannian manifold walking straight ahead without making any effort to accelerate or turn would trace out a geodesic.
+Fix a connection ∇ on M. Let γ:[0,1]→M be a smooth curve. The acceleration of γ is the vector field Dtγ′ along γ. If Dtγ′=0 for all t, γ is called a geodesic.
+For every p∈M and v∈TpM, there exists a geodesic γ:I→M defined on some open interval I containing 0 such that γ(0)=p and γ′(0)=v. Any two such geodesics agree on their common domain. Taking the union over all open intervals I containing 0 on which a geodesic satisfying γ(0)=p and γ′(0)=v exists, one obtains a geodesic called a maximal geodesic of which every geodesic satisfying γ(0)=p and γ′(0)=v is a restriction.
+Every curve γ:[0,1]→M that has the shortest length of any admissible curve with the same endpoints as γ is a geodesic (in a unit-speed reparameterization).
+
+
+==== Examples ====
+The nonconstant maximal geodesics of the Euclidean plane ℝ2 are exactly the straight lines. This agrees with the fact from Euclidean geometry that the shortest path between two points is a straight line segment.
+The nonconstant maximal geodesics of S2 with the round metric are exactly the great circles. Since the Earth is approximately a sphere, this means that the shortest path a plane can fly between two locations on Earth is a segment of a great circle.
+
+
+=== Hopf–Rinow theorem ===
+
+The Riemannian manifold M with its Levi-Civita connection is geodesically complete if the domain of every maximal geodesic is (−∞,∞). The plane ℝ2 is geodesically complete. On the other hand, the punctured plane ℝ2∖{(0,0)} with the restriction of the Riemannian metric from ℝ2 is not geodesically complete as the maximal geodesic with initial conditions p=(1,1), v=(1,1) does not have domain ℝ.
+The Hopf–Rinow theorem characterizes geodesically complete manifolds.
+Theorem: Let (M,g) be a connected Riemannian manifold. The following are equivalent:
+
+The metric space (M,dg) is complete (every dg-Cauchy sequence converges),
+All closed and bounded subsets of M are compact,
+M is geodesically complete.
+
+
+=== Parallel transport ===
+
+In Euclidean space, all tangent spaces are canonically identified with each other via translation, so it is easy to move vectors from one tangent space to another. Parallel transport is a way of moving vectors from one tangent space to another along a curve in the setting of a general Riemannian manifold. Given a fixed connection, there is a unique way to do parallel transport.
+Specifically, call a smooth vector field V along a smooth curve γ parallel along γ if DtV=0 identically. Fix a curve γ:[0,1]→M with γ(0)=p and γ(1)=q. to parallel transport a vector v∈TpM to a vector in TqM along γ, first extend v to a vector field parallel along γ, and then take the value of this vector field at q.
+The images below show parallel transport induced by the Levi-Civita connection associated to two different Riemannian metrics on the punctured plane ℝ2∖{0,0}. The curve the parallel transport is done along is the unit circle. In polar coordinates, the metric on the left is the standard Euclidean metric dx2+dy2=dr2+r2dθ2, while the metric on the right is dr2+dθ2. This second metric has a singularity at the origin, so it does not extend past the puncture, but the first metric extends to the entire plane.
+
+Warning: This is parallel transport on the punctured plane along the unit circle, not parallel transport on the unit circle. Indeed, in the first image, the vectors fall outside of the tangent space to the unit circle.
+
+
+=== Riemann curvature tensor ===
+
+The Riemann curvature tensor measures precisely the extent to which parallel transporting vectors around a small rectangle is not the identity map. The Riemann curvature tensor is 0 at every point if and only if the manifold is locally isometric to Euclidean space.
+Fix a connection ∇ on M. The Riemann curvature tensor is the map R:𝔛(M)×𝔛(M)×𝔛(M)→𝔛(M) defined by
+
+R(X,Y)Z=∇X∇YZ−∇Y∇XZ−∇[X,Y]Z
+where [X,Y] is the Lie bracket of vector fields. The Riemann curvature tensor is a (1,3)-tensor field.
+
+
+=== Ricci curvature tensor ===
+
+Fix a connection ∇ on M. The Ricci curvature tensor is
+
+Ric(X,Y)=tr⁡(Z↦R(Z,X)Y)
+where tr is the trace. The Ricci curvature tensor is a covariant 2-tensor field.
+
+
+==== Einstein manifolds ====
+
+The Ricci curvature tensor Ric plays a defining role in the theory of Einstein manifolds, which has applications to the study of gravity. A (pseudo-)Riemannian metric g is called an Einstein metric if Einstein's equation
+
+Ric=λg for some constant λ
+holds, and a (pseudo-)Riemannian manifold whose metric is Einstein is called an Einstein manifold. Examples of Einstein manifolds include Euclidean space, the n-sphere, hyperbolic space, and complex projective space with the Fubini-Study metric.
+
+
+=== Scalar curvature ===
+
+
+== Constant curvature and space forms ==
+A Riemannian manifold is said to have constant curvature κ if every sectional curvature equals the number κ. This is equivalent to the condition that, relative to any coordinate chart, the Riemann curvature tensor can be expressed in terms of the metric tensor as
+
+Rijkℓ=κ(giℓgjk−gikgjℓ).
+This implies that the Ricci curvature is given by Rjk = (n − 1)κgjk and the scalar curvature is n(n − 1)κ, where n is the dimension of the manifold. In particular, every Riemannian manifold of constant curvature is an Einstein manifold, thereby having constant scalar curvature. As found by Bernhard Riemann in his 1854 lecture introducing Riemannian geometry, the locally defined Riemannian metric
+
+dx12+⋯+dxn2(1+κ4(x12+⋯+xn2))2
+has constant curvature κ. Any two Riemannian manifolds of the same constant curvature are locally isometric, and so it follows that any Riemannian manifold of constant curvature κ can be covered by coordinate charts relative to which the metric has the above form.
+A Riemannian space form is a Riemannian manifold with constant curvature which is additionally connected and geodesically complete. A Riemannian space form is said to be a spherical space form if the curvature is positive, a Euclidean space form if the curvature is zero, and a hyperbolic space form or hyperbolic manifold if the curvature is negative. In any dimension, the sphere with its standard Riemannian metric, Euclidean space, and hyperbolic space are Riemannian space forms of constant curvature 1, 0, and −1 respectively. Furthermore, the Killing–Hopf theorem says that any simply connected spherical space form is homothetic to the sphere, any simply connected Euclidean space form is homothetic to Euclidean space, and any simply connected hyperbolic space form is homothetic to hyperbolic space.
+Using the covering manifold construction, any Riemannian space form is isometric to the quotient manifold of a simply connected Riemannian space form, modulo a certain group action of isometries. For example, the isometry group of the n-sphere is the orthogonal group O(n + 1). Given any finite subgroup G thereof in which only the identity matrix possesses 1 as an eigenvalue, the natural group action of the orthogonal group on the n-sphere restricts to a group action of G, with the quotient manifold Sn / G inheriting a geodesically complete Riemannian metric of constant curvature 1. Up to homothety, every spherical space form arises in this way; this largely reduces the study of spherical space forms to problems in group theory. For instance, this can be used to show directly that every even-dimensional spherical space form is homothetic to the standard metric on either the sphere or real projective space. There are many more odd-dimensional spherical space forms, although there are known algorithms for their classification. The list of three-dimensional spherical space forms is infinite but explicitly known, and includes the lens spaces and the Poincaré dodecahedral space.
+The case of Euclidean and hyperbolic space forms can likewise be reduced to group theory, based on study of the isometry group of Euclidean space and hyperbolic space. For example, the class of two-dimensional Euclidean space forms includes Riemannian metrics on the Klein bottle, the Möbius strip, the torus, the cylinder S1 × ℝ, along with the Euclidean plane. Unlike the case of two-dimensional spherical space forms, in some cases two space form structures on the same manifold are not homothetic. The case of two-dimensional hyperbolic space forms is even more complicated, having to do with Teichmüller space. In three dimensions, the Euclidean space forms are known, while the geometry of hyperbolic space forms in three and higher dimensions remains an area of active research known as hyperbolic geometry.
+
+
+== Riemannian metrics on Lie groups ==
+
+
+=== Left-invariant metrics on Lie groups ===
+Let G be a Lie group, such as the group of rotations in three-dimensional space. Using the group structure, any inner product on the tangent space at the identity (or any other particular tangent space) can be transported to all other tangent spaces to define a Riemannian metric. Formally, given an inner product ge on the tangent space at the identity, the inner product on the tangent space at an arbitrary point p is defined by
+
+gp(u,v)=ge(dLp−1(u),dLp−1(v)),
+where for arbitrary x, Lx is the left multiplication map G → G sending a point y to xy. Riemannian metrics constructed this way are left-invariant; right-invariant Riemannian metrics could be constructed likewise using the right multiplication map instead.
+The Levi-Civita connection and curvature of a general left-invariant Riemannian metric can be computed explicitly in terms of ge, the adjoint representation of G, and the Lie algebra associated to G. These formulas simplify considerably in the special case of a Riemannian metric which is bi-invariant (that is, simultaneously left- and right-invariant). All left-invariant metrics have constant scalar curvature.
+Left- and bi-invariant metrics on Lie groups are an important source of examples of Riemannian manifolds. Berger spheres, constructed as left-invariant metrics on the special unitary group SU(2), are among the simplest examples of the collapsing phenomena, in which a simply connected Riemannian manifold can have small volume without having large curvature. They also give an example of a Riemannian metric which has constant scalar curvature but which is not Einstein, or even of parallel Ricci curvature. Hyperbolic space can be given a Lie group structure relative to which the metric is left-invariant. Any bi-invariant Riemannian metric on a Lie group has nonnegative sectional curvature, giving a variety of such metrics: a Lie group can be given a bi-invariant Riemannian metric if and only if it is the product of a compact Lie group with an abelian Lie group.
+
+
+=== Homogeneous spaces ===
+A Riemannian manifold (M, g) is said to be homogeneous if for every pair of points x and y in M, there is some isometry f of the Riemannian manifold sending x to y. This can be rephrased in the language of group actions as the requirement that the natural action of the isometry group is transitive. Every homogeneous Riemannian manifold is geodesically complete and has constant scalar curvature.
+Up to isometry, all homogeneous Riemannian manifolds arise by the following construction. Given a Lie group G with compact subgroup K which does not contain any nontrivial normal subgroup of G, fix any complemented subspace W of the Lie algebra of K within the Lie algebra of G. If this subspace is invariant under the linear map adG(k): W → W for any element k of K, then G-invariant Riemannian metrics on the coset space G/K are in one-to-one correspondence with those inner products on W which are invariant under adG(k): W → W for every element k of K. Each such Riemannian metric is homogeneous, with G naturally viewed as a subgroup of the full isometry group.
+The above example of Lie groups with left-invariant Riemannian metrics arises as a very special case of this construction, namely when K is the trivial subgroup containing only the identity element. The calculations of the Levi-Civita connection and the curvature referenced there can be generalized to this context, where now the computations are formulated in terms of the inner product on W, the Lie algebra of G, and the direct sum decomposition of the Lie algebra of G into the Lie algebra of K and W. This reduces the study of the curvature of homogeneous Riemannian manifolds largely to algebraic problems. This reduction, together with the flexibility of the above construction, makes the class of homogeneous Riemannian manifolds very useful for constructing examples.
+
+
+=== Symmetric spaces ===
+
+A connected Riemannian manifold (M, g) is said to be symmetric if for every point p of M there exists some isometry of the manifold with p as a fixed point and for which the negation of the differential at p is the identity map. Every Riemannian symmetric space is homogeneous, and consequently is geodesically complete and has constant scalar curvature. However, Riemannian symmetric spaces also have a much stronger curvature property not possessed by most homogeneous Riemannian manifolds, namely that the Riemann curvature tensor and Ricci curvature are parallel. Riemannian manifolds with this curvature property, which could loosely be phrased as "constant Riemann curvature tensor" (not to be confused with constant curvature), are said to be locally symmetric. This property nearly characterizes symmetric spaces; Élie Cartan proved in the 1920s that a locally symmetric Riemannian manifold which is geodesically complete and simply-connected must in fact be symmetric.
+Many of the fundamental examples of Riemannian manifolds are symmetric. The most basic include the sphere and real projective spaces with their standard metrics, along with hyperbolic space. The complex projective space, quaternionic projective space, and Cayley plane are analogues of the real projective space which are also symmetric, as are complex hyperbolic space, quaternionic hyperbolic space, and Cayley hyperbolic space, which are instead analogues of hyperbolic space. Grassmannian manifolds also carry natural Riemannian metrics making them into symmetric spaces. Among the Lie groups with left-invariant Riemannian metrics, those which are bi-invariant are symmetric.
+Based on their algebraic formulation as special kinds of homogeneous spaces, Cartan achieved an explicit classification of symmetric spaces which are irreducible, referring to those which cannot be locally decomposed as product spaces. Every such space is an example of an Einstein manifold; among them only the one-dimensional manifolds have zero scalar curvature. These spaces are important from the perspective of Riemannian holonomy. As found in the 1950s by Marcel Berger, any Riemannian manifold which is simply connected and irreducible is either a symmetric space or has Riemannian holonomy belonging to a list of only seven possibilities. Six of the seven exceptions to symmetric spaces in Berger's classification fall into the fields of Kähler geometry, quaternion-Kähler geometry, G2 geometry, and Spin(7) geometry, each of which study Riemannian manifolds equipped with certain extra structures and symmetries. The seventh exception is the study of 'generic' Riemannian manifolds with no particular symmetry, as reflected by the maximal possible holonomy group.
+
+
+== Infinite-dimensional manifolds ==
+
+The statements and theorems above are for finite-dimensional manifolds—manifolds whose charts map to open subsets of ℝn. These can be extended, to a certain degree, to infinite-dimensional manifolds; that is, manifolds that are modeled after a topological vector space; for example, Fréchet, Banach, and Hilbert manifolds.
+
+
+=== Definitions ===
+Riemannian metrics are defined in a way similar to the finite-dimensional case. However, there is a distinction between two types of Riemannian metrics:
+
+A weak Riemannian metric on M is a smooth function g:TM×TM→ℝ, such that for any x∈M the restriction gx:TxM×TxM→ℝ is an inner product on TxM.
+A strong Riemannian metric on M is a weak Riemannian metric such that gx induces the topology on TxM. If g is a strong Riemannian metric, then M must be a Hilbert manifold.
+
+
+=== Examples ===
+If (H,⟨⋅,⋅⟩) is a Hilbert space, then for any x∈H, one can identify H with TxH. The metric gx(u,v)=⟨u,v⟩ for all x,u,v∈H is a strong Riemannian metric.
+Let (M,g) be a compact Riemannian manifold and denote by Diff⁡(M) its diffeomorphism group. The latter is a smooth manifold (see here) and in fact, a Lie group. Its tangent bundle at the identity is the set of smooth vector fields on M. Let μ be a volume form on M. The L2 weak Riemannian metric on Diff⁡(M), denoted G, is defined as follows. Let f∈Diff⁡(M), u,v∈TfDiff⁡(M). Then for x∈M,u(x)∈Tf(x)M,
+Gf(u,v)=∫Mgf(x)(u(x),v(x))dμ(x).
+
+
+=== Metric space structure ===
+Length of curves and the Riemannian distance function dg:M×M→[0,∞) are defined in a way similar to the finite-dimensional case. The distance function dg, called the geodesic distance, is always a pseudometric (a metric that does not separate points), but it may not be a metric. In the finite-dimensional case, the proof that the Riemannian distance function separates points uses the existence of a pre-compact open set around any point. In the infinite case, open sets are no longer pre-compact, so the proof fails.
+
+If g is a strong Riemannian metric on M, then dg separates points (hence is a metric) and induces the original topology.
+If g is a weak Riemannian metric, dg may fail to separate points. In fact, it may even be identically 0. For example, if (M,g) is a compact Riemannian manifold, then the L2 weak Riemannian metric on Diff⁡(M) induces vanishing geodesic distance.
+
+
+=== Hopf–Rinow theorem ===
+In the case of strong Riemannian metrics, one part of the finite-dimensional Hopf–Rinow still holds. 
+Theorem: Let (M,g) be a strong Riemannian manifold. Then metric completeness (in the metric dg) implies geodesic completeness.
+However, a geodesically complete strong Riemannian manifold might not be metrically complete and it might have closed and bounded subsets that are not compact. Further, a strong Riemannian manifold for which all closed and bounded subsets are compact might not be geodesically complete.
+If g is a weak Riemannian metric, then no notion of completeness implies the other in general.

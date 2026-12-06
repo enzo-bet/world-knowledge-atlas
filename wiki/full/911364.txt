@@ -1,0 +1,346 @@
+In quantum mechanics, perturbation theory is a set of approximation schemes directly related to mathematical perturbation for describing a complicated quantum system in terms of a simpler, known system. The idea is to start with a simple system for which a mathematical solution is known (e.g. the time-independent Schrödinger equation: Ĥ|Ψ⟩=E|Ψ⟩) and add an additional "perturbing" Hamiltonian (H′) representing a weak disturbance to the known system to the original Hamiltonian (H0) of the known system (i.e. Ĥ=H0+H′). If the disturbance is small, the new energy levels and eigenstates of the perturbed system can be expressed as "corrections" to the known energy levels and eigenstates of the simpler system. These corrections can be made at progressively smaller orders of magnitude until an n-th order that is so small a correction that it is negligible to the accuracy of the approximation.
+
+
+== Approximate Hamiltonians ==
+Perturbation theory is an important tool for describing quantum systems without exact solutions. Systems with known exact solutions, such as the hydrogen atom, the quantum harmonic oscillator, and the particle in a box, are idealized and may not adequately describe related systems. Perturbation theory uses known solutions to generate solutions for more complicated systems. The procedure uses approximations to the system Hamiltonian.
+
+
+== Applying perturbation theory ==
+Perturbation theory is applicable if the problem at hand cannot be solved exactly, but can be formulated by adding a "small" term to the mathematical description of the exactly solvable problem.
+For example, by adding a perturbative electric potential to the quantum mechanical model of the hydrogen atom, tiny shifts in the spectral lines of hydrogen caused by the presence of an electric field (the Stark effect) can be calculated. This is only approximate because the sum of a Coulomb potential with a linear potential is unstable (has no true bound states) although the tunneling time (decay rate) is very long. This instability shows up as a broadening of the energy spectrum lines, which perturbation theory fails to reproduce entirely.
+The expressions produced by perturbation theory are not exact, but they can lead to accurate results as long as the expansion parameter, say α, is very small. Typically, the results are expressed in terms of finite power series in α that seem to converge to the exact values when summed to higher order. After a certain order n ~ 1/α however, the results become increasingly worse since the series are usually divergent (being asymptotic series). There exist ways to convert them into convergent series, which can be evaluated for large-expansion parameters, most efficiently by the variational method. In practice, convergent perturbation expansions often converge slowly while divergent perturbation expansions sometimes give good results, c.f. the exact solution, at lower order.
+In the theory of quantum electrodynamics (QED), in which the electron–photon interaction is treated perturbatively, the calculation of the electron's magnetic moment has been found to agree with experiment to eleven decimal places. In QED and other quantum field theories, special calculation techniques known as Feynman diagrams are used to systematically sum the power series terms.
+
+
+=== Limitations ===
+
+
+==== Large perturbations ====
+Some systems cannot be described by a small perturbation imposed on some simple system. Perturbation theory requires small perturbations.  In quantum chromodynamics, for instance, the interaction of quarks with the gluon field cannot be treated perturbatively at low energies because the coupling constant (the expansion parameter) becomes too large, violating the requirement that corrections must be small.
+
+
+==== Non-adiabatic states ====
+Perturbation theory also fails to describe states that are not generated adiabatically from the "free model", including bound states and various collective phenomena such as solitons. A system of free (i.e. non-interacting) particles, to which an attractive interaction is introduced, may create an entirely new set of eigenstates corresponding to groups of particles bound to one another. An example of this phenomenon may be found in conventional superconductivity, in which the phonon-mediated attraction between conduction electrons leads to the formation of correlated electron pairs known as Cooper pairs. Perturbation theory fails because there is no analogue of a bound particle in the unperturbed model and the energy of a soliton typically goes as the inverse of the expansion parameter.  Other approximation schemes, such as the variational method and the WKB approximation may apply to these cases.
+
+
+==== Difficult computations ====
+The problem of non-perturbative systems has been somewhat alleviated by the advent of modern computers. It has become practical to obtain numerical non-perturbative solutions for certain problems, using methods such as density functional theory. These advances have been of particular benefit to the field of quantum chemistry. Computers have also been used to carry out perturbation theory calculations to extraordinarily high levels of precision, which has proven important in particle physics for generating theoretical results that can be compared with experiment.
+
+
+== Time-independent perturbation theory ==
+Time-independent perturbation theory is one of two categories of perturbation theory, the other being time-dependent perturbation (see next section). In time-independent perturbation theory, the perturbation Hamiltonian is static (i.e., possesses no time dependence). Time-independent perturbation theory was presented by Erwin Schrödinger in a 1926 paper, shortly after he produced his theories in wave mechanics. In this paper Schrödinger referred to earlier work of Lord Rayleigh, who investigated harmonic vibrations of a string perturbed by small inhomogeneities. This is why this perturbation theory is often referred to as Rayleigh–Schrödinger perturbation theory. Time-independent perturbation theory can itself be separated into non-degenerate and degenerate perturbation theory.
+
+
+=== Non-degenerate perturbation theory ===
+
+
+==== First order corrections ====
+The process begins with an unperturbed Hamiltonian H0, which is assumed to have no time dependence. It has known energy levels and eigenstates, arising from the time-independent Schrödinger equation:
+H0|n(0)⟩=En(0)|n(0)⟩,n=1,2,3,⋯
+For simplicity, it is assumed that the energies are discrete. The (0) superscripts denote that these quantities are associated with the unperturbed system. Note the use of bra–ket notation.
+A perturbation is then introduced to the Hamiltonian. Let V be a Hamiltonian representing a weak physical disturbance, such as a potential energy produced by an external field. Thus, V is formally a Hermitian operator. Let λ be a dimensionless parameter that can take on values ranging continuously from 0 (no perturbation) to 1 (the full perturbation). The perturbed Hamiltonian is:
+H=H0+λV
+The energy levels and eigenstates of the perturbed Hamiltonian are again given by the time-independent Schrödinger equation,
+(H0+λV)|n⟩=En|n⟩.
+The objective is to express En and |n⟩ in terms of the energy levels and eigenstates of the old Hamiltonian. If the perturbation is sufficiently weak, they can be written as a (Maclaurin) power series in λ,
+En=En(0)+λEn(1)+λ2En(2)+⋯[1ex]|n⟩=|n(0)⟩+λ|n(1)⟩+λ2|n(2)⟩+⋯
+where
+En(k)=1k!dkEndλk|λ=0|n(k)⟩=1k!dk|n⟩dλk|λ=0.
+When k = 0, these reduce to the unperturbed values, which are the first term in each series. Since the perturbation is weak, the energy levels and eigenstates should not deviate too much from their unperturbed values, and the terms should rapidly become smaller as the order is increased.
+Substituting the power series expansion into the Schrödinger equation produces:
+(H0+λV)(|n(0)⟩+λ|n(1)⟩+⋯)=(En(0)+λEn(1)+⋯)(|n(0)⟩+λ|n(1)⟩+⋯).
+Expanding this equation and comparing coefficients of each power of λ results in an infinite series of simultaneous equations. The zeroth-order equation is simply the Schrödinger equation for the unperturbed system,
+H0|n(0)⟩=En(0)|n(0)⟩.
+The first-order equation is
+H0|n(1)⟩+V|n(0)⟩=En(0)|n(1)⟩+En(1)|n(0)⟩.
+Operating through by ⟨n(0)|, the first term on the left-hand side cancels the first term on the right-hand side. (Recall, the unperturbed Hamiltonian is Hermitian). This leads to the first-order energy shift,
+En(1)=⟨n(0)|V|n(0)⟩.
+This is simply the expectation value of the perturbation Hamiltonian while the system is in the unperturbed eigenstate.
+This result can be interpreted in the following way: supposing that the perturbation is applied, but the system is kept in the quantum state |n(0)⟩, which is a valid quantum state though no longer an energy eigenstate. The perturbation causes the average energy of this state to increase by ⟨n(0)|V|n(0)⟩. However, the true energy shift is slightly different, because the perturbed eigenstate is not exactly the same as |n(0)⟩. These further shifts are given by the second and higher order corrections to the energy.
+Before corrections to the energy eigenstate are computed, the issue of normalization must be addressed. Supposing that
+⟨n(0)|n(0)⟩=1,
+but perturbation theory also assumes that ⟨n|n⟩=1.
+Then at first order in λ, the following must be true:
+(⟨n(0)|+λ⟨n(1)|)(|n(0)⟩+λ|n(1)⟩)=1
+⟨n(0)|n(0)⟩+λ⟨n(0)|n(1)⟩+λ⟨n(1)|n(0)⟩+λ2⟨n(1)|n(1)⟩=1
+⟨n(0)|n(1)⟩+⟨n(1)|n(0)⟩=0.
+The 𝜆2 term is dropped in first-order expansions.
+Since the overall phase is not determined in quantum mechanics, without loss of generality, in time-independent theory it can be assumed that ⟨n(0)|n(1)⟩ is purely real. Therefore,
+⟨n(0)|n(1)⟩=⟨n(1)|n(0)⟩=−⟨n(1)|n(0)⟩,
+leading to
+⟨n(0)|n(1)⟩=0.
+To obtain the first-order correction to the energy eigenstate, the expression for the first-order energy correction is inserted back into the result shown above, equating the first-order coefficients of λ.
+The first-order correction to the energy eigenstate can also be obtained through the following considerations. By using the resolution of the identity:
+V|n(0)⟩=(∑k|k(0)⟩⟨k(0)|)V|n(0)⟩=(∑k≠n|k(0)⟩⟨k(0)|)V|n(0)⟩+(|n(0)⟩⟨n(0)|)V|n(0)⟩=∑k≠n|k(0)⟩⟨k(0)|V|n(0)⟩+En(1)|n(0)⟩,
+where the |k(0)⟩ are in the orthogonal complement of |n(0)⟩, i.e., the other eigenvectors.
+The first-order equation may thus be expressed as
+(En(0)−H0)|n(1)⟩=∑k≠n|k(0)⟩⟨k(0)|V|n(0)⟩.
+Suppose that the zeroth-order energy level is not degenerate, i.e. that there is no  eigenstate of H0 in the orthogonal complement of |n(0)⟩ with the energy En(0). After renaming the summation dummy index above as k′, any k≠n can be chosen and multiplying the first-order equation through by ⟨k(0)| gives
+(En(0)−Ek(0))⟨k(0)|n(1)⟩=⟨k(0)|V|n(0)⟩.
+The above ⟨k(0)|n(1)⟩ is, by definition, the component of the first-order correction |n(1)⟩ along |k(0)⟩. Thus, in the H0 basis, |n(1)⟩ can be expressed as:
+|n(1)⟩=∑k≠n⟨k(0)|V|n(0)⟩En(0)−Ek(0)|k(0)⟩.
+The first-order change in the n-th energy eigenstate has a contribution from each of the other energy eigenstates k ≠ n. Each term is proportional to the matrix element ⟨k(0)|V|n(0)⟩, which is a measure of how much the perturbation mixes eigenstate n with eigenstate k; it is also inversely proportional to the energy difference between eigenstates k and n, which means that the perturbation deforms the eigenstate to a greater extent if there are more eigenstates at nearby energies. The expression is singular if any of these states have the same energy as state n, which is why it was assumed that there is no degeneracy. The above formula for the perturbed eigenstates also implies that the perturbation theory can be legitimately used only when the absolute magnitude of the matrix elements of the perturbation is small compared with the corresponding differences in the unperturbed energy levels, i.e., |⟨k(0)|V|n(0)⟩|≪|En(0)−Ek(0)|.
+
+
+==== Second-order and higher-order corrections ====
+Higher-order deviations are calculated by a similar procedure, though the calculations become quite tedious within this formulation. Normalization convention, of the whole state vectors of the perturbed Schrodinger equation being orthonormal, gives
+2Re⁡(⟨n(0)|n(2)⟩)+⟨n(1)|n(1)⟩=0.
+We will bring a phase to the whole state vector of the perturbed Schrodinger equation which will lead to the first term having only a real part. Up to second order, the expressions for the energies and (normalized) eigenstates are:
+En(2)(λ)=En(0)+λ⟨n(0)|V|n(0)⟩+λ2∑k≠n|⟨k(0)|V|n(0)⟩|2En(0)−Ek(0)+O(λ3)
+|n(2)(λ)⟩=|n(0)⟩+λ∑k≠n|k(0)⟩⟨k(0)|V|n(0)⟩En(0)−Ek(0)+λ2∑k≠n∑ℓ≠n|k(0)⟩⟨k(0)|V|ℓ(0)⟩⟨ℓ(0)|V|n(0)⟩(En(0)−Ek(0))(En(0)−Eℓ(0))−λ2∑k≠n|k(0)⟩⟨k(0)|V|n(0)⟩⟨n(0)|V|n(0)⟩(En(0)−Ek(0))2−12λ2|n(0)⟩∑k≠n|⟨k(0)|V|n(0)⟩|2(En(0)−Ek(0))2+O(λ3).
+If an intermediate normalization is taken (in other words, if it is required that ⟨n(0)|n(λ)⟩=1), then we obtain a nearly identical expression for the second-order correction to the correction given immediately above. To be precise, for an intermediate normalization, the last term would be omitted.
+Extending the process further, the third-order energy correction can be shown to be 
+En(3)=∑k≠n∑m≠n⟨n(0)|V|m(0)⟩⟨m(0)|V|k(0)⟩⟨k(0)|V|n(0)⟩(En(0)−Em(0))(En(0)−Ek(0))−⟨n(0)|V|n(0)⟩∑m≠n|⟨n(0)|V|m(0)⟩|2(En(0)−Em(0))2.
+
+It is possible to relate the k-th order correction to the energy En to the k-point connected correlation function of the perturbation V in the state |n(0)⟩. For k=2, one has to consider the inverse Laplace transform ρn,2(s) of the two-point correlator:
+⟨n(0)|V(τ)V(0)|n(0)⟩−⟨n(0)|V|n(0)⟩2=:∫ℝdsρn,2(s)e−(s−En(0))τ
+where V(τ)=eH0τVe−H0τ is the perturbing operator  V in the interaction picture, evolving in Euclidean time. Then
+En(2)=−∫ℝdss−En(0)ρn,2(s).
+Similar formulas exist to all orders in perturbation theory, allowing one to express En(k) in terms of the inverse Laplace transform ρn,k of the connected correlation function
+⟨n(0)|V(τ1+…+τk−1)⋯V(τ1+τ2)V(τ1)V(0)|n(0)⟩conn=⟨n(0)|V(τ1+…+τk−1)⋯V(τ1+τ2)V(τ1)V(0)|n(0)⟩−subtractions.
+To be precise, if we write
+⟨n(0)|V(τ1+…+τk−1)⋯V(τ1+τ2)V(τ1)V(0)|n(0)⟩conn=∫ℝ∏i=1k−1dsie−(si−En(0))τiρn,k(s1,…,sk−1)
+then the k-th order energy shift is given by 
+En(k)=(−1)k−1∫ℝ∏i=1k−1dsisi−En(0)ρn,k(s1,…,sk−1).
+
+
+=== Degenerate perturbation theory ===
+
+Suppose that two or more energy eigenstates of the unperturbed Hamiltonian are degenerate. The first-order energy shift is not well defined, since there is no unique way to choose a basis of eigenstates for the unperturbed system. The various eigenstates for a given energy will perturb with different energies, or may well possess no continuous family of perturbations at all.
+This is manifested in the calculation of the perturbed eigenstate via the fact that the operator
+En(0)−H0
+does not have a well-defined inverse.
+Let D denote the subspace spanned by these degenerate eigenstates. No matter how small the perturbation is, in the degenerate subspace D the energy differences between the eigenstates of H are non-zero, so complete mixing of at least some of these states is assured. Typically, the eigenvalues will split, and the eigenspaces will become simple (one-dimensional), or at least  of smaller dimension than D.
+The  successful perturbations will not be "small" relative to a poorly chosen basis of D. Instead, we consider the perturbation "small" if the new eigenstate is close to the subspace D. The new Hamiltonian must be diagonalized in D, or a slight variation of D, so to speak. These  perturbed eigenstates in D are now the basis for the perturbation expansion,
+|n⟩=∑k∈Dαnk|k(0)⟩+λ|n(1)⟩.
+For the first-order perturbation, we need solve the perturbed Hamiltonian restricted to the degenerate subspace D,
+V|k(0)⟩=ϵk|k(0)⟩+small∀|k(0)⟩∈D,
+simultaneously for all the degenerate eigenstates, where ϵk are first-order corrections to the degenerate energy levels, and "small" is a  vector of O(λ) orthogonal to D. This  amounts  to diagonalizing the matrix 
+⟨k(0)|V|l(0)⟩=Vkl∀|k(0)⟩,|l(0)⟩∈D.
+This procedure is approximate, since we neglected states outside the D subspace ("small"). The splitting of degenerate energies ϵk is generally observed. Although the splitting may be small, O(λ),  compared to the range of energies found in the system, it is crucial in understanding certain details, such as spectral lines in Electron Spin Resonance experiments.
+Higher-order corrections due to other eigenstates outside D  can be found in the same way as for the non-degenerate case,
+(En(0)−H0)|n(1)⟩=∑k∉D(⟨k(0)|V|n(0)⟩)|k(0)⟩.
+The operator on the left-hand side is not singular when applied to eigenstates outside D, so we can write
+|n(1)⟩=∑k∉D⟨k(0)|V|n(0)⟩En(0)−Ek(0)|k(0)⟩,
+but the effect on the degenerate states is of O(λ).
+Near-degenerate states should also be treated similarly,  when the original Hamiltonian splits  aren't   larger than the perturbation in the near-degenerate subspace.  An application is found in the nearly free electron model, where near-degeneracy, treated properly, gives rise to an energy gap even for small perturbations. Other eigenstates will only shift the absolute energy of all near-degenerate states simultaneously.
+
+
+==== Degeneracy lifted to first order ====
+Let us consider degenerate energy eigenstates and a perturbation that completely lifts the degeneracy to first order of correction.
+The perturbed Hamiltonian is denoted as
+Ĥ=Ĥ0+λV̂,
+where Ĥ0 is the unperturbed Hamiltonian, V̂ is the perturbation operator, and 0<λ<1 is the parameter of the perturbation.
+Let us focus on the degeneracy of the n-th unperturbed energy En(0). We will denote the unperturbed states in this degenerate subspace as |ψnk(0)⟩ and the other unperturbed states as |ψm(0)⟩, where k is the index of the unperturbed state in the degenerate subspace and m≠n represents all other energy eigenstates with energies different from En(0). The eventual degeneracy among the other states with ∀m≠n does not change our arguments. All states |ψnk(0)⟩ with various values of k share the same energy En(0) when there is no perturbation, i.e., when λ=0. The energies Em(0) of the other states |ψm(0)⟩ with m≠n are all different from En(0), but not necessarily unique, i.e. not necessarily always different among themselves.
+By Vnl,nk and Vm,nk, we denote the matrix elements of the perturbation operator V̂ in the basis of the unperturbed eigenstates. We assume that the basis vectors |ψnk(0)⟩ in the degenerate subspace are chosen such that the matrix elements Vnl,nk≡⟨ψnl(0)|V̂|ψnk(0)⟩ are diagonal. Assuming also that the degeneracy is completely lifted to the first order, i.e. that Enl(1)≠Enk(1) if l≠k, we have the following formulae for the energy correction to the second order in λ
+Enk=En0+λVnk,nk+λ2∑m≠n|Vm,nk|2En(0)−Em(0)+𝒪(λ3),
+and for the state correction to the first order in λ
+|ψnk⟩=|ψnk(0)⟩+λ∑m≠nVm,nkEm(0)−En(0)(−|ψm(0)⟩+∑l≠kVnl,mEnl(1)−Enk(1)|ψnl(0)⟩)+𝒪(λ2).
+Notice that here the first order correction to the state is orthogonal to the unperturbed state,
+⟨ψnk(0)|ψnk(1)⟩=0.
+
+
+=== Generalization to multi-parameter case ===
+The generalization of time-independent perturbation theory to the case where there are multiple small parameters xμ=(x1,x2,⋯) in place of λ can be formulated more systematically using the language of differential geometry, which basically defines the derivatives of the quantum states and calculates the perturbative corrections by taking derivatives iteratively at the unperturbed point.
+
+
+==== Hamiltonian and force operator ====
+From the differential geometric point of view, a parameterized Hamiltonian is considered as a function defined on the parameter manifold that maps each particular set of parameters (x1,x2,⋯) to an Hermitian operator H(x μ) that acts on the Hilbert space. The parameters here can be external field, interaction strength, or driving parameters in the quantum phase transition. Let En(x μ) and |n(xμ)⟩ be the n-th eigenenergy and eigenstate of H(x μ) respectively. In the language of differential geometry, the states |n(xμ)⟩ form a vector bundle over the parameter manifold, on which derivatives of these states can be defined. The perturbation theory is to answer the following question: given En(x0μ) and |n(x0μ)⟩ at an unperturbed reference point x0μ, how to estimate the En(x μ) and |n(xμ)⟩ at x μ close to that reference point.
+Without loss of generality, the coordinate system can be shifted, such that the reference point x0μ=0 is set to be the origin. The following linearly parameterized Hamiltonian is frequently used
+H(xμ)=H(0)+xμFμ.
+If the parameters x μ are considered as generalized coordinates, then Fμ should be identified as the generalized force operators related to those coordinates. Different indices μ label the different forces along different directions in the parameter manifold. For example, if x μ denotes the external magnetic field in the μ-direction, then Fμ should be the magnetization in the same direction.
+
+
+==== Perturbation theory as power series expansion ====
+The validity of perturbation theory lies on the adiabatic assumption, which assumes the eigenenergies and eigenstates of the Hamiltonian are smooth functions of parameters such that their values in the vicinity region can be calculated in power series (like Taylor expansion) of the parameters:
+En(xμ)=En+xμ∂μEn+12!xμxν∂μ∂νEn+⋯|n(xμ)⟩=|n⟩+xμ|∂μn⟩+12!xμxν|∂μ∂νn⟩+⋯
+Here ∂μ denotes the derivative with respect to x μ. When applying to the state |∂μn⟩, it should be understood as the covariant derivative if the vector bundle is equipped with non-vanishing connection. All the terms on the right-hand-side of the series are evaluated at x μ = 0, e.g. En ≡ En(0) and |n⟩≡|n(0)⟩. This convention will be adopted throughout this subsection, that all functions without the parameter dependence explicitly stated are assumed to be evaluated at the origin. The power series may converge slowly or even not converge when the energy levels are close to each other. The adiabatic assumption breaks down when there is energy level degeneracy, and hence the perturbation theory is not applicable in that case.
+
+
+==== Hellmann–Feynman theorems ====
+The above power series expansion can be readily evaluated if there is a systematic approach to calculate the derivates to any order. Using the chain rule, the derivatives can be broken down to the single derivative on either the energy or the state. The Hellmann–Feynman theorems are used to calculate these single derivatives. The first Hellmann–Feynman theorem gives the derivative of the energy,
+∂μEn=⟨n|∂μH|n⟩
+The second Hellmann–Feynman theorem gives the derivative of the state (resolved by the complete basis with m ≠ n),
+⟨m|∂μn⟩=⟨m|∂μH|n⟩En−Em,⟨∂μm|n⟩=⟨m|∂μH|n⟩Em−En.
+For the linearly parameterized Hamiltonian, ∂μH simply stands for the generalized force operator Fμ.
+The theorems can be simply derived by applying the differential operator ∂μ to both sides of the Schrödinger equation H|n⟩=En|n⟩, which reads
+∂μH|n⟩+H|∂μn⟩=∂μEn|n⟩+En|∂μn⟩.
+Then overlap with the state ⟨m| from left and make use of the Schrödinger equation ⟨m|H=⟨m|Em again,
+⟨m|∂μH|n⟩+Em⟨m|∂μn⟩=∂μEn⟨m|n⟩+En⟨m|∂μn⟩.
+Given that the eigenstates of the Hamiltonian always form an orthonormal basis ⟨m|n⟩=δmn, the cases of m = n and m ≠ n can be discussed separately. The first case will lead to the first theorem and the second case to the second theorem, which can be shown immediately by rearranging the terms. With the differential rules given by the Hellmann–Feynman theorems, the perturbative correction to the energies and states can be calculated systematically.
+
+
+==== Correction of energy and state ====
+To the second order, the energy correction reads
+En(xμ)=⟨n|H|n⟩+⟨n|∂μH|n⟩xμ+ℜ∑m≠n⟨n|∂νH|m⟩⟨m|∂μH|n⟩En−Emxμxν+⋯,
+where ℜ denotes the real part function.
+The first order derivative ∂μEn is given by the first Hellmann–Feynman theorem directly. To obtain the second order derivative ∂μ∂νEn, simply applying the differential operator ∂μ to the result of the first order derivative ⟨n|∂νH|n⟩, which reads
+∂μ∂νEn=⟨∂μn|∂νH|n⟩+⟨n|∂μ∂νH|n⟩+⟨n|∂νH|∂μn⟩.
+Note that for a linearly parameterized Hamiltonian, there is no second derivative ∂μ∂νH = 0 on the operator level. Resolve the derivative of state by inserting the complete set of basis,
+∂μ∂νEn=∑m(⟨∂μn|m⟩⟨m|∂νH|n⟩+⟨n|∂νH|m⟩⟨m|∂μn⟩),
+then all parts can be calculated using the Hellmann–Feynman theorems. In terms of Lie derivatives, ⟨∂μn|n⟩=⟨n|∂μn⟩=0 according to the definition of the connection for the vector bundle. Therefore, the case m = n can be excluded from the summation, which avoids the singularity of the energy denominator. The same procedure can be carried on for higher order derivatives, from which higher order corrections are obtained.
+The same computational scheme is applicable for the correction of states. The result to the second order is as follows
+|n(xμ)⟩=|n⟩+∑m≠n⟨m|∂μH|n⟩En−Em|m⟩xμ+(∑m≠n∑l≠n⟨m|∂μH|l⟩⟨l|∂νH|n⟩(En−Em)(En−El)|m⟩−∑m≠n⟨m|∂μH|n⟩⟨n|∂νH|n⟩(En−Em)2|m⟩−12∑m≠n⟨n|∂μH|m⟩⟨m|∂νH|n⟩(En−Em)2|n⟩)xμxν+⋯.
+Both energy derivatives and state derivatives will be involved in deduction. Whenever a state derivative is encountered, resolve it by inserting the complete set of basis, then the Hellmann-Feynman theorem is applicable. Because differentiation can be calculated systematically, the series expansion approach to the perturbative corrections can be coded on computers with symbolic processing software like Mathematica.
+
+
+==== Effective Hamiltonian ====
+Let H(0) be the Hamiltonian completely restricted either in the low-energy subspace ℋL or in the high-energy subspace ℋH, such that there is no matrix element in H(0) connecting the low- and the high-energy subspaces, i.e. ⟨m|H(0)|l⟩=0 if m∈ℋL,l∈ℋH. Let Fμ = ∂μH be the coupling terms connecting the subspaces. Then when the high energy degrees of freedoms are integrated out, the effective Hamiltonian in the low energy subspace reads
+Hmneff(xμ)=⟨m|H|n⟩+δnm⟨m|∂μH|n⟩xμ+12!∑l∈ℋH(⟨m|∂μH|l⟩⟨l|∂νH|n⟩Em−El+⟨m|∂νH|l⟩⟨l|∂μH|n⟩En−El)xμxν+⋯.
+Here m,n∈ℋL are restricted in the low energy subspace. The above result can be derived by power series expansion of ⟨m|H(xμ)|n⟩.
+In a formal way it is possible to define an effective Hamiltonian that gives exactly the low-lying energy states and wavefunctions. In practice, some kind of approximation (perturbation theory) is generally required.
+
+
+== Time-dependent perturbation theory ==
+
+
+=== Method of variation of constants ===
+Time-dependent perturbation theory, initiated by Paul Dirac and further developed by John Archibald Wheeler, Richard Feynman, and Freeman Dyson, studies the effect of a time-dependent perturbation V(t) applied to a time-independent Hamiltonian H0. It is an extremely valuable tool for calculating the properties of any physical system. It is used for the quantitative description of phenomena as diverse as proton-proton scattering, photo-ionization of materials, scattering of electrons off lattice defects in a conductor, scattering of neutrons off nuclei, electric susceptibilities of materials, neutron absorption cross sections in a nuclear reactor, and much more.
+Since the perturbed Hamiltonian is time-dependent, so are its energy levels and eigenstates. Thus, the goals of time-dependent perturbation theory are slightly different from time-independent perturbation theory.  One is interested in the following quantities:
+
+The time-dependent expectation value of some observable A, for a given initial state.
+The time-dependent expansion coefficients (w.r.t. a given time-dependent state) of those basis states that are energy eigenkets (eigenvectors) in the unperturbed system.
+The first quantity is important because it gives rise to the classical result of an  A measurement performed on a macroscopic number of copies of the perturbed system. For example, we could take  A to be the displacement in the x-direction of the electron in a hydrogen atom, in which case the expected value, when multiplied by an appropriate coefficient, gives the time-dependent dielectric polarization of a hydrogen gas. With an appropriate choice of perturbation (i.e. an oscillating electric potential), this allows one to calculate the AC permittivity of the gas.
+The second quantity looks at the time-dependent probability of occupation for each eigenstate. This is particularly useful in laser physics, where one is interested in the populations of different atomic states in a gas when a time-dependent electric field is applied. These probabilities are also useful for calculating the "quantum broadening" of spectral lines (see line broadening) and particle decay in particle physics and nuclear physics.
+We will briefly examine the method behind Dirac's formulation of time-dependent perturbation theory. Choose an energy basis |n⟩ for the unperturbed system. (We drop the (0) superscripts for the eigenstates, because it is not useful to speak of energy levels and eigenstates for the perturbed system.)
+If the unperturbed system is an eigenstate (of the Hamiltonian) |j⟩ at time t = 0, its state at subsequent times varies only by a phase (in the Schrödinger picture, where state vectors evolve in time and operators are constant),
+|j(t)⟩=e−iEjt/ℏ|j⟩ .
+Now, introduce a time-dependent perturbing Hamiltonian V(t). The Hamiltonian of the perturbed system is
+H=H0+V(t) .
+Let |ψ(t)⟩ denote the quantum state of the perturbed system at time t. It obeys the time-dependent Schrödinger equation,
+H|ψ(t)⟩=iℏ∂∂t|ψ(t)⟩ .
+The quantum state at each instant can be expressed as a linear combination of the complete eigenbasis of |n⟩:
+
+where the cn(t)s are to be determined complex functions of t which we will refer to as amplitudes (strictly speaking, they are the amplitudes in the Dirac picture).
+We have explicitly extracted the exponential phase factors exp⁡(−iEnt/ℏ) on the right hand side. This is only a matter of convention, and may be done without loss of generality. The reason we go to this trouble is that when the system starts in the state |j⟩ and no perturbation is present, the amplitudes have the convenient property that, for all t,
+cj(t) = 1 and cn(t)  = 0 if n ≠ j.
+The square of the absolute amplitude  cn(t) is the probability that the system is in state  n at time  t, since
+|cn(t)|2=|⟨n|ψ(t)⟩|2 .
+Plugging into the Schrödinger equation and using the fact that ∂/∂t acts by a product rule, one obtains
+∑n(iℏdcndt−cn(t)V(t))e−iEnt/ℏ|n⟩=0 .
+By resolving the identity in front of V and multiplying through by the bra ⟨n| on the left, this can be reduced to a set of coupled differential equations for the amplitudes,
+dcndt=−iℏ∑k⟨n|V(t)|k⟩ck(t)e−i(Ek−En)t/ℏ .
+where we have used equation (1) to evaluate the sum on n in the second term, then used the fact that ⟨k|Ψ(t)⟩=ck(t)e−iEkt/ℏ.
+The matrix elements of V  play a similar role as in time-independent perturbation theory, being proportional to the rate at which amplitudes are shifted between states. Note, however, that the direction of the shift is modified by the exponential phase factor. Over times much longer than the energy difference Ek − En, the phase winds around 0 several times. If the time-dependence of V  is sufficiently slow, this may cause the state amplitudes to oscillate. (For example, such oscillations are useful for managing radiative transitions in a laser.)
+Up to this point, we have made no approximations, so this set of differential equations is exact. By supplying appropriate initial values  cn(t), we could in principle find an exact (i.e., non-perturbative) solution. This is easily done when there are only two energy levels (n = 1, 2), and this solution is useful for modelling systems like the ammonia molecule.
+However, exact solutions are difficult to find when there are many energy levels, and one instead looks for perturbative solutions.  These may be obtained by expressing the equations in an integral form,
+cn(t)=cn(0)−iℏ∑k∫0tdt′⟨n|V(t′)|k⟩ck(t′)e−i(Ek−En)t′/ℏ .
+Repeatedly substituting this expression for cn back into right hand side, yields an iterative solution,
+cn(t)=cn(0)+cn(1)+cn(2)+⋯
+where, for example, the first-order term is
+cn(1)(t)=−iℏ∑k∫0tdt′⟨n|V(t′)|k⟩ck(0)e−i(Ek−En)t′/ℏ .
+To the same approximation, the summation in the above expression can be removed since in the unperturbed state ck(0)=δkn so that we have
+cn(1)(t)=−iℏ∫0tdt′⟨n|V(t′)|k⟩e−i(Ek−En)t′/ℏ .
+Several further results follow from this, such as Fermi's golden rule, which relates the rate of transitions between quantum states to the density of states at particular energies; or the Dyson series, obtained by applying the iterative method to the time evolution operator, which is one of the starting points for the method of Feynman diagrams.
+
+
+=== Method of Dyson series ===
+Time-dependent perturbations can be reorganized through the technique of the Dyson series. The Schrödinger equation
+H(t)|ψ(t)⟩=iℏ∂|ψ(t)⟩∂t
+has the formal solution
+|ψ(t)⟩=Texp⁡[−iℏ∫t0tdt′H(t′)]|ψ(t0)⟩ ,
+where T is the time ordering operator,
+TA(t1)A(t2)={A(t1)A(t2)t1>t2A(t2)A(t1)t2>t1 .
+Thus, the exponential represents the following Dyson series,
+|ψ(t)⟩=[1−iℏ∫t0tdt1H(t1)−1ℏ2∫t0tdt1∫t0t1dt2H(t1)H(t2)+…]|ψ(t0)⟩ .
+Note that in the second term, the 1/2! factor exactly cancels the double contribution due to the time-ordering operator, etc.
+Consider the following perturbation problem
+[H0+λV(t)]|ψ(t)⟩=iℏ∂|ψ(t)⟩∂t ,
+assuming that the parameter λ is small and that  the problem H0|n⟩=En|n⟩ has been solved.
+Perform the following unitary transformation to the interaction picture (or Dirac picture),
+|ψ(t)⟩=e−iℏH0(t−t0)|ψI(t)⟩ .
+Consequently, the Schrödinger equation  simplifies to
+λeiℏH0(t−t0)V(t)e−iℏH0(t−t0)|ψI(t)⟩=iℏ∂|ψI(t)⟩∂t ,
+so it is solved through the above Dyson series,
+|ψI(t)⟩=[1−iλℏ∫t0tdt1eiℏH0(t1−t0)V(t1)e−iℏH0(t1−t0)−λ2ℏ2∫t0tdt1∫t0t1dt2eiℏH0(t1−t0)V(t1)e−iℏH0(t1−t0)eiℏH0(t2−t0)V(t2)e−iℏH0(t2−t0)+…]|ψ(t0)⟩ ,
+as a perturbation series with small λ.
+Using the solution of the unperturbed problem H0|n⟩=En|n⟩ and ∑n|n⟩⟨n|=1 (for the sake of simplicity assume a pure discrete spectrum),  yields, to first order,
+|ψI(t)⟩=[1−iλℏ∑m∑n∫t0tdt1⟨m|V(t1)|n⟩e−iℏ(En−Em)(t1−t0)|m⟩⟨n|+…]|ψ(t0)⟩ .
+Thus, the system, initially in the unperturbed state |α⟩=|ψ(t0)⟩,  by dint of the perturbation can go into the state |β⟩. The corresponding transition probability amplitude to first order is
+Aαβ=−iλℏ∫t0tdt1⟨β|V(t1)|α⟩e−iℏ(Eα−Eβ)(t1−t0) ,
+as detailed in the previous section——while the corresponding transition probability to a continuum is  furnished by Fermi's golden rule.
+As an aside, note that time-independent perturbation theory is also organized inside this time-dependent perturbation theory Dyson series. To see this, write the unitary evolution operator, obtained from the above Dyson series, as
+U(t)=1−iλℏ∫t0tdt1eiℏH0(t1−t0)V(t1)e−iℏH0(t1−t0)−λ2ℏ2∫t0tdt1∫t0t1dt2eiℏH0(t1−t0)V(t1)e−iℏH0(t1−t0)eiℏH0(t2−t0)V(t2)e−iℏH0(t2−t0)+⋯
+and take the perturbation V to be time-independent.
+Using the identity resolution
+∑n|n⟩⟨n|=1
+with H0|n⟩=En|n⟩ for a pure discrete spectrum,  write
+U(t)=1−[iλℏ∫t0tdt1∑m∑n⟨m|V|n⟩e−iℏ(En−Em)(t1−t0)|m⟩⟨n|]−[λ2ℏ2∫t0tdt1∫t0t1dt2∑m∑n∑qe−iℏ(En−Em)(t1−t0)⟨m|V|n⟩⟨n|V|q⟩e−iℏ(Eq−En)(t2−t0)|m⟩⟨q|]+⋯
+It is evident that, at second order,  one must sum on all the intermediate states. Assume t0=0 and the asymptotic limit of larger times. This means that, at each contribution of the perturbation series, one has  to add a multiplicative factor e−ϵt in the integrands for ε arbitrarily small. Thus the limit t → ∞ gives back the final state of the system by eliminating all oscillating terms, but keeping the secular ones.  The integrals are thus computable, and, separating the diagonal terms from the others yields
+U(t)=1−iλℏ∑n⟨n|V|n⟩t−iλ2ℏ∑m≠n⟨n|V|m⟩⟨m|V|n⟩En−Emt−12λ2ℏ2∑m,n⟨n|V|m⟩⟨m|V|n⟩t2+⋯+λ∑m≠n⟨m|V|n⟩En−Em|m⟩⟨n|+λ2∑m≠n∑q≠n∑n⟨m|V|n⟩⟨n|V|q⟩(En−Em)(Eq−En)|m⟩⟨q|+⋯
+where the time secular series yields the eigenvalues of the perturbed problem specified above, recursively; whereas the remaining time-constant part yields the corrections to the stationary eigenfunctions also given above (|n(λ)⟩=U(0;λ)|n⟩).)
+The unitary evolution operator is applicable to  arbitrary eigenstates of the unperturbed problem and, in this case, yields a secular series that holds at small times.
+
+
+== Strong perturbation theory ==
+In a similar way as for small perturbations, it is possible to develop a strong perturbation theory. Consider as usual the Schrödinger equation
+H(t)|ψ(t)⟩=iℏ∂|ψ(t)⟩∂t
+and we consider the question if a dual Dyson series exists that applies in the limit of a perturbation increasingly large. This question can be answered in an affirmative way  and the series is the well-known adiabatic series. This approach is quite general and can be shown in the following way. Consider the perturbation problem
+[H0+λV(t)]|ψ(t)⟩=iℏ∂|ψ(t)⟩∂t
+being λ→ ∞. Our aim is to find a solution in the form
+|ψ⟩=|ψ0⟩+1λ|ψ1⟩+1λ2|ψ2⟩+…
+but a direct substitution into the above equation fails to produce useful results. This situation can be adjusted making a rescaling of the time variable as τ=λt producing the following meaningful equations
+V(t)|ψ0⟩=iℏ∂|ψ0⟩∂τV(t)|ψ1⟩+H0|ψ0⟩=iℏ∂|ψ1⟩∂τ⋮
+that can be solved once we know the solution of the leading order equation. But we know that in this case we can use the adiabatic approximation. When V(t) does not depend on time one gets the Wigner-Kirkwood series that is often used in statistical mechanics. Indeed, in this case we introduce the unitary transformation
+|ψ(t)⟩=e−iℏλV(t−t0)|ψF(t)⟩
+that defines a free picture as we are trying to eliminate the interaction term. Now, in dual way with respect to the small perturbations, we have to solve the Schrödinger equation
+eiℏλV(t−t0)H0e−iℏλV(t−t0)|ψF(t)⟩=iℏ∂|ψF(t)⟩∂t
+and we see that the expansion parameter λ appears only into the exponential and so, the corresponding Dyson series, a dual Dyson series, is meaningful at large λs and is
+|ψF(t)⟩=[1−iℏ∫t0tdt1eiℏλV(t1−t0)H0e−iℏλV(t1−t0)−1ℏ2∫t0tdt1∫t0t1dt2eiℏλV(t1−t0)H0e−iℏλV(t1−t0)eiℏλV(t2−t0)H0e−iℏλV(t2−t0)+⋯]|ψ(t0)⟩.
+After the rescaling in time τ=λt we can see that this is indeed a series in 1/λ justifying in this way the name of dual Dyson series. The reason is that we have obtained this series simply interchanging H0 and V and we can go from one to another applying this exchange. This is called duality principle in perturbation theory. The choice H0=p2/2m yields, as already said, a Wigner-Kirkwood series that is a gradient expansion. The Wigner-Kirkwood series is a semiclassical series with eigenvalues given exactly as for WKB approximation.
+
+
+== Examples ==
+
+
+=== Example of first-order perturbation theory – ground-state energy of the quartic oscillator ===
+Consider the quantum harmonic oscillator with the quartic potential perturbation and the Hamiltonian
+H=−ℏ22m∂2∂x2+mω2x22+λx4.
+The ground state of the harmonic oscillator is
+ψ0=(απ)14e−αx2/2
+(α=mω/ℏ), and the energy of unperturbed ground state is
+E0(0)=12ℏω
+Using the first-order correction formula, we get
+E0(1)=λ(απ)12∫e−αx2/2x4e−αx2/2dx=λ(απ)12∂2∂α2∫e−αx2dx,
+or
+E0(1)=λ(απ)12∂2∂α2(πα)12=λ341α2=34ℏ2λm2ω2.
+
+
+=== Example of first- and second-order perturbation theory – quantum pendulum ===
+Consider the quantum-mathematical pendulum with the Hamiltonian
+H=−ℏ22ma2∂2∂ϕ2−λcos⁡ϕ
+with the potential energy −λcos⁡ϕ taken as the perturbation i.e.
+V=−cos⁡ϕ.
+The unperturbed normalized quantum wave functions are those of the rigid rotor and are given by
+ψn(ϕ)=einϕ2π,
+and the energies
+En(0)=ℏ2n22ma2.
+The first-order energy correction to the rotor due to the potential energy is
+En(1)=−12π∫e−inϕcos⁡ϕeinϕ=−12π∫cos⁡ϕ=0.
+Using the formula for the second-order correction, one gets
+En(2)=ma22π2ℏ2∑k|∫e−ikϕcos⁡ϕeinϕdϕ|2n2−k2,
+or
+En(2)=ma22ℏ2∑k|(δn,1−k+δn,−1−k)|2n2−k2,
+or
+En(2)=ma22ℏ2(12n−1+1−2n−1)=ma2ℏ214n2−1.
+
+
+=== Potential energy as a perturbation ===
+When the unperturbed state is a free motion of a particle with kinetic energy E, the solution of the Schrödinger equation
+∇2ψ(0)+k2ψ(0)=0
+corresponds to plane waves with wavenumber k=2mE/ℏ2. If there is a weak potential energy U(x,y,z) present in the space, in the first approximation, the perturbed state is described by the equation
+∇2ψ(1)+k2ψ(1)=2mUℏ2ψ(0),
+whose particular integral is
+ψ(1)(x,y,z)=−m2πℏ2∫ψ(0)U(x′,y′,z′)eikrrdx′dy′dz′,
+where r2=(x−x′)2+(y−y′)2+(z−z′)2. In the two-dimensional case, the solution is
+ψ(1)(x,y)=−im2ℏ2∫ψ(0)U(x′,y′)H0(1)(kr)dx′dy′,
+where r2=(x−x′)2+(y−y′)2 and H0(1) is the Hankel function of the first kind. In the one-dimensional case, the solution is
+ψ(1)(x)=−imℏ2∫ψ(0)U(x′)eikrkdx′,
+where r=|x−x′|.
+
+
+== Applications ==
+Rabi cycle – Quantum mechanical phenomenon
+Fermi's golden rule – Transition rate formula
+Muon spin spectroscopy – Experimental technique in physics
+Perturbed angular correlation – Measurement method in nuclear physics

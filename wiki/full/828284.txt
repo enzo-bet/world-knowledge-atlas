@@ -1,0 +1,113 @@
+The parallel axis theorem, also known as Huygens–Steiner theorem, or just as Steiner's theorem, named after Christiaan Huygens and Jakob Steiner, can be used to determine the moment of inertia or the second moment of area of a rigid body about any axis, given the body's moment of inertia about a parallel axis through the object's center of gravity and the perpendicular distance between the axes.
+
+
+== Mass moment of inertia ==
+
+Suppose a body of mass m is rotated about an axis z passing through the body's center of mass. The body has a moment of inertia Icm with respect to this axis. 
+The parallel axis theorem states that if the body is made to rotate instead about a new axis z′, which is parallel to the first axis and displaced from it by a distance d, then the moment of inertia I with respect to the new axis is related to Icm by
+
+I=Icm+md2.
+Explicitly, d is the perpendicular distance between the axes z and z′.
+The parallel axis theorem can be applied with the stretch rule and perpendicular axis theorem to find moments of inertia for a variety of shapes.
+
+
+=== Derivation ===
+We may assume, without loss of generality, that in a Cartesian coordinate system the perpendicular distance between the axes lies along the x-axis and that the center of mass lies at the origin. The moment of inertia relative to the z-axis is then
+
+Icm=∫(x2+y2)dm.
+The moment of inertia relative to the axis z′, which is at a distance D from the center of mass along the x-axis, is
+
+I=∫[(x−D)2+y2]dm.
+Expanding the brackets yields
+
+I=∫(x2+y2)dm+D2∫dm−2D∫xdm.
+The first term is  Icm and the second term becomes MD2. The integral in the final term is a multiple of the x-coordinate of the center of mass – which is zero since the center of mass lies at the origin. So, the equation becomes:
+
+I=Icm+MD2.
+
+
+=== Tensor generalization ===
+The parallel axis theorem can be generalized to calculations involving the inertia tensor. Let Iij denote the inertia tensor of a body as calculated at the center of mass. Then the inertia tensor Jij as calculated relative to a new point is
+
+Jij=Iij+m(|𝐑|2δij−RiRj),
+where 𝐑=R1𝐱̂+R2𝐲̂+R3𝐳̂ is the displacement vector from the center of mass to the new point, and δij is the Kronecker delta.
+For diagonal elements (when i = j), displacements perpendicular to the axis of rotation results in the above simplified version of the parallel axis theorem.
+The generalized version of the parallel axis theorem can be expressed in the form of coordinate-free notation as
+
+𝐉=𝐈+m[(𝐑⋅𝐑)𝐄3−𝐑⊗𝐑],
+where E3 is the 3 × 3 identity matrix and ⊗ is the outer product.
+Further generalization of the parallel axis theorem gives the inertia tensor about any set of orthogonal axes parallel to the reference set of axes x, y and z, associated with the reference inertia tensor, whether or not they pass through the center of mass. In this generalization, the inertia tensor can be moved from being reckoned about any reference point 𝐑ref to some final reference point 𝐑F via the relational matrix M as:
+
+IF=Iref+m(M[𝐑,𝐑]−2M[𝐑,𝐂])
+where 𝐂 is the vector from the initial reference point to the object's center of mass and 𝐑 is the vector from the initial reference point to the final reference point (𝐑F=𝐑ref+𝐑). The relational matrix is given by
+
+M[𝐫,𝐜]=[(rycy+rzcz)−1/2(rxcy+rycx)−1/2(rxcz+rzcx)−1/2(rxcy+rycx)(rxcx+rzcz)−1/2(rycz+rzcy)−1/2(rxcz+rzcx)−1/2(rycz+rzcy)(rxcx+rycy)]
+
+
+== Second moment of area ==
+The parallel axes rule also applies to the second moment of area (area moment of inertia) for a plane region D:
+
+Iz=Ix+Ar2,
+where Iz is the area moment of inertia of D relative to the parallel axis, Ix is the area moment of inertia of D relative to its centroid, A is the area of the plane region D, and r is the distance from the new axis z to the centroid of the plane region D. The centroid of D coincides with the centre of gravity of a physical plate with the same shape that has uniform density.
+
+
+== Polar moment of inertia for planar dynamics ==
+
+The mass properties of a rigid body that is constrained to move parallel to a plane are defined by its center of mass R = (x, y) in this plane, and its polar moment of inertia IR around an axis through R that is perpendicular to the plane.  The parallel axis theorem provides a convenient relationship between the moment of inertia IS around an arbitrary point S and the moment of inertia  IR about the center of mass R.
+Recall that the center of mass R has the property
+
+∫Vρ(𝐫)(𝐫−𝐑)dV=0,
+where r is integrated over the volume V of the body.  The polar moment of inertia of a body undergoing planar movement can be computed relative to any reference point S,
+
+IS=∫Vρ(𝐫)(𝐫−𝐒)⋅(𝐫−𝐒)dV,
+where S is constant and r is integrated over the volume V.
+In order to obtain the moment of inertia IS in terms of the moment of inertia IR, introduce the vector d from S to the center of mass R,
+
+IS=∫Vρ(𝐫)(𝐫−𝐑+𝐝)⋅(𝐫−𝐑+𝐝)dV=∫Vρ(𝐫)(𝐫−𝐑)⋅(𝐫−𝐑)dV+2𝐝⋅(∫Vρ(𝐫)(𝐫−𝐑)dV)+(∫Vρ(𝐫)dV)𝐝⋅𝐝.
+The first term is the moment of inertia IR, the second term is zero by definition of the center of mass, and the last term is the total mass of the body times the square magnitude of the vector d.   Thus,
+
+IS=IR+Md2,
+which is known as the parallel axis theorem.
+
+
+== Moment of inertia matrix ==
+The inertia matrix of a rigid system of particles depends on the choice of the reference point.  There is a useful relationship between the inertia matrix relative to the center of mass R and the inertia matrix relative to another point S.  This relationship is called the parallel axis theorem.
+Consider the inertia matrix [IS] obtained for a rigid system of particles measured relative to a reference point S, given by
+
+[IS]=−∑i=1nmi[ri−S][ri−S],
+where ri defines the position of particle Pi, i = 1, ..., n.  Recall that [ri − S] is the skew-symmetric matrix that performs the cross product,
+
+[ri−S]𝐲=(𝐫i−𝐒)×𝐲,
+for an arbitrary vector y.
+Let R be the center of mass of the rigid system, then
+
+𝐑=(𝐑−𝐒)+𝐒=𝐝+𝐒,
+where d is the vector from the reference point S to the center of mass R.  Use this equation to compute the inertia matrix,
+
+[IS]=−∑i=1nmi[ri−R+d][ri−R+d].
+Expand this equation to obtain
+
+[IS]=(−∑i=1nmi[ri−R][ri−R])+(−∑i=1nmi[ri−R])[d]+[d](−∑i=1nmi[ri−R])+(−∑i=1nmi)[d][d].
+The first term is the inertia matrix [IR] relative to the center of mass.  The second and third terms are zero by definition of the center of mass R,
+
+∑i=1nmi(𝐫i−𝐑)=0.
+And the last term is the total mass of the system multiplied by the square of the skew-symmetric matrix [d] constructed from d.
+The result is the parallel axis theorem,
+
+[IS]=[IR]−M[d]2,
+where d is the vector from the reference point S to the center of mass R.
+
+
+=== Identities for a skew-symmetric matrix ===
+In order to compare formulations of the parallel axis theorem using skew-symmetric matrices and the tensor formulation, the following identities are useful.
+Let [R] be the skew symmetric matrix associated with the position vector R = (x, y, z), then the product in the inertia matrix becomes
+
+−[R][R]=−[0−zyz0−x−yx0]2=[y2+z2−xy−xz−yxx2+z2−yz−zx−zyx2+y2].
+This product can be computed using the matrix formed by the outer product [R RT] using the identity
+
+−[R]2=|𝐑|2[E3]−[𝐑𝐑T]=[x2+y2+z2000x2+y2+z2000x2+y2+z2]−[x2xyxzyxy2yzzxzyz2],
+where [E3] is the 3 × 3 identity matrix.
+Also notice, that
+
+|𝐑|2=𝐑⋅𝐑=tr⁡[𝐑𝐑T],
+where tr denotes the sum of the diagonal elements of the outer product matrix, known as its trace.

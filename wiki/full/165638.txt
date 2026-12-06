@@ -1,0 +1,320 @@
+In mathematical analysis, the ratio test is a test (or "criterion") for the convergence of a series
+∑n=1∞an,
+where each term is a real or complex number and all but finitely many terms are non-zero. The test was first published by Jean le Rond d'Alembert and is sometimes known as d'Alembert's ratio test or as the Cauchy ratio test.
+
+
+== The test ==
+
+The usual form of the test makes use of the limit
+
+The ratio test states that:
+
+if L < 1 then the series converges absolutely;
+if L > 1 then the series diverges;
+if L = 1 or the limit fails to exist, then the test is inconclusive, because there exist both convergent and divergent series that satisfy this case.
+It is possible to make the ratio test applicable to certain cases where the limit L fails to exist, if limit superior and limit inferior are used. The test criteria can also be refined so that the test is sometimes conclusive even when L = 1. More specifically, let
+
+R=lim⁡sup⁡|an+1an|
+r=lim⁡inf⁡|an+1an|.
+Then the ratio test states that:
+
+if R < 1, the series converges absolutely;
+if r > 1, the series diverges; or equivalently if |an+1an|>1 for all large n (regardless of the value of r), the series also diverges; this is because |an| is nonzero and increasing and hence an does not approach zero;
+the test is otherwise inconclusive.
+If the limit L in (1) exists, we must have L = R = r. So the original ratio test is a weaker version of the refined one.
+
+
+== Examples ==
+
+
+=== Convergent because L < 1 ===
+Consider the series
+
+∑n=1∞nen
+Applying the ratio test, one computes the limit
+
+L=limn→∞|an+1an|=limn→∞|n+1en+1nen|=1e<1.
+Since this limit is less than 1, the series converges.
+
+
+=== Divergent because L > 1 ===
+Consider the series
+
+∑n=1∞enn.
+Putting this into the ratio test:
+
+L=limn→∞|an+1an|=limn→∞|en+1n+1enn|=e>1.
+Thus the series diverges.
+
+
+=== Inconclusive because L = 1 ===
+Consider the three series
+
+∑n=1∞1,
+∑n=1∞1n2,
+∑n=1∞(−1)n+1n.
+The first series (1 + 1 + 1 + 1 + ⋯) diverges, the second (the one central to the Basel problem) converges absolutely and the third (the alternating harmonic series) converges conditionally. However, the term-by-term magnitude ratios |an+1an| of the three series are 1,   n2(n+1)2    and   nn+1. So, in all three, the limit limn→∞|an+1an| is equal to 1. This illustrates that when L = 1, the series may converge or diverge: the ratio test is inconclusive.  In such cases, more refined tests are required to determine convergence or divergence.
+
+
+== Proof ==
+
+Below is a proof of the validity of the generalized ratio test.
+Suppose that r=lim infn→∞|an+1an|>1. We also suppose that (an) has infinite non-zero members, otherwise the series is just a finite sum hence it converges. Then there exists some ℓ∈(1;r) such that there exists a natural number n0≥2 satisfying an0≠0 and |an+1an|>ℓ for all n≥n0, because if no such ℓ exists then there exists arbitrarily large n satisfying |an+1an|<ℓ for every ℓ∈(1;r), then we can find a subsequence (ank)k=1∞ satisfying lim supn→∞|ank+1ank|≤ℓ<r, but this contradicts the fact that r is the limit inferior of |an+1an| as n→∞, implying the existence of ℓ. Then we notice that for n≥n0+1, |an|>ℓ|an−1|>ℓ2|an−2|>...>ℓn−n0|an0|. Notice that ℓ>1 so ℓn→∞ as n→∞ and |an0|>0, this implies (an) diverges so the series ∑n=1∞an diverges by the n-th term test.
+Now suppose R=lim supn→∞|an+1an|<1. Similar to the above case, we may find a natural number n1 and a c∈(R;1) such that |an|≤cn−n1|an1| for n≥n1. Then
+∑n=1∞|an|=∑k=1n1−1|ak|+∑n=n1∞|an|≤∑k=1n1−1|ak|+∑n=n1∞cn−n1|an1|=∑k=1n1−1|ak|+|an1|∑n=0∞cn.
+The series ∑n=0∞cn is the geometric series with common ratio c∈(0;1), hence ∑n=0∞cn=11−c which is finite. The sum ∑k=1n1−1|ak| is a finite sum and hence it is bounded, this implies the series ∑n=1∞|an| converges by the monotone convergence theorem and the series ∑n=1∞an converges by the absolute convergence test.
+When the limit |an+1an| exists and equals to L then r=R=L, this gives the original ratio test.
+
+
+== Extensions for L = 1 ==
+As seen in the previous example, the ratio test may be inconclusive when the limit of the ratio is 1. Extensions to the ratio test, however, sometimes allow one to deal with this case.
+In all the tests below one assumes that ∑an is a sum with positive an. These tests also may be applied to any series with a finite number of negative terms. Any such series may be written as:
+
+∑n=1∞an=∑n=1Nan+∑n=N+1∞an
+where an is the highest-indexed negative term. The first expression on the right is a partial sum which will be finite, and so the convergence of the entire series will be determined by the convergence properties of the second expression on the right, which may be re-indexed to form a series of all positive terms beginning at n=1.
+Each test defines a test parameter (ρn) which specifies the behavior of that parameter needed to establish convergence or divergence. For each test, a weaker form of the test exists which will instead place restrictions upon limn→∞ρn.
+All of the tests have regions in which they fail to describe the convergence properties of ∑an. In fact, no convergence test can fully describe the convergence properties of the series. This is because if ∑an is convergent, a second convergent series ∑bn can be found which converges more slowly: i.e., it has the property that limn→∞bnan=∞. Furthermore, if ∑an is divergent, a second divergent series ∑bn can be found which diverges more slowly: i.e., it has the property that limn→∞bnan=0. Convergence tests essentially use the comparison test on some particular family of an, and fail for sequences which converge or diverge more slowly.
+
+
+=== De Morgan hierarchy ===
+Augustus De Morgan proposed a hierarchy of ratio-type tests
+The ratio test parameters (ρn) below all generally involve terms of the form Dnan/an+1−Dn+1. This term may be multiplied by an+1/an to yield Dn−Dn+1an+1/an. This term can replace the former term in the definition of the test parameters and the conclusions drawn will remain the same. Accordingly, there will be no distinction drawn between references which use one or the other form of the test parameter.
+
+
+==== 1. d'Alembert's ratio test ====
+The first test in the De Morgan hierarchy is the ratio test as described above.
+
+
+==== 2. Raabe's test ====
+This extension is due to Joseph Ludwig Raabe. Define:
+
+ρn≡n(anan+1−1)
+The series will:
+
+Converge when there exists a c>1 such that ρn≥c for all n>N.
+Diverge when ρn≤1 for all n>N.
+Otherwise, the test is inconclusive.
+For the limit version, the series will:
+
+Converge if ρ=limn→∞ρn>1 (this includes the case ρ=∞)
+Diverge if limn→∞ρn<1.
+If ρ=1, the test is inconclusive.
+When the above limit does not exist, it may be possible to use limits superior and inferior. The series will:
+
+Converge if lim infn→∞ρn>1
+Diverge if lim supn→∞ρn<1
+Otherwise, the test is inconclusive.
+
+
+===== Proof of Raabe's test =====
+Defining ρn≡n(anan+1−1), we need not assume the limit exists; if lim sup⁡ρn<1, then ∑an diverges, while if lim inf⁡ρn>1 the sum converges.
+The proof proceeds essentially by comparison with ∑1/nR. Suppose first that lim sup⁡ρn<1. Of course
+if lim sup⁡ρn<0 then an+1≥an for large n, so the sum diverges; assume then that 0≤lim sup⁡ρn<1. There exists R<1 such that ρn≤R for all n≥N, which is to say that anan+1≤(1+Rn)≤eR/n. Thus an+1≥ane−R/n, which implies that
+an+1≥aNe−R(1/N+⋯+1/n)≥caNe−Rlog⁡(n)=caN/nR for n≥N; since R<1 this shows that ∑an diverges.
+The proof of the other half is entirely analogous, with most of the inequalities simply reversed. We need a preliminary inequality to use
+in place of the simple 1+t<et that was used above:  Fix R and N. Note that
+log⁡(1+Rn)=Rn+O(1n2). So log⁡((1+RN)…(1+Rn))=R(1N+⋯+1n)+O(1)=Rlog⁡(n)+O(1); hence (1+RN)…(1+Rn)≥cnR.
+Suppose now that lim inf⁡ρn>1. Arguing as in the first paragraph, using the inequality established in the previous paragraph, we see that there exists R>1 such that an+1≤caNn−R for n≥N; since R>1 this shows that ∑an converges.
+(A faster approach to proving divergence: anan+1≤(1+Rn)≤(1+1n). Thus ann≤an+1(n+1), which implies that
+ann is monotone increasing for n≥N; since an>0, there must exists a constant ϵ>0 such that ann>ϵ for all n≥N. Therefore, an≥ϵn and ∑an is diverges.)
+
+
+==== 3. Bertrand's test ====
+This extension is due to Joseph Bertrand and Augustus De Morgan.
+Defining:
+
+ρn≡nln⁡n(anan+1−1)−ln⁡n
+Bertrand's test asserts that the series will:
+
+Converge when there exists a c>1 such that ρn≥c for all n>N.
+Diverge when ρn≤1 for all n>N.
+Otherwise, the test is inconclusive.
+For the limit version, the series will:
+
+Converge if ρ=limn→∞ρn>1 (this includes the case ρ=∞)
+Diverge if limn→∞ρn<1.
+If ρ=1, the test is inconclusive.
+When the above limit does not exist, it may be possible to use limits superior and inferior. The series will:
+
+Converge if lim inf⁡ρn>1
+Diverge if  lim sup⁡ρn<1
+Otherwise, the test is inconclusive.
+
+
+==== 4. Extended Bertrand's test ====
+This extension probably appeared at the first time by Margaret Martin in 1941. A short proof based on Kummer's test and without technical assumptions (such as existence of the limits, for example) was provided by Vyacheslav Abramov in 2019.
+Let K≥1 be an integer, and let ln(K)(x) denote the Kth iterate of natural logarithm, i.e. ln(1)(x)=ln⁡(x) and for any 2≤k≤K, 
+ln(k)(x)=ln(k−1)(ln⁡(x)).
+Suppose that the ratio an/an+1, when n is large, can be presented in the form
+
+anan+1=1+1n+1n∑i=1K−11∏k=1iln(k)(n)+ρnn∏k=1Kln(k)(n),K≥1.
+(The empty sum is assumed to be 0. With K=1, the test reduces to Bertrand's test.)
+The value ρn can be presented explicitly in the form
+
+ρn=n∏k=1Kln(k)(n)(anan+1−1)−∑j=1K∏k=1jln(K−k+1)(n).
+Extended Bertrand's test asserts that the series
+
+Converge when there exists a c>1 such that ρn≥c for all n>N.
+Diverge when ρn≤1 for all n>N.
+Otherwise, the test is inconclusive.
+For the limit version, the series 
+
+Converge if ρ=limn→∞ρn>1 (this includes the case ρ=∞)
+Diverge if limn→∞ρn<1.
+If ρ=1, the test is inconclusive.
+When the above limit does not exist, it may be possible to use limits superior and inferior. The series 
+
+Converge if lim inf⁡ρn>1
+Diverge if  lim sup⁡ρn<1
+Otherwise, the test is inconclusive.
+For applications of Extended Bertrand's test see birth–death process.
+
+
+==== 5. Gauss's test ====
+This extension is due to Carl Friedrich Gauss.
+Assuming an>0 and r>1, if a bounded sequence Cn can be found such that for all n:
+
+anan+1=1+ρn+Cnnr
+then the series will:
+
+Converge if ρ>1
+Diverge if ρ≤1
+
+
+==== 6. Kummer's test ====
+This extension is due to Ernst Kummer.
+Let ζn be an auxiliary sequence of positive constants. Define
+
+ρn≡(ζnanan+1−ζn+1)
+Kummer's test states that the series will:
+
+Converge if there exists a c>0 such that ρn≥c for all n>N. (Note this is not the same as saying ρn>0)
+Diverge if ρn≤0 for all n>N and ∑n=1∞1/ζn diverges.
+For the limit version, the series will:
+
+Converge if limn→∞ρn>0 (this includes the case ρ=∞)
+Diverge if limn→∞ρn<0 and ∑n=1∞1/ζn diverges.
+Otherwise the test is inconclusive
+When the above limit does not exist, it may be possible to use limits superior and inferior. The series will
+
+Converge if lim infn→∞ρn>0
+Diverge if lim supn→∞ρn<0 and ∑1/ζn diverges.
+
+
+===== Special cases =====
+All of the tests in De Morgan's hierarchy except Gauss's test can easily be seen as special cases of Kummer's test:
+
+For the ratio test, let ζn=1. Then:
+ρKummer=(anan+1−1)=1/ρRatio−1
+For Raabe's test, let ζn=n. Then:
+ρKummer=(nanan+1−(n+1))=ρRaabe−1
+For Bertrand's test, let ζn=nln⁡(n). Then:
+ρKummer=nln⁡(n)(anan+1)−(n+1)ln⁡(n+1)
+Using ln⁡(n+1)=ln⁡(n)+ln⁡(1+1/n) and approximating ln⁡(1+1/n)→1/n for large n, which is negligible compared to the other terms, ρKummer may be written:
+ρKummer=nln⁡(n)(anan+1−1)−ln⁡(n)−1=ρBertrand−1
+For Extended Bertrand's test, let ζn=n∏k=1Kln(k)(n). From the Taylor series expansion for large n we arrive at the approximation
+ln(k)(n+1)=ln(k)(n)+1n∏j=1k−1ln(j)(n)+O(1n2),
+where the empty product is assumed to be 1. Then,
+
+ρKummer=n∏k=1Kln(k)(n)anan+1−(n+1)[∏k=1K(ln(k)(n)+1n∏j=1k−1ln(j)(n))]+o(1)=n∏k=1Kln(k)(n)(anan+1−1)−∑j=1K∏k=1jln(K−k+1)(n)−1+o(1).
+Hence,
+
+ρKummer=ρExtended Bertrand−1.
+Note that for these four tests, the higher they are in the De Morgan hierarchy, the more slowly the 1/ζn series diverges.
+
+
+===== Proof of Kummer's test =====
+If ρn>0 then fix a positive number 0<δ<ρn.  There exists
+a natural number N such that for every n>N,
+
+δ≤ζnanan+1−ζn+1.
+Since an+1>0, for every n>N,
+
+0≤δan+1≤ζnan−ζn+1an+1.
+In particular ζn+1an+1≤ζnan for all n≥N which means that starting from the index
+N
+the sequence ζnan>0 is monotonically decreasing and
+positive which in particular implies that it is bounded below by 0. Therefore, the limit
+
+limn→∞ζnan=L exists.
+This implies that the positive telescoping series
+
+∑n=1∞(ζnan−ζn+1an+1) is convergent,
+and since for all n>N,
+
+δan+1≤ζnan−ζn+1an+1
+by the direct comparison test for positive series, the series
+∑n=1∞δan+1 is convergent.
+On the other hand, if ρ<0, then there is an N such that ζnan is increasing for n>N. In particular, there exists an ϵ>0 for which ζnan>ϵ for all n>N, and so ∑nan=∑nanζnζn diverges by comparison with ∑nϵζn.
+
+
+=== Tong's modification of Kummer's test ===
+A new version of Kummer's test was established by Tong. See also 
+for further discussions and new proofs. The provided modification of Kummer's theorem characterizes
+all positive series, and the convergence or divergence can be formulated in the form of two necessary and sufficient conditions, one for convergence and another for divergence.
+
+Series ∑n=1∞an converges if and only if there exists a positive sequence ζn, n=1,2,…, such that ζnanan+1−ζn+1≥c>0.
+Series ∑n=1∞an diverges if and only if there exists a positive sequence ζn, n=1,2,…, such that ζnanan+1−ζn+1≤0, and ∑n=1∞1ζn=∞.
+The first of these statements can be simplified as follows:
+
+Series ∑n=1∞an converges if and only if there exists a positive sequence ζn, n=1,2,…, such that ζnanan+1−ζn+1=1.
+The second statement can be simplified similarly:
+
+Series ∑n=1∞an diverges if and only if there exists a positive sequence ζn, n=1,2,…, such that ζnanan+1−ζn+1=0, and ∑n=1∞1ζn=∞.
+However, it becomes useless, since the condition ∑n=1∞1ζn=∞ in this case reduces to the original claim ∑n=1∞an=∞.
+
+
+=== Frink's ratio test ===
+Another ratio test that can be set in the framework of Kummer's theorem was presented by Orrin Frink 1948.
+Suppose an is a sequence in ℂ∖{0},
+
+If lim supn→∞(|an+1||an|)n<1e, then the series ∑nan converges absolutely.
+If there is N∈ℕ such that (|an+1||an|)n≥1e for all n≥N, then ∑n|an| diverges.
+This result reduces to a comparison of ∑n|an| with a power series ∑nn−p, and can be seen to be related to Raabe's test.
+
+
+=== Ali's second ratio test ===
+A more refined ratio test is the second ratio test:
+For an>0 define:
+
+By the second ratio test, the series will:
+
+Converge if L<12
+Diverge if L>12
+If L=12 then the test is inconclusive.
+If the above limits do not exist, it may be possible to use the limits superior and inferior. Define:
+
+Then the series will:
+
+Converge if L<12
+Diverge if ℓ>12
+If ℓ≤12≤L then the test is inconclusive.
+
+
+=== Ali's mth ratio test ===
+This test is a direct extension of the second ratio test. For 0≤k≤m−1, and positive an define:
+
+By the mth ratio test, the series will:
+
+Converge if L<1m
+Diverge if L>1m
+If L=1m then the test is inconclusive.
+If the above limits do not exist, it may be possible to use the limits superior and inferior. For 0≤k≤m−1 define:
+
+Then the series will:
+
+Converge if L<1m
+Diverge if ℓ>1m
+If ℓ≤1m≤L, then the test is inconclusive.
+
+
+=== Ali--Deutsche Cohen φ-ratio test ===
+This test is an extension of the mth ratio test.
+Assume that the sequence an is a positive decreasing sequence.
+Let φ:ℤ+→ℤ+ be such that limn→∞nφ(n) exists. Denote α=limn→∞nφ(n), and assume 0<α<1.
+Assume also that limn→∞aφ(n)an=L.
+Then the series will:
+
+Converge if L<α
+Diverge if L>α
+If L=α, then the test is inconclusive.

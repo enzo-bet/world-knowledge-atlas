@@ -1,0 +1,127 @@
+Stokes flow (named after George Gabriel Stokes), also named creeping flow or creeping motion, is a type of fluid flow where advective inertial forces are small compared with viscous forces. The Reynolds number is low, i.e. Re≪1. This is a typical situation in flows where the fluid velocities are very slow, the viscosities are very large, or the length-scales of the flow are very small. Creeping flow was first studied to understand lubrication. In nature, this type of flow occurs in the swimming of microorganisms and sperm. In technology, it occurs in paint, MEMS devices, and in the flow of viscous polymers generally.
+The equations of motion for Stokes flow, called the Stokes equations, are a linearization of the Navier–Stokes equations, and thus can be solved by a number of well-known methods for linear differential equations.  The primary Green's function of Stokes flow is the Stokeslet, which is associated with a singular point force embedded in a Stokes flow. From its derivatives, other fundamental solutions can be obtained. The Stokeslet was first derived by Carl Wilhelm Oseen in 1927, although it was not named as such until 1953 by G. J. Hancock.  The closed-form fundamental solutions for the generalized unsteady Stokes and Oseen flows associated with arbitrary time-dependent translational and rotational motions have been derived for the Newtonian and micropolar fluids.
+
+
+== Stokes equations ==
+The equation of motion for Stokes flow can be obtained by linearizing the steady state Navier–Stokes equations. The inertial forces are assumed to be negligible in comparison to the viscous forces, and eliminating the inertial terms of the momentum balance in the Navier–Stokes equations reduces it to the momentum balance in the Stokes equations:
+
+𝜵⋅σ+𝐟=0
+where σ is the stress (sum of viscous and pressure stresses), and 𝐟 an applied body force. The full Stokes equations also include an equation for the conservation of mass, commonly written in the form:
+
+∂ρ∂t+∇⋅(ρ𝐮)=0
+where ρ is the fluid density and 𝐮 the fluid velocity. To obtain the equations of motion for incompressible flow, it is assumed that the density, ρ, is a constant.
+Furthermore, occasionally one might consider the unsteady Stokes equations, in which the term ρ∂𝐮∂t is added to the left hand side of the momentum balance equation.
+
+
+=== Properties ===
+The Stokes equations represent a considerable simplification of the full Navier–Stokes equations, especially in the incompressible Newtonian case. They are the leading-order simplification of the full Navier–Stokes equations, valid in the distinguished limit Re→0.
+
+Instantaneity
+A Stokes flow has no dependence on time other than through time-dependent boundary conditions. This means that, given the boundary conditions of a Stokes flow, the flow can be found without knowledge of the flow at any other time.
+Time-reversibility
+An immediate consequence of instantaneity, time-reversibility means that a time-reversed Stokes flow solves the same equations as the original Stokes flow. This property can sometimes be used (in conjunction with linearity and symmetry in the boundary conditions) to derive results about a flow without solving it fully. Time reversibility means that it is difficult to mix two fluids using creeping flow.
+While these properties are true for incompressible Newtonian Stokes flows, the non-linear and sometimes time-dependent nature of non-Newtonian fluids means that they do not hold in the more general case.
+
+
+==== Stokes paradox ====
+An interesting property of Stokes flow is known as the Stokes' paradox: that there can be no Stokes flow of a fluid around a disk in two dimensions; or, equivalently, the fact there is no non-trivial solution for the Stokes equations around an infinitely long cylinder.
+
+
+=== Demonstration of time-reversibility ===
+A Taylor–Couette system can create laminar flows in which concentric cylinders of fluid move past each other in an apparent spiral. A fluid such as corn syrup with high viscosity fills the gap between two cylinders, with colored regions of the fluid visible through the transparent outer cylinder.
+The cylinders are rotated relative to one another at a low speed, which together with the high viscosity of the fluid and thinness of the gap gives a low Reynolds number, so that the apparent mixing of colors is actually laminar and can then be reversed to approximately the initial state. This creates a dramatic demonstration of seemingly mixing a fluid and then unmixing it by reversing the direction of the mixer.
+
+
+== Incompressible flow of Newtonian fluids ==
+In the common case of an incompressible Newtonian fluid, the Stokes equations take the (vectorized) form:
+
+μ∇2𝐮−𝜵p+𝐟=0𝜵⋅𝐮=0
+where 𝐮 is the velocity of the fluid, 𝜵p is the gradient of the pressure, μ is the dynamic viscosity, and 𝐟 an applied body force.  The resulting equations are linear in velocity and pressure, and therefore can take advantage of a variety of linear differential equation solvers.
+
+
+=== Cartesian coordinates ===
+With the velocity vector expanded as 𝐮=(u,v,w) and similarly the body force vector 𝐟=(fx,fy,fz), we may write the vector equation explicitly,
+
+μ(∂2u∂x2+∂2u∂y2+∂2u∂z2)−∂p∂x+fx=0μ(∂2v∂x2+∂2v∂y2+∂2v∂z2)−∂p∂y+fy=0μ(∂2w∂x2+∂2w∂y2+∂2w∂z2)−∂p∂z+fz=0∂u∂x+∂v∂y+∂w∂z=0
+We arrive at these equations by making the assumptions that ℙ=μ(𝜵𝐮+(𝜵𝐮)𝖳)−p𝕀 and the density ρ is a constant.
+
+
+=== Methods of solution ===
+
+
+==== By stream function ====
+The equation for an incompressible Newtonian Stokes flow can be solved by the stream function method in planar or in 3-D axisymmetric cases
+
+
+==== By Green's function: the Stokeslet ====
+The linearity of the Stokes equations in the case of an incompressible Newtonian fluid means that a Green's function, 𝕁(𝐫), exists.  The Green's function is found by solving the Stokes equations with the forcing term replaced by a point force acting at the origin, and boundary conditions vanishing at infinity:
+
+μ∇2𝐮−𝜵p=−𝐅⋅𝜹(𝐫)𝜵⋅𝐮=0|𝐮|,p→0asr→∞
+where 𝜹(𝐫) is the Dirac delta function, and 𝐅⋅δ(𝐫) represents a point force acting at the origin. The solution for the pressure p and velocity u with |u| and p vanishing at infinity is given by
+
+𝐮(𝐫)=𝐅⋅𝕁(𝐫),p(𝐫)=𝐅⋅𝐫4π|𝐫|3
+where
+
+𝕁(𝐫)=18πμ(𝕀|𝐫|+𝐫𝐫|𝐫|3)
+is a second-rank tensor (or more accurately tensor field) known as the Oseen tensor (after Carl Wilhelm Oseen). Here, r r is a quantity such that 𝐅⋅(𝐫𝐫)=(𝐅⋅𝐫)𝐫.
+The terms Stokeslet and point-force solution are used to describe 𝐅⋅𝕁(𝐫). Analogous to the point charge in electrostatics, the Stokeslet is force-free everywhere except at the origin, where it contains a force of strength 𝐅.
+For a continuous-force distribution (density) 𝐟(𝐫) the solution (again vanishing at infinity) can then be constructed by superposition:
+
+𝐮(𝐫)=∫𝐟(𝐫′)⋅𝕁(𝐫−𝐫′)d𝐫′,p(𝐫)=∫𝐟(𝐫′)⋅(𝐫−𝐫′)4π|𝐫−𝐫′|3d𝐫′
+This integral representation of the velocity can be viewed as a reduction in dimensionality: from the three-dimensional partial differential equation to a two-dimensional integral equation for unknown densities.
+
+
+==== By Papkovich–Neuber solution ====
+The Papkovich–Neuber solution represents the velocity and pressure fields of an incompressible Newtonian Stokes flow in terms of two harmonic potentials.
+
+
+==== By boundary element method ====
+Certain problems, such as the evolution of the shape of a bubble in a Stokes flow, are conducive to numerical solution by the boundary element method. This technique can be applied to both 2- and 3-dimensional flows.
+
+
+== Some geometries ==
+
+
+=== Hele-Shaw flow ===
+Hele-Shaw flow is an example of a geometry for which inertia forces are negligible.  It is defined by two parallel plates arranged very close together with the space between the plates occupied partly by fluid and partly by obstacles in the form of cylinders with generators normal to the plates.
+
+
+=== Slender-body theory ===
+Slender-body theory in Stokes flow is a simple approximate method of determining the irrotational flow field around bodies whose length is large compared with their width.  The basis of the method is to choose a distribution of flow singularities along a line (since the body is slender) so that their irrotational flow in combination with a uniform stream approximately satisfies the zero normal velocity condition.
+
+
+=== Spherical coordinates ===
+Horace Lamb's general solution arises from the fact that the pressure p satisfies the Laplace equation, and can be expanded in a series of solid spherical harmonics in spherical coordinates.  As a result, the solution to the Stokes equations can be written:
+
+𝐮=∑n=−∞,n≠−1n=∞[(n+3)r2∇pn2μ(n+1)(2n+3)−n𝐱pnμ(n+1)(2n+3)]+...∑n=−∞n=∞[∇Φn+∇×(𝐱χn)]p=∑n=−∞n=∞pn
+where pn,Φn, and χn are solid spherical harmonics of order n:
+
+pn=rn∑m=0m=nPnm(cos⁡θ)(amncos⁡mϕ+a~mnsin⁡mϕ)Φn=rn∑m=0m=nPnm(cos⁡θ)(bmncos⁡mϕ+b~mnsin⁡mϕ)χn=rn∑m=0m=nPnm(cos⁡θ)(cmncos⁡mϕ+c~mnsin⁡mϕ)
+and the Pnm are the associated Legendre polynomials. The Lamb's solution can be used to describe the motion of fluid either inside or outside a sphere.  For example, it can be used to describe the motion of fluid around a spherical particle with prescribed surface flow, a so-called squirmer, or to describe the flow inside a spherical drop of fluid.  For interior flows, the terms with n<0 are dropped, while for exterior flows the terms with n>0 are dropped (often the convention n→−n−1 is assumed for exterior flows to avoid indexing by negative numbers).
+
+
+== Theorems ==
+
+
+=== Stokes solution and related Helmholtz theorem ===
+
+The drag resistance to a moving sphere, also known as Stokes' solution, is here summarised.  Given a sphere of radius a, travelling at velocity U, in a Stokes fluid with dynamic viscosity μ, the drag force FD is given by:
+
+FD=6πμaU
+The Stokes solution dissipates less energy than any other solenoidal vector field with the same boundary velocities: this is known as the Helmholtz minimum dissipation theorem.
+
+
+=== Lorentz reciprocal theorem ===
+The Lorentz reciprocal theorem states a relationship between two Stokes flows in the same region.  Consider  fluid filled region V bounded by surface S.  Let the velocity fields 𝐮 and 𝐮′ solve the Stokes equations in the domain V, each with corresponding stress fields 𝝈 and 𝝈′. Then the following equality holds:
+
+∫S𝐮⋅(𝝈′⋅𝐧)dS=∫S𝐮′⋅(𝝈⋅𝐧)dS
+Where 𝐧 is the unit normal on the surface S.  The Lorentz reciprocal theorem can be used to show that Stokes flow "transmits" unchanged the total force and torque from an inner closed surface to an outer enclosing surface.  The Lorentz reciprocal theorem can also be used to relate the swimming speed of a microorganism, such as cyanobacterium, to the surface velocity which is prescribed by deformations of the body shape via cilia or flagella.
+The Lorentz reciprocal theorem has also been used in the context of elastohydrodynamic theory to derive the lift force exerted on a solid object moving tangent to the surface of an elastic interface at low Reynolds numbers.
+
+
+=== Faxén's laws ===
+Faxén's laws are direct relations that express the multipole moments in terms of the ambient flow and its derivatives.  First developed by Hilding Faxén to calculate the force, 𝐅, and torque, 𝐓 on a sphere, they take the following form:
+
+𝐅=6πμa(1+a26∇2)𝐯∞(𝐱)|x=0−6πμa𝐔𝐓=8πμa3(𝜴∞(𝐱)−𝝎)|x=0
+where μ is the dynamic viscosity, a is the particle radius, 𝐯∞ is the ambient flow, 𝐔 is the speed of the particle, 𝜴∞ is the angular velocity of the background flow, and 𝝎 is the angular velocity of the particle.
+Faxén's laws can be generalized to describe the moments of other shapes, such as ellipsoids, spheroids, and spherical drops.

@@ -1,0 +1,280 @@
+In mathematics, the prime number theorem (PNT) describes the asymptotic distribution of  prime numbers among the positive integers. It formalizes the intuitive idea that primes become less common as they become larger by precisely quantifying the rate at which this occurs.  The theorem was proved independently by Jacques Hadamard and Charles Jean de la Vallée Poussin in 1896 using ideas introduced by Bernhard Riemann (in particular, the Riemann zeta function).
+The first such distribution found is π(N) ~ ⁠N/log(N)⁠, where π(N) is the prime-counting function (the number of primes less than or equal to N) and log(N) is the natural logarithm of N. This means that for large enough N, the probability that a random integer not greater than N is prime is very close to 1 / log(N). In other words, the average gap between consecutive prime numbers among the first N integers is roughly log(N). Consequently, a random integer with at most 2n digits (for large enough n) is about half as likely to be prime as a random integer with at most n digits. For example, among the positive integers of at most 1000 digits, about one in 2300 is prime, consistent with log(101000) ≈ 2302.6, whereas among positive integers of at most 2000 digits, about one in 4600 is prime, as log(102000) ≈ 4605.2 .
+
+
+== Statement ==
+
+Let π(x) be the prime-counting function defined to be the number of primes less than or equal to x, for any real number x. For example, π(10) = 4 because there are four prime numbers (2, 3, 5 and 7) less than or equal to 10. The prime number theorem then states that x / log x is a good approximation to π(x) (where log here means the natural logarithm), in the sense that the limit of the quotient of the two functions π(x) and x / log x as x increases without bound is 1:
+
+limx→∞π(x)[xlog⁡(x)]=1,
+known as the asymptotic law of distribution of prime numbers. Using asymptotic notation this result can be restated as
+
+π(x)∼xlog⁡x.
+This notation (and the theorem) does not constrain the absolute error, the difference between the two functions as x increases, but only guarantees the eventual vanishing of the relative error, the quotient of the functions minus one.
+The prime number theorem is equivalent to the statement that the nth prime number pn satisfies
+
+pn∼nlog⁡(n),
+the asymptotic notation meaning, again, that the relative error of this approximation approaches 0 as n increases without bound. For example, the (2×1017)th prime number is 8512677386048191063, and (2×1017) log(2×1017) rounds to 7967418752291744388, a relative error of about 6.4%.
+Furthermore, the following asymptotic relations are logically equivalent:
+
+limx→∞π(x)x/log⁡x=1⟺limx→∞π(x)log⁡π(x)x=1.
+As outlined below, the prime number theorem is also equivalent to
+
+limx→∞ϑ(x)x=limx→∞ψ(x)x=1,
+where ϑ(x)=∑p≤xlog⁡p and ψ(x)=∑p≤xΛ(p) are the first and the second Chebyshev functions, and to
+
+limx→∞M(x)x=0,
+where M(x)=∑n≤xμ(n) is the Mertens function.
+
+
+== History of the proof of the asymptotic law of prime numbers ==
+Based on the tables by Anton Felkel and Jurij Vega, Adrien-Marie Legendre conjectured in 1797 or 1798 that π(a) is approximated by the function  a / (A log a + B) , where A and B are unspecified constants. In the second edition of his book on number theory (1808) he then made a more precise conjecture, with  A = 1  and B = −1.08366 . Carl Friedrich Gauss considered the same question at age 15 or 16 "in the year 1792 or 1793", according to his own recollection in 1849. In 1838 Peter Gustav Lejeune Dirichlet came up with his own approximating function, the logarithmic integral li(x) (under the slightly different form of a series, which he communicated to Gauss). Both Legendre's and Dirichlet's formulas imply the same conjectured asymptotic equivalence of π(x) and  x / log(x)  stated above, although it turned out that Dirichlet's approximation is considerably better if one considers the differences instead of quotients.
+In two papers from 1848 and 1850, the Russian mathematician Pafnuty Chebyshev attempted to prove the asymptotic law of distribution of prime numbers. His work is notable for the use of the zeta function ζ(s), for real values of the argument "s", as in works of Leonhard Euler, as early as 1737. Chebyshev's papers predated Riemann's celebrated memoir of 1859, and he succeeded in proving a slightly weaker form of the asymptotic law, namely, that if the limit as x goes to infinity of π(x) / (x / log(x))  exists at all, then it is necessarily equal to one. He was able to prove unconditionally that this ratio is bounded above and below by 0.92129 and 1.10555, for all sufficiently large x. Although Chebyshev's paper did not prove the Prime Number Theorem, his estimates for π(x) were strong enough for him to prove Bertrand's postulate that there exists a prime number between n and 2n for any integer n ≥ 2.
+An important paper concerning the distribution of prime numbers was Riemann's 1859 memoir "On the Number of Primes Less Than a Given Magnitude", the only paper he ever wrote on the subject. Riemann introduced new ideas into the subject, chiefly that the distribution of prime numbers is intimately connected with the zeros of the analytically extended Riemann zeta function of a complex variable. In particular, it is in this paper that the idea to apply methods of complex analysis to the study of the real function π(x) originates. Extending Riemann's ideas, two proofs of the asymptotic law of the distribution of prime numbers were found independently by Jacques Hadamard and Charles Jean de la Vallée Poussin and appeared in the same year (1896). Both proofs used methods from complex analysis, establishing as a main step of the proof that the Riemann zeta function ζ(s) is nonzero for all complex values of the variable s that have the form  s = 1 + it  with  t > 0 .
+During the 20th century, the theorem of Hadamard and de la Vallée Poussin also became known as the Prime Number Theorem. Several different proofs of it were found, including the "elementary" proofs of Atle Selberg (1949) and Paul Erdős (1949). Hadamard's and de la Vallée Poussin's original proofs are long and elaborate; later proofs introduced various simplifications through the use of Tauberian theorems but remained difficult to digest. A short proof was discovered in 1980 by the American mathematician Donald J. Newman. Newman's proof is arguably the simplest known proof of the theorem, although it is not "elementary" since it uses Cauchy's integral theorem from complex analysis.
+
+
+== Proof sketch ==
+Here is a sketch of the proof referred to in one of Terence Tao's lectures. Like most proofs of the PNT, it starts out by reformulating the problem in terms of a less intuitive, but better-behaved, prime-counting function. The idea is to count the primes (or a related set such as the set of prime powers) with weights to arrive at a function with smoother asymptotic behavior. The most common such generalized counting function is the Chebyshev function ψ(x), defined by
+
+ψ(x)=∑k≥1∑p is primepk≤x,log⁡p.
+This is sometimes written as
+
+ψ(x)=∑n≤xΛ(n),
+where Λ(n) is the von Mangoldt function, namely
+
+Λ(n)={log⁡p if n=pk for some prime p and integer k≥1,0otherwise.
+It is now relatively easy to check that the PNT is equivalent to the claim that
+
+limx→∞ψ(x)x=1.
+Indeed, this follows from the easy estimates
+
+ψ(x)=∑p is primep≤xlog⁡p⌊log⁡xlog⁡p⌋≤∑p is primep≤xlog⁡x=π(x)log⁡x
+and (using big O notation) for any ε > 0,
+
+ψ(x)≥∑p is primex1−ε≤p≤xlog⁡p≥∑p is primex1−ε≤p≤x(1−ε)log⁡x=(1−ε)(π(x)+O(x1−ε))log⁡x.
+The next step is to find a useful representation for ψ(x). Let ζ(s) be the Riemann zeta function. It can be shown that ζ(s) is related to the von Mangoldt function Λ(n), and hence to ψ(x), via the relation
+
+−ζ′(s)ζ(s)=∑n=1∞Λ(n)n−s.
+A delicate analysis of this equation and related properties of the zeta function, using the Mellin transform and Perron's formula, shows that for non-integer x the equation
+
+ψ(x)=x−log⁡(2π)−∑ρ:ζ(ρ)=0xρρ
+holds, where the sum is over all zeros (trivial and nontrivial) of the zeta function. This striking formula is one of the so-called explicit formulas of number theory, and is already suggestive of the result we wish to prove, since the term x (claimed to be the correct asymptotic order of ψ(x)) appears on the right-hand side, followed by (presumably) lower-order asymptotic terms.
+The next step in the proof involves a study of the zeros of the zeta function. The trivial zeros −2, −4, −6, −8, ... can be handled separately:
+
+∑n=1∞12nx2n=−12log⁡(1−1x2),
+which vanishes for large x. The nontrivial zeros, namely those on the critical strip 0 ≤ Re(s) ≤ 1, can potentially be of an asymptotic order comparable to the main term x if Re(ρ) = 1, so we need to show that all zeros have real part strictly less than 1.
+
+
+=== Non-vanishing on Re(s) = 1 ===
+To do this, we take for granted that ζ(s) is meromorphic in the half-plane Re(s) > 0, and is analytic there except for a simple pole at s = 1, and that there is a product formula
+
+ζ(s)=∏p11−p−s
+for Re(s) > 1. This product formula follows from the existence of unique prime factorization of integers, and shows that ζ(s) is never zero in this region, so that its logarithm is defined there and
+
+log⁡ζ(s)=−∑plog⁡(1−p−s)=∑p,np−nsn.
+Write s = x + iy ; then
+
+|ζ(x+iy)|=exp⁡(∑n,pcos⁡nylog⁡pnpnx).
+Now observe the identity
+
+3+4cos⁡ϕ+cos⁡2ϕ=2(1+cos⁡ϕ)2≥0,
+so that
+
+|ζ(x)3ζ(x+iy)4ζ(x+2iy)|=exp⁡(∑n,p3+4cos⁡(nylog⁡p)+cos⁡(2nylog⁡p)npnx)≥1
+for all x > 1. Suppose now that ζ(1 + iy) = 0. Certainly y is not zero, since ζ(s) has a simple pole at s = 1. Suppose that x > 1 and let x tend to 1 from above. Since ζ(s) has a simple pole at s = 1 and ζ(x + 2iy) stays analytic, the left hand side in the previous inequality tends to 0, a contradiction.
+Finally, we can conclude that the PNT is heuristically true. To rigorously complete the proof there are still serious technicalities to overcome, due to the fact that the summation over zeta zeros in the explicit formula for ψ(x) does not converge absolutely but only conditionally and in a "principal value" sense. There are several ways around this problem but many of them require rather delicate complex-analytic estimates. Edwards's book provides the details. Another method is to use Ikehara's Tauberian theorem, though this theorem is itself quite hard to prove. D.J. Newman observed that the full strength of Ikehara's theorem is not needed for the prime number theorem, and one can get away with a special case that is much easier to prove.
+
+
+== Newman's proof of the prime number theorem ==
+D.J. Newman gives a quick proof of the prime number theorem (PNT). The proof is "non-elementary" by virtue of relying on complex analysis, but uses only elementary techniques from a first course in the subject: Cauchy's integral formula, Cauchy's integral theorem and estimates of complex integrals. Here is a brief sketch of this proof.  See  for the complete details.
+The proof uses the same preliminaries as in the previous section except instead of the function  ψ , the Chebyshev function  ϑ(x)=∑p≤xlog⁡p  is used, which is obtained by dropping some of the terms from the series for  ψ . Similar to the argument in the previous proof based on Tao's lecture, we can show that ϑ(x) ≤ π(x) log x , and ϑ(x) ≥ ( 1 − ɛ )( π(x) + O( x1 − ɛ ) ) log x for any 0 < ɛ < 1 . Thus, the PNT is equivalent to  limx→∞ ϑ(x) x=1 .
+Likewise instead of  − ζ′(s) ζ(s)  the function  Φ(s)=∑p≤x log⁡p ps   is used, which is obtained by dropping some terms in the series for  − ζ′(s) ζ(s) . The functions  Φ(s)   and  − ζ′(s) ζ(s)  differ by a function holomorphic on  ℜ(s)=1 . Since, as was shown in the previous section,  ζ(s)   has no zeroes on the line  ℜ=1 , and  Φ(s)−1 s−1   has no singularities on  ℜ(s)=1 .
+One further piece of information needed in Newman's proof, and which is the key to the estimates in his simple method, is that   ϑ(x) x  is bounded. This is proved using an ingenious and easy method due to Chebyshev.
+Integration by parts shows how  ϑ(x)  and  Φ(s)  are related: For  ℜ(s)>1 ,
+
+Φ(s) = ∫1∞d⁡ϑ(x)xs  = s∫1∞ϑ(x) xs+1 d⁡x = s∫0∞ϑ(et) est d⁡t .
+Newman's method proves the PNT by showing the integral 
+
+I≡∫0∞( ϑ(et) et−1)d⁡t .
+converges, and therefore the integrand goes to zero as  t→∞ , which is  the PNT. In general, the convergence of the improper integral does not imply that the integrand goes to zero at infinity, since it may oscillate, but since  ϑ  is increasing, it is easy to show in this case.
+To show the convergence of  I , for  ℜ(z)>0   let 
+
+gT(z)≡∫0Tf(t) e−ztd⁡t and g(z)≡∫0∞f(t) e−ztd⁡t where f(t)≡ ϑ(et) et−1 
+then
+
+limT→∞gT(z) = g(z) =  Φ(s) s−1 s−1 wherez≡s−1 
+which is equal to a function holomorphic on the line  ℜ(z)=0 .
+The convergence of the integral  I , and thus the PNT, is proved by showing that  limT→∞gT(0) = g(0) . This involves change of order of limits since it can be written  limT→∞ limz→0gT(z) = limz→0 limT→∞gT(z)  and therefore classified as a Tauberian theorem.
+The difference  g(0)−gT(0)  is expressed using Cauchy's integral formula and then shown to be small for large  T  by estimating the integrand: Fix  R>0  and  δ>0  so that  g(z)  is holomorphic in the region where  |z|≤R  and  ℜ(z)≥−δ , and let  C  be the boundary of that region. Since 0 is in the interior of the region, Cauchy's integral formula gives 
+
+g(0)−gT(0) = 1 2πi ∫C( g(z)−gT(z) )  d⁡z z = 12πi∫C( g(z)−gT(z) ) F(z)  d⁡z z 
+where  F(z)≡ezT(1+z2 R2 )  is the factor introduced by Newman, which does not change the integral since  F  is entire and  F(0)=1 .
+To estimate the integral, break the contour  C  into two parts,  C=C++C−  where  C+≡C∩{z | ℜ(z)>0}  and  C−≡C∩{z | ℜ(z)≤0} . Then 
+
+ g(0)−gT(0)  =  ∫C+∫T∞H(t,z)d⁡t d⁡z  − ∫C−∫0TH(t,z)d⁡td⁡z  + ∫C−g(z) F(z)d⁡z 2πiz  ,
+where  H(t,z)≡f(t) e−tzF(z) 2πi  . Note that   ϑ(x) x , and hence  f(t) , are bounded; so let  B  be some upper bound:  B≥|f(t)| .
+This bound, combined with the estimate  |F| ≤ 2 exp⁡(T ℜ(z)) |ℜ(z)| R  for  |z|=R , together give that the absolute value of the first integral must be  ≤ B R . The integrand over  C−  in the second integral is entire, so by Cauchy's integral theorem, the contour  C−  can be modified to a semicircle of radius  R  in the left half-plane without changing the integral, and the same argument as for the first integral gives the absolute value of the second integral must be  ≤ B R . Finally, letting  T→∞ , the third integral goes to zero since  ezT  and hence  F  goes to zero on the contour. Combining the two estimates and the limit get
+
+lim supT→∞ | g(0)−gT(0) | ≤  2B R  .
+This holds for any  R  so  limT→∞gT(0)=g(0) , and the PNT follows.
+
+
+== Prime-counting function in terms of the logarithmic integral ==
+In a handwritten note on a reprint of his 1838 paper "Sur l'usage des séries infinies dans la théorie des nombres", which he mailed to Gauss, Dirichlet conjectured (under a slightly different form appealing to a series rather than an integral) that an even better approximation to π(x) is given by the offset logarithmic integral function Li(x), defined by
+
+Li⁡(x)=∫2xdtlog⁡t=li⁡(x)−li⁡(2).
+Indeed, this integral is strongly suggestive of the notion that the "density" of primes around t should be 1 / log t. This function is related to the logarithm by the asymptotic expansion
+
+Li⁡(x)∼xlog⁡x∑k=0∞k!(log⁡x)k=xlog⁡x+x(log⁡x)2+2x(log⁡x)3+⋯
+So, the prime number theorem can also be written as π(x) ~ Li(x). In fact, in another paper in 1899 de la Vallée Poussin proved that
+
+π(x)=Li⁡(x)+O(xe−alog⁡x)as x→∞
+for some positive constant a, where O(...) is the big O notation. This has been improved to
+
+π(x)=li⁡(x)+O(xexp⁡(−A(log⁡x)35(log⁡log⁡x)15)) where A=0.2098.
+In 2016, Timothy Trudgian proved an explicit upper bound for the difference between π(x) and li⁡(x):
+
+|π(x)−li⁡(x)|≤0.2795x(log⁡x)3/4exp⁡(−log⁡x6.455)
+for x≥229.
+The connection between the Riemann zeta function and π(x) is one reason the Riemann hypothesis has considerable importance in number theory: if established, it would yield a far better estimate of the error involved in the prime number theorem than is available today. More specifically, Helge von Koch showed in 1901 that if the Riemann hypothesis is true, the error term in the above relation can be improved to
+
+π(x)=Li⁡(x)+O(xlog⁡x)
+(this last estimate is in fact equivalent to the Riemann hypothesis). The constant involved in the big O notation was estimated in 1976 by Lowell Schoenfeld, assuming the Riemann hypothesis:
+
+|π(x)−li⁡(x)|<xlog⁡x8π
+for all x ≥ 2657. He also derived a similar bound for the Chebyshev prime-counting function ψ:
+
+|ψ(x)−x|<x(log⁡x)28π
+for all x ≥ 73.2 . This latter bound has been shown to express a variance to mean power law (when regarded as a random function over the integers) and ⁠1/ f ⁠ noise and to also correspond to the Tweedie compound Poisson distribution. (The Tweedie distributions represent a family of scale invariant distributions that serve as foci of convergence for a generalization of the central limit theorem.) A lower bound is also derived by J. E. Littlewood, assuming the Riemann hypothesis:
+
+|π(x)−li⁡(x)|=Ω(xlog⁡log⁡log⁡xlog⁡x)
+The logarithmic integral li(x) is larger than π(x) for "small" values of x. This is because it is (in some sense) counting not primes, but prime powers, where a power pn of a prime p is counted as ⁠1/ n ⁠ of a prime. This suggests that li(x) should usually be larger than π(x) by roughly  12li⁡(x) , and in particular should always be larger than π(x). However, in 1914, Littlewood proved that  π(x)−li⁡(x)  changes sign infinitely often.  The first value of x where π(x) exceeds li(x) is probably around x ~ 10316 ; see the article on Skewes' number for more details. (On the other hand, the offset logarithmic integral Li(x) is smaller than π(x) already for x = 2; indeed, Li(2) = 0, while π(2) = 1.)
+
+
+== Elementary proofs ==
+In the first half of the twentieth century, some mathematicians (notably G. H. Hardy) believed that there exists a hierarchy of proof methods in mathematics depending on what sorts of numbers (integers, reals, complex) a proof requires, and that the prime number theorem (PNT) is a "deep" theorem by virtue of requiring complex analysis. This belief was somewhat shaken by a proof of the PNT based on Wiener's tauberian theorem, though Wiener's proof ultimately relies on properties of the Riemann zeta function on the line Re(s)=1, where complex analysis must be used.
+In March 1948, Atle Selberg established, by "elementary" means, the asymptotic formula
+
+ϑ(x)log⁡(x)+∑p≤xlog⁡(p) ϑ(xp)=2xlog⁡(x)+O(x)
+where
+
+ϑ(x)=∑p≤xlog⁡(p)
+for primes p. By July of that year, Selberg and Paul Erdős had each obtained elementary proofs of the PNT, both using Selberg's asymptotic formula as a starting point. These proofs effectively laid to rest the notion that the PNT was "deep" in that sense, and showed that technically "elementary" methods were more powerful than had been believed to be the case. On the history of the elementary proofs of the PNT, including the Erdős–Selberg priority dispute, see an article by Dorian Goldfeld.
+There is some debate about the significance of Erdős and Selberg's result. There is no rigorous and widely accepted definition of the notion of elementary proof in number theory, so it is not clear exactly in what sense their proof is "elementary". Although it does not use complex analysis, it is in fact much more technical than the standard proof of PNT. One possible definition of an "elementary" proof is "one that can be carried out in first-order Peano arithmetic." There are number-theoretic statements (for example, the Paris–Harrington theorem) provable using second order but not first-order methods, but such theorems are rare to date. Erdős and Selberg's proof can certainly be formalized in Peano arithmetic, and in 1994, Charalambos Cornaros and Costas Dimitracopoulos proved that their proof can be formalized in a very weak fragment of PA, namely IΔ0 + exp. However, this does not address the question of whether or not the standard proof of PNT can be formalized in PA.
+A more recent "elementary" proof of the prime number theorem uses ergodic theory, due to Florian Richter.  The prime number theorem is obtained there in an equivalent form that the Cesàro sum of the values of the Liouville function is zero.  The Liouville function is (−1)ω(n) where ω(n) is the number of prime factors, with multiplicity, of the integer n.  Bergelson and Richter (2022) then obtain this form of the prime number theorem from an ergodic theorem which they prove:
+
+Let X be a compact metric space, T a continuous self-map of X, and μ a T-invariant Borel probability measure for which T is uniquely ergodic.  Then, for every f∈C(X),
+1N∑n=1Nf(Tω(n)x)→∫Xfdμ,∀x∈X.
+This ergodic theorem can also be used to give "soft" proofs of results related to the prime number theorem, such as the  Pillai–Selberg theorem and Erdős–Delange theorem.
+
+
+== Computer verifications ==
+In 2005, Avigad et al. employed the Isabelle theorem prover to devise a computer-verified variant of the Erdős–Selberg proof of the PNT. This was the first machine-verified proof of the PNT. Avigad chose to formalize the Erdős–Selberg proof rather than an analytic one because while Isabelle's library at the time could implement the notions of limit, derivative, and transcendental function, it had almost no theory of integration to speak of.
+In 2009, John Harrison employed HOL Light to formalize a proof employing complex analysis. By developing the necessary analytic machinery, including the Cauchy integral formula, Harrison was able to formalize "a direct, modern and elegant proof instead of the more involved 'elementary' Erdős–Selberg argument".
+
+
+== Prime number theorem for arithmetic progressions ==
+Let πd,a(x) denote the number of primes in the arithmetic progression a, a + d, a + 2d, a + 3d, ... that are less than x. Dirichlet and Legendre conjectured, and de la Vallée Poussin proved, that if a and d are coprime, then
+
+πd,a(x)∼Li⁡(x)φ(d) ,
+where φ is Euler's totient function. In other words, the primes are distributed evenly among the residue classes [a] modulo d with gcd(a, d) = 1 . This is stronger than Dirichlet's theorem on arithmetic progressions (which only states that there is an infinity of primes in each class) and can be proved using similar methods used by Newman for his proof of the prime number theorem.
+The Siegel–Walfisz theorem gives a good estimate for the distribution of primes in residue classes.
+Bennett et al.
+proved the following estimate that has explicit constants A and B (Theorem 1.3):
+Let d ≥3 be an integer and let a be an integer that is coprime to d. Then there are positive constants A and B such that
+
+|πd,a(x)− Li⁡(x)  φ(d) |<A x (log⁡x)2  for all x≥B ,
+where
+
+A=1 840  if 3≤d≤104 and A=1 160  if d>104 ,
+and
+
+B=8⋅109 if 3≤d≤105 and B=exp⁡( 0.03 d  (log⁡d)3 ) if d>105 .
+
+
+=== Prime number race ===
+
+Although we have in particular
+
+π4,1(x)∼π4,3(x) ,
+empirically the primes congruent to 3 are more numerous and are nearly always ahead in this "prime number race"; the first reversal occurs at x = 26861. However Littlewood showed in 1914 that there are infinitely many sign changes for the function
+
+π4,1(x)−π4,3(x) ,
+so the lead in the race switches back and forth infinitely many times. The phenomenon that π4,3(x) is ahead most of the time is called Chebyshev's bias. The prime number race generalizes to other moduli and is the subject of much research; Pál Turán asked whether it is always the case that πc,a(x) and πc,b(x) change places when a and b are coprime to c. Granville and Martin give a thorough exposition and survey.
+
+Another example is the distribution of the last digit of prime numbers. Except for 2 and 5, all prime numbers end in 1, 3, 7, or 9. Dirichlet's theorem states that asymptotically, 25% of all primes end in each of these four digits. However, empirical evidence shows that, for a given limit, there tend to be slightly more primes that end in 3 or 7 than end in 1 or 9 (a generation of the Chebyshev's bias). This follows that 1 and 9 are quadratic residues modulo 10, and 3 and 7 are quadratic nonresidues modulo 10.
+
+
+== Non-asymptotic bounds on the prime-counting function ==
+
+The prime number theorem is an asymptotic result. It gives an ineffective bound on π(x) as a direct consequence of the definition of the limit: for all ε > 0, there is an S such that for all x > S,
+
+(1−ε)xlog⁡x<π(x)<(1+ε)xlog⁡x.
+However, better bounds on π(x) are known, for instance Pierre Dusart's
+
+xlog⁡x(1+1log⁡x)<π(x)<xlog⁡x(1+1log⁡x+2.51(log⁡x)2).
+The first inequality holds for all x ≥ 599 and the second one for x ≥ 355991.
+The proof by de la Vallée Poussin implies the following bound: For every ε > 0, there is an S such that for all x > S,
+
+xlog⁡x−(1−ε)<π(x)<xlog⁡x−(1+ε).
+The value ε = 3 gives a weak but sometimes useful bound for x ≥ 55:
+
+xlog⁡x+2<π(x)<xlog⁡x−4.
+In Pierre Dusart's thesis there are stronger versions of this type of inequality that are valid for larger x. Later in 2010, Dusart proved:
+
+xlog⁡x−1<π(x) for x≥5393, and π(x)<xlog⁡x−1.1 for x≥60184.
+Note that the first of these obsoletes the ε > 0 condition on the lower bound.
+
+
+== Approximations for the nth prime number ==
+As a consequence of the prime number theorem, one gets an asymptotic expression for the nth prime number, denoted by pn:
+
+pn∼nlog⁡n.
+A better approximation is by Cesàro (1894):
+
+pn=nB2(log⁡n), where
+B2(x)=x+log⁡x−1+log⁡x−2x−(log⁡x)2−6log⁡x+112x2+o(1x2).
+Again considering the 2×1017th prime number 8512677386048191063, assuming the trailing error term is zero gives an estimate of 8512681315554715386; the first 5 digits match and relative error is about 0.46 parts per million.
+Cipolla (1902) showed that these are the leading terms of an infinite series which may be truncated at arbitrary degree, with
+
+Bk(x)=x+log⁡x−1−∑i=1k(−1)iPi(log⁡x)ixi+O((log⁡x)k+1xk+1),
+where each Pi is a degree-i monic polynomial.  (P1(y) = y − 2, P2(y) = y2 − 6y + 11, P3(y) = y3 − ⁠21/2⁠y2 + 42y + ⁠131/2⁠, and so on.)
+Rosser's theorem states that 
+
+pn>nlog⁡n.
+Dusart (1999). found tighter bounds using the form of the Cesàro/Cipolla approximations but varying the lowest-order constant term.  Bk(x; C) is the same function as above, but with the lowest-order constant term replaced by a parameter C:
+
+pn>nB0(log⁡n;1)for n≥2, andpn<nB0(log⁡n;0.9484)for n≥39017, whereB0(x;C)=x+log⁡x−C.pn>nB1(log⁡n;2.25)for n≥2, andpn<nB1(log⁡n;1.8)for n≥27076, whereB1(x;C)=x+log⁡x−1+log⁡x−Cx.
+The upper bounds can be extended to smaller n by loosening the parameter.  For example, pn < n B1(log n; 0.5) for all n ≥ 20.
+Axler (2019) extended this to higher order, showing:
+
+pn>nB2(log⁡n;11.321)for n≥2, and pn<nB2(log⁡n;10.667)for n≥46254381, whereB2(x;C)=x+log⁡x−1+log⁡x−2x−(log⁡x)2−6log⁡x+C2x2.
+Again, the bound on n may be decreased by loosening the parameter.  For example, pn < n B2(log n; 0) for n ≥ 3468.
+
+
+== Table of π(x), x / log x, and li(x) ==
+The table compares exact values of π(x) to the two approximations x / log x and li(x). The approximation difference columns are rounded to the nearest integer, but the "% error" columns are computed based on the unrounded approximations.  The last column, x / π(x), is the average prime gap below x.
+
+The value for π(1024) was originally computed assuming the Riemann hypothesis; it has since been verified unconditionally.
+
+
+== Analogue for irreducible polynomials over a finite field ==
+There is an analogue of the prime number theorem that describes the "distribution" of irreducible polynomials over a finite field; the form it takes is strikingly similar to the case of the classical prime number theorem.
+To state it precisely, let F = GF(q) be the finite field with q elements, for some fixed q, and let Nn be the number of monic irreducible polynomials over F whose degree is equal to n. That is, we are looking at polynomials with coefficients chosen from F, which cannot be written as products of polynomials of smaller degree. In this setting, these polynomials play the role of the prime numbers, since all other monic polynomials are built up of products of them. One can then prove that
+
+Nn∼qnn.
+If we make the substitution x = qn, then the right hand side is just
+
+xlogqx,
+which makes the analogy clearer. Since there are precisely qn monic polynomials of degree n (including the reducible ones), this can be rephrased as follows: if a monic polynomial of degree n is selected randomly, then the probability of it being irreducible is about ⁠1/n⁠.
+One can even prove an analogue of the Riemann hypothesis, namely that
+
+Nn=qnn+O(qn2n).
+The proofs of these statements are far simpler than in the classical case. It involves a short, combinatorial argument, summarised as follows: every element of the degree n extension of F is a root of some irreducible polynomial whose degree d divides n; by counting these roots in two different ways one establishes that
+
+qn=∑d∣ndNd,
+where the sum is over all divisors d of n. Möbius inversion then yields
+
+Nn=1n∑d∣nμ(nd)qd,
+where μ(k) is the Möbius function. (This formula was known to Gauss.) The main term occurs for d = n, and it is not difficult to bound the remaining terms. The "Riemann hypothesis" statement depends on the fact that the largest proper divisor of n can be no larger than ⁠n/2⁠.

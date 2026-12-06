@@ -1,0 +1,78 @@
+In geometry, a Cassini oval is a quartic plane curve defined as the locus of points in the plane such that the product of the distances to two fixed points (foci) is constant. This may be contrasted with an ellipse, for which the sum of the distances is constant, rather than the product. Cassini ovals are the special case of polynomial lemniscates when the polynomial used has degree 2.
+Cassini ovals are named after the astronomer Giovanni Domenico Cassini who studied them in the late 17th century. 
+Cassini believed that a planet orbiting around another body traveled on one of these ovals, with the body it orbited around at one focus of the oval.
+Other names include Cassinian ovals, Cassinian curves and ovals of Cassini.
+
+
+== Formal definition ==
+
+A Cassini oval is a set of points, such that for any point P of the set, the product of the distances |PP1|,|PP2| to two fixed points P1,P2 is a constant, usually written as b2 where b>0: 
+
+{P:|PP1|×|PP2|=b2} .
+As with an ellipse, the fixed points P1,P2 are called the foci of the Cassini oval.
+
+
+== Equations ==
+If the foci are (a, 0) and (−a, 0), then the equation of the curve is
+
+((x−a)2+y2)((x+a)2+y2)=b4.
+When expanded this becomes
+
+(x2+y2)2−2a2(x2−y2)+a4=b4.
+The equivalent polar equation is
+
+r4−2a2r2cos⁡2θ=b4−a4.
+
+
+== Shape ==
+
+The curve depends, up to similarity, on e = b/a. When e < 1, the curve consists of two disconnected loops, each of which contains a focus. When e = 1, the curve is the lemniscate of Bernoulli having the shape of a sideways figure eight with a double point (specifically, a crunode) at the origin. When e > 1, the curve is a single, connected loop enclosing both foci. It is peanut-shaped for 1<e<2 and convex for e≥2. The limiting case of a → 0 (hence e → ∞), in which case the foci coincide with each other, is a circle.
+The curve always has x-intercepts at ± c where c2 = a2 + b2. When e < 1 there are two additional real x-intercepts and when e > 1 there are two real y-intercepts, all other x- and y-intercepts being imaginary.
+The curve has double points at the circular points at infinity, in other words the curve is bicircular. These points are biflecnodes, meaning that the curve has two distinct tangents at these points and each branch of the curve has a point of inflection there. From this information and Plücker's formulas it is possible to deduce the Plücker numbers for the case e ≠ 1: degree = 4, class = 8, number of nodes = 2, number of cusps = 0, number of double tangents = 8, number of points of inflection = 12, genus = 1.
+The tangents at the circular points are given by x ± iy = ± a which have real points of intersection at (± a, 0). So the foci are, in fact, foci in the sense defined by Plücker. The circular points are points of inflection so these are triple foci. When e ≠ 1 the curve has class eight, which implies that there should be a total of eight real foci. Six of these have been accounted for in the two triple foci and the remaining two are at 
+(±a1−e4,0)(e<1),(0,±ae4−1)(e>1).
+So the additional foci are on the x-axis when the curve has two loops and on the y-axis when the curve has a single loop.
+
+
+== Cassini ovals and orthogonal trajectories ==
+
+Orthogonal trajectories of a given pencil of curves are curves which intersect all given curves orthogonally. For example, the orthogonal trajectories of a pencil of confocal ellipses are the confocal hyperbolas with the same foci. For Cassini ovals one has:
+
+The orthogonal trajectories of the Cassini curves with foci P1,P2 are the equilateral hyperbolas containing P1,P2 with the same center as the Cassini ovals (see picture).
+Proof:
+For simplicity one chooses P1=(1,0),P2=(−1,0). 
+
+The Cassini ovals have the equation f(x,y)=(x2+y2)2−2(x2−y2)+1−b4=0.
+The equilateral hyperbolas (their asymptotes are rectangular) containing (1,0),(−1,0) with center (0,0) can be described by the equation x2−y2−λxy−1=0,   λ∈ℝ.
+These conic sections have no points with the y-axis in common and intersect the x-axis at (±1,0). Their discriminants show that these curves are hyperbolas. A more detailed investigation reveals that the hyperbolas are rectangular. In order to get normals, which are independent from parameter λ the following implicit representation is more convenient 
+g(x,y)=x2−y2−1xy−λ=xy−yx−1xy−λ=0.
+A simple calculation shows that grad⁡f(x,y)⋅grad⁡g(x,y)=0 for all (x,y),x≠0≠y. Hence the Cassini ovals and the hyperbolas intersect orthogonally.
+Remark:
+The image depicting the Cassini ovals and the hyperbolas looks like the equipotential curves of two equal point charges together with the lines of the generated electrical field. But for the potential of two equal point charges one has 1/|PP1|+1/|PP2|=constant. (See Implicit curve.) Instead these curves actually correspond to the (plane sections of) equipotential sets of two infinite wires with equal constant line charge density, or alternatively, to the level sets of the sums of the Green’s functions for the Laplacian in two dimensions centered at the foci.
+The single-loop and double loop Cassini curves can be represented as the orthogonal trajectories of each other when each family is coaxal but not confocal. If the single-loops are described by (x2+y2)−1=axy then the foci are variable on the axis y=x if a>0, y=−x if a<0; if the double-loops are described by (x2+y2)+1=b(x2−y2) then the axes are, respectively, y=0 and x=0. Each curve, up to similarity, appears twice in the image, which now resembles the field lines and potential curves for four equal point charges, located at (±1,0) and (0,±1). Further, the portion of this image in the upper half-plane depicts the following situation:  The double-loops are a reduced set of congruence classes for the central Steiner conics in the hyperbolic plane produced by direct collineations; and each single-loop is the locus of points P such that the angle OPQ is constant, where O=(0,1) and Q is the foot of the perpendicular through P on the line described by x2+y2=1.
+
+
+== Examples ==
+The second lemniscate of the Mandelbrot set is a Cassini oval defined by the equation L2={c:abs⁡(c2+c)=ER}.  Its foci are at the points c on the complex plane that have orbits where every second value of z is equal to zero, which are the values 0 and −1.
+
+
+== Cassini ovals on tori ==
+
+Cassini ovals appear as planar sections of tori, but only when the cutting plane is parallel to the axis of the torus and its distance to the axis equals the radius of the generating circle (see picture).
+The intersection of the torus with equation
+
+(x2+y2+z2+R2−r2)2=4R2(x2+y2)
+and the plane y=r yields
+
+(x2+z2+R2)2=4R2(x2+r2).
+After partially resolving the first bracket one gets the equation
+
+(x2+z2)2−2R2(x2−z2)=4R2r2−R4,
+which is the equation of a Cassini oval with parameters b2=2Rr and a=R.
+
+
+== Generalizations ==
+Cassini's method is easy to generalize to curves and surfaces with an arbitrarily many defining points:
+
+|PP1|×|PP2|×⋯×|PPn|=bn
+describes in the planar case an implicit curve and in 3-space an implicit surface.

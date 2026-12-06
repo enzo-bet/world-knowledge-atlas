@@ -1,0 +1,126 @@
+In mathematics, the Kronecker delta (named after Leopold Kronecker), is a function of two variables, usually non-negative integers. The function is 1 if the variables are equal, and 0 otherwise:
+δij={0if i≠j,1if i=j.
+or with use of Iverson brackets:
+δij=[i=j]
+For example, δ12=0 because 1≠2, whereas δ33=1 because 3=3.
+The Kronecker delta appears naturally in many areas of mathematics, physics, engineering and computer science, as a means of compactly expressing its definition above.
+Generalized versions of the Kronecker delta have found applications in differential geometry and modern tensor calculus, particularly in formulations of gauge theory and topological field models.
+In linear algebra, the n×n identity matrix 𝐈 has entries equal to the Kronecker delta:
+Iij=δij
+where i and j take the values 1,2,⋯,n, and the inner product of vectors can be written as
+𝐚⋅𝐛=∑i,j=1naiδijbj=∑i=1naibi.
+Here the Euclidean vectors are defined as n-tuples: 𝐚=(a1,a2,…,an) and 𝐛=(b1,b2,...,bn) and the last step is obtained by using the values of the Kronecker delta to reduce the summation over j.
+It is common for i and j to be restricted to a set of the form {1, 2, ..., n} or {0, 1, ..., n − 1}, but the Kronecker delta can be defined on an arbitrary set.
+
+
+== Properties ==
+The following equations are satisfied:
+∑jδijaj=ai,∑iaiδij=aj,∑kδikδkj=δij.
+Therefore, the matrix δ can be considered as an identity matrix, and is sometimes referred to as the substitution matrix in tensor mathematics.
+Another useful representation is the following form:
+δnm=limN→∞1N∑k=1Ne2πikN(n−m)
+This can be derived using the formula for the geometric series.
+
+
+== Alternative notation ==
+Using the Iverson bracket: δij=[i=j].
+Often, a single-argument notation δi is used, which is equivalent to setting j=0:
+δi=δi0={0,if i≠01,if i=0
+In linear algebra, it can be thought of as a tensor, and is written δji. Sometimes the Kronecker delta is called the substitution tensor.
+When juxtaposition creates ambiguity, often a comma is employed. For example, a comma separates two integers in ⁠δ19,20⁠.
+
+
+== Digital signal processing ==
+
+In the study of digital signal processing (DSP), the Kronecker delta function sometimes means the unit sample function δ[n] , which represents a special case of the 2-dimensional Kronecker delta function δij where the Kronecker indices include the number zero, and where one of the indices is zero:
+δ[n]≡δn0≡δ0n   where−∞<n<∞
+Or more generally where:
+δ[n−k]≡δ[k−n]≡δnk≡δknwhere−∞<n<∞,−∞<k<∞
+For discrete-time signals, it is conventional to place a single integer index in square braces; in contrast the Kronecker delta, δij, can have any number of indexes. In LTI system theory, the discrete unit sample function is typically used as an input to a discrete-time system for determining the impulse response function of the system which characterizes the system for any general input.  In contrast, the typical purpose of the Kronecker delta function is for filtering terms from an Einstein summation convention.
+The discrete unit sample function is more simply defined as:
+δ[n]={1n=00n is another integer
+In comparison, in continuous-time systems the Dirac delta function is often confused for both the Kronecker delta function and the unit sample function.  The Dirac delta is defined as:
+{∫−ε+εδ(t)dt=1∀ε>0δ(t)=0∀t≠0
+Unlike the Kronecker delta function δij and the unit sample function δ[n], the Dirac delta function δ(t) does not have an integer index, it has a single continuous non-integer value t.
+In continuous-time systems, the term "unit impulse function" is used to refer to the Dirac delta function δ(t) or, in discrete-time systems, the Kronecker delta function δ[n].
+
+
+== Notable properties ==
+The Kronecker delta has the so-called sifting property that for j∈ℤ:
+∑i=−∞∞aiδij=aj.
+and if the integers are viewed as a measure space, endowed with the counting measure, then this property coincides with the defining property of the Dirac delta function
+∫−∞∞δ(x−y)f(x)dx=f(y),
+and in fact Dirac's delta was named after the Kronecker delta because of this analogous property.  In signal processing it is usually the context (discrete or continuous time) that distinguishes the Kronecker and Dirac "functions".  And by convention, δ(t) generally indicates continuous time (Dirac), whereas arguments like i, j, k, l, m, and n are usually reserved for discrete time (Kronecker).  Another common practice is to represent discrete sequences with square brackets; thus: δ[n]. The Kronecker delta is not the result of directly sampling the Dirac delta function.
+The Kronecker delta forms the multiplicative identity element of an incidence algebra.
+The Kronecker delta is an elementary recursive function.
+
+
+== Relationship to the Dirac delta function ==
+In probability theory and statistics, the Kronecker delta and Dirac delta function can both be used to represent a discrete distribution.  If the support of a distribution consists of points 𝐱={x1,⋯,xn}, with corresponding probabilities p1,⋯,pn, then the probability mass function p(x) of the distribution over 𝐱 can be written, using the Kronecker delta, as
+p(x)=∑i=1npiδxxi.
+Equivalently, the probability density function f(x) of the distribution can be written using the Dirac delta function as
+f(x)=∑i=1npiδ(x−xi).
+Under certain conditions, the Kronecker delta can arise from sampling a Dirac delta function.  For example, if a Dirac delta impulse occurs exactly at a sampling point and is ideally lowpass-filtered (with cutoff at the critical frequency) per the Nyquist–Shannon sampling theorem, the resulting discrete-time signal will be a Kronecker delta function.
+
+
+== Generalizations ==
+If it is considered as a type (1,1) tensor, the Kronecker tensor can be written δji with a covariant index j and contravariant index i:
+δji={0(i≠j),1(i=j).
+This tensor represents:
+
+The identity mapping (or identity matrix), considered as a linear mapping V→V or V∗→V∗
+The trace or tensor contraction, considered as a mapping V∗⊗V→K
+The map K→V∗⊗V, representing scalar multiplication as a sum of outer products.
+The generalized Kronecker delta or multi-index Kronecker delta of order 2p is a type (p,p) tensor that is completely antisymmetric in its p upper indices, and also in its p lower indices.
+Two definitions that differ by a factor of p! are in use. Below, the version is presented has nonzero components scaled to be ±1. The second version has nonzero components that are ±1/p!, with consequent changes scaling factors in formulae, such as the scaling factors of 1/p! in § Properties of the generalized Kronecker delta below disappearing.
+
+
+=== Definitions of the generalized Kronecker delta ===
+In terms of the indices, the generalized Kronecker delta is defined as:
+δν1…νpμ1…μp={−1if ν1…νp are distinct integers and are an even permutation of μ1…μp−1if ν1…νp are distinct integers and are an odd permutation of μ1…μp−0in all other cases.
+Let Sp be the symmetric group of degree p, then:
+δν1…νpμ1…μp=∑σ∈Spsgn⁡(σ)δνσ(1)μ1⋯δνσ(p)μp=∑σ∈Spsgn⁡(σ)δν1μσ(1)⋯δνpμσ(p).
+Using anti-symmetrization:
+δν1…νpμ1…μp=p!δ[ν1μ1…δνp]μp=p!δν1[μ1…δνpμp].
+In terms of a p×p determinant:
+δν1…νpμ1…μp=|δν1μ1⋯δνpμ1⋮⋱⋮δν1μp⋯δνpμp|.
+Using the Laplace expansion (Laplace's formula) of determinant, it may be defined recursively:
+δν1…νpμ1…μp=∑k=1p(−1)p+kδνkμpδν1…νˇk…νpμ1…μk…μˇp=δνpμpδν1…νp−1μ1…μp−1−∑k=1p−1δνkμpδν1…νk−1νpνk+1…νp−1μ1…μk−1μkμk+1…μp−1,
+where the caron, ˇ, indicates an index that is omitted from the sequence.
+When p=n (the dimension of the vector space), in terms of the Levi-Civita symbol:
+δν1…νnμ1…μn=εμ1…μnεν1…νn.
+More generally, for m=n−p, using the Einstein summation convention:
+δν1…νpμ1…μp=1m!εκ1…κmμ1…μpεκ1…κmν1…νp.
+
+
+=== Contractions of the generalized Kronecker delta ===
+Kronecker Delta contractions depend on the dimension of the space. For example,
+δμ1ν1δν1ν2μ1μ2=(d−1)δν2μ2,
+where d is the dimension of the space. From this relation the full contracted delta is obtained as
+δμ1μ2ν1ν2δν1ν2μ1μ2=2d(d−1).
+The generalization of the preceding formulas is
+δμ1…μnν1…νnδν1…νpμ1…μp=n!(d−p+n)!(d−p)!δνn+1…νpμn+1…μp.
+
+
+=== Properties of the generalized Kronecker delta ===
+The generalized Kronecker delta may be used for anti-symmetrization:
+1p!δν1…νpμ1…μpaν1…νp=a[μ1…μp],1p!δν1…νpμ1…μpaμ1…μp=a[ν1…νp].
+From the above equations and the properties of anti-symmetric tensors, we can derive the properties of the generalized Kronecker delta:
+1p!δν1…νpμ1…μpa[ν1…νp]=a[μ1…μp],1p!δν1…νpμ1…μpa[μ1…μp]=a[ν1…νp],1p!δν1…νpμ1…μpδκ1…κpν1…νp=δκ1…κpμ1…μp,
+which are the generalized version of formulae written in § Properties. The last formula is equivalent to the Cauchy–Binet formula.
+Reducing the order via summation of the indices may be expressed by the identity
+δν1…νsμs+1…μpμ1…μsμs+1…μp=(n−s)!(n−p)!δν1…νsμ1…μs.
+Using both the summation rule for the case p=n and the relation with the Levi-Civita symbol, the summation rule of the Levi-Civita symbol is derived:
+δν1…νpμ1…μp=1(n−p)!εμ1…μpκp+1…κnεν1…νpκp+1…κn.
+The 4D version of the last relation appears in Penrose's spinor approach to general relativity that he later generalized, while he was developing Aitken's diagrams, to become part of the technique of Penrose graphical notation. Also, this relation is extensively used in S-duality theories, especially when written in the language of differential forms and Hodge duals.
+
+
+== Integral representations ==
+For any integers j and k, the Kronecker delta can be written as a complex contour integral using a standard residue calculation. The integral is taken over the unit circle in the complex plane, oriented counterclockwise. An equivalent representation of the integral arises by parameterizing the contour by an angle around the origin.
+δjk=12πi∮|z|=1zj−k−1dz=12π∫02πei(j−k)φdφ
+
+
+== Kronecker comb ==
+The Kronecker comb function with period N is defined (using DSP notation) as:
+ΔN[n]=∑k=−∞∞δ[n−kN],
+where N≠0, k and n are integers. The Kronecker comb thus consists of an infinite series of unit impulses that are N units apart, aligned so one of the impulses occurs at zero. It may be considered to be the discrete analog of the Dirac comb.

@@ -1,0 +1,266 @@
+In linear algebra, Cramer's rule is an explicit formula for the solution of a system of linear equations with as many equations as unknowns, valid whenever the system has a unique solution. It expresses the solution in terms of the determinants of the (square) coefficient matrix and of matrices obtained from it by replacing one column by the column vector of right-sides of the equations. It is named after Gabriel Cramer, who published the rule for an arbitrary number of unknowns in 1750, although Colin Maclaurin also published special cases of the rule in 1748, and possibly knew of it as early as 1729.
+
+
+== General case ==
+Consider a system of n linear equations for n unknowns, represented in matrix multiplication form as follows:
+
+A𝐱=𝐛
+where the n × n matrix A has a nonzero determinant, and the vector 𝐱=(x1,…,xn)𝖳 is the column vector of the variables. Then the theorem states that in this case the system has a unique solution, whose individual values for the unknowns are given by:
+
+xi=det⁡(Ai)det⁡(A)i=1,…,n
+where Ai is the matrix formed by replacing the i-th column of A by the column vector b.
+A more general version of Cramer's rule considers the matrix equation
+
+AX=B
+where the n × n matrix A has a nonzero determinant, and X, B are n × m matrices. Given sequences 1≤i1<i2<⋯<ik≤n and 1≤j1<j2<⋯<jk≤m, let XI,J be the k × k submatrix of X with rows in I:=(i1,…,ik) and columns in J:=(j1,…,jk). Let AB(I,J) be the n × n matrix formed by replacing the is column of A by the js column of B, for all s=1,…,k. Then
+
+det⁡XI,J=det⁡(AB(I,J))det⁡(A).
+In the case k=1, this reduces to the normal Cramer's rule.
+The rule holds for systems of equations with coefficients and unknowns in any field, not just in the real numbers.
+
+
+== Proof ==
+The proof for Cramer's rule uses the following properties of the determinants: linearity with respect to any given column and the fact that the determinant is zero whenever two columns are equal, which is implied by the property that the sign of the determinant flips if you switch two columns.
+Fix the index j of a column, and consider that the entries of the other columns have fixed values. This makes the determinant a function of the entries of the jth column. Linearity with respect to this column means that this function has the form 
+
+Dj(a1,j,…,an,j)=C1,ja1,j+⋯,Cn,jan,j,
+where the Ci,j are coefficients that depend on the entries of A that are not in column j. So, one has 
+
+det⁡(A)=Dj(a1,j,…,an,j)=C1,ja1,j+⋯,Cn,jan,j
+(Laplace expansion provides a formula for computing the Ci,j but their expression is not important here.) 
+If the function Dj is applied to any other column k of A, then the result is the determinant of the matrix obtained from A by replacing column j by a copy of column k, so the resulting determinant is 0 (the case of two equal columns).
+Now consider a system of n linear equations in n unknowns x1,…,xn, whose coefficient matrix is A, with det(A) assumed to be nonzero:
+
+a11x1+a12x2+⋯+a1nxn=b1a21x1+a22x2+⋯+a2nxn=b2⋮an1x1+an2x2+⋯+annxn=bn.
+If one combines these equations by taking C1,j times the first equation, plus C2,j times the second, and so forth until Cn,j times the last, then for every k the resulting coefficient of xk becomes
+
+Dj(a1,k,…,an,k).
+So, all coefficients become zero, except the coefficient of xj, which becomes det⁡(A). Similarly, the constant coefficient becomes Dj(b1,…,bn), and the resulting equation is thus
+
+det⁡(A)xj=Dj(b1,…,bn),
+which gives the value of xj as
+
+xj=1det⁡(A)Dj(b1,…,bn).
+As, by construction, the numerator is the determinant of the matrix obtained from A by replacing column j by b, we get the expression of Cramer's rule as a necessary condition for a solution. 
+It remains to prove that these values for the unknowns form a solution. Let M be the n × n matrix that has the coefficients of Dj as jth row, for j=1,…,n (this is the adjugate matrix for A). Expressed in matrix terms, we have thus to prove that 
+
+𝐱=1det⁡(A)M𝐛
+is a solution; that is, that 
+
+A(1det⁡(A)M)𝐛=𝐛.
+For that, it suffices to prove that 
+
+A(1det⁡(A)M)=In,
+where In is the identity matrix.
+The above properties of the functions Dj show that one has MA = det(A)In, and therefore,
+
+(1det⁡(A)M)A=In.
+This completes the proof, since a left inverse of a square matrix is also a right-inverse (see Invertible matrix theorem).
+For other proofs, see below.
+
+
+== Finding inverse matrix ==
+
+Let A be an n × n matrix with entries in a field F. Then
+
+Aadj⁡(A)=adj⁡(A)A=det⁡(A)I
+where adj(A) denotes the adjugate matrix, det(A) is the determinant, and I is the identity matrix. If det(A) is nonzero, then the inverse matrix of A is
+
+A−1=1det⁡(A)adj⁡(A).
+This gives a formula for the inverse of A, provided det(A) ≠ 0. In fact, this formula works whenever F is a commutative ring, provided that det(A) is a unit. If det(A) is not a unit, then A is not invertible over the ring (it may be invertible over a larger ring in which some non-unit elements of F may be invertible).
+
+
+== Applications ==
+
+
+=== Explicit formulas for small systems ===
+Consider the linear system
+
+{a1x+b1y=c1a2x+b2y=c2
+which in matrix format is
+
+[a1b1a2b2][xy]=[c1c2].
+Assume a1b2 − b1a2 is nonzero. Then, with the help of determinants, x and y can be found with Cramer's rule as
+
+x=|c1b1c2b2||a1b1a2b2|=c1b2−b1c2a1b2−b1a2,y=|a1c1a2c2||a1b1a2b2|=a1c2−c1a2a1b2−b1a2.
+The rules for 3 × 3 matrices are similar. Given
+
+{a1x+b1y+c1z=d1a2x+b2y+c2z=d2a3x+b3y+c3z=d3
+which in matrix format is
+
+[a1b1c1a2b2c2a3b3c3][xyz]=[d1d2d3].
+Then the values of x, y and z can be found as follows:
+
+x=|d1b1c1d2b2c2d3b3c3||a1b1c1a2b2c2a3b3c3|,y=|a1d1c1a2d2c2a3d3c3||a1b1c1a2b2c2a3b3c3|,z=|a1b1d1a2b2d2a3b3d3||a1b1c1a2b2c2a3b3c3|.
+
+
+=== Differential geometry ===
+
+
+==== Ricci calculus ====
+Cramer's rule is used in the Ricci calculus in various calculations involving the Christoffel symbols of the first and second kind.
+In particular, Cramer's rule can be used to prove that the divergence operator on a Riemannian manifold is invariant with respect to change of coordinates. We give a direct proof, suppressing the role of the Christoffel symbols.
+Let (M,g) be a Riemannian manifold equipped with local coordinates (x1,x2,…,xn). Let A=Ai∂∂xi be a vector field. We use the summation convention throughout.
+
+Theorem.
+The divergence of A,
+div⁡A=1det⁡g∂∂xi(Aidet⁡g),
+is invariant under change of coordinates.
+
+
+==== Computing derivatives implicitly ====
+Consider the two equations F(x,y,u,v)=0 and G(x,y,u,v)=0. When u and v are independent variables, we can define x=X(u,v) and y=Y(u,v).
+An equation for ∂x∂u can be found by applying Cramer's rule.
+
+
+=== Integer programming ===
+Cramer's rule can be used to prove that an integer programming problem whose constraint matrix is totally unimodular and whose right-hand side is integer, has integer basic solutions. This makes the integer program substantially easier to solve.
+
+
+=== Ordinary differential equations ===
+Cramer's rule is used to derive the general solution to an inhomogeneous linear differential equation by the method of variation of parameters.
+
+
+== Examples ==
+
+
+=== 2x2 System ===
+Consider the linear system
+
+12x+3y=152x−3y=13
+Applying Cramer's Rule gives
+
+x=|15313−3||1232−3|=−84−42=2,y=|1215213||1232−3|=−12642=−3.
+These values can be verified by substituting back into the original equations:
+12x+3y=(12×2)+(3×(−3))=24−9=15
+and
+2x−3y=(2×2)−(3×(−3))=4−(−9)=13,
+as required.
+
+
+=== 3x3 System ===
+Consider the linear system
+
+3x−2y+5z=24x−7y−z=195x−6y+4z=13
+To simplify notation, define
+A=[3−254−7−15−64]
+as the matrix of coefficients, and
+A1=[2−2519−7−113−64],A2=[325419−15134],A3=[3−224−7195−613].
+Calculating the required determinants gives 
+|A|=−5,|A1|=−5,|A2|=10,|A3|=5.
+Applying Cramer's Rule gives
+
+x=|A1||A|=−5−5=1,y=|A2||A|=10−5=−2,z=|A3||A|=5−5=−1.
+These values can be verified by substituting back into the original equations:
+3x−2y+5z=(3×1)−(2×(−2))+(5×(−1))=3+4−5=2
+4x−7y−z=(4×1)−(7×(−2))−(1×(−1))=4+14+1=19
+5x−6y+4z=(5×1)−(6×(−2))+(4×(−1))=5+12−4=13
+as required.
+
+
+== Algorithm ==
+The following pseudocode describes Cramer's rule for calculating the solution of a linear system A𝐱=𝐛, provided a unique solution exists.
+
+input: Coefficient matrix A, Column vector b, Number of variables n
+output: Column vector x representing the solution of Ax = b
+D ← det(A)
+if D = 0 then
+   print("Unique solution does not exist.")
+   return
+end if
+for i ← 1 to n do
+   Aᵢ ← A
+   Replace column i of Aᵢ with column vector b
+   xᵢ ← det(Aᵢ) / D
+end if
+return x
+
+
+== Geometric interpretation ==
+
+Cramer's rule has a geometric interpretation that can also be considered a proof or simply giving insight about its geometric nature. These geometric arguments work in general and not only in the case of two equations with two unknowns presented here.
+Given the system of equations
+
+a11x1+a12x2=b1a21x1+a22x2=b2
+it can be considered as an equation between vectors
+
+x1(a11a21)+x2(a12a22)=(b1b2).
+The area of the parallelogram determined by (a11a21) and (a12a22) is given by the determinant of the system of equations:
+
+|a11a12a21a22|.
+In general, when there are more variables and equations, the determinant of n vectors of length n will give the volume of the parallelepiped determined by those vectors in the n-th dimensional Euclidean space.
+
+Therefore, the area of the parallelogram determined by x1(a11a21) and (a12a22) has to be x1 times the area of the first one since one of the sides has been multiplied by this factor. Now, this last parallelogram, by Cavalieri's principle, has the same area as the parallelogram determined by (b1b2)=x1(a11a21)+x2(a12a22) and (a12a22).
+Equating the areas of this last and the second parallelogram gives the equation
+
+|b1a12b2a22|=|a11x1a12a21x1a22|=x1|a11a12a21a22|
+from which Cramer's rule follows.
+
+
+== Other proofs ==
+
+
+=== A proof by abstract linear algebra ===
+This is a restatement of the proof above in abstract language.
+Consider the map 𝐱=(x1,…,xn)↦1det⁡A(det⁡(A1),…,det⁡(An)), where Ai is the matrix A with 𝐱 substituted in the ith column, as in Cramer's rule. Because of linearity of determinant in every column, this map is linear. Observe that it sends the ith column of A to the ith basis vector 𝐞i=(0,…,1,…,0) (with 1 in the ith place), because determinant of a matrix with a repeated column is 0. So we have a linear map which agrees with the inverse of A on the column space; hence it agrees with A−1 on the span of the column space. Since A is invertible, the column vectors span all of ℝn, so our map really is the inverse of A. Cramer's rule follows.
+
+
+=== A short proof ===
+A short proof of Cramer's rule  can be given by noticing that x1 is the determinant of the matrix
+
+X1=[x100⋯0x210⋯0x301⋯0⋮⋮⋮⋱⋮xn00⋯1]
+On the other hand, assuming that our original matrix A is invertible, this matrix X1 has columns A−1𝐛,A−1𝐯2,…,A−1𝐯n, where 𝐯n is the n-th column of the matrix A. Recall that the matrix A1 has columns 𝐛,𝐯2,…,𝐯n, and therefore X1=A−1A1. Hence, by using that the determinant of the product of two matrices is the product of the determinants, we have
+
+x1=det⁡(X1)=det⁡(A−1)det⁡(A1)=det⁡(A1)det⁡(A).
+The proof for other xj is similar.
+
+
+=== Using Geometric Algebra ===
+
+
+== Inconsistent and indeterminate cases ==
+A system of equations is said to be inconsistent when there are no solutions and it is called indeterminate when there is more than one solution. For linear equations, an indeterminate system will have infinitely many solutions (if it is over an infinite field), since the solutions can be expressed in terms of one or more parameters that can take arbitrary values.
+Cramer's rule applies to the case where the coefficient determinant is nonzero. In the 2×2 case, if the coefficient determinant is zero, then the system is inconsistent if the numerator determinants are nonzero, or indeterminate if the numerator determinants are zero.
+
+
+=== Example 1: An Indeterminate System ===
+Consider the linear system
+
+2x−y=84x−2y=16
+By inspection, the second equation is a multiple of the first, so there are infinitely many solutions. Applying Cramer's Rule gives
+
+x=|8−116−2||2−14−2|=00,y=|28416||2−14−2|=00
+which both have zero numerators and denominators, meaning the system has infinitely many solutions and is therefore indeterminate.
+
+
+=== Example 2: An Inconsistent System ===
+Consider the linear system
+
+3x−4y=13x−4y=2
+By inspection, the left hand side of both equations are identical, with different right hand sides. Therefore, the system is inconsistent, meaning there are no solutions. Applying Cramer's Rule gives
+
+x=|1−42−4||3−43−4|=40,y=|3132||3−43−4|=30
+which are both undefined due to division by zero, however the non-zero numerators means the system has no solutions and is therefore inconsistent.
+For 3×3 or higher systems, the only thing one can say when the coefficient determinant equals zero is that if any of the numerator determinants are nonzero, then the system must be inconsistent. However, having all determinants zero does not imply that the system is indeterminate. A simple example where all determinants vanish (equal zero) but the system is still inconsistent is the 3×3 system x+y+z=1, x+y+z=2, x+y+z=3.
+
+
+== Practical Considerations ==
+
+
+=== Computational Complexity ===
+When implemented naively, Cramer's rule is computationally inefficient for systems of more than two or three equations. In the case of n equations in n unknowns, it requires computation of n + 1 determinants, while Gaussian elimination produces the result with the same (up to a constant factor independent of ⁠n⁠) computational complexity as the computation of a single determinant.
+
+
+=== Algorithmic Developments ===
+The Bareiss algorithm is a simple modification of Gaussian elimination that produces in a single computation a matrix whose nonzero entries are the determinants involved in Cramer's rule. 
+In 1983, an algorithm for solving the system using Cramer's rule in n3+O(n2) operations was proposed.
+This algorithm can use permutations exactly like those in the Gaussian method. The algorithm performs intermediate calculations within the coefficient ring, avoiding intermediate rounding-off errors when exact arithmetic is used.
+In 1991, an algorithm with complexity of n32+O(n2) operations was published..
+In 1997, an algorithm for solving a system using Cramer's rule with complexity equal to that of matrix multiplication was proposed.. For example, for the Strassen's Multiplication Algorithm, this algorithm computes the solution in (7/15)nlog2(7)+O(n2) operations.
+
+
+=== Applications and Limitations ===
+Despite the computational inefficiency of Cramer's rule, it still remains an important theoretical tool in linear algebra for studying the mathematical properties of a solution without the need for solving the system, and for engineers and mathematicians working on low dimensional problems by hand with messy decimals. For example, faced with a problem like
+
+2.87761x−3.16534y=7.82234−5.91823x+2.81859y=11.34308
+when only a hand calculator is available, applying Cramer's rule would provide the solution quite efficiently.

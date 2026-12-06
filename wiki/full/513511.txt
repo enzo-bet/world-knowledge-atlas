@@ -1,0 +1,69 @@
+Apriori is an algorithm for frequent item set mining and association rule learning over relational databases. It proceeds by identifying the frequent individual items in the database and extending them to larger and larger item sets as long as those item sets appear sufficiently often in the database. The frequent item sets determined by Apriori can be used to determine association rules which highlight general trends in the database: this has applications in domains such as market basket analysis.
+
+
+== Overview ==
+The Apriori algorithm was proposed by Agrawal and Srikant in 1994. Apriori is designed to operate on databases containing transactions (for example, collections of items bought by customers, or details of a website frequentation or IP addresses). Other algorithms are designed for finding association rules in data having no transactions (Winepi and Minepi), or having no timestamps (DNA sequencing). Each transaction is seen as a set of items (an itemset). Given a threshold C, the Apriori algorithm identifies the item sets which are subsets of at least C transactions in the database.
+Apriori uses a "bottom up" approach, where frequent subsets are extended one item at a time (a step known as candidate generation), and groups of candidates are tested against the data.  The algorithm terminates when no further successful extensions are found.
+Apriori uses breadth-first search and a Hash tree structure to count candidate item sets efficiently. It generates candidate item sets of length k from item sets of length k−1.  Then it prunes the candidates which have an infrequent sub pattern.  According to the downward closure lemma, the candidate set contains all frequent k-length item sets. After that, it scans the transaction database to determine frequent item sets among the candidates.
+The pseudo code for the algorithm is given below for a transaction database T, and a support threshold of ε. Usual set theoretic notation is employed, though note that T is a multiset. Ck is the candidate set for level k. At each step, the algorithm is assumed to generate the candidate sets from the large item sets of the preceding level, heeding the downward closure lemma. count[c] accesses a field of the data structure that represents candidate set c, which is initially assumed to be zero. Many details are omitted below, usually the most important part of the implementation is the data structure used for storing the candidate sets, and counting their frequencies.
+
+Apriori(T, ε)
+    L1 ← {large singleton itemsets}
+    k ← 2
+    while Lk−1 is not empty
+        Ck ← Generate_candidates(Lk−1, k)
+        for transactions t in T
+            Dt ← {c in Ck : c ⊆ t}
+            for candidates c in Dt
+                count[c] ← count[c] + 1
+
+        Lk ← {c in Ck : count[c] ≥ ε}
+        k ← k + 1
+
+    return Union(Lk) over all k
+    
+Generate_candidates(L, k)
+    result ← empty_set()
+    for all p ∈ L, q ∈ L where p and q differ in exactly one element
+        c ← p ∪ q
+        if u ∈ L for all u ⊆ c where |u| = k-1
+            result.add(c)
+    return result
+
+
+== Examples ==
+
+
+=== Example 1 ===
+Consider the following database, where each row is a transaction and each cell is an individual item of the transaction:
+
+The association rules that can be determined from this database are the following: 
+
+100% of sets with α also contain β
+50% of sets with α, β also have ε
+50% of sets with α, β also have θ
+we can also illustrate this through a variety of examples.
+
+
+=== Example 2 ===
+Assume that a large supermarket tracks sales data by stock-keeping unit (SKU) for each item: each item, such as "butter" or "bread", is identified by a numerical SKU. The supermarket has a database of transactions where each transaction is a set of SKUs that were bought together.
+Let the database of transactions consist of following itemsets:
+
+We will use Apriori to determine the frequent item sets of this database. To do this, we will say that an item set is frequent if it appears in at least 3 transactions of the database: the value 3 is the support threshold.
+The first step of Apriori is to count up the number of occurrences, called the support, of each member item separately. By scanning the database for the first time, we obtain the following result
+
+All the itemsets of size 1 have a support of at least 3, so they are all frequent.
+The next step is to generate a list of all pairs of the frequent items.
+For example, regarding the pair {1,2}: the first table of Example 2 shows items 1 and 2 appearing together in three of the itemsets; therefore, we say item {1,2} has support of three.
+
+The pairs {1,2}, {2,3}, {2,4}, and {3,4} all meet or exceed the minimum support of 3, so they are frequent. The pairs {1,3} and {1,4} are not. Now, because {1,3} and {1,4} are not frequent, any larger set which contains {1,3} or {1,4} cannot be frequent. In this way, we can prune sets: we will now look for frequent triples in the database, but we can already exclude all the triples that contain one of these two pairs:
+
+in the example, there are no frequent triplets. {2,3,4} is below the minimal threshold, and the other triplets were excluded because they were super sets of pairs that were already below the threshold.
+We have thus determined the frequent sets of items in the database, and illustrated how some items were not counted because one of their subsets was already known to be below the threshold.
+
+
+== Limitations ==
+Apriori, while historically significant, suffers from a number of inefficiencies or trade-offs, which have spawned other algorithms.  Candidate generation generates large numbers of subsets (The algorithm attempts to load up the candidate set, with as many as possible subsets before each scan of the database).  Bottom-up subset exploration (essentially a breadth-first traversal of the subset lattice)  finds any maximal subset S only after all 2|S|−1 of its proper subsets.
+The algorithm scans the database too many times,  which reduces the overall performance. Due to this, the algorithm assumes that the database is permanently in the memory. 
+Also, both the time and space complexity of this algorithm are very high: O(2|D|), thus exponential, where |D| is the horizontal width (the total number of items) present in the database.
+Later algorithms such as Max-Miner try to identify the maximal frequent item sets without enumerating their subsets, and perform "jumps" in the search space rather than a purely bottom-up approach.

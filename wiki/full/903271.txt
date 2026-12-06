@@ -1,0 +1,42 @@
+The Loschmidt constant or Loschmidt's number (symbol: n0) is the number of particles (atoms or molecules) of an ideal gas per volume (the number density), and usually quoted at standard temperature and pressure. The 2018 CODATA recommended value is 2.686780111...×1025 m−3 at 0 °C and 1 atm. It is named after the Austrian physicist Johann Josef Loschmidt, who was the first to estimate the physical size of molecules in 1865. The term Loschmidt constant is also sometimes used to refer to the Avogadro constant, particularly in German texts.
+By ideal gas law, p0V=NkBT0, and since N=n0V, the Loschmidt constant is given by the relationship
+
+n0=p0kBT0,
+where kB is the Boltzmann constant, p0 is the standard pressure, and T0 is the standard thermodynamic temperature.
+Since the Avogadro constant NA satisfies R=NAk, the Loschmidt constant satisfies
+
+n0=p0NART0,
+where R is the ideal gas constant.
+Being a measure of number density, the Loschmidt constant is used to define the amagat, a practical unit of number density for gases and other substances:
+
+1amagat=n0=2.686 780 111...×1025m−3,
+such that the Loschmidt constant is exactly 1 amagat.
+
+
+== Modern determinations ==
+In the CODATA set of recommended values for physical constants, the Loschmidt constant is calculated from the Avogadro constant and the molar volume of an ideal gas, or equivalently the Boltzmann constant:
+
+n0:=NAVm=p0kBT0,
+where Vm is the molar volume of an ideal gas at the specified temperature and pressure, which can be chosen freely and must be quoted with values of the Loschmidt constant. The Loschmidt constant is exactly defined for exact temperatures and pressures since the 2019 revision of the SI.
+
+
+== First determinations ==
+Loschmidt did not actually calculate a value for the constant which now bears his name, but it is a simple and logical manipulation of his published results. James Clerk Maxwell described the paper in these terms in a public lecture eight years later:
+
+Loschmidt has deduced from the dynamical theory the following remarkable proportion:—As the volume of a gas is to the combined volume of all the molecules contained in it, so is the mean path of a molecule to one-eighth of the diameter of a molecule.
+
+To derive this "remarkable proportion", Loschmidt started from Maxwell's own definition of the mean free path (there is an inconsistency between the result on this page and the page cross-referenced to the mean free path; here appears an additional factor 3/4):
+
+ℓ=34n0πd2,
+where n0 has the same sense as the Loschmidt constant, that is the number of molecules per unit volume, and d is the effective diameter of the molecules (assumed to be spherical). This rearranges to
+
+1n0=163πℓd24,
+where 1/n0 is the volume occupied by each molecule in the gas phase, and πℓd2/4 is the volume of the cylinder made by the molecule in its trajectory between two collisions. However, the true volume of each molecule is given by πd3/6, and so n0πd3/6 is the volume occupied by all the molecules not counting the empty space between them. Loschmidt equated this volume with the volume of the liquified gas. Dividing both sides of the equation by n0πd3/6 has the effect of introducing a factor of Vliquid/Vgas, which Loschmidt called the "condensation coefficient" and which is experimentally measurable. The equation reduces to
+
+d=8VlVgℓ
+relating the diameter of a gas molecule to measurable phenomena. 
+The number density, the constant which now bears Loschmidt's name, can be found by simply substituting the diameter of the molecule into the definition of the mean free path and rearranging:
+
+n0=(VgVl)23256πℓ3.
+Instead of taking this step, Loschmidt decided to estimate the mean diameter of the molecules in air. This was no minor undertaking, as the condensation coefficient was unknown and had to be estimated – it would be another twelve years before Raoul Pictet and Louis Paul Cailletet would liquify nitrogen for the first time. The mean free path was also uncertain. Nevertheless, Loschmidt arrived at a diameter of about one nanometre, of the correct order of magnitude.
+Loschmidt's estimated data for air give a value of n0 = 1.81×1024 m−3. Eight years later, Maxwell was citing a figure of "about 19 million million million" per cm3, or 1.9×1025 m−3.

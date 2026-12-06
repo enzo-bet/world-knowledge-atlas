@@ -1,0 +1,19 @@
+In mathematical analysis, Parseval's identity, named after Marc-Antoine Parseval, is a fundamental result on the summability of the Fourier series of a function.  The identity asserts the equality of the energy of a periodic signal (given as the integral of the squared amplitude of the signal) and the energy of its frequency domain representation (given as the sum of squares of the amplitudes).  Geometrically, it is a generalized Pythagorean theorem for inner-product spaces (which can have an uncountable infinity of basis vectors).
+The identity asserts that the sum of squares of the Fourier coefficients of a function is equal to the integral of the square of the function,
+‖f‖L2(−π,π)2=12π∫−ππ|f(x)|2dx=∑n=−∞∞|f̂(n)|2,
+where the Fourier coefficients f̂(n) of f are given by
+f̂(n)=12π∫−ππf(x)e−inxdx.
+The result holds as stated, provided f is a square-integrable function or, more generally, in Lp space L2[−π,π]. A similar result is the Plancherel theorem, which asserts that the integral of the square of the Fourier transform of a function is equal to the integral of the square of the function itself. In one-dimension, for f∈L2(ℝ),
+∫−∞∞|f̂(ξ)|2dξ=∫−∞∞|f(x)|2dx.
+
+
+== Generalization of the Pythagorean theorem ==
+The identity is related to the Pythagorean theorem in the more general setting of a separable Hilbert space as follows.  Suppose that H is a Hilbert space with inner product ⟨⋅,⋅⟩.  Let (en) be an orthonormal basis of H; i.e., the linear span of the en is dense in H, and the en are mutually orthonormal:
+
+⟨em,en⟩={1if m=n0if m≠n.
+Then Parseval's identity asserts that for every x∈H,
+∑n|⟨x,en⟩|2=‖x‖2.
+This is directly analogous to the Pythagorean theorem in Euclidean geometry, which asserts that the sum of the squares of the components of a vector in an orthonormal basis is equal to the squared length of the vector.  One can recover the Fourier series version of Parseval's identity by letting H be the Hilbert space L2[−π,π], and setting en=einx for n∈ℤ.
+More generally, Parseval's identity holds for arbitrary Hilbert spaces, not necessarily separable. When the Hilbert space is not separable any orthonormal basis is uncountable and we need to generalize the concept of a series to an unconditional sum as follows: let {er}r∈Γ an orthonormal basis of a Hilbert space (where Γ have arbitrary cardinality), then we say that ∑r∈Γarer converges unconditionally if for every ϵ>0 there exists a finite subset A⊂Γ such that
+‖∑r∈Barer−∑r∈Carer‖<ϵ
+for any pair of finite subsets B,C⊂Γ that contains A (that is, such that A⊂B∩C). Note that in this case we are using a net to define the unconditional sum.

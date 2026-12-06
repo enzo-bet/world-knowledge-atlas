@@ -1,0 +1,20 @@
+In mathematics, specifically in number theory, Grimm's conjecture states that, for every set of consecutive composite numbers, there is an equally sized set of prime numbers, and a bijection that maps each composite in the former set to a prime in the latter set that it is divisible by. It was first proposed by Carl Albert Grimm in 1969.
+Though still unproven, the conjecture has been verified for all n<1.9×1010.
+
+
+== Formal statement ==
+If n+1,n+2,…,n+k are all composite numbers, then there is a sequence of distinct prime numbers (pi)i=1k such that pi divides n+i for 1≤i≤k.
+
+
+=== Weaker version ===
+A weaker, though still unproven, version of this conjecture states that if there is no prime in the interval [n+1,n+k], then
+
+∏1≤x≤k(n+x)
+has at least k distinct prime divisors.
+
+
+== Consequences ==
+If Grimm's conjecture is true, then
+
+pi+1−pi≪(pilog⁡pi)1/2
+for all consecutive primes pi and pi+1. This goes well beyond what the Riemann hypothesis would imply about gaps between prime numbers: the Riemann hypothesis only implies an upper bound of O(pi(log⁡pi)).

@@ -1,0 +1,46 @@
+In mathematics, Montgomery's pair correlation conjecture is a conjecture made by Hugh Montgomery (1973) that the pair correlation between pairs of zeros of the Riemann zeta function (normalized to have unit average spacing) is
+
+1−(sin⁡(πu)πu)2,
+which, as Freeman Dyson pointed out to him, is the same as the pair correlation function of random Hermitian matrices.
+
+
+== Conjecture ==
+Under the assumption that the Riemann hypothesis is true.
+Let α≤β be fixed, then the conjecture states
+
+limT→∞#{(γ,γ′):0<γ,γ′≤T and 2πα/log⁡(T)≤γ−γ′≤2πβ/log⁡(T)}T2πlog⁡T=∫αβ1−(sin⁡(πu)πu)2du+δ(α,β),
+where each γ,γ′ is the imaginary part of the non-trivial zeros of Riemann zeta function, that is 12+iγ, and δ(α,β)=1 if 0∈[α,β] and δ(α,β)=0 otherwise.
+
+
+== Explanation ==
+Informally, this means that the chance of finding a zero in a very short interval of length 2πL/log(T) at a distance 2πu/log(T) from a zero 1/2+iT is about L times the expression above. (The factor 2π/log(T) is a normalization factor that can be thought of informally as the average spacing between zeros with imaginary part about T.) Andrew Odlyzko (1987) showed that the conjecture was supported by large-scale computer calculations of the zeros. The conjecture has been extended to correlations of more than two zeros, and also to zeta functions of automorphic representations (Rudnick & Sarnak 1996). In 1982 a student of Montgomery's, Ali Erhan Özlük, proved the pair correlation conjecture for some of Dirichlet's L-functions (A. E. Ozluk (1982)).
+The connection with random unitary matrices could lead to a proof of the Riemann hypothesis (RH). The Hilbert–Pólya conjecture asserts that the zeros of the Riemann Zeta function correspond to the eigenvalues of a linear operator, and implies RH. Some people think this is a promising approach (Andrew Odlyzko (1987)).
+Montgomery was studying the Fourier transform F(x) of the pair correlation function, and showed (assuming the Riemann hypothesis) that it was
+equal to |x| for |x| < 1. His methods were unable to determine it for |x| ≥ 1, but he conjectured that it was equal to 1 for these x, which implies that the pair correlation function is as above. He was also motivated by the notion that the Riemann hypothesis is not a brick wall, and one should feel free to make stronger conjectures.
+
+
+== F(α) conjecture or strong pair correlation conjecture ==
+Let again 12+iγ and 12+iγ′ stand for non-trivial zeros of the Riemann zeta function. Montgomery introduced the function
+
+F(α):=FT(α)=(T2πlog⁡(T))−1∑0<γ,γ′≤TTiα(γ−γ′)w(γ−γ′)
+for T>2,α∈ℝ and some weight function w(u):=4(4+u2).
+Montgomery and Goldston proved under the Riemann hypothesis, that for |α|≤1 this function converges uniformly
+
+F(α)=T−2|α|log⁡(T)(1+ℴ(1))+|α|+ℴ(1),T→∞.
+Montgomery conjectured, which is now known as the F(α) conjecture or strong pair correlation conjecture, that for |α|>1 we have uniform convergence
+
+F(α)=1+ℴ(1),T→∞
+for α in a bounded interval.
+
+
+== Numerical calculation by Odlyzko ==
+
+In the 1980s, motivated by Montgomery's conjecture, Odlyzko began an intensive numerical study of the statistics of the zeros of ζ(s).  He confirmed the distribution of the spacings between non-trivial zeros using detailed numerical calculations and demonstrated that Montgomery's conjecture would be true and that the distribution would agree with the distribution of spacings of GUE random matrix eigenvalues using Cray X-MP. In 1987 he reported the calculations in the paper Andrew Odlyzko (1987).
+For non-trivial zero, 1/2 + iγn, let the normalized spacings be
+
+δn=γn+1−γn2πlog⁡γn2π.
+Then we would expect the following formula as the limit for M,N→∞:
+
+1M{(n,k)∣N≤n≤N+M,k≥0,δn+δn+1+⋯+δn+k∈[α,β]}∼∫αβ(1−(sin⁡πuπu)2)du
+Based on a new algorithm developed by Odlyzko and Arnold Schönhage that allowed them to compute a value of ζ(1/2 + it) in an average time of tε steps, Odlyzko computed millions of zeros at heights around 1020 and gave some evidence for the GUE conjecture.
+The figure contains the first 105 non-trivial zeros of the Riemann zeta function. As more zeros are sampled, the more closely their distribution approximates the shape of the GUE random matrix.

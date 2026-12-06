@@ -1,0 +1,73 @@
+In complex analysis, the residue theorem, sometimes called Cauchy's residue theorem, is a powerful tool to evaluate line integrals of analytic functions over closed curves; it can often be used to compute real integrals and infinite series as well. It generalizes the Cauchy integral theorem and Cauchy's integral formula.  The residue theorem should not be confused with special cases of the generalized Stokes' theorem; however, the latter can be used as a component of its proof.
+
+
+== Statement of Cauchy's residue theorem ==
+
+The statement is as follows:
+
+Residue theorem: Let U be a simply connected open subset of the complex plane containing a finite list of points ⁠a1,…,an⁠, ⁠U0=U∖{a1,…,an}⁠, and a function f holomorphic on ⁠U0⁠. Letting γ be a closed rectifiable curve in ⁠U0⁠, and denoting the residue of f at each point ak by Res⁡(f,ak) and the winding number of γ around ak by ⁠I⁡(γ,ak)⁠, the line integral of f around γ is equal to 2πi times the sum of residues, each counted as many times as γ winds around the respective point:
+∮γf(z)dz=2πi∑k=1nI⁡(γ,ak)Res⁡(f,ak).
+If γ is a positively oriented simple closed curve, I⁡(γ,ak) is 1 if ak is in the interior of γ and 0 if not, therefore
+∮γf(z)dz=2πi∑Res⁡(f,ak)
+with the sum over those ak inside ⁠γ⁠.
+
+The relationship of the residue theorem to Stokes' theorem is given by the Jordan curve theorem.  The general plane curve γ must first be reduced to a set of simple closed curves {γi} whose total is equivalent to γ for integration purposes; this reduces the problem to finding the integral of fdz along a Jordan curve γi with interior ⁠V⁠. The requirement that f be holomorphic on U0=U∖{ak} is equivalent to the statement that the exterior derivative d(fdz)=0 on ⁠U0⁠.  Thus if two planar regions V and W of U enclose the same subset {aj} of ⁠{ak}⁠, the regions V∖W and W∖V lie entirely in ⁠U0⁠, hence
+∫V∖Wd(fdz)−∫W∖Vd(fdz)
+is well-defined and equal to zero. Consequently, the contour integral of fdz along γj=∂V is equal to the sum of a set of integrals along paths ⁠γj⁠, each enclosing an arbitrarily small region around a single aj — the residues of f (up to the conventional factor 2πi at ⁠{aj}⁠. Summing over ⁠{γj}⁠, we recover the final expression of the contour integral in terms of the winding numbers ⁠{I⁡(γ,ak)}⁠.
+In order to evaluate real integrals, the residue theorem is used in the following manner: the integrand is extended to the complex plane and its residues are computed (which is usually easy), and a part of the real axis is extended to a closed curve by attaching a half-circle in the upper or lower half-plane, forming a semicircle. The integral over this curve can then be computed using the residue theorem. Often, the half-circle part of the integral will tend towards zero as the radius of the half-circle grows, leaving only the real-axis part of the integral, the one we were originally interested in.
+
+
+== Calculation of residues ==
+
+
+== Examples ==
+
+
+=== An integral along the real axis ===
+The integral
+∫−∞∞eitxx2+1dx
+
+arises in probability theory when calculating the characteristic function of the Cauchy distribution. It resists the techniques of elementary calculus but can be evaluated by expressing it as a limit of contour integrals.
+Suppose t > 0 and define the contour C that goes along the real line from −a to a and then counterclockwise along a semicircle centered at 0 from a to −a. Take a to be greater than 1, so that the imaginary unit i is enclosed within the curve.  Now consider the contour integral
+∫Cf(z)dz=∫Ceitzz2+1dz.
+Since eitz is an entire function (having no singularities at any point in the complex plane), this function has singularities only where the denominator z2 + 1 is zero. Since z2 + 1 = (z + i)(z − i), that happens only where z = i or z = −i. Only one of those points is in the region bounded by this contour. Because f(z) is
+eitzz2+1=eitz2i(1z−i−1z+i)=eitz2i(z−i)−eitz2i(z+i),
+the residue of f(z) at z = i is
+Resz=if(z)=e−t2i.
+According to the residue theorem, then, we have
+∫Cf(z)dz=2πi⋅Resz=if(z)=2πie−t2i=πe−t.
+The contour C may be split into a straight part and a curved arc, so that
+∫straightf(z)dz+∫arcf(z)dz=πe−t
+and thus
+∫−aaf(z)dz=πe−t−∫arcf(z)dz.
+Using some estimations, we have
+|∫arceitzz2+1dz|≤πa⋅suparc|eitzz2+1|≤πa⋅suparc1|z2+1|≤πaa2−1,
+and
+lima→∞πaa2−1=0.
+The estimate on the numerator follows since t > 0, and for complex numbers z along the arc (which lies in the upper half-plane), the argument φ of z lies between 0 and π.  So,
+|eitz|=|eit|z|(cos⁡φ+isin⁡φ)|=|e−t|z|sin⁡φ+it|z|cos⁡φ|=e−t|z|sin⁡φ≤1.
+Therefore,
+∫−∞∞eitzz2+1dz=πe−t.
+If t < 0 then a similar argument with an arc C′ that winds around −i rather than i shows that
+
+∫−∞∞eitzz2+1dz=πet,
+and finally we have
+∫−∞∞eitzz2+1dz=πe−|t|.
+(If t = 0 then the integral yields immediately to elementary calculus methods and its value is π.)
+
+
+=== Evaluating zeta functions ===
+The fact that π cot(πz) has simple poles with residue 1 at each integer can be used to compute the sum
+∑n=−∞∞f(n).
+Consider, for example, f(z) = z−2. Let ΓN be the rectangle that is the boundary of [−N − ⁠1/2⁠, N + ⁠1/2⁠]2 with positive orientation, with an integer N. By the residue formula,
+12πi∫ΓNf(z)πcot⁡(πz)dz=Resz=0+∑n=−Nn≠0Nn−2.
+The left-hand side goes to zero as N → ∞ since |cot⁡(πz)| is uniformly bounded on the contour, thanks to using x=±(12+N) on the left and right side of the contour, and so the integrand has order O(N−2) over the entire contour. On the other hand,
+z2cot⁡(z2)=1−B2z22!+⋯ where the Bernoulli number ⁠B2=16⁠.
+(In fact, ⁠z/2⁠ cot(⁠z/2⁠) = ⁠iz/1 − e−iz⁠ − ⁠iz/2⁠.) Thus, the residue Resz=0 is −⁠π2/3⁠. We conclude:
+∑n=1∞1n2=π26
+which is a proof of the Basel problem.
+The same argument works for all f(x)=x−2n where n is a positive integer, giving usζ(2n)=(−1)n+1B2n(2π)2n2(2n)!. The trick does not work when ⁠f(x)=x−2n−1⁠, since in this case, the residue at zero vanishes, and we obtain the useless identity ⁠0+ζ(2n+1)−ζ(2n+1)=0⁠.
+
+
+=== Evaluating Eisenstein series ===
+The same trick can be used to establish the sum of the Eisenstein series:πcot⁡(πz)=limN→∞∑n=−NN(z−n)−1.

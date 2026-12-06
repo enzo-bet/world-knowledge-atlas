@@ -1,0 +1,136 @@
+In physics, canonical quantization is a procedure for quantizing a classical theory, while attempting to preserve the formal structure, such as symmetries, of the classical theory to the greatest extent possible.
+Historically, this was not quite Werner Heisenberg's route to obtaining quantum mechanics, but Paul Dirac introduced it in his 1926 doctoral thesis, the "method of classical analogy" for quantization, and detailed it in his classic text Principles of Quantum Mechanics. The word canonical arises from the Hamiltonian approach to classical mechanics, in which a system's dynamics is generated via canonical Poisson brackets, a structure which is only partially preserved in canonical quantization.
+This method was further used by Paul Dirac in the context of quantum field theory, in his construction of quantum electrodynamics. In the field theory context, it is also called the second quantization of fields, in contrast to the semi-classical first quantization of single particles. Second quantization is required to model the combination of special relativity and quantum mechanics.
+
+
+== History ==
+
+When it was first developed, quantum physics dealt only with the quantization of the motion of particles, leaving the electromagnetic field as a classical field, hence the name quantum mechanics.
+Later the electromagnetic field was also quantized, and even the particles themselves became represented through quantized fields, resulting in the development of quantum electrodynamics (QED) and quantum field theory in general. Thus, by convention, the original form of particle quantum mechanics is denoted first quantization, while quantum field theory is formulated in the language of second quantization. The term "second quantization" first appeared in a 1927 paper by Pascual Jordan. The term "first quantization" was introduced as a counterpoint.
+
+
+== First quantization ==
+
+
+=== Single-particle systems ===
+The following exposition is based on Dirac's treatise on quantum mechanics.
+In the classical mechanics of a particle, there are dynamic variables which are called coordinates (x) and momenta (p). These specify the state of a classical system. The canonical structure (also known as the symplectic structure) of classical mechanics consists of Poisson brackets enclosing these variables, such as {x, p} = 1. All transformations of variables which preserve these brackets are allowed as canonical transformations in classical mechanics. Motion itself is such a canonical transformation.
+By contrast, in quantum mechanics, all significant features of a particle are contained in a state |ψ⟩, called a quantum state. Observables are represented by operators acting on a Hilbert space of such quantum states.
+The eigenvalue of an operator acting on one of its eigenstates represents the value of a measurement on the particle thus represented. For example, the energy is read off by the Hamiltonian operator Ĥ acting on a state |ψn⟩, yielding
+Ĥ|ψn⟩=En|ψn⟩,
+where En is the characteristic energy associated to this |ψn⟩ eigenstate.
+Any state could be represented as a linear combination of eigenstates of energy; for example,
+|ψ⟩=∑n=0∞an|ψn⟩,where an are constant coefficients.
+As in classical mechanics, all dynamical operators can be represented by functions of the position and momentum ones, X̂ and P̂, respectively. The connection between this representation and the more usual wavefunction representation is given by the eigenstate of the position operator X̂ representing a particle at position x, which is denoted by an element |x⟩ in the Hilbert space, and which satisfies X̂|x⟩=x|x⟩. Then, ψ(x)=⟨x|ψ⟩.
+Likewise, the eigenstates |p⟩ of the momentum operator P̂ specify the momentum representation: ψ(p)=⟨p|ψ⟩.
+The central relation between these operators is a quantum analog of the above Poisson bracket of classical mechanics, the canonical commutation relation,
+[X̂,P̂]=X̂P̂−P̂X̂=iℏ.
+This relation encodes (and formally leads to) the uncertainty principle, in the form Δx Δp ≥ ħ/2. This algebraic structure may be thus considered as the quantum analog of the canonical structure of classical mechanics.
+
+
+=== Many-particle systems ===
+When turning to many particle systems, i.e., systems containing N identical particles (particles characterized by the same quantum numbers such as mass, charge and spin), it is necessary to extend the single-particle state function ψ(𝐫) to the N-particle state function ψ(𝐫1,𝐫2,…,𝐫N). A fundamental difference between classical and quantum mechanics concerns the concept of indistinguishability of identical particles. Only two species of particles are thus possible in quantum physics, the so-called bosons and fermions which obey the following rules for each kind of particle:
+
+for bosons: ψ(𝐫1,…,𝐫j,…,𝐫k,…,𝐫N)=+ψ(𝐫1,…,𝐫k,…,𝐫j,…,𝐫N),
+for fermions: ψ(𝐫1,…,𝐫j,…,𝐫k,…,𝐫N)=−ψ(𝐫1,…,𝐫k,…,𝐫j,…,𝐫N),
+where we have interchanged two coordinates (𝐫j,𝐫k) of the state function. The usual wave function is obtained using the Slater determinant and the identical particles theory. Using this basis, it is possible to solve various many-particle problems.
+
+
+== Issues and limitations ==
+
+
+=== Classical and quantum brackets ===
+Canonical quantization supplants Poisson brackets  by commutators:
+
+
+=== Groenewold's theorem ===
+One concrete version of the above impossibility claim is Groenewold's theorem (after Dutch theoretical physicist Hilbrand J. Groenewold), which we describe for a system with one degree of freedom for simplicity. Let us accept the following "ground rules" for the map Q. First, Q should send the constant function 1 to the identity operator. Second, Q should take x and p to the usual position and momentum operators X and P. Third, Q should take a polynomial in x and p to a "polynomial" in X and P, that is, a finite linear combinations of products of X and P, which may be taken in any desired order. In its simplest form, Groenewold's theorem says that there is no map satisfying the above ground rules and also the bracket condition
+Q{f,g}=1iℏ[Qf,Qg]
+for all polynomials f and g.
+Actually, the nonexistence of such a map occurs already by the time we reach polynomials of degree four. Note that the Poisson bracket of two polynomials of degree four has degree six, so it does not exactly make sense to require a map on polynomials of degree four to respect the bracket condition. We can, however, require that the bracket condition holds when f and g have degree three. Groenewold's theorem can be stated as follows:
+
+The proof can be outlined as follows. Suppose we first try to find a quantization map on polynomials of degree less than or equal to three satisfying the bracket condition whenever f has degree less than or equal to two and g has degree less than or equal to two. Then there is precisely one such map, and it is the Weyl quantization. The impossibility result now is obtained by writing the same polynomial of degree four as a Poisson bracket of polynomials of degree three in two different ways. Specifically, we have
+x2p2=19{x3,p3}=13{x2p,xp2}
+On the other hand, we have already seen that if there is going to be a quantization map on polynomials of degree three, it must be the Weyl quantization; that is, we have already determined the only possible quantization of all the cubic polynomials above.
+The argument is finished by computing by brute force that
+19[Q(x3),Q(p3)]
+does not coincide with
+13[Q(x2p),Q(xp2)].
+Thus, we have two incompatible requirements for the value of Q(x2p2).
+
+
+=== Axioms for quantization ===
+If Q represents the quantization map that acts on functions f in classical phase space, then the following properties are usually considered desirable:
+
+Qxψ=xψ and Qpψ=−iℏ∂xψ      (elementary position/momentum operators)
+f⟼Qf     is a linear map
+[Qf,Qg]=iℏQ{f,g}     (Poisson bracket)
+Qg∘f=g(Qf)     (von Neumann rule).
+However, not only are these four properties mutually inconsistent, any three of them are also inconsistent! As it turns out, the only pairs of these properties that lead to self-consistent, nontrivial solutions are 2 & 3, and possibly 1 & 3 or 1 & 4. Accepting properties 1 & 2, along with a weaker condition that 3 be true only asymptotically in the limit ħ→0 (see Moyal bracket), leads to deformation quantization, and some extraneous information must be provided, as in the standard theories utilized in most of physics. Accepting properties 1 & 2 & 3 but restricting the space of quantizable observables to exclude terms such as the cubic ones in the above example amounts to geometric quantization.
+
+
+== Second quantization: field theory ==
+
+Quantum mechanics was successful at describing non-relativistic systems with fixed numbers of particles, but a new framework was needed to describe systems in which particles can be created or destroyed, for example, the electromagnetic field, considered as a collection of photons. It was eventually realized that special relativity was inconsistent with single-particle quantum mechanics, so that all particles are now described relativistically by quantum fields.
+When the canonical quantization procedure is applied to a field, such as the electromagnetic field, the classical field variables become quantum operators. Thus, the normal modes comprising the amplitude of the field are simple oscillators, each of which is quantized in standard first quantization, above, without ambiguity. The resulting quanta are identified with individual particles or excitations. For example, the quanta of the electromagnetic field are identified with photons. Unlike first quantization, conventional second quantization is completely unambiguous, in effect a functor, since the constituent set of its oscillators are quantized unambiguously.
+Historically, quantizing the classical theory of a single particle gave rise to a wavefunction. The classical equations of motion of a field are typically identical in form to the (quantum) equations for the wave-function of one of its quanta. For example, the Klein–Gordon equation is the classical equation of motion for a free scalar field, but also the quantum equation for a scalar particle wave-function. This meant that quantizing a field appeared to be similar to quantizing a theory that was already quantized, leading to the fanciful term second quantization in the early literature, which is still used to describe field quantization, even though the modern interpretation detailed is different.
+One drawback to canonical quantization for a relativistic field is that by relying on the Hamiltonian to determine time dependence, relativistic invariance is no longer manifest. Thus it is necessary to check that relativistic invariance is not lost. Alternatively, the Feynman integral approach is available for quantizing relativistic fields, and is manifestly invariant. For non-relativistic field theories, such as those used in condensed matter physics, Lorentz invariance is not an issue.
+
+
+=== Field operators ===
+Quantum mechanically, the variables of a field (such as the field's amplitude at a given point) are represented by operators on a Hilbert space. In general, all observables are constructed as operators on the Hilbert space, and the time-evolution of the operators is governed by the Hamiltonian, which must be a positive operator. A state |0⟩ annihilated by the Hamiltonian must be identified as the vacuum state, which is the basis for building all other states. In a non-interacting (free) field theory, the vacuum is normally identified as a state containing zero particles. In a theory with interacting particles, identifying the vacuum is more subtle, due to vacuum polarization, which implies that the physical vacuum in quantum field theory is never really empty. For further elaboration, see the articles on the quantum mechanical vacuum and the vacuum of quantum chromodynamics. The details of the canonical quantization depend on the field being quantized, and whether it is free or interacting.
+
+
+==== Real scalar field ====
+A scalar field theory provides a good example of the canonical quantization procedure. Classically, a scalar field is a collection of an infinity of oscillator normal modes. It suffices to consider a 1+1-dimensional space-time ℝ×S1, in which the spatial direction is compactified to a circle of circumference 2π, rendering the momenta discrete.
+The classical Lagrangian density describes an infinity of coupled harmonic oscillators, labelled by x which is now a label (and not the displacement dynamical variable to be quantized), denoted by the classical field φ,
+ℒ(ϕ)=12(∂tϕ)2−12(∂xϕ)2−12m2ϕ2−V(ϕ),
+where V(φ) is a potential term, often taken to be a polynomial or monomial of degree 3 or higher. The action functional is
+S(ϕ)=∫ℒ(ϕ)dxdt=∫L(ϕ,∂tϕ)dt.The canonical momentum obtained via the Legendre transformation using the action L is π=∂tϕ, and the classical Hamiltonian is found to be
+H(ϕ,π)=∫dx[12π2+12(∂xϕ)2+12m2ϕ2+V(ϕ)].
+Canonical quantization treats the variables φ and π as operators with canonical commutation relations at time t= 0, given by
+[ϕ(x),ϕ(y)]=0,  [π(x),π(y)]=0,  [ϕ(x),π(y)]=iℏδ(x−y).
+Operators constructed from φ and π can then formally be defined at other times via the time-evolution generated by the Hamiltonian,
+𝒪(t)=eitH𝒪e−itH.
+However, since φ and π no longer commute, this expression is ambiguous at the quantum level. The problem is to construct a representation of the relevant operators 𝒪 on a Hilbert space ℋ and to construct a positive operator H as a quantum operator on this Hilbert space in such a way that it gives this evolution for the operators 𝒪 as given by the preceding equation, and to show that ℋ contains a vacuum state |0⟩ on which H has zero eigenvalue. In practice, this construction is a difficult problem for interacting field theories, and has been solved completely only in a few simple cases via the methods of constructive quantum field theory. Many of these issues can be sidestepped using the Feynman integral as described for a particular V(φ) in the article on scalar field theory.
+In the case of a free field, with V(φ) = 0, the quantization procedure is relatively straightforward. It is convenient to Fourier transform the fields, so that
+ϕk=∫ϕ(x)e−ikxdx,  πk=∫π(x)e−ikxdx.
+The reality of the fields implies that
+ϕ−k=ϕk†,   π−k=πk†.The classical Hamiltonian may be expanded in Fourier modes as
+H=12∑k=−∞∞[πkπk†+ωk2ϕkϕk†],
+where ωk=k2+m2.
+This Hamiltonian is thus recognizable as an infinite sum of classical normal mode oscillator excitations φk, each one of which is quantized in the standard manner, so the free quantum Hamiltonian looks identical. It is the φks that have become operators obeying the standard commutation relations, [φk, πk†] = [φk†, πk] = iħ, with all others vanishing. The collective Hilbert space of all these oscillators is thus constructed using creation and annihilation operators constructed from these modes,
+ak=12ℏωk(ωkϕk+iπk),  ak†=12ℏωk(ωkϕk†−iπk†),
+for which [ak, ak†] = 1 for all k, with all other commutators vanishing.
+The vacuum |0⟩ is taken to be annihilated by all of the ak, and ℋ is the Hilbert space constructed by applying any combination of the infinite collection of creation operators ak† to |0⟩. This Hilbert space is called Fock space. For each k, this construction is identical to a quantum harmonic oscillator. The quantum field is an infinite array of quantum oscillators. The quantum Hamiltonian then amounts to
+H=∑k=−∞∞ℏωkak†ak=∑k=−∞∞ℏωkNk,where Nk may be interpreted as the number operator giving the number of particles in a state with momentum k.
+This Hamiltonian differs from the previous expression by the subtraction of the zero-point energy  ħωk/2 of each harmonic oscillator. This satisfies the condition that H must annihilate the vacuum, without affecting the time-evolution of operators via the above exponentiation operation. This subtraction of the zero-point energy may be considered to be a resolution of the quantum operator ordering ambiguity, since it is equivalent to requiring that all creation operators appear to the left of annihilation operators in the expansion of the Hamiltonian. This procedure is known as Wick ordering or normal ordering.
+
+
+==== Other fields ====
+All other fields can be quantized by a generalization of this procedure. Vector or tensor fields simply have more components, and independent creation and destruction operators must be introduced for each independent component. If a field has any internal symmetry, then creation and destruction operators must be introduced for each component of the field related to this symmetry as well. If there is a gauge symmetry, then the number of independent components of the field must be carefully analyzed to avoid over-counting equivalent configurations, and gauge-fixing may be applied if needed.
+It turns out that commutation relations are useful only for quantizing bosons, for which the occupancy number of any state is unlimited. To quantize fermions, which satisfy the Pauli exclusion principle, anti-commutators are needed. These are defined by {A, B} = AB + BA.
+When quantizing fermions, the fields are expanded in creation and annihilation operators, θk†, θk, which satisfy
+{θk,θl†}=δkl,  {θk,θl}=0,  {θk†,θl†}=0.
+The states are constructed on a vacuum |0⟩ annihilated by the θk, and the Fock space is built by applying all products of creation operators θk† to |0⟩. Pauli's exclusion principle is satisfied, because (θk†)2|0⟩=0, by virtue of the anti-commutation relations.
+
+
+=== Condensates ===
+The construction of the scalar field states above assumed that the potential was minimized at φ = 0, so that the vacuum minimizing the Hamiltonian satisfies ⟨φ⟩ = 0, indicating that the vacuum expectation value (VEV) of the field is zero. In cases involving spontaneous symmetry breaking, it is possible to have a non-zero VEV, because the potential is minimized for a value φ = v . This occurs for example, if V(φ) = gφ4 − 2m2φ2 with g > 0 and m2 > 0, for which the minimum energy is found at v = ±m/√g. The value of v in one of these vacua may be considered as condensate of the field φ. Canonical quantization then can be carried out for the shifted field  φ(x,t) − v, and particle states with respect to the shifted vacuum are defined by quantizing the shifted field. This construction is utilized in the Higgs mechanism in the Standard Model of particle physics.
+
+
+== Mathematical quantization ==
+
+
+=== Deformation quantization ===
+The classical theory is described using a spacelike foliation of spacetime with the state at each slice being described by an element of a symplectic manifold with the time evolution given by the symplectomorphism generated by a Hamiltonian function over the symplectic manifold. The quantum algebra of "operators" is an ħ-deformation of the algebra of smooth functions over the symplectic space such that the leading term in the Taylor expansion over ħ of the commutator  [A, B] expressed in the phase space formulation is iħ{A, B} . (Here, the curly braces denote the Poisson bracket. The subleading terms are all encoded in the Moyal bracket, the suitable quantum deformation of the Poisson bracket.) In general, for the quantities (observables) involved,
+and providing the arguments of such brackets, ħ-deformations are highly nonunique—quantization is an "art", and is specified by the physical context.
+(Two different quantum systems may represent two different, inequivalent, deformations of the same classical limit,  ħ → 0.)
+Now, one looks for unitary representations of this quantum algebra. With respect to such a unitary representation, a symplectomorphism in the classical theory would now deform to a (metaplectic) unitary transformation. In particular, the time evolution symplectomorphism generated by the classical Hamiltonian deforms to a unitary transformation generated by the corresponding quantum Hamiltonian.
+A further generalization is to consider a Poisson manifold instead of a symplectic space for the classical theory and perform an ħ-deformation of the corresponding Poisson algebra or even Poisson supermanifolds.
+
+
+=== Geometric quantization ===
+
+In contrast to the theory of deformation quantization described above, geometric quantization seeks to construct an actual Hilbert space and operators on it. Starting with a symplectic manifold M, one first constructs a prequantum Hilbert space consisting of the space of square-integrable sections of an appropriate line bundle over M. On this space, one can map all classical observables to operators on the prequantum Hilbert space, with the commutator corresponding exactly to the Poisson bracket. The prequantum Hilbert space, however, is clearly too big to describe the quantization of M.
+One then proceeds by choosing a polarization, that is (roughly), a choice of n variables on the 2n-dimensional phase space. The quantum Hilbert space is then the space of sections that depend only on the n chosen variables, in the sense that they are covariantly constant in the other n directions. If the chosen variables are real, we get something like the traditional Schrödinger Hilbert space. If the chosen variables are complex, we get something like the Segal–Bargmann space.

@@ -1,0 +1,71 @@
+In geometry, a circular segment or disk segment (symbol: ⌓) is a region of a disk which is "cut off" from the rest of the disk by a straight line. The complete line is known as a secant, and the section inside the disk as a chord.
+More formally, a circular segment is a plane region bounded by a circular arc (of less than π radians by convention) and the circular chord connecting its endpoints.
+
+
+== Formulae ==
+Let R be the radius of the arc which forms part of the perimeter of the segment, θ the central angle subtending the arc in radians,  c the chord length, s the arc length, h the sagitta (height) of the segment, d the apothem of the segment, and a the area of the segment.
+Usually, chord length and height are given or measured, and sometimes the arc length as part of the perimeter, and the unknowns are area and sometimes arc length.  These can't be calculated simply from chord length and height, so two intermediate quantities, the radius and central angle are usually calculated first. 
+
+
+=== Radius and central angle ===
+The radius is:
+
+R=h2+c28h
+The central angle is
+
+θ=2arcsin⁡c2R
+
+
+=== Chord length and height ===
+The chord length and height can be back-computed from radius and central angle by:
+The chord length is
+
+c=2Rsin⁡θ2=R2(1−cos⁡θ)
+c=2R2−(R−h)2=22Rh−h2
+The sagitta is
+
+h=R−R2−c24=R(1−cos⁡θ2)=R(1−1+cos⁡θ2)=c2tan⁡θ4
+The apothem is
+
+d=R−h=R2−c24=Rcos⁡θ2
+
+
+=== Arc length and area ===
+The arc length, from the familiar geometry of a circle, is
+
+s=θR
+The area a of the circular segment is equal to the area of the circular sector minus the area of the triangular portion (using the double angle formula to get an equation in terms of θ):
+
+a=R22(θ−sin⁡θ)
+In terms of c and R,
+
+a=R22(2arcsin⁡c2R−sin⁡(2arcsin⁡c2R))=R2(arcsin⁡c2R−c2R1−(c2R)2)
+In terms of R and h,
+
+a=R2arccos⁡(1−hR)−(R−h)h(2R−h)
+In terms of c and h,
+
+a=(c28h+h2)2arccos⁡(c2−4h2c2+4h2)−c16h(c2−4h2)
+What can be stated is that as the central angle gets smaller (or alternately the radius gets larger), the area a rapidly and asymptotically approaches 23c⋅h. If θ≪1, a=23c⋅h is a substantially good approximation.
+If c is held constant, and the radius is allowed to vary, then we have∂a∂s=R
+As the central angle approaches π, the area of the segment is converging to the area of a semicircle, πR22, so a good approximation is a delta offset from the latter area: 
+
+a≈πR22−(R+c2)(R−h) for h>.75R
+As an example, the area is one quarter the circle when θ ~ 2.31 radians (132.3°) corresponding to a height of ~59.6% and a chord length of ~183% of the radius.
+
+
+=== Other properties ===
+The perimeter p  is the arclength plus the chord length:
+
+p=c+s=c+θR
+Proportion of the whole area of the circle:
+
+aA=θ−sin⁡θ2π
+
+
+== Applications ==
+The area formula can be used in calculating the volume of a partially-filled cylindrical tank lying horizontally.
+In the design of windows or doors with rounded tops, c and h may be the only known values and can be used to calculate R for the draftsman's compass setting.
+One can reconstruct the full dimensions of a complete circular object from fragments by measuring the arc length and the chord length of the fragment.
+To check hole positions on a circular pattern. Especially useful for quality checking on machined products.
+For calculating the area or locating the centroid of a planar shape that contains circular segments.

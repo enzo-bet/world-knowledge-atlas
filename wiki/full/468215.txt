@@ -1,0 +1,49 @@
+HomoloGene, a tool of the United States National Center for Biotechnology Information (NCBI), is a system for automated detection of homologs (similarity attributable to descent from a common ancestor) among the annotated genes of several completely sequenced eukaryotic genomes.
+The HomoloGene processing consists of the protein analysis from the input organisms. Sequences are compared using blastp, then matched up and put into groups, using a taxonomic tree built from sequence similarity, where closer related organisms are matched up first, and then further organisms are added to the tree. The protein alignments are mapped back to their corresponding DNA sequences, and then distance metrics as molecular distances Jukes and Cantor (1969), Ka/Ks ratio can be calculated.
+The sequences are matched up by using a heuristic algorithm for maximizing the score globally, rather than locally, in a bipartite matching (see complete bipartite graph). And then it calculates the statistical significance of each match. Cutoffs are made per position and Ks values are set to prevent false "orthologs" from being grouped together. “Paralogs” are identified by finding sequences that are closer within species than other species.
+This resource ceased making updates in 2014.
+
+
+== Input organisms ==
+
+
+=== Metazoa ===
+
+
+==== Vertebrates ====
+"Homo sapiens, Pan troglodytes, Mus musculus, Rattus norvegicus, Canis lupus familiaris, Bos taurus, Gallus gallus, Xenopus tropicalis, Danio rerio"
+
+
+==== Invertebrates ====
+"Drosophila melanogaster, Anopheles gambiae, Caenorhabditis elegans"
+
+
+=== Fungi ===
+"Saccharomyces cerevisiae, Schizosaccharomyces pombe, Kluyveromyces lactis, Eremothecium gossypii, Magnaporthe grisea,  Neurospora crassa"
+
+
+=== Plants ===
+
+
+==== Dicots ====
+"Arabidopsis thaliana"
+
+
+==== Monocots ====
+"Oryza sativa"
+
+
+=== Protista ===
+"Plasmodium falciparum".
+
+
+== Interface ==
+The HomoloGene is linked to all Entrez databases and based on homology and phenotype information of these links: 
+
+Mouse Genome Informatics (MGI),
+Zebrafish Information Network (ZFIN),
+Saccharomyces Genome Database (SGD),
+Clusters of Orthologous Groups (COG),
+FlyBase,
+Online Mendelian Inheritance in Man (OMIM)
+As a result, HomoloGene displays information about Genes, Proteins, Phenotypes, and Conserved Domains.

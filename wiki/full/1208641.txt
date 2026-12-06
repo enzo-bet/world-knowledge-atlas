@@ -1,0 +1,27 @@
+The diamond-square algorithm is a method for generating heightmaps for computer graphics. It is a slightly better algorithm than the three-dimensional implementation of the midpoint displacement algorithm, which produces two-dimensional landscapes.  It is also known as the random midpoint displacement fractal, the cloud fractal or the plasma fractal, because of the plasma effect produced when applied.
+The idea was first introduced by Fournier, Fussell and Carpenter at SIGGRAPH in 1982.
+The diamond-square algorithm starts with a two-dimensional grid, then randomly generates terrain height from four seed values arranged in a grid of points so that the entire plane is covered in squares.
+
+
+== Description ==
+The diamond-square algorithm begins with a two-dimensional square array of width and height 2n + 1.  The four corner points of the array must first be set to initial values.
+The diamond and square steps are then performed alternately until all array values have been set.
+
+The diamond step: For each square in the array, set the midpoint of that square to be the average of the four corner points plus a random value.
+The square step: For each diamond in the array, set the midpoint of that diamond to be the average of the four corner points plus a random value.
+Each random value is multiplied by a scaling multiplier, which decreases each iteration by a factor of 2−h, where h is a value between 0.0 and 1.0 (lower values produce rougher terrain).
+During the square steps, points located on the edges of the array will have only three adjacent values set, rather than four.  There are a number of ways to handle this complication - the simplest being to take the average of just the three adjacent values.  Another option is to 'wrap around', taking the fourth value from the other side of the array.  When used with consistent initial corner values, this method also allows generated fractals to be stitched together without discontinuities.
+
+
+== Visualization ==
+The image below shows the steps involved in running the diamond-square algorithm on a 5 × 5 array.
+
+
+== Applications ==
+This algorithm can be used to generate realistic-looking landscapes, and different implementations are used in computer graphics software such as Terragen. It is also applicable as a common component in procedural textures.
+
+
+== Artifacts and extensions ==
+The diamond-square algorithm was analyzed by Gavin S. P. Miller in SIGGRAPH 1986 who described it as flawed because the algorithm produces noticeable vertical and horizontal "creases" due to the most significant perturbation taking place in a rectangular grid. The grid artifacts were addressed in a generalized algorithm introduced by J.P. Lewis. In this variant the weights on the neighboring points are obtained by solving
+a small linear system motivated by estimation theory, rather than being fixed. The Lewis algorithm also allows the synthesis of non-fractal heightmaps such as rolling hills or ocean waves.
+Similar results can be efficiently obtained with Fourier synthesis, although the possibility of adaptive refinement is lost. The diamond-square algorithm and its refinements are reviewed in Peitgen and Saupe's book "The Science of Fractal Images".

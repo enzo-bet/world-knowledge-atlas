@@ -1,0 +1,504 @@
+In probability theory, statistics and related fields, a Poisson point process (also known as: Poisson random measure, Poisson random point field and Poisson point field) is a type of mathematical object that consists of points randomly located on a mathematical space with the essential feature that the points occur independently of one another.  The process's name derives from the fact that the number of points in any given finite region follows a Poisson distribution. The process and the distribution are named after French mathematician Siméon Denis Poisson. The process itself was discovered independently and repeatedly in several settings, including experiments on radioactive decay, telephone call arrivals and actuarial science.
+This point process is used as a mathematical model for seemingly random processes in numerous disciplines including  astronomy, biology, ecology, geology, seismology, physics, economics, image processing, and telecommunications.
+The Poisson point process is often defined on the real number line, where it can be viewed as a stochastic process. It is used, for example, in queueing theory to model random events distributed in time, such as the arrival of customers at a store, phone calls at a telephone exchange, or the occurrence of earthquakes. In the plane, the point process—also known as a spatial Poisson process—can represent the locations of scattered objects such as transmitters in a wireless network, particles colliding into a particle detector, or trees in a forest. The process is widely used in mathematical models and in related fields, including spatial point processes, stochastic geometry, spatial statistics and continuum percolation theory.
+The point process depends on a single mathematical object, which, depending on the context, may be a constant, a locally integrable function or, in more general settings, a Radon measure. In the first case, the constant, known as the rate or intensity, is the average density of the points in the Poisson process located in some region of space. The resulting point process is called a homogeneous  or stationary Poisson point process. In the second case, the point process is called an inhomogeneous or nonhomogeneous Poisson point process, and the average density of points depend on the location of the underlying space of the Poisson point process. The word point is often omitted, but there are other Poisson processes of objects, which, instead of points, consist of more complicated mathematical objects such as lines and polygons, and such processes can be based on the Poisson point process. Both the homogeneous and nonhomogeneous Poisson point processes are particular cases of the generalized renewal process.
+
+
+== Overview of definitions ==
+Depending on the setting, the process has several equivalent definitions as well as definitions of varying generality owing to its many applications and characterizations. The Poisson point process can be defined, studied and used in one dimension, for example, on the real line, where it can be interpreted as a counting process or part of a queueing model; in higher dimensions such as the plane where it plays a role in stochastic geometry and spatial statistics; or on more general mathematical spaces. Consequently, the notation, terminology and level of mathematical rigour used to define and study the Poisson point process and points processes in general vary according to the context.
+Despite all this, the Poisson point process has two key properties—the Poisson property and the independence property— that play an essential role in all settings where the Poisson point process is used. The two properties are not logically independent; indeed, the Poisson distribution of point counts implies the independence property, while in the converse direction the assumptions that: (i) the point process is simple, (ii) has no fixed atoms, and (iii) is a.s. boundedly finite are required.
+
+
+=== Poisson distribution of point counts ===
+A Poisson point process is characterized via the Poisson distribution. The Poisson distribution is the probability distribution of a random variable N (called a Poisson random variable) such that the probability that N equals n is given by:
+
+Pr⁡{N=n}=Λnn!e−Λ
+where n! denotes factorial and the parameter Λ determines the shape of the distribution. (In fact, Λ equals the expected value of N.)
+By definition, a Poisson point process has the property that the number of points in a bounded region of the process's underlying space is a Poisson-distributed random variable.
+
+
+=== Complete independence ===
+Consider a collection of disjoint and bounded subregions of the underlying space. By definition, the number of points of a Poisson point process in each bounded subregion will be completely independent of all the others.
+This property is known under several names such as complete randomness,  complete independence, or independent scattering and is common to all Poisson point processes. In other words, there is a lack of interaction between different regions and the points in general, which motivates the Poisson process being sometimes called a purely or completely random process.
+
+
+== Homogeneous Poisson point process ==
+If a Poisson point process has a parameter of the form Λ=νλ, where ν is Lebesgue measure (that is, it assigns length, area, or volume to sets) and λ is a constant, then the point process is called a homogeneous or stationary Poisson point process. The parameter, called rate or intensity, is related to the expected (or average) number of Poisson points existing in some bounded region, where rate is usually used when the underlying space has one dimension. The parameter λ can be interpreted as the average number of points per some unit of extent such as length, area, volume, or time, depending on the underlying mathematical space, and it is also called the mean density or mean rate; see Terminology.
+
+
+=== Interpreted as a counting process ===
+The homogeneous Poisson point process, when considered on the positive half-line, can be defined as a counting process, a type of stochastic process, which can be denoted as {N(t),t≥0}. A counting process represents the total number of occurrences or events that have happened up to and including time t. A counting process is a homogeneous Poisson counting process with rate λ>0 if it has the following three properties:
+
+N(0)=0;
+has independent increments; and
+the number of events (or points) in any interval of length t is a Poisson random variable with parameter (or mean) λt.
+The last property implies:
+
+E⁡[N(t)]=λt.
+In other words, the probability of the random variable N(t) being equal to n is given by:
+
+Pr⁡{N(t)=n}=(λt)nn!e−λt.
+The Poisson counting process can also be defined by stating that the time differences between events of the counting process are exponential variables with mean 1/λ.  The time differences between the events or arrivals are known as  interarrival   or interoccurrence times.
+
+
+=== Interpreted as a point process on the real line ===
+Interpreted as a point process, a Poisson point process can be defined on the real line by considering the number of points of the process in the interval (a,b]. For the homogeneous Poisson point process on the real line with parameter λ>0, the probability of this random number of points, written here as N(a,b], being equal to some counting number n is given by:
+
+Pr⁡{N(a,b]=n}=[λ(b−a)]nn!e−λ(b−a),
+For some positive integer k, the homogeneous Poisson point process has the finite-dimensional distribution given by:
+
+Pr⁡{N(ai,bi]=ni,i=1,…,k}=∏i=1k[λ(bi−ai)]nini!e−λ(bi−ai),
+where the real numbers ai<bi≤ai+1.
+In other words, N(a,b] is a Poisson random variable with mean λ(b−a), where a≤b. Furthermore, the number of points in any two disjoint intervals, say, (a1,b1] and (a2,b2] are independent of each other, and this extends to any finite number of disjoint intervals. In the queueing theory context, one can consider a point existing (in an interval) as an event, but this is different to the word event in the probability theory sense.  It follows that λ is the expected number of arrivals that occur per unit of time.
+
+
+==== Key properties ====
+The previous definition has two important features shared by Poisson point processes in general:
+
+the number of arrivals in each finite interval has a Poisson distribution;
+the number of arrivals in disjoint intervals are independent random variables.
+Furthermore, it has a third feature related to just the homogeneous Poisson point process:
+
+the Poisson distribution of the number of arrivals in each interval (a+t,b+t] only depends on the interval's length b−a.
+In other words, for any finite t>0, the random variable N(a+t,b+t] is independent of t, so it is also called a stationary Poisson process.
+
+
+==== Law of large numbers ====
+The quantity λ(bi−ai) can be interpreted as the expected or average number of points occurring in the interval (ai,bi], namely:
+
+E⁡[N(ai,bi)]=λ(bi−ai),
+where E denotes the expectation operator.  In other words, the parameter λ of the Poisson process coincides with the density of points. Furthermore, the homogeneous Poisson point process adheres to its own form of the (strong) law of large numbers. More specifically, with probability one:
+
+limt→∞N(t)t=λ,
+where lim denotes the limit of a function, and λ is expected number of arrivals occurred per unit of time.
+
+
+==== Memoryless property ====
+The distance between two consecutive points of a point process on the real line will be an exponential random variable with parameter λ (or equivalently, mean 1/λ). This implies that the points have the memoryless property: the existence of one point existing in a finite interval does not affect the probability (distribution) of other points existing, but this property has no natural equivalence when the Poisson process is defined on a space with higher dimensions.
+
+
+==== Orderliness and simplicity ====
+A point process with stationary increments is sometimes said to be orderly or regular if:
+
+Pr⁡{N(t,t+δ]>1}=o(δ),
+where little-o notation is being used. A point process is called a simple point process when the probability of any of its two points coinciding in the same position, on the underlying space, is zero.  For point processes in general on the real line, the property of orderliness implies that the process is simple, which is the case for the homogeneous Poisson point process.
+
+
+==== Martingale characterization ====
+On the real line, the homogeneous Poisson point process has a connection to the theory of martingales via the following characterization:  a point process is the homogeneous Poisson point process if and only if
+
+N(−∞,t]−λt,
+is a martingale.
+
+
+==== Relationship to other processes ====
+On the real line, the Poisson process is a type of continuous-time Markov process known as a birth process, a special case of the birth–death process (with just births and zero deaths). More complicated processes with the Markov property, such as Markov arrival processes, have been defined where the Poisson process is a special case.
+
+
+==== Restricted to the half-line ====
+If the homogeneous Poisson process is considered just on the half-line [0,∞), which can be the case when t represents time then the resulting process is not truly invariant under translation. In that case the Poisson process is no longer stationary, according to some definitions of stationarity.
+
+
+==== Applications ====
+There have been many applications of the homogeneous Poisson process on the real line in an attempt to model seemingly random and independent events occurring. It has a fundamental role in queueing theory, which is the probability field of developing suitable stochastic models to represent the random arrival and departure of certain phenomena. For example, customers arriving and being served or phone calls arriving at a phone exchange can be both studied with techniques from queueing theory.
+
+
+==== Generalizations ====
+The homogeneous Poisson process on the real line is considered one of the simplest stochastic processes for counting random numbers of points. This process can be generalized in a number of ways. One possible generalization is to extend the distribution of interarrival times from the exponential distribution to other distributions, which introduces the stochastic process known as a renewal process. Another generalization is to define the Poisson point process on higher dimensional spaces such as the plane.
+
+
+=== Spatial Poisson point process ===
+
+A  spatial Poisson process is a Poisson point process defined in the plane ℝ2. For its mathematical definition, one first considers a bounded, open or closed (or more precisely, Borel measurable) region B of the plane. The number of points of a point process N existing in this region B⊂ℝ2 is a random variable, denoted by N(B). If the points belong to a homogeneous Poisson process with parameter λ>0, then the probability of n points existing in B is given by:
+
+Pr⁡{N(B)=n}=(λ|B|)nn!e−λ|B|
+where |B| denotes the area of B.
+For some finite integer k≥1, we can give the finite-dimensional distribution of the homogeneous Poisson point process by first considering a collection of disjoint, bounded Borel (measurable) sets B1,…,Bk. The number of points of the point process  N existing in Bi can be written as N(Bi). Then the homogeneous Poisson point process with parameter λ>0 has the finite-dimensional distribution:
+
+Pr⁡{N(Bi)=ni,i=1,…,k}=∏i=1k(λ|Bi|)nini!e−λ|Bi|.
+
+
+==== Applications ====
+
+The spatial Poisson point process features prominently in spatial statistics, stochastic geometry, and continuum percolation theory. This point process is applied in various physical sciences such as a model developed for alpha particles being detected.   In recent years, it has been frequently used to model seemingly disordered spatial configurations of certain wireless communication networks. For example, models for cellular or mobile phone networks have been developed where it is assumed the phone network transmitters, known as base stations, are positioned according to a homogeneous Poisson point process.
+
+
+=== Defined in higher dimensions ===
+The previous homogeneous Poisson point process immediately extends to higher dimensions by replacing the notion of area with (high dimensional) volume. For some bounded region B of Euclidean space ℝd, if the points form a homogeneous Poisson process with parameter λ>0, then the probability of n points existing in B⊂ℝd is given by:
+
+Pr⁡{N(B)=n}=(λ|B|)nn!e−λ|B|
+where |B| now denotes the d-dimensional volume of B. Furthermore, for a collection of disjoint, bounded Borel sets B1,…,Bk⊂ℝd, let N(Bi) denote the number of points of N existing in Bi. Then the corresponding homogeneous Poisson point process with parameter λ>0 has the finite-dimensional distribution:
+
+Pr⁡{N(Bi)=ni,i=1,…,k}=∏i=1k(λ|Bi|)nini!e−λ|Bi|.
+Homogeneous Poisson point processes do not depend on the position of the underlying space through its parameter λ, which implies it is both a stationary process (invariant to translation) and an isotropic (invariant to rotation) stochastic process. Similarly to the one-dimensional case, the homogeneous point process is restricted to some bounded subset of ℝd, then depending on some definitions of stationarity, the process is no longer stationary.
+
+
+=== Points are uniformly distributed ===
+If the homogeneous point process is defined on the real line as a mathematical model for occurrences of some phenomenon, then it has the characteristic that the positions of these occurrences or events on the real line (often interpreted as time) will be uniformly distributed. More specifically, if an event occurs (according to this process) in an interval (a,b] where a≤b, then its location will be a uniform random variable defined on that interval. Furthermore, the homogeneous point process is sometimes called the uniform Poisson point process (see Terminology). This uniformity property extends to higher dimensions in the Cartesian coordinate, but not in, for example, polar coordinates.
+
+
+== Inhomogeneous Poisson point process ==
+
+The inhomogeneous or nonhomogeneous Poisson point process (see Terminology) is a Poisson point process with a Poisson parameter set as some location-dependent function in the underlying space on which the Poisson process is defined. For Euclidean space ℝd, this is achieved by introducing a locally integrable positive function λ:ℝd→[0,∞), such that for every bounded region B the (d-dimensional) volume integral of  λ(x) over region B is finite. In other words, if this integral, denoted by Λ(B), is:
+
+Λ(B)=∫Bλ(x)dx<∞,
+where dx is a (d-dimensional) volume element, then for every collection of disjoint bounded Borel measurable sets B1,…,Bk, an inhomogeneous Poisson process with (intensity) function λ(x) has the finite-dimensional distribution:
+
+Pr⁡{N(Bi)=ni,i=1,…,k}=∏i=1k(Λ(Bi))nini!e−Λ(Bi).
+Furthermore, Λ(B) has the interpretation of being the expected number of points of the Poisson process located in the bounded region B, namely
+
+Λ(B)=E⁡[N(B)].
+
+
+=== Defined on the real line ===
+On the real line, the inhomogeneous or non-homogeneous Poisson point process has mean measure given by a one-dimensional integral. For two real numbers a and b, where a≤b, denote by N(a,b] the number points of an inhomogeneous Poisson process with intensity function λ(t) occurring in the interval (a,b]. The probability of n points existing in the above interval (a,b] is given by:
+
+Pr⁡{N(a,b]=n}=[Λ(a,b)]nn!e−Λ(a,b).
+where the mean or intensity measure is:
+
+Λ(a,b)=∫abλ(t)dt,
+which means that the random variable N(a,b] is a Poisson random variable with mean E⁡[N(a,b]]=Λ(a,b).
+A feature of the one-dimension setting, is that an inhomogeneous Poisson process can be transformed into a homogeneous by a monotone transformation or mapping, which is achieved with the inverse of Λ.
+
+
+==== Counting process interpretation ====
+The inhomogeneous Poisson point process, when considered on the positive half-line, is also sometimes defined as a counting process. With this interpretation, the process, which is sometimes written as {N(t),t≥0}, represents the total number of occurrences or events that have happened up to and including time t. A counting process is said to be an inhomogeneous Poisson counting process if it has the four properties:
+
+N(0)=0;
+has independent increments;
+Pr⁡{N(t+h)−N(t)=1}=λ(t)h+o(h); and
+Pr⁡{N(t+h)−N(t)≥2}=o(h),
+where o(h) is asymptotic or little-o notation for o(h)/h→0 as h→0.
+In the case of point processes with refractoriness (e.g., neural spike trains) a stronger version of property 4 applies: Pr⁡{N(t+h)−N(t)≥2}=o(h2).
+The above properties imply that N(t+h)−N(t) is a Poisson random variable with the parameter (or mean)
+
+E⁡[N(t+h)−N(t)]=∫tt+hλ(s)ds,
+which implies
+
+E⁡[N(h)]=∫0hλ(s)ds.
+
+
+=== Spatial Poisson process ===
+An inhomogeneous Poisson process defined in the plane  ℝ2 is called a spatial Poisson process It is defined with intensity function and its intensity measure is obtained performing a surface integral of its intensity function over some region. For example, its intensity function (as a function of Cartesian coordinates x and y) can be
+
+λ(x,y)=e−(x2+y2),
+so the corresponding intensity measure is given by the surface integral
+
+Λ(B)=∫Be−(x2+y2)dxdy,
+where B is some bounded region in the plane ℝ2.
+
+
+=== In higher dimensions ===
+In the plane, Λ(B) corresponds to a surface integral while in ℝd the integral becomes a (d-dimensional) volume integral.
+
+
+=== Applications ===
+When the real line is interpreted as time, the inhomogeneous process is used in the fields of counting processes and in queueing theory. Examples of phenomena which have been represented by or appear as an inhomogeneous Poisson point process include:
+
+Goals being scored in a soccer game.
+Defects in a circuit board
+In the plane, the Poisson point process is important in the related disciplines of stochastic geometry and spatial statistics. The intensity measure of this point process is dependent on the location of underlying space, which means it can be used to model phenomena with a density that varies over some region. In other words, the phenomena can be represented as points that have a location-dependent density. This processes has been used in various disciplines and uses include the study of salmon and sea lice in the oceans,  forestry, and search problems.
+
+
+=== Interpretation of the intensity function ===
+The Poisson intensity function λ(x) has an interpretation, considered intuitive, with the volume element dx in the infinitesimal sense: λ(x)dx is the infinitesimal probability of a point of a Poisson point process existing in a region of space with volume dx located at x.
+For example, given a homogeneous Poisson point process on the real line, the probability of finding a single point of the process in a small interval of width δ is approximately λδ. In fact, such intuition is how the Poisson point process is sometimes introduced and its distribution derived.
+
+
+=== Simple point process ===
+If a Poisson point process has an intensity measure that is a locally finite and diffuse (or non-atomic), then it is a simple point process. For a simple point process, the probability of a point existing at a single point or location in the underlying (state) space is either zero or one. This implies that, with probability one, no two (or more) points of a Poisson point process coincide in location in the underlying space.
+
+
+== Simulation ==
+Simulating a Poisson point process on a computer is usually done in a bounded region of space, known as a simulation window, and requires two steps: appropriately creating a random number of points and then suitably placing the points in a random manner. Both these two steps  depend on the specific Poisson point process that is being simulated.
+
+
+=== Step 1: Number of points ===
+The number of points N in the window, denoted here by W, needs to be simulated, which is done by using a (pseudo)-random number generating function capable of simulating Poisson random variables.
+
+
+==== Homogeneous case ====
+For the homogeneous case with the constant λ, the mean of the Poisson random variable N is set to λ|W| where |W| is the length, area or (d-dimensional) volume of W.
+
+
+==== Inhomogeneous case ====
+For the inhomogeneous case, λ|W| is replaced with the (d-dimensional) volume integral
+
+Λ(W)=∫Wλ(x)dx
+
+
+=== Step 2: Positioning of points ===
+The second stage requires randomly placing the N points in the window W.
+
+
+==== Homogeneous case ====
+For the homogeneous case in one dimension, all points are uniformly and independently placed in the window or interval W. For higher dimensions in a Cartesian coordinate system, each coordinate is uniformly and independently placed in the window W. If the window is not a subspace of Cartesian space (for example, inside a unit sphere or on the surface of a unit sphere), then the points will not be uniformly placed in W, and suitable change of coordinates (from Cartesian) are needed.
+
+
+==== Inhomogeneous (heterogeneous) case ====
+For the inhomogeneous case, a couple of different methods can be used depending on the nature of the intensity function λ(x). If the intensity function is sufficiently simple, then independent and random non-uniform (Cartesian or other) coordinates of the points can be generated. For example, simulating a Poisson point process on a circular window can be done for an isotropic intensity function (in polar coordinates r and θ), implying it is rotationally variant or independent of θ but dependent on r, by a change of variable in r if the intensity function is sufficiently simple.
+For more complicated intensity functions, one can use an acceptance-rejection method, which consists of using (or 'accepting') only certain random points and not using (or 'rejecting') the other points, based on the ratio:.
+
+λ(xi)Λ(W)=λ(xi)∫Wλ(x)dx.
+where xi is the point under consideration for acceptance or rejection.
+That is, a location is uniformly randomly selected for consideration, then to determine whether to place a sample at that location a uniformly randomly drawn number in [0,1] is compared to the probability density function λ(x)Λ(W) , accepting if it is smaller than the probability density function, and repeating until the previously chosen number of samples have been drawn.
+
+
+== General Poisson point process ==
+In measure theory, the Poisson point process can be further generalized to what is sometimes known as the general Poisson point process or general Poisson process by using a Radon measure Λ, which is a locally finite measure. In general, this Radon measure Λ can be atomic, which means multiple points of the Poisson point process can exist in the same location of the underlying space. In this situation, the number of points at x is a Poisson random variable with mean Λ(x). But sometimes the converse is assumed, so the Radon measure Λ is diffuse or non-atomic.
+A point process N is a general Poisson point process with intensity Λ if it has the two following properties:
+
+the number of points in a bounded Borel set B is a Poisson random variable with mean Λ(B). In other words, denote the total number of points located in B by N(B), then the probability of random variable N(B) being equal to n is given by:
+Pr⁡{N(B)=n}=(Λ(B))nn!e−Λ(B)
+the number of points in n disjoint Borel sets forms n independent random variables.
+The Radon measure Λ maintains its previous interpretation of being the expected number of points of N located in the bounded region B, namely
+
+Λ(B)=E⁡[N(B)].
+Furthermore, if Λ is absolutely continuous such that it has a density (which is the Radon–Nikodym density or derivative) with respect to the Lebesgue measure, then for all Borel sets B it can be written as:
+
+Λ(B)=∫Bλ(x)dx,
+where the density λ(x) is known, among other terms, as the intensity function.
+
+
+== History ==
+
+
+=== Poisson distribution ===
+Despite its name, the Poisson point process was neither discovered nor studied by its namesake. It is cited as an example of Stigler's law of eponymy. The name arises from the process's inherent relation to the Poisson distribution, derived by Poisson as a limiting case of the binomial distribution. It describes the probability of the sum of n Bernoulli trials with probability p, often likened to the number of heads (or tails) after n biased coin flips with the probability of a head (or tail) occurring being p.  For some positive constant Λ>0, as n increases towards infinity and p decreases towards zero such that the product np=Λ is fixed, the Poisson distribution more closely approximates that of the binomial.
+In 1841, Poisson derived the Poisson distribution by studying the binomial distribution in the limit as p goes to zero and n goes to infinity. The distribution appears only once in Poisson's work, and the result was not well known during his time. Over the following years, others used the distribution without citing Poisson, including Philipp Ludwig von Seidel and Ernst Abbe. At the end of the 19th century, Ladislaus Bortkiewicz revived interest in the distribution by citing Poisson and using real data on the number of deaths from horse kicks in the Prussian army.
+
+
+=== Discovery ===
+There are a number of claims for early uses or discoveries of the Poisson point process. For example, John Michell in 1767, a decade before Poisson was born, was interested in the probability a star being within a certain region of another star under the erroneous assumption that the stars were "scattered by mere chance", and studied an example consisting of the six brightest stars in the Pleiades, without deriving the Poisson distribution. This work inspired Simon Newcomb to study the problem and to calculate the Poisson distribution as an 
+approximation for the binomial distribution in 1860.
+At the beginning of the 20th century the Poisson process (in one dimension) would arise independently in different situations. 
+In Sweden 1903, Filip Lundberg published a thesis containing work, now considered fundamental and pioneering, where he proposed to model insurance claims with a homogeneous Poisson process.
+In Denmark A.K. Erlang derived the Poisson distribution in 1909 when developing a mathematical model for the number of incoming phone calls in a finite time interval. Erlang unaware of Poisson's earlier work and assumed that the number phone calls arriving in each interval of time were independent of each other. He then found the limiting case, which is effectively recasting the Poisson distribution as a limit of the binomial distribution.
+In 1910 Ernest Rutherford and Hans Geiger published experimental results on counting alpha particles. Their experimental work had mathematical contributions from Harry Bateman, who derived Poisson probabilities as a solution to a family of differential equations, though the solution had been derived earlier, resulting in the independent discovery of the Poisson process. After this time, there were many studies and applications of the Poisson process, but its early history is complicated, which has been explained by the various applications of the process in numerous fields by biologists, ecologists, engineers and various physical scientists.
+
+
+=== Early applications ===
+The years after 1909 led to a number of studies and applications of the Poisson point process, however, its early history is complex, which has been explained by the various applications of the process in numerous fields by biologists, ecologists, engineers and others working in the physical sciences. The early results were published in different languages and in different settings, with no standard terminology and notation used. For example, in 1922 Swedish chemist and Nobel Laureate Theodor Svedberg proposed a model in which a spatial Poisson point process is the underlying process to study how plants are distributed in plant communities. A number of mathematicians started studying the process in the early 1930s, and important contributions were made by Andrey Kolmogorov, William Feller and Aleksandr Khinchin, among others. In the field of teletraffic engineering, mathematicians and statisticians studied and used Poisson and other point processes.
+
+
+=== History of terms ===
+The Swede Conny Palm in his 1943 dissertation studied the Poisson and other point processes in the one-dimensional setting by examining them in terms of the statistical or stochastic dependence between the points in time. In his work exists the first known recorded use of the term point processes as Punktprozesse in German.
+It is believed that William Feller was the first in print to refer to it as the Poisson process in a 1940 paper. Although the Swede Ove Lundberg used the term Poisson process in his 1940 PhD dissertation, in which Feller was acknowledged as an influence, it has been claimed that Feller coined the term before 1940. It has been remarked that both Feller and Lundberg used the term as though it were well-known, implying it was already in spoken use by then. Feller worked from 1936 to 1939 alongside Harald Cramér at Stockholm University, where Lundberg was a PhD student under Cramér who did not use the term Poisson process in a book by him, finished in 1936, but did in subsequent editions, which his has led to the speculation that the term Poisson process was coined sometime between 1936 and 1939 at the Stockholm University.
+
+
+== Terminology ==
+The terminology of point process theory in general has been criticized for being too varied. In addition to the word point often being omitted, the homogeneous Poisson (point) process is also called a stationary Poisson (point) process, as well as uniform Poisson (point) process. The inhomogeneous Poisson point process, as well as being called nonhomogeneous, is also referred to as the non-stationary Poisson process.
+The term point process has been criticized, as the term process can suggest over time and space, so random point field, resulting in the terms Poisson random point field  or Poisson point field being also used. A point process is considered, and sometimes called, a random counting measure, hence the Poisson point process is also referred to as a Poisson random measure, a term used in the study of Lévy processes, but some choose to use the two terms for Poisson points processes defined on two different underlying spaces.
+The underlying mathematical space of the Poisson point process is called a  carrier space, or  state space, though the latter term has a different meaning  in the context of stochastic processes. In the context of point processes, the term "state space" can mean the space on which the point process is defined such as the real line, which corresponds to the index set or parameter set in stochastic process terminology.
+The measure Λ is called the intensity measure,  mean measure, or parameter measure, as there are no standard terms. If  Λ has a derivative or density, denoted by λ(x), is called the intensity function of the Poisson point process. For the homogeneous Poisson point process, the derivative of the intensity measure is simply a constant λ>0, which can be referred to as the rate, usually when the underlying space is the real line, or the intensity. It is also called the  mean rate or the mean density or rate . For λ=1, the corresponding process is sometimes referred to as the standard Poisson (point) process.
+The extent of the Poisson point process is sometimes called the exposure.
+
+
+== Notation ==
+
+The notation of the Poisson point process depends on its setting and the field it is being applied in. For example, on the real line, the Poisson process, both homogeneous or inhomogeneous, is sometimes interpreted as a counting process, and the notation  {N(t),t≥0} is used to represent the Poisson process.
+Another reason for varying notation is due to the theory of point processes, which has a couple of mathematical interpretations. For example, a simple Poisson point process may be considered as a random set, which suggests the notation x∈N, implying that x is a random point belonging to or being an element of the Poisson point process N. Another, more general, interpretation is to consider a Poisson or any other point process as a random counting measure, so one can write the number of points of a Poisson point process N being found or located in some (Borel measurable) region B as N(B), which is a random variable. These different interpretations results in notation being used from mathematical fields such as measure theory and set theory.
+For general point processes, sometimes a subscript on the point symbol, for example x, is included so one writes (with set notation) xi∈N instead of x∈N, and x can be used for the bound variable in integral expressions such as Campbell's theorem, instead of denoting random points. Sometimes an uppercase letter denotes the point process, while a lowercase denotes a point from the process, so, for example, the point x or xi belongs to or is a point of the point process X, and be written with set notation as x∈X or xi∈X.
+Furthermore, the set theory and integral or measure theory notation can be used interchangeably. For example, for a point process N defined on the Euclidean state space ℝd and a (measurable) function f on ℝd , the expression
+
+∫ℝdf(x)dN(x)=∑xi∈Nf(xi),
+demonstrates two different ways to write a summation over a point process (see also Campbell's theorem (probability)). More specifically, the integral notation on the left-hand side is interpreting the point process as a random counting measure while the sum on the right-hand side suggests a random set interpretation.
+
+
+== Functionals and moment measures ==
+In probability theory, operations are applied to random variables for different purposes. Sometimes these operations are regular expectations that produce the average or variance of a random variable. Others, such as characteristic functions (or Laplace transforms) of a random variable can be used to uniquely identify or characterize random variables and prove results like the central limit theorem. In the theory of point processes there exist analogous mathematical tools which usually exist in the forms of measures and functionals instead of moments and functions respectively.
+
+
+=== Laplace functionals ===
+For a Poisson point process N with intensity measure Λ on some space X, the Laplace functional is given by:
+
+LN(f)=𝔼e−∫Xf(x)N(dx)=e−∫X(1−e−f(x))Λ(dx),
+One version of Campbell's theorem involves the Laplace functional of the Poisson point process.
+
+
+=== Probability generating functionals ===
+The probability generating function of non-negative integer-valued random variable leads to the probability generating functional being defined analogously with respect to any non-negative bounded function v on ℝd such that 0≤v(x)≤1.  For a point process N the probability generating functional is defined as:
+
+G(v)=E⁡[∏x∈Nv(x)]
+where the product is performed for all the points in N. If the intensity measure Λ of N is locally finite, then the G is well-defined for any measurable function u on ℝd. For a Poisson point process with intensity measure Λ the generating functional is given by:
+
+G(v)=e−∫ℝd[1−v(x)]Λ(dx),
+which in the homogeneous case reduces to
+
+G(v)=e−λ∫ℝd[1−v(x)]dx.
+
+
+=== Moment measure ===
+For a general Poisson point process with intensity measure Λ the first moment measure is its intensity measure:
+
+M1(B)=Λ(B),
+which for a homogeneous Poisson point process with constant intensity λ means:
+
+M1(B)=λ|B|,
+where |B| is the length, area or volume (or more generally, the Lebesgue measure) of B.
+
+
+=== The Mecke equation ===
+The Mecke equation characterizes the Poisson point process. Let ℕσ be the space of all σ-finite measures on some general space 𝒬. A point process η with intensity λ on 𝒬 is a Poisson point process if and only if for all measurable functions f:𝒬×ℕσ→ℝ+ the following holds
+
+E[∫f(x,η)η(dx)]=∫E[f(x,η+δx)]λ(dx)
+For further details see.
+
+
+=== Factorial moment measure ===
+For a general Poisson point process with intensity measure Λ the n-th factorial moment measure is given by the expression:
+
+M(n)(B1×⋯×Bn)=∏i=1n[Λ(Bi)],
+where Λ is the intensity measure or first moment measure of N, which for some Borel set B is given by
+
+Λ(B)=M1(B)=E⁡[N(B)].
+For a homogeneous Poisson point process the n-th factorial moment measure is simply:
+
+M(n)(B1×⋯×Bn)=λn∏i=1n|Bi|,
+where |Bi| is the length, area, or volume (or more generally, the Lebesgue measure) of Bi.  Furthermore, the n-th factorial moment density is:
+
+μ(n)(x1,…,xn)=λn.
+
+
+== Avoidance function ==
+The avoidance function or void probability v of a point process N is defined in relation to some set B, which is a subset of the underlying space ℝd, as the probability of no points of N existing in B. More precisely, for a test set B, the avoidance function is given by:
+
+v(B)=Pr⁡{N(B)=0}.
+For a general Poisson point process N with intensity measure Λ, its avoidance function is given by:
+
+v(B)=e−Λ(B)
+
+
+=== Rényi’s theorem ===
+Simple point processes are completely characterized by their void probabilities. In other words, complete information of a simple point process is captured entirely in its void probabilities, and two simple point processes have the same void probabilities if and if only if they are the same point processes. The case for Poisson process is sometimes known as Rényi’s theorem, which is named after Alfréd Rényi who discovered the result for the case of a homogeneous point process in one dimension.
+In one form Rényi’s theorem says that, if Λ is a diffuse (or non-atomic) Radon measure on ℝd and N is a locally finite simple point process on ℝd such that for any set A being a finite union of rectangles  there holds true:
+
+Pr⁡{N(A)=0}=v(A)=e−Λ(A),
+then N is a Poisson point process with intensity measure Λ.
+
+
+== Point process operations ==
+
+Mathematical operations can be performed on point processes to get new point processes and develop new mathematical models for the locations of certain objects. One example of an operation is known as thinning which entails deleting or removing the points of some point process according to a rule, creating a new process with the remaining points (the deleted points also form a point process).
+
+
+=== Thinning ===
+For the Poisson process, the independent p(x)-thinning operations results in another Poisson point process.  More specifically, a p(x)-thinning operation applied to a Poisson point process with intensity measure Λ gives a point process of removed points that is also Poisson point process Np with intensity measure Λp, which for a bounded Borel set B is given by:
+
+Λp(B)=∫Bp(x)Λ(dx)
+This thinning result of the Poisson point process is sometimes known as Prekopa's theorem. Furthermore, after randomly thinning a Poisson point process, the kept or remaining points also form a Poisson point process, which has the intensity measure
+
+Λp(B)=∫B(1−p(x))Λ(dx).
+The two separate Poisson point processes formed respectively from the removed and kept points are stochastically independent of each other. In other words, if a region is known to contain n kept points (from the original Poisson point process), then this will have no influence on the random number of removed points in the same region. This ability to randomly create two independent Poisson point processes from one is sometimes known as splitting the Poisson point process.
+
+
+=== Superposition ===
+If there is a countable collection of point processes N1,N2,…, then their superposition, or, in set theory language, their union, which is
+
+N=⋃i=1∞Ni,
+also forms a point process. In other words, any points located in any of the point processes N1,N2… will also be located in the superposition of these point processes N.
+
+
+==== Superposition theorem ====
+The superposition theorem of the Poisson point process says that the superposition of independent Poisson point processes N1,N2… with mean measures Λ1,Λ2,… will also be a Poisson point process with mean measure
+
+Λ=∑i=1∞Λi.
+In other words, the union of two (or countably more) Poisson processes is another Poisson process.  If a point x is sampled from a countable n union of Poisson processes, then the probability that the point x belongs to the jth Poisson process Nj is given by:
+
+Pr⁡{x∈Nj}=Λj∑i=1nΛi.
+For two homogeneous Poisson processes with intensities λ1,λ2…, the two previous expressions reduce to
+
+λ=∑i=1∞λi,
+and
+
+Pr⁡{x∈Nj}=λj∑i=1nλi.
+
+
+=== Clustering ===
+The operation clustering is performed when each point x of some point process N is replaced by another (possibly different) point process. If the original process N is a Poisson point process, then the resulting process Nc is called a Poisson cluster point process.
+
+
+=== Random displacement ===
+A mathematical model may require randomly moving points of a point process to other locations on the underlying mathematical space, which gives rise to a point process operation known as displacement  or translation. The Poisson point process has been used to model, for example, the movement of plants between generations, owing to the displacement theorem, which loosely says that the random independent displacement of points of a Poisson point process (on the same underlying space) forms another Poisson point process.
+
+
+==== Displacement theorem ====
+One version of the displacement theorem involves a Poisson point process N on ℝd with intensity function λ(x). It is then assumed the points of N are randomly displaced somewhere else in ℝd so that each point's displacement is independent and that the displacement of a point formerly at x is a random vector with a probability density ρ(x,⋅). Then the new point process ND is also a Poisson point process with intensity function
+
+λD(y)=∫ℝdλ(x)ρ(x,y)dx.
+If the Poisson process is homogeneous with λ(x)=λ>0 and if ρ(x,y) is a function of y−x, then
+
+λD(y)=λ.
+In other words, after each random and independent displacement of points, the original Poisson point process still exists.
+The displacement theorem can be extended such that the Poisson points are randomly displaced from one Euclidean space ℝd to another Euclidean space ℝd′, where d′≥1 is not necessarily equal to d.
+
+
+=== Mapping ===
+Another property that is considered useful is the ability to map a Poisson point process from one underlying space to another space.
+
+
+==== Mapping theorem ====
+
+If the mapping (or transformation) adheres to some conditions, then the resulting mapped (or transformed) collection of points also form a Poisson point process, and this result is sometimes referred to as the mapping theorem. The theorem involves some Poisson point process with mean measure Λ on some underlying space. If the locations of the points are mapped (that is, the point process is transformed) according to some function to another underlying space, then the resulting point process is also a Poisson point process but with a different mean measure Λ′.
+More specifically, one can consider a (Borel measurable) function f that maps a point process N with intensity measure Λ from one space S, to another space T in such a manner so that the new point process N' has the intensity measure:
+
+Λ(B)′=Λ(f−1(B))
+with no atoms, where B is a Borel set and f−1  denotes the inverse of the function f. If  N is a Poisson point process, then the new process N' is also a Poisson point process with the  intensity measure Λ′.
+
+
+== Approximations with Poisson point processes ==
+The tractability of the Poisson process means that sometimes it is convenient to approximate a non-Poisson point process with a Poisson one. The overall aim is to approximate both the number of points of some point process and the location of each point by a Poisson point process. There a number of methods that can be used to justify, informally or rigorously, approximating the occurrence of random events or phenomena with suitable Poisson point processes. The more rigorous methods involve deriving upper bounds on the probability metrics between the Poisson and non-Poisson point processes, while other methods can be justified by less formal heuristics.
+
+
+=== Clumping heuristic ===
+One method for approximating random events or phenomena with Poisson processes is called the clumping heuristic.  The general  heuristic or principle involves using the Poisson point process (or Poisson distribution) to approximate events, which are considered rare or unlikely, of some stochastic process. In some cases these rare events are close to being independent, hence a Poisson point process can be used. When the events are not independent, but tend to occur in clusters or clumps, then if these clumps are suitably defined such that they are approximately independent of each other, then the number of  clumps occurring will be close to a Poisson random variable  and the locations of the clumps will be close to a Poisson process.
+
+
+=== Stein's method ===
+Stein's method is a mathematical technique originally developed for approximating random variables such as Gaussian and Poisson variables, which has also been applied to point processes.  Stein's method can be used to derive upper bounds on probability metrics, which give way to quantify how different two random mathematical objects vary stochastically. Upperbounds on probability metrics such as total variation and Wasserstein distance have been derived.
+Researchers have applied Stein's method to Poisson point processes in a number of ways, such as using Palm calculus. Techniques based on Stein's method have been developed to factor into the upper bounds the effects of certain point process operations such as thinning and superposition. Stein's method has also been used to derive upper bounds on metrics of Poisson and other processes such as the Cox point process, which is a Poisson process with a random intensity measure.
+
+
+== Convergence to a Poisson point process ==
+In general, when an operation is applied to a general point process the resulting process is usually not a Poisson point process. For example, if a point process, other than a Poisson, has its points randomly and independently displaced, then the process would not necessarily be a Poisson point process. However, under certain mathematical conditions for both the original point process and the random displacement, it has been shown via limit theorems that if the points of a point process are repeatedly displaced in a random and independent manner, then the finite-distribution of the point process will converge (weakly) to that of a Poisson point process.
+Similar convergence results have been developed for thinning and superposition operations that show that such repeated operations on point processes can, under certain conditions, result in the process converging to a Poisson point processes, provided a suitable rescaling of the intensity measure (otherwise values of the intensity measure of the resulting point processes would approach zero or infinity). Such convergence work is directly related to the results known as the Palm–Khinchin equations, which has its origins in the work of Conny Palm and Aleksandr Khinchin, and help explains why the Poisson process can often be used as a mathematical model of various random phenomena.
+
+
+== Generalizations of Poisson point processes ==
+The Poisson point process can be generalized by, for example, changing its intensity measure or defining on more general mathematical spaces. These generalizations can be studied mathematically as well as used to mathematically model or represent physical phenomena.
+
+
+=== Poisson-type random measures ===
+The Poisson-type random measures (PT) are a family of three random counting measures which are closed under restriction to a subspace, i.e. closed under Point process operation#Thinning. These random measures are examples of the mixed binomial process and share the distributional self-similarity property of the Poisson random measure. They are the only members of the canonical non-negative power series family of distributions to possess this property and include the Poisson distribution, negative binomial distribution, and binomial distribution. The Poisson random measure is independent on disjoint subspaces, whereas the other PT random measures (negative binomial and binomial) have positive and negative covariances. The PT random measures are discussed and include the Poisson random measure, negative binomial random measure, and binomial random measure.
+
+
+=== Poisson point processes on more general spaces ===
+For mathematical models the Poisson point process is often defined in Euclidean space, but has been generalized to more abstract spaces and plays a fundamental role in the study of random measures, which requires an understanding of mathematical fields such as probability theory, measure theory and topology.
+In general, the concept of distance is of practical interest for applications, while topological structure is needed for Palm distributions, meaning that point processes are usually defined on mathematical spaces with metrics. Furthermore, a realization of a point process can be considered as a counting measure, so points processes are types of random measures known as random counting measures. In this context, the Poisson and other point processes have been studied on a locally compact second countable Hausdorff space.
+
+
+=== Cox point process ===
+
+A Cox point process, Cox process or doubly stochastic Poisson process is a generalization of the Poisson point process by letting its intensity measure Λ to be also random and independent of the underlying Poisson process. The process is named after David Cox who introduced it in 1955, though other Poisson processes with random intensities had been independently introduced earlier by Lucien Le Cam and Maurice Quenouille. The intensity measure may be a realization of random variable or a random field. For example, if the logarithm of the intensity measure is a Gaussian random field, then the resulting process is known as a log Gaussian Cox process. More generally, the intensity measures is a realization of a non-negative locally finite random measure.  Cox point processes exhibit a clustering of points, which can be shown mathematically to be larger than those of Poisson point processes. The generality and tractability of Cox processes has resulted in them being used as models in fields such as spatial statistics and wireless networks.
+
+
+=== Marked Poisson point process ===
+
+For a given point process, each random point of a point process can have a random mathematical object, known as a mark, randomly assigned to it. These marks can be as diverse as integers, real numbers, lines, geometrical objects or other point processes. The pair consisting of a point of the point process and its corresponding mark is called a marked point, and all the marked points form a marked point process. It is often assumed that the random marks are independent of each other and identically distributed, yet the mark of a point can still depend on the location of its corresponding point in the underlying (state) space. If the underlying point process is a Poisson point process, then the resulting point process is a marked Poisson point process.
+
+
+==== Marking theorem ====
+If a general point process is defined on some mathematical space and the random marks are defined on another mathematical space, then the marked point process is defined on the Cartesian product of these two spaces. For a marked Poisson point process with independent and identically distributed marks, the marking theorem states that this marked point process is also a (non-marked) Poisson point process defined on the aforementioned Cartesian product of the two mathematical spaces, which is not true for general point processes.
+
+
+=== Compound Poisson point process ===
+The compound Poisson point process or compound Poisson process is formed by adding random values or weights to each point of Poisson point process defined on some underlying space, so the process is constructed from a marked Poisson point process, where the marks form a collection of independent and identically distributed non-negative random variables. In other words, for each point of the original Poisson process, there is an independent and identically distributed non-negative random variable, and then the compound Poisson process is formed from the sum of all the random variables corresponding to points of the Poisson process located in some region of the underlying mathematical space.
+If there is a marked Poisson point process formed from a Poisson point process N (defined on, for example, ℝd) and a collection of independent and identically distributed non-negative marks {Mi} such that for each point xi of the Poisson process N there is a non-negative random variable Mi, the resulting compound Poisson process is then:
+
+C(B)=∑i=1N(B)Mi,
+where B⊂ℝd is a Borel measurable set.
+If general random variables {Mi} take values in, for example, d-dimensional Euclidean space ℝd, the resulting compound Poisson process is an example of a Lévy process provided that it is formed from a homogeneous Point process N defined on the non-negative numbers [0,∞).
+
+
+=== Failure process with the exponential smoothing of intensity functions ===
+The failure process with the exponential smoothing of intensity functions (FP-ESI) is an extension of the nonhomogeneous Poisson process. The intensity function of an FP-ESI is an exponential smoothing function of the intensity functions at the last time points of event occurrences and outperforms other nine stochastic processes on 8 real-world failure datasets when the models are used to fit the datasets, where the model performance is measured in terms of AIC (Akaike information criterion) and BIC (Bayesian information criterion).

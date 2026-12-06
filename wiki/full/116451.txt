@@ -1,0 +1,103 @@
+Pegon (Javanese and Sundanese: اَكسارا ڤَيڮَون, romanized: Aksara Pégon; also known as اَبجَد ڤَيڮَون, Abjad Pégon; Madurese: أبجاْد ڤَيگو, Abjâd Pèghu) is a modified Arabic script used to write the Javanese, Sundanese, and Madurese languages, as an alternative to the Latin script or the Javanese script and the Sundanese script. It was used in a variety of applications, from religion, to diplomacy, to poetry. But today particularly, it is used for religious (Islamic) writing and poetry, particularly in writing commentaries of the Qur'an. Pegon includes letters that are not present in Modern Standard Arabic. Pegon has been studied far less than its Jawi counterpart which is used for Malay, Acehnese and Minangkabau.
+In the past few decades, the Indonesian language has grown in its prominence and role as the national language of Indonesia. Thus, publishing institutions associated with religious schools have further developed new teaching material, in order to expand the use of Pegon script to Indonesian language as well. The Indonesian language, being a variety of Malay, has also been written by the sister script of Pegon, Jawi.
+
+
+== Etymology ==
+The word Pegon originated from the Javanese word pégo, meaning "deviate", due to the practice of writing the Javanese language with Arabic script, which was considered unconventional by Javanese people.
+
+
+== History ==
+One of the earliest dated examples of the usage of Pegon may be Masa'il al-ta'lim, a work on Islamic law written in Arabic with interlinear translation and marginal commentary in Javanese. The manuscript is dated 1623 and written on dluwang, a paper made from the bark of the mulberry tree.
+
+
+== Letters ==
+Pegon uses the original letters of the Arabic script plus an additional seven letters to represent native Javanese sounds not present in Arabic: ⟨چ⟩, dha ⟨ڎ⟩, ⟨ڟ⟩, ⟨ڠ⟩, ⟨ڤ⟩, ⟨ڮ⟩, and ⟨ۑ⟩. One additional letter is used in foreign loanwords ⟨ۏ⟩ /v/. These new letters are formed by the addition of dots to base letter forms. Pegon is not standardized and variation can be seen in how these additional letters are represented, most commonly in the position of the dots (above or below) and the number of dots (one, two or three).
+In more recent teaching material, additional letters have been added in order to use the script for writing Indonesian language.
+
+
+== Representation of vowels ==
+
+
+=== Vowel diacritics ===
+Arabic script is an impure abjad, meaning that for the most part, only consonants are written. Arabic has three vowels, which may be short or long. There are three letters in Arabic (ا ,و ,ي) that can also represent long vowels, but in general, short vowel diacritics are only used in religious texts and texts meant for beginner learners. The phonology of Javanese, Sundanese, and Madurese is quite different. There are six vowels, and no marking of vowel length. So, the script has been adapted by using the vowel diacritics in conjunction with و ,ي, and ا to fully represent the vowels of the languages of Java.
+The prevalence of diacritic marking in Pegon varies from marking every letter, to being present only to differentiate particular vowel sounds. A version of the script which uses few diacritics, is called bare or bald (Javanese: ڮونڎول; ꦒꦸꦤ꧀ꦝꦸꦭ꧀, romanized: gundhul). To a fluent reader, the base letters are often sufficient to recognise word, rendering the diacritics unnecessary. So, for example, the word "Indonesia" may be written fully vocalised, (اِنْڎَوْنَيْسِيْيَا, Indhonésia) or bare (إنڎَونَيسييا). It is increasingly common in printed books to only consistently use the e-pepêt, with the other diacritics only used when disambiguation is needed.
+Full marking of letters is common in most formal texts, including religious texts and historic diplomatic manuscripts.
+
+
+=== Syllables ===
+A vowel at the beginning of a word is indicated by the letter alif ⟨ا⟩, plus diacritic, and a follow-up letter ⟨و⟩ or ⟨ي⟩ if required. If present, the follow-up letter is written with a sukun to indicate that it is part of the first syllable and not the start of a new one.
+A vowel following a consonant (such as the letter ⟨ك⟩ in the example below), a following vowel is indicated by diacritics but without the letter alif. 
+
+
+=== Consonant clusters ===
+In pegon, consonant clusters are written in two ways. In clusters that consist of a nasal consonant followed by a liquid consonant, such as [mr], [ml], or [ŋl], or of an obstruent consonant followed by a plosive consonant, such as [tr], [pl], or [by], the first consonant is modified by an epenthetic e-pepet ⟨ۤ◌⟩.
+When a consonant cluster consists of a nasal consonant followed by a plosive consonant, like [nj], [mb], or [nd], a prothetic alif is added to the beginning of the cluster.
+
+
+=== Vowel sequences ===
+Vowel sequences follow certain general conventions. Variations besides these are also commonly seen in various books and manuscripts.
+
+
+== Reduplication ==
+In Pegon script, reduplication is represented with a numeral ٢ or a hyphen. If the word has a prefix, the duplicated base word is simply repeated after a hyphen. Otherwise, a ٢ indicates that the word is reduplicated. If the word has a suffix, the ٢ is placed between the base word and the suffix.
+
+
+== Sundanese Pégon ==
+The Sundanese language has a slightly different system in writing Pegon compared to its Javanese equivalent. While Javanese Pegon has extra letters for writing consonants Sundanese does not have such as dha ⟨ڎ⟩ and tha ⟨ڟ⟩, Sundanese also has the vowel /ɨ/ (eu), Sundanese also does not glottalise final k, unlike Javanese. 
+
+
+=== Consonants ===
+
+While Sundanese Pegon is usually written similarly to Javanese Pegon, in some manuscripts and writings, several characters differs, specifically ca ⟨چ⟩ and ga ⟨ڮ⟩, where they are written with two vertical dots instead of three. 
+
+
+=== Vowels ===
+For word-initial vowels, the letter alif ⟨ا⟩ is used with the approriate diacritic mark, ain ⟨ع⟩ is only used if the word is an Arabic loan.
+
+Diphthongs or stand-alone vowels next to another vowel are written with ⟨ي⟩ or ⟨و⟩ as placeholder consonants, depends on how its pronounced, this does not apply to duplicate vowels, they are written with a hamzah ⟨ء⟩ instead.
+
+While the letters wau ⟨و⟩ and ra ⟨ر⟩ in Arabic are isolated letters, in Sundanese texts, these letters are often written connecting to the next letter, usually when followed by the letter ha ⟨ہ⟩.
+
+
+== Madurese Pèghu ==
+The Madurese language has a more complicated phonology than other Javanese languages. It includes the vowel /ɤ/ (â) and a wider range of glottal stops than Javanese or Sundanese. The Arabic script as adapted to Madurese, known as Pèghu, had some differences from other versions of Pegon, and is always written vocalized using diacritics.
+
+
+=== Consonants ===
+Madurese has more consonants than its neighboring languages, including voiceless unaspirated, voiceless aspirated, and voiced unaspirated, but with the exception of dh, aspirated consonants in Madurese Pèghu are represented by the same letters as their unaspirated counterparts.
+
+
+=== Vowels ===
+Vowels at the beginning of a word are indicated by the letter alif ⟨ا⟩ or ain ⟨ع⟩ with the appropriate diacritic, and a follow-up letter ⟨و⟩, ⟨ي⟩, or ⟨ء⟩, if required. Usually, this follow-up letter is written with a zero-vowel diacritic (sukūn), to indicate that it is part of the first syllable, and not part of a new one.
+
+
+== Gorontalo Pegon ==
+
+
+=== Consonants ===
+Gorontalo, a language spoken on the north of Sulawesi has its own Pegon tradition. Gorontalo has a slightly different set of consonant sounds than the other users of Pegon script, namely prenasalized consonants, [mb], [nt], and [ngg], which are written as digraphs.
+
+
+=== Vowels ===
+Vowel notation in Gorontalo is where their Pegon tradition diverges from the languages on the Java Island. There are three major differences. First, there is no distinguishing between "e-pepêt" (schwa) and "e-taling" (regular /e/ or /ɛ/ sound). Secondly, both "e" and "o" are written and indicated with "pepêt" (◌ࣤ/◌ࣦ) diacritics, where the placement (above or below) determines whether it is [o] or [e] respectively. Thirdly, matres lectionis (the letters alif, waw, and ya in their role as vowel) are rarely used, only in specific contexts  such as vowel length or writing of a loanword. In this regard, Gorontalo Pegon is similar to Buri Wolio (another traditional Arabic script, further south on Sulawesi Island)
+
+
+== Comparison of Pegon and Jawi ==
+The orthographic rules of Jawi and Pegon differ, with Jawi spelling being much more standardised than Pegon. Pegon tends to write all vowel sounds of native words explicitly, either with full letters or diacritics, whereas Jawi spelling sometimes omits alif in certain positions where an /a/ would be pronounced, and other vowel sounds may not be written explicitly.
+For those additional letters representing sounds not present in Arabic, some letters have the same appearance in both Jawi and Pegon, while others differ. Pegon also has two additional letters for sounds native to Javanese which are not present in Malay. Also the form of kaf used differs between the two varieties with Pegon using the Arabic form, while Jawi uses the Persian form.
+
+
+== Transliteration ==
+The United States Library of Congress published a romanization standard of Jawi and Pegon in 2012.
+
+
+== Examples ==
+
+
+=== Indonesian ===
+
+
+=== Sundanese ===
+
+
+=== Gorontalo ===

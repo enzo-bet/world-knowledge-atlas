@@ -1,0 +1,64 @@
+MUSIC (MUltiple SIgnal Classification) is an algorithm used for frequency estimation and radio direction finding.
+
+
+== History ==
+In many practical signal processing problems, the objective is to estimate from measurements a set of constant parameters upon which the received signals depend. There have been several approaches to such problems including the so-called maximum likelihood (ML) method of Capon (1969) and Burg's maximum entropy (ME) method. Although often successful and widely used, these methods have certain fundamental limitations (especially bias and sensitivity in parameter estimates), largely because they use an incorrect model (e.g., AR rather than special ARMA) of the measurements. 
+Pisarenko (1973) was one of the first to exploit the structure of the data model, doing so in the context of estimation of parameters of complex sinusoids in additive noise using a covariance approach. Schmidt (1977), while working at Northrop Grumman and independently Bienvenu and Kopp (1979) were the first to correctly exploit the measurement model in the case of sensor arrays of arbitrary form. Schmidt, in particular, accomplished this by first deriving a complete geometric solution in the absence of noise, then cleverly extending the geometric concepts to obtain a reasonable approximate solution in the presence of noise. The resulting algorithm was called MUSIC (multiple signal classification) and has been widely studied. 
+In a detailed evaluation based on thousands of simulations, the Massachusetts Institute of Technology's Lincoln Laboratory concluded in 1998 that, among currently accepted high-resolution algorithms, MUSIC was the most promising and a leading candidate for further study and actual hardware implementation. However, although the performance advantages of MUSIC are substantial, they are achieved at a cost in computation (searching over parameter space) and storage (of array calibration data).
+
+
+== Theory ==
+MUSIC method assumes that a signal vector, 𝐱, consists of p complex exponentials, whose frequencies ω are unknown, in the presence of Gaussian white noise, 𝐧, as given by the linear model
+
+𝐱=𝐀𝐬+𝐧.
+Here 𝐀=[𝐚(ω1),⋯,𝐚(ωp)] is an M×p Vandermonde matrix of steering vectors 𝐚(ω)=[1,ejω,ej2ω,…,ej(M−1)ω]T and 𝐬=[s1,…,sp]T is the amplitude vector. Note that that the formulation of the steering vector matrix as Vandermonde assumes the signals are incident on a uniform, linear array. Another crucial assumption is that number of sources, p, is less than the number of elements in the measurement vector, M, i.e. p<M.
+The M×M autocorrelation matrix of 𝐱 is then given by
+
+𝐑x=𝐀𝐑s𝐀H+σ2𝐈,
+where σ2 is the noise variance, 𝐈 is M×M identity matrix, and 𝐑s is the p×p autocorrelation matrix of 𝐬. 
+The autocorrelation matrix 𝐑x is traditionally estimated using sample correlation matrix 
+
+𝐑^x=1N𝐗𝐗H
+where:
+N>M is the number of vector observations,
+𝐗=[𝐱1,𝐱2,…,𝐱N] and
+𝐗H denotes the conjugate transpose of 𝐗
+Given the estimate of 𝐑x, MUSIC estimates the frequency content of the signal or autocorrelation matrix using an eigenspace method.
+Since 𝐑x is a Hermitian matrix, all of its M eigenvectors {𝐯1,𝐯2,…,𝐯M} are orthogonal to each other. If the eigenvalues of 𝐑x are sorted in decreasing order, the eigenvectors {𝐯1,…,𝐯p} corresponding to the p largest eigenvalues (i.e. directions of largest variability) span the signal subspace 𝒰S. The remaining M−p eigenvectors correspond to eigenvalue equal to σ2 and span the noise subspace 𝒰N, which is orthogonal to the signal subspace, 𝒰S⊥𝒰N. 
+Note that for M=p+1, MUSIC is identical to Pisarenko harmonic decomposition. The general idea behind MUSIC method is to use all the eigenvectors that span the noise subspace to improve the performance of the Pisarenko estimator. 
+Since any signal vector 𝐞 that resides in the signal subspace 𝐞∈𝒰S must be orthogonal to the noise subspace, 𝐞⊥𝒰N, it must be that 𝐞⊥𝐯i for all the eigenvectors {𝐯i}i=p+1M that spans the noise subspace. In order to measure the degree of orthogonality of 𝐞 with respect to all the 𝐯i∈𝒰N, the MUSIC algorithm defines a squared norm 
+
+d2=‖𝐔NH𝐞‖2=𝐞H𝐔N𝐔NH𝐞=∑i=p+1M|𝐞H𝐯i|2
+where the matrix 𝐔N=[𝐯p+1,…,𝐯M] is the matrix of eigenvectors that span the noise subspace 𝒰N. If 𝐞∈𝒰S, then d2=0 as implied by the orthogonality condition. Taking a reciprocal of the squared norm expression creates sharp peaks at the signal frequencies. The frequency estimation function for MUSIC (or the pseudo-spectrum) is
+
+P̂MU(ejω)=1𝐞H𝐔N𝐔NH𝐞=1∑i=p+1M|𝐞H𝐯i|2,
+where 𝐯i are the noise eigenvectors and
+
+𝐞=[1ejωej2ω⋯ej(M−1)ω]T
+is the candidate steering vector. The locations of the p largest peaks of the estimation function give the frequency estimates for the p signal components
+
+ω̂=arg⁡maxωP̂MU(ejω).
+MUSIC is a generalization of Pisarenko's method, and it reduces to Pisarenko's method when M=p+1. In Pisarenko's method, only a single eigenvector is used to form the denominator of the frequency estimation function; and the eigenvector is interpreted as a set of autoregressive coefficients, whose zeros can be found analytically or with polynomial root finding algorithms. In contrast, MUSIC assumes that several such functions have been added together, so zeros may not be present. Instead there are local minima, which can be located by computationally searching the estimation function for peaks.
+
+
+== Dimension of signal space ==
+The fundamental observation MUSIC and other subspace decomposition methods are based on is about the rank of the autocorrelation matrix 𝐑x which is related to number of signal sources p as follows.
+If the sources are complex, then M>p and the dimension of the signal subspace 𝒰S is p.
+If sources are real, then M>2p and dimension of the signal subspace is 2p, i.e. each real sinusoid is generated by two base vectors.
+This fundamental result, although often skipped in spectral analysis books, is a reason why the input signal can be distributed into p signal subspace eigenvectors spanning 𝒰S (2p for real valued signals) and noise subspace eigenvectors spanning 𝒰N. It is based on signal embedding theory  and can also be explained by the topological theory of manifolds.
+
+
+== Comparison to other methods ==
+MUSIC outperforms simple methods such as picking peaks of DFT spectra in the presence of noise, when the number of components is known in advance, because it exploits knowledge of this number to ignore the noise in its final report.
+Unlike DFT, it is able to estimate frequencies with accuracy higher than one sample, because its estimation function can be evaluated for any frequency, not just those of DFT bins. This is a form of superresolution.
+Its chief disadvantage is that it requires the number of components to be known in advance, so the original method cannot be used in more general cases. Methods exist for estimating the number of source components purely from statistical properties of the autocorrelation matrix. See, e.g. In addition, MUSIC assumes coexistent sources to be uncorrelated, which limits its practical applications. 
+Recent iterative semi-parametric methods offer robust superresolution despite highly correlated sources, e.g., SAMV
+A further limitation is the requirement for multiple observation snapshots. The standard MUSIC algorithm estimates the autocorrelation matrix Rx from L independent snapshots via temporal averaging. For an M-element array, the sample covariance matrix constructed from a single snapshot (L = 1) has rank one, which is insufficient for decomposing the observation space into signal and noise subspaces when more than one signal is present. Reliable subspace separation typically requires L ≥ 2M snapshots. This multi-snapshot requirement introduces latency and limits the applicability of MUSIC in rapidly changing environments where the signal parameters may vary between snapshots. Several approaches have been developed to reduce or eliminate this requirement, including spatial smoothing for uniform linear arrays, and single-snapshot methods based on Hankel or Toeplitz matrix constructions that exploit the shift-invariant structure of the array manifold.
+
+
+== Variants ==
+A modified version of MUSIC, denoted as time-reversal MUSIC (TR-MUSIC) has been recently applied to computational time-reversal imaging.
+
+
+== Other applications ==
+MUSIC algorithm has been implemented as an open-source C library (libmusic) as well as an identically-named MATLAB implementation. Although originally developed to detect and remove DTMF tones, both are applicable to a any number of frequency components.

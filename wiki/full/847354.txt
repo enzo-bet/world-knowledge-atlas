@@ -1,0 +1,63 @@
+In many areas of science, Bragg's law – also known as Wulff–Bragg's condition or Laue–Bragg interference – is a special case of Laue diffraction that gives the angles for coherent scattering of waves from a large crystal lattice. It describes how the superposition of wave fronts scattered by lattice planes leads to a strict relation between the wavelength and scattering angle. This law was initially formulated for X-rays, but it also applies to all types of matter waves including neutron and electron waves if there are a large number of atoms, as well as to visible light with artificial periodic microscale lattices.
+
+
+== History ==
+
+Bragg diffraction (also referred to as the Bragg formulation of X-ray diffraction) was first proposed by Lawrence Bragg and his father, William Henry Bragg, in 1913 after their discovery that crystalline solids produced surprising patterns of reflected X-rays (in contrast to those produced with, for instance, a liquid).  They found that these crystals, at certain specific wavelengths and incident angles, produced intense peaks of reflected radiation.
+
+Lawrence Bragg explained this result by modeling the crystal as a set of discrete parallel planes separated by a constant parameter d.  He proposed that the incident X-ray radiation would produce a Bragg peak if reflections off the various planes interfered constructively. The interference is constructive when the phase difference between the wave reflected off different atomic planes is a multiple of 2π; this condition (see Bragg condition section below) was first presented by Lawrence Bragg on 11 November 1912 to the Cambridge Philosophical Society. Due to its simplicity, Bragg's law provided a powerful new tool for determining crystal lattices from X-ray diffraction data. Lawrence Bragg and his father, William Henry Bragg, were awarded the Nobel Prize in physics in 1915 for their work in solving crystal structures beginning with NaCl, ZnS, and diamond. They are the only father-son team to jointly win.
+The concept of Bragg diffraction applies equally to neutron diffraction and approximately to electron diffraction. In both cases the wavelengths are comparable with inter-atomic distances (~ 150 pm). Many other types of matter waves have also been shown to diffract, and also light from objects with a larger ordered structure such as opals.
+
+
+== Bragg condition ==
+
+Bragg diffraction occurs when radiation of a wavelength λ comparable to atomic spacings is scattered in a specular fashion (mirror-like reflection) by planes of atoms in a crystalline material, and undergoes constructive interference. When the scattered waves are incident at a specific angle, they remain in phase and constructively interfere. The glancing angle θ (see figure on the right, and note that this differs from the convention in Snell's law where θ is measured from the surface normal), the wavelength λ, and the "grating constant" d of the crystal are connected by the relation:nλ=2dsin⁡θwhere n is the diffraction order (n=1 is first order,  n=2 is second order, n=3 is third order). This equation, Bragg's law, describes the condition on θ for constructive interference.
+A map of the intensities of the scattered waves as a function of their angle is called a diffraction pattern. Strong intensities known as Bragg peaks are obtained in the diffraction pattern when the scattering angles satisfy Bragg condition. This is a special case of the more general Laue equations, and the Laue equations can be shown to reduce to the Bragg condition with additional assumptions.
+
+
+== Derivation ==
+In Bragg's original paper he describes his approach as a Huygens's construction for a reflected wave.
+Suppose that a plane wave (of any type) is incident on planes of lattice points, with separation d, at an angle θ as shown in the Figure.  Points A and C are on one plane, and B is on the plane below.  Points ABCC' form a quadrilateral.
+
+There will be a path difference between the ray that gets reflected along AC' and the ray that gets transmitted along AB, then reflected along BC. This path difference is
+(AB+BC)−(AC′).
+The two separate waves will arrive at a point (infinitely far from these lattice planes) with the same phase, and hence undergo constructive interference, if and only if this path difference is equal to any integer value of the wavelength, i.e.
+nλ=(AB+BC)−(AC′)
+where n and λ are an integer and the wavelength of the incident wave respectively.
+Therefore, from the geometry
+AB=BC=dsin⁡θ and AC=2dtan⁡θ,
+from which it follows that
+AC′=AC⋅cos⁡θ=2dtan⁡θcos⁡θ=(2dsin⁡θcos⁡θ)cos⁡θ=2dsin⁡θcos2θ.
+Putting everything together,
+nλ=2dsin⁡θ−2dsin⁡θcos2θ=2dsin⁡θ(1−cos2θ)=2dsin⁡θsin2θ
+which simplifies to nλ=2dsin⁡θ, which is Bragg's law shown above.
+If only two planes of atoms were diffracting, as shown in the Figure then the transition from constructive to destructive interference would be gradual as a function of angle, with gentle maxima at the Bragg angles. However, since many atomic planes are participating in most real materials, sharp peaks are typical.
+A rigorous derivation from the more general Laue equations is available (see page: Laue equations).
+
+
+== Beyond Bragg's law ==
+
+The Bragg condition is correct for very large crystals. Because the scattering of X-rays and neutrons is relatively weak, in many cases quite large crystals with sizes of 100 nm or more are used. While there can be additional effects due to crystal defects, these are often quite small. In contrast, electrons interact thousands of times more strongly with solids than X-rays, and also lose energy (inelastic scattering). Therefore, samples used in transmission electron diffraction are much thinner. Typical diffraction patterns, for instance the Figure, show spots for different directions (plane waves) of the electrons leaving a crystal. The angles that Bragg's law predicts are still approximately right, but in general there is a lattice of spots which are close to projections of the reciprocal lattice that is at right angles to the direction of the electron beam. (In contrast, Bragg's law predicts that only one or perhaps two would be present, not simultaneously tens to hundreds.) With low-energy electron diffraction where the electron energies are typically 30-1000 electron volts, the result is similar with the electrons reflected back from a surface. Also similar is reflection high-energy electron diffraction which  typically leads to rings of diffraction spots.
+With X-rays the effect of having small crystals is described by the Scherrer equation. This leads to broadening of the Bragg peaks which can be used to estimate the size of the crystals.
+
+
+== Bragg scattering of visible light by colloids ==
+A colloidal crystal is a highly ordered array of particles that forms over a long range (from a few millimeters to one centimeter in length); colloidal crystals have appearance and properties roughly analogous to their atomic or molecular counterparts. It has been known for many years that, due to repulsive Coulombic interactions, electrically charged macromolecules in an aqueous environment can exhibit long-range crystal-like correlations, with interparticle separation distances often being considerably greater than the individual particle diameter. Periodic arrays of spherical particles give rise to interstitial voids (the spaces between the particles), which act as a natural diffraction grating for visible light waves, when the interstitial spacing is of the same order of magnitude as the incident lightwave. In these cases brilliant iridescence (or play of colours) is attributed to the diffraction and constructive interference of visible lightwaves according to Bragg's law, in a matter analogous to the scattering of X-rays in crystalline solid. The effects occur at visible wavelengths because the interplanar spacing d is much larger than for true crystals. Precious opal is one example of a colloidal crystal with optical effects.
+
+
+== Volume Bragg gratings ==
+
+Volume Bragg gratings (VBG) or volume holographic gratings (VHG) consist of a volume where there is a periodic change in the refractive index. Depending on the orientation of the refractive index modulation, VBG can be used either to transmit or reflect a small bandwidth of wavelengths. Bragg's law (adapted for volume hologram) dictates which wavelength will be diffracted:
+2Λsin⁡(θ+φ)=mλB,
+where m is the Bragg order (a positive integer), λB the diffracted wavelength, Λ the fringe spacing of the grating, θ the angle between the incident beam and the normal (N) of the entrance surface and φ the angle between the normal and the grating vector (KG). Radiation that does not match Bragg's law will pass through the VBG undiffracted. The output wavelength can be tuned over a few hundred nanometers by changing the incident angle (θ). VBG are being used to produce widely tunable laser source or perform global hyperspectral imagery (see Photon etc.).
+
+
+== Selection rules and practical crystallography ==
+
+The measurement of the angles can be used to determine crystal structure, see x-ray crystallography for more details. As a simple example, Bragg's law, as stated above, can be used to obtain the lattice spacing of a particular cubic system through the following relation:
+d=ah2+k2+ℓ2,
+where a is the lattice spacing of the cubic crystal, and h, k, and ℓ are the Miller indices of the Bragg plane. Combining this relation with Bragg's law gives:
+(λ2a)2=(λ2d)21h2+k2+ℓ2
+One can derive selection rules for the Miller indices for different cubic Bravais lattices as well as many others, a few of the selection rules are given in the table below.
+
+These selection rules can be used for any crystal with the given crystal structure. KCl has a face-centered cubic Bravais lattice.  However, the K+ and the Cl− ion have the same number of electrons and are quite close in size, so that the diffraction pattern becomes essentially the same as for a simple cubic structure with half the lattice parameter.  Selection rules for other structures can be referenced elsewhere, or derived. Lattice spacing for the other crystal systems can be found here.

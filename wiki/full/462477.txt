@@ -1,0 +1,46 @@
+In atomic physics and quantum chemistry, Hund's rules refers to a set of rules that German physicist Friedrich Hund formulated around 1925, which are used to determine the term symbol that corresponds to the ground state of a multi-electron atom. The first rule is especially important in chemistry, where it is often referred to simply as Hund's Rule.
+The three rules are:
+
+For a given electron configuration, the term with maximum multiplicity has the lowest energy. The multiplicity is equal to 2S+1 , where S is the total spin angular momentum for all electrons. The multiplicity is also equal to the number of unpaired electrons plus one. Therefore, the term with lowest energy is also the term with maximum S and maximum number of unpaired electrons with equal spin angular momentum (either +1/2 or -1/2).
+For a given multiplicity, the term with the largest value of the total orbital angular momentum quantum number L has the lowest energy.
+For a given term, in an atom with outermost shell half-filled or less, the level with the lowest value of the total angular momentum quantum number J (for the operator 𝑱=𝑳+𝑺) lies lowest in energy. If the outermost shell is more than half-filled, the level with the highest value of J is lowest in energy.
+These rules specify in a simple way how usual energy interactions determine which term includes the ground state. The rules assume that the repulsion between the outer electrons is much greater than the spin–orbit interaction, which is in turn stronger than any other remaining interactions.  This is referred to as the LS coupling regime.
+Closed shells and subshells do not contribute to the quantum numbers for total S, the total spin angular momentum and for L, the total orbital angular momentum. It can be shown that for full orbitals and suborbitals both the residual electrostatic energy (repulsion between electrons) and the spin–orbit interaction can only shift all the energy levels together.  Thus when determining the ordering of energy levels in general only the outer valence electrons must be considered.
+
+
+== Rule 1 ==
+
+Due to the Pauli exclusion principle, two electrons cannot share the same set of quantum numbers within the same system;  therefore, there is room for only two electrons in each spatial orbital.  One of these electrons must have, (for some chosen direction z) ms = 1⁄2, and the other must have ms = −1⁄2.  Hund's first rule states that the lowest energy atomic state is the one that maximizes the total spin quantum number for the electrons in the open subshell. The orbitals of the subshell are each occupied singly with electrons of parallel spin before double occupation occurs. (This is occasionally called the "bus seat rule" since it is analogous to the behaviour of bus passengers who tend to occupy all double seats singly before double occupation occurs.)
+Two different physical explanations have been given for the increased stability of high multiplicity states. In the early days of quantum mechanics, it was proposed that electrons in different orbitals are further apart, so that electron–electron repulsion energy is reduced. However, accurate quantum-mechanical calculations (starting in the 1970s) have shown that the reason is that the electrons in singly occupied orbitals are less effectively screened or shielded from the nucleus, so that such orbitals contract and electron–nucleus attraction energy becomes greater in magnitude (or decreases algebraically).
+
+
+=== Example ===
+
+As an example, consider the ground state of silicon. The electron configuration of Si is 1s2 2s2 2p6 3s2 3p2 (see spectroscopic notation).  We need to consider only the outer 3p2 electrons, for which it can be shown (see term symbols) that the possible terms allowed by the Pauli exclusion principle are 1D , 3P , and 1S. Hund's first rule now states that the ground state term is 3P (triplet P), which has S = 1. The superscript 3 is the value of the multiplicity = 2S + 1 = 3. The diagram shows the state of this term with ML = 1 and MS = 1.
+
+
+== Rule 2 ==
+This rule deals with reducing the repulsion between electrons.  It can be understood from the classical picture that if all electrons are orbiting in the same direction (higher orbital angular momentum) they meet less often than if some of them orbit in opposite directions. In the latter case the repulsive force increases, which separates electrons. This adds potential energy to them, so their energy level is higher.
+
+
+=== Example ===
+For silicon there is only one triplet term, so the second rule is not required. The lightest atom that requires the second rule to determine the ground state term is titanium (Ti, Z = 22) with electron configuration 1s2 2s2 2p6 3s2 3p6  3d2 4s2. In this case the open shell is 3d2 and the allowed terms include three singlets (1S, 1D, and 1G) and two triplets (3P and 3F). (Here the symbols S, P, D, F, and G indicate that the total orbital angular momentum quantum number has values 0, 1, 2, 3 and 4, respectively, analogous to the nomenclature for naming atomic orbitals.)
+We deduce from Hund's first rule that the ground state term is one of the two triplets, and from Hund's second rule that this term is 3F (with L=3) rather than 3P (with L=1). There is no 3G term since its (ML=4,MS=1) state would require two electrons each with (ML=2,MS=+1/2), in violation of the Pauli principle. (Here ML and MS are the components of the total orbital angular momentum L and total spin S along the z-axis chosen as the direction of an external magnetic field.)
+
+
+== Rule 3 ==
+This rule considers the energy shifts due to spin–orbit coupling. In the case where the spin–orbit coupling is weak compared to the residual electrostatic interaction, L and S are still good quantum numbers and the splitting is given by:
+ΔE=ξ(L,S){𝐋⋅𝐒}= (1/2)ξ(L,S){J(J+1)−L(L+1)−S(S+1)}
+The value of ξ(L,S)  changes from plus to minus for shells greater than half full. This term gives the dependence of the ground state energy on the magnitude of J.
+
+
+=== Examples ===
+The 3P lowest energy term of Si consists of three levels, J=2,1,0.  With only two of six possible electrons in the shell, it is less than half-full and thus 3P0 is the ground state.
+For sulfur (S) the lowest energy term is again 3P with spin–orbit levels J=2,1,0, but now there are four of six possible electrons in the shell so the ground state is 3P2.
+If the shell is half-filled then L=0, and hence there is only one value of J (equal to S), which is the lowest energy state. For example, in phosphorus the lowest energy state has S=3/2, L=0 for three unpaired electrons in three 3p orbitals. Therefore, J=S=3/2 and the ground state is 4S3/2.
+
+
+== Excited states ==
+Hund's rules work best for the determination of the ground state of an atom or molecule.
+They are also fairly reliable (with occasional failures) for the determination of the lowest state of a given excited electronic configuration. Thus, in the helium atom, Hund's first rule correctly predicts that the 1s2s triplet state (3S) is lower than the 1s2s singlet (1S). Similarly for organic molecules, the same rule predicts that the first triplet state (denoted by T1 in photochemistry) is lower than the first excited singlet state (S1), which is generally correct.
+However Hund's rules should not be used to order states other than the lowest for a given configuration. For example, the titanium atom ground state configuration is ...3d2 for which a naïve application of Hund's rules would suggest the ordering 3F < 3P < 1G < 1D < 1S. In reality, however, 1D lies below 1G.

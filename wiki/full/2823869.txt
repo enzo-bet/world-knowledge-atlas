@@ -1,0 +1,121 @@
+AdaBoost (short for Adaptive Boosting) is a statistical classification meta-algorithm formulated by Yoav Freund and Robert Schapire in 1995, who won the 2003 Gödel Prize for their work. It can be used in conjunction with many types of learning algorithm to improve performance. The output of multiple weak learners is combined into a weighted sum that represents the final output of the boosted classifier. Usually, AdaBoost is presented for binary classification, although it can be generalized to multiple classes or bounded intervals of real values.
+AdaBoost is adaptive in the sense that subsequent weak learners (models) are adjusted in favor of instances misclassified by previous models. In some problems, it can be less susceptible to overfitting than other learning algorithms. The individual learners can be weak, but as long as the performance of each one is slightly better than random guessing, the final model can be proven to converge to a strong learner.
+Although AdaBoost is typically used to combine weak base learners (such as decision stumps), it has been shown to also effectively combine strong base learners (such as deeper decision trees), producing an even more accurate model.
+Every learning algorithm tends to suit some problem types better than others, and typically has many different parameters and configurations to adjust before it achieves optimal performance on a dataset. AdaBoost (with decision trees as the weak learners) is often referred to as the best out-of-the-box classifier. When used with decision tree learning, information gathered at each stage of the AdaBoost algorithm about the relative 'hardness' of each training sample is fed into the tree-growing algorithm such that later trees tend to focus on harder-to-classify examples.
+
+
+== Training ==
+AdaBoost refers to a particular method of training a boosted classifier. A boosted classifier is a classifier of the form
+FT(x)=∑t=1Tft(x)
+where each ft is a weak learner that takes an object x as input and returns a value indicating the class of the object. For example, in the two-class problem, the sign of the weak learner's output identifies the predicted object class and the absolute value gives the confidence in that classification.
+Each weak learner produces an output hypothesis h which fixes a prediction h(xi) for each sample in the training set. At each iteration t, a weak learner is selected and assigned a coefficient αt such that the total training error Et of the resulting t-stage boosted classifier is minimized.
+Et=∑iE[Ft−1(xi)+αth(xi)]
+Here Ft−1(x) is the boosted classifier that has been built up to the previous stage of training and ft(x)=αth(x) is the weak learner that is being considered for addition to the final classifier.
+
+
+=== Weighting ===
+At each iteration of the training process, a weight wi,t is assigned to each sample in the training set equal to the current error E(Ft−1(xi)) on that sample. These weights can be used in the training of the weak learner. For instance, decision trees can be grown which favor the splitting of sets of samples with large weights.
+
+
+== Derivation ==
+This derivation follows Rojas (2009):
+Suppose we have a data set {(x1,y1),…,(xN,yN)} where each item xi has an associated class yi∈{−1,1}, and a set of weak classifiers {k1,…,kL} each of which outputs a classification kj(xi)∈{−1,1} for each item. After the (m−1)-th iteration our boosted classifier is a linear combination of the weak classifiers of the form:
+C(m−1)(xi)=α1k1(xi)+⋯+αm−1km−1(xi),
+where the class will be the sign of C(m−1)(xi). At the m-th iteration we want to extend this to a better boosted classifier by adding another weak classifier km, with another weight αm:
+Cm(xi)=C(m−1)(xi)+αmkm(xi)
+So it remains to determine which weak classifier is the best choice for km, and what its weight αm should be. We define the total error E of Cm as the sum of its exponential loss on each data point, given as follows:
+E=∑i=1Ne−yiCm(xi)=∑i=1Ne−yiC(m−1)(xi)e−yiαmkm(xi)
+Letting wi(1)=1 and wi(m)=e−yiCm−1(xi) for m>1, we have:
+E=∑i=1Nwi(m)e−yiαmkm(xi)
+We can split this summation between those data points that are correctly classified by km (so yikm(xi)=1) and those that are misclassified (so yikm(xi)=−1):
+E=∑yi=km(xi)wi(m)e−αm+∑yi≠km(xi)wi(m)eαm=∑i=1Nwi(m)e−αm+∑yi≠km(xi)wi(m)(eαm−e−αm)
+Since the only part of the right-hand side of this equation that depends on km is ∑yi≠km(xi)wi(m), we see that the km that minimizes E is the one in the set {k1,…,kL} that minimizes ∑yi≠km(xi)wi(m) [assuming that αm>0], i.e. the weak classifier with the lowest weighted error (with weights wi(m)=e−yiCm−1(xi)).
+To determine the desired weight αm that minimizes E with the km that we just determined, we differentiate:
+dEdαm=d(∑yi=km(xi)wi(m)e−αm+∑yi≠km(xi)wi(m)eαm)dαm
+The value of αm that minimizes the above expression is:
+αm=12ln⁡(∑yi=km(xi)wi(m)∑yi≠km(xi)wi(m))
+
+We calculate the weighted error rate of the weak classifier to be ϵm=∑yi≠km(xi)wi(m)∑i=1Nwi(m), so it follows that:
+αm=12ln⁡(1−ϵmϵm)
+which is the negative logit function multiplied by 0.5. Due to the convexity of E as a function of αm, this new expression for αm gives the global minimum of the loss function.
+Note: This derivation only applies when km(xi)∈{−1,1}, though it can be a good starting guess in other cases, such as when the weak learner is biased (km(x)∈{a,b},a≠−b), has multiple leaves (km(x)∈{a,b,…,n}) or is some other function km(x)∈ℝ.
+Thus we have derived the AdaBoost algorithm: At each iteration, choose the classifier km, which minimizes the total weighted error ∑yi≠km(xi)wi(m), use this to calculate the error rate ϵm=∑yi≠km(xi)wi(m)∑i=1Nwi(m), use this to calculate the weight αm=12ln⁡(1−ϵmϵm), and finally use this to improve the boosted classifier Cm−1 to Cm=C(m−1)+αmkm.
+
+
+== Statistical understanding of boosting ==
+
+Boosting is a form of linear regression in which the features of each sample xi are the outputs of some weak learner h applied to xi.
+While regression tries to fit F(x) to y(x) as precisely as possible without loss of generalization, typically using least square error E(f)=(y(x)−f(x))2, whereas the AdaBoost error function E(f)=e−y(x)f(x) takes into account the fact that only the sign of the final result is used, thus |F(x)| can be far larger than 1 without increasing error. However, the exponential increase in the error for sample xi as −y(xi)f(xi) increases, resulting in excessive weights being assigned to outliers.
+One feature of the choice of exponential error function is that the error of the final additive model is the product of the error of each stage, that is, e∑m−yifm(xi)=∏me−yifm(xi). Thus it can be seen that the weight update in the AdaBoost algorithm is equivalent to recalculating the error on Ft(x) after each stage.
+There is a lot of flexibility allowed in the choice of loss function. As long as the loss function is monotonic and continuously differentiable, the classifier is always driven toward purer solutions. Zhang (2004) provides a loss function based on least squares, a modified Huber loss function:
+ϕ(y,f(x))={−4yf(x)if yf(x)<−1,(yf(x)−1)2if −1≤yf(x)≤1.0if yf(x)>1
+This function is more well-behaved than LogitBoost for f(x) close to 1 or -1, does not penalise ‘overconfident’ predictions (yf(x)>1), unlike unmodified least squares, and only penalises samples misclassified with confidence greater than 1 linearly, as opposed to quadratically or exponentially, and is thus less susceptible to the effects of outliers.
+
+
+== Boosting as gradient descent ==
+
+Boosting can be seen as minimization of a convex loss function over a convex set of functions. Specifically, the loss being minimized by AdaBoost is the exponential loss
+∑iϕ(i,y,f)=∑ie−yif(xi),
+whereas LogitBoost performs logistic regression, minimizing
+∑iϕ(i,y,f)=∑iln⁡(1+e−yif(xi)).
+In the gradient descent analogy, the output of the classifier for each training point is considered a point (Ft(x1),…,Ft(xn)) in n-dimensional space, where each axis corresponds to a training sample, each weak learner h(x) corresponds to a vector of fixed orientation and length, and the goal is to reach the target point (y1,…,yn) (or any region where the value of loss function ET(x1,…,xn) is less than the value at that point), in the fewest steps. Thus AdaBoost algorithms perform either Cauchy (find h(x) with the steepest gradient, choose α to minimize test error) or Newton (choose some target point, find αh(x) that brings Ft closest to that point) optimization of training error.
+
+
+== Example algorithm (Discrete AdaBoost) ==
+With:
+
+Samples x1…xn
+Desired outputs y1…yn,y∈{−1,1}
+Initial weights w1,1…wn,1 set to 1n
+Error function E(f(x),yi)=e−yif(xi)
+Weak learners h:x→{−1,1}
+For t in 1…T:
+
+Choose ht(x):
+Find weak learner ht(x) that minimizes ϵt, the weighted sum error for misclassified points ϵt=∑ht(xi)≠yii=1nwi,t
+Choose αt=12ln⁡(1−ϵtϵt)
+Add to ensemble:
+Ft(x)=Ft−1(x)+αtht(x)
+Update weights:
+wi,t+1=wi,te−yiαtht(xi) for i in 1…n
+Renormalize wi,t+1 such that ∑iwi,t+1=1
+(Note: It can be shown that ∑ht(xi)=yiwi,t+1∑ht(xi)≠yiwi,t+1=∑ht(xi)=yiwi,t∑ht(xi)≠yiwi,t at every step, which can simplify the calculation of the new weights.)
+
+
+== Variants ==
+
+
+=== Real AdaBoost ===
+The output of decision trees is a class probability estimate p(x)=P(y=1|x), the probability that x is in the positive class. Friedman, Hastie and Tibshirani derive an analytical minimizer for e−y(Ft−1(x)+ft(p(x))) for some fixed p(x) (typically chosen using weighted least squares error):
+
+ft(x)=12ln⁡(x1−x).
+Thus, rather than multiplying the output of the entire tree by some fixed value, each leaf node is changed to output half the logit transform of its previous value.
+
+
+=== LogitBoost ===
+
+LogitBoost represents an application of established logistic regression techniques to the AdaBoost method. Rather than minimizing error with respect to y, weak learners are chosen to minimize the (weighted least-squares) error of ft(x) with respect to
+zt=y∗−pt(x)2pt(x)(1−pt(x)),
+where
+pt(x)=eFt−1(x)eFt−1(x)+e−Ft−1(x),
+wt=pt(x)(1−pt(x))
+y∗=y+12.
+That is zt is the Newton–Raphson approximation of the minimizer of the log-likelihood error at stage t, and the weak learner ft is chosen as the learner that best approximates zt by weighted least squares.
+As p approaches either 1 or 0, the value of pt(xi)(1−pt(xi)) becomes very small and the z term, which is large for misclassified samples, can become numerically unstable, due to machine precision rounding errors. This can be overcome by enforcing some limit on the absolute value of z and the minimum value of w
+
+
+=== Gentle AdaBoost ===
+While previous boosting algorithms choose ft greedily, minimizing the overall test error as much as possible at each step, GentleBoost features a bounded step size. ft is chosen to minimize ∑iwt,i(yi−ft(xi))2, and no further coefficient is applied. Thus, in the case where a weak learner exhibits perfect classification performance, GentleBoost chooses ft(x)=αtht(x) exactly equal to y, while steepest descent algorithms try to set αt=∞. Empirical observations about the good performance of GentleBoost appear to back up Schapire and Singer's remark that allowing excessively large values of α can lead to poor generalization performance.
+
+
+=== Early termination ===
+A technique for speeding up processing of boosted classifiers, early termination refers to only testing each potential object with as many layers of the final classifier necessary to meet some confidence threshold, speeding up computation for cases where the class of the object can easily be determined. One such scheme is the object detection framework introduced by Viola and Jones: in an application with significantly more negative samples than positive, a cascade of separate boost classifiers is trained, the output of each stage biased such that some acceptably small fraction of positive samples is mislabeled as negative, and all samples marked as negative after each stage are discarded. If 50% of negative samples are filtered out by each stage, only a very small number of objects would pass through the entire classifier, reducing computation effort. This method has since been generalized, with a formula provided for choosing optimal thresholds at each stage to achieve some desired false positive and false negative rate.
+In the field of statistics, where AdaBoost is more commonly applied to problems of moderate dimensionality, early stopping is used as a strategy to reduce overfitting. A validation set of samples is separated from the training set, performance of the classifier on the samples used for training is compared to performance on the validation samples, and training is terminated if performance on the validation sample is seen to decrease even as performance on the training set continues to improve.
+
+
+=== Totally corrective algorithms ===
+For steepest descent versions of AdaBoost, where αt is chosen at each layer t to minimize test error, the next layer added is said to be maximally independent of layer t: it is unlikely to choose a weak learner t+1 that is similar to learner t. However, there remains the possibility that t+1 produces similar information to some other earlier layer. Totally corrective algorithms, such as LPBoost, optimize the value of every coefficient after each step, such that new layers added are always maximally independent of every previous layer. This can be accomplished by backfitting, linear programming or some other method.
+
+
+=== Pruning ===
+Pruning is the process of removing poorly performing weak classifiers to improve memory and execution-time cost of the boosted classifier. The simplest methods, which can be particularly effective in conjunction with totally corrective training, are weight- or margin-trimming: when the coefficient, or the contribution to the total test error, of some weak classifier falls below a certain threshold, that classifier is dropped. Margineantu & Dietterich suggested an alternative criterion for trimming: weak classifiers should be selected such that the diversity of the ensemble is maximized. If two weak learners produce very similar outputs, efficiency can be improved by removing one of them and increasing the coefficient of the remaining weak learner.

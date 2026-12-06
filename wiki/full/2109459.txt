@@ -1,0 +1,143 @@
+In the theory of evolution and natural selection, the Price equation (also known as Price's equation or Price's theorem) describes how a "characteristic" of a population changes in frequency over time as the result of reproduction and natural selection. A characteristic may be a physical or behavioral trait (phenotype) or a particular genetic makeup (allele).
+The equation uses a covariance between a characteristic and fitness, to give a mathematical description of evolution and natural selection. It provides a way to understand the effects that gene transmission and natural selection have on the frequency of alleles and/or phenotypes within each new generation of a population. The Price equation was derived by George R. Price, working in London to re-derive W.D. Hamilton's work on kin selection.
+Examples of the Price equation have been constructed for various evolutionary cases. For example Collins and Gardner  use the Price equation to partition the total change in toxin resistance in microbial communities into evolutionary change, ecological change and physiological change. Ellner et al. use the Price equation to disentangle "ecological impacts of evolution vs. non-heritable trait change", using examples from data on birds, fish and zooplankton. The Price equation also has applications in economics.
+
+
+== Statement ==
+
+The Price equation shows that a change in the average amount z of a characteristic in a population from one generation to the next (Δz) is determined by the covariance between the amounts zi of the characteristic for  subpopulation i and the fitnesses wi of the subpopulations, together with the expected change in the  characteristic due to fitness, namely E(wiΔzi): 
+
+Δz=1wcov⁡(wi,zi)+1wE⁡(wiΔzi).
+Here w is the average fitness over the population, and E and cov represent the population mean and covariance respectively. 'Fitness' w is the ratio of the average number of offspring for the whole population per the number of adult individuals in the population, and wi is that same ratio only for subpopulation i.
+If the covariance between fitness (wi) and the characteristic (zi) is positive, the characteristic is expected to rise on average across population i. If the covariance is negative, the characteristic is harmful, and its frequency is expected to drop.
+By noting that the covariance is the standard deviation multiplied by the correlation (cov⁡(X,Y)=rX,YσXσY) we can rewrite this as
+
+Δzσz=rw,zw/σw+1w/σwE⁡(wiσwΔziσz)
+Δzσz=CVwrw,z+CVwE⁡(wiσwΔziσz)
+where CVw=σww is the coefficient of variation of the fitness. That is, we can rewrite the quantities in standardized form.
+We see that if the correlation between the characteristic and fitness is held constant, more variance increases the magnitude of selection.
+The second term, E(wiΔzi), represents the portion of Δz due to all factors other than direct selection which can affect the evolution of the characteristic. This term can encompass genetic drift, mutation bias, or meiotic drive. Additionally, this term can encompass the effects of multi-level selection or group selection.
+
+
+== Proof ==
+There are a number of equations in evolutionary biology which are special cases of the Price equation and are more easily understood, such as the Robertson-Price identity (Simple Price equation), the breeder's equation, and Fisher's fundamental theorem of natural selection.
+The Price equation relies on a simplified description of the properties of evolutionary systems. These can be summarized as:
+
+Individuals in a population have characteristic that can be quantified.
+The average characteristic of the population changes over time (such as between a past observation and a present observation).
+Individuals in the past (i.e. ancestors) are associated with some individuals in the present (descendants).
+All these properties can be summarized in a diagram representing two generations, in which the ancestors are parents and the children are the descendants.  
+
+This simplified description of evolution can be formalized by studying four equal-length lists of real numbers, the abundance of individuals of type i in the past,  ni, the characteristic of individuals of type i in the past zi, the abundance of individuals of type i in the present ni′, and the characteristic of individuals of type i in the present zi′. From this from we may define wi=ni′/ni. ni and zi will be called the parent population numbers and characteristics associated with each index i. Likewise ni′ and zi′ will be called the child population numbers and characteristics, and wi′ will be called the fitness associated with index i. (Equivalently, we could have been given ni, zi, wi, zi′ with ni′=wini.) Define the parent and child population totals:  
+
+and the probabilities (or frequencies):
+
+Note that these are of the form of probability mass functions in that ∑iqi=∑iqi′=1 and are in fact the probabilities that a random individual drawn from the parent or child population has a characteristic zi. Define the fitnesses:
+
+wi=defni′/ni
+The average of any list xi is given by: 
+
+E(xi)=∑iqixi
+so the average characteristics are defined as:
+
+and the average fitness is:
+
+w=def∑iqiwi
+A simple theorem can be proved:
+qiwi=(nin)(ni′ni)=(ni′n′)(n′n)=qi′(n′n)
+so that:
+
+w=n′n∑iqi′=n′n
+and
+
+qiwi=wqi′
+The covariance of wi and zi is defined by:
+
+cov⁡(wi,zi)=defE(wizi)−E(wi)E(zi)=∑iqiwizi−wz
+Defining Δzi=defzi′−zi, the expectation value of wiΔzi is
+
+E(wiΔzi)=∑iqiwi(zi′−zi)=∑iqiwizi′−∑iqiwizi
+The sum of the two terms is:
+
+cov⁡(wi,zi)+E(wiΔzi)=∑iqiwizi−wz+∑iqiwizi′−∑iqiwizi=∑iqiwizi′−wz
+Using the above mentioned simple theorem, the sum becomes 
+
+cov⁡(wi,zi)+E(wiΔzi)=w∑iqi′zi′−wz=wz′−wz=wΔz
+where
+Δz=defz′−z.
+
+
+=== Derivation of the continuous-time Price equation ===
+Consider a set of subgroups with populations of size x1,x2,…,xn. Suppose they each grow exponentially over time with their own rates, r1,r2,…,rn:x˙i=defrixi.Furthermore, suppose there is some characteristic z that each individual presents, where z is represented as a real number. We want to describe the evolution of the expected value of z over the entire population, 𝔼[z]. We can expand this using the definition of an expected value:𝔼[z]=xizi∑i=1nxi=∑i=1nfizi,where we are defining zi to be the expected value of z over subgroup i and fi=xi/∑j=1nxj to be the relative size of subgroup i. Notice that both fi and zi may vary over time. Using the product rule, this means that the derivative of 𝔼[z] has two parts to it:ddt𝔼[z]=∑i=1n(f˙izi+fiz˙i),=(∑i=1nf˙izi)+(∑i=1nfiz˙i).The second term is just 𝔼[z˙], the expected change in the characteristic zi per group i, averaged across groups by their current sizes. It accounts for z varying within subgroups but not the variation in z due to some subgroups growing faster than others. The first term accounts for this selection pressure. To calculate the first term, we can use the chain rule:f˙i=∑j=1ndxjdt∂fi∂xj=∑j=1n(rixi)∂fi∂xj.We can derive that∂fi∂xj={(1−fi)/∑k=1nxkif i=j,−fi/∑k=1nxkotherwise,so thatf˙i=(rixi)−fi∑j=1n(rjxj)∑k=1nxk=firi−fi∑j=1nfjrj=fi(ri−𝔼[r]).Therefore the first term in ddt𝔼[z] equals∑i=1nf˙izi=∑i=1nfi(ri−𝔼[r])zi=𝔼[(ri−𝔼[r])zi]=Cov[r,z].Putting the two components together, we arrive at the continuous-time Price equation:ddt𝔼[z]=Cov[r,z]⏟Selection effect+𝔼[z˙]⏟Dynamic effect.When the second term is zero, we get the replicator equation, which is the continuous analogue of the simple Price equation below.
+
+
+== Simple Price equation (Robertson-Price identity) ==
+When the characteristic values zi do not change from the parent to the child generation, the second term in the Price equation becomes zero resulting in a simplified version of the Price equation:
+
+wΔz=cov⁡(wi,zi)
+which can be restated as:
+
+Δz=cov⁡(vi,zi)
+where vi is the fractional fitness: vi=wi/w.
+This simple Price equation can be proven using the definition in Equation (2) above. It makes this fundamental  statement about evolution: "If a certain inheritable characteristic is correlated with an increase in fractional fitness, the average value of that characteristic in the child population will be increased over that in the parent population."
+
+
+=== Applications ===
+The Price equation can describe any system that changes over time, but is most often applied in evolutionary biology. The evolution of sight provides an example of simple directional selection. The evolution of sickle cell anemia shows how a heterozygote advantage can affect characteristic evolution. The Price equation can also be applied to population context dependent characteristics such as the evolution of sex ratios. Additionally, the Price equation is flexible enough to model second order characteristics such as the evolution of mutability. The Price equation also provides an extension to Founder effect which shows change in population characteristics in different settlements
+
+
+=== Dynamical sufficiency and the simple Price equation ===
+Sometimes the genetic model being used encodes enough information into the parameters used by the Price equation to allow the calculation of the parameters for all subsequent generations. This property is referred to as dynamical sufficiency. For simplicity, the following looks at dynamical sufficiency for the simple Price equation, but is also valid for the full Price equation.
+Referring to the definition in Equation (2), the simple Price equation for the character z can be written:
+
+w(z′−z)=⟨wizi⟩−wz
+For the second generation:
+
+w′(z″−z′)=⟨w'iz'i⟩−w′z′
+The simple Price equation for z only gives us the value of z′ for the first generation, but does not give us the value of w′ and ⟨wizi⟩, which are needed to calculate z″ for the second generation. The variables wi and ⟨wizi⟩ can both be thought of as characteristics of the first generation, so the Price equation can be used to calculate them as well:
+
+w(w′−w)=⟨wi2⟩−w2w(⟨w'iz'i⟩−⟨wizi⟩)=⟨wi2zi⟩−w⟨wizi⟩
+The five 0-generation variables w, z, ⟨wizi⟩, ⟨wi2⟩, and ⟨wi2zi must be known before proceeding to calculate the three first generation variables w′, z′, and ⟨w'iz'i⟩, which are needed to calculate z″ for the second generation. It can be seen that in general the Price equation cannot be used to propagate forward in time unless there is a way of calculating the higher moments ⟨win⟩ and ⟨winzi⟩ from the lower moments in a way that is independent of the generation. Dynamical sufficiency means that such equations can be found in the genetic model, allowing the Price equation to be used alone as a propagator of the dynamics of the model forward in time.
+
+
+== Full Price equation ==
+The simple Price equation was based on the assumption that the characters zi do not change over one generation. If it is assumed that they do change, with zi being the value of the character in the child population, then the full Price equation must be used. A change in character can come about in a number of ways. The following two examples illustrate two such possibilities, each of which introduces new insight into the Price equation.
+
+
+=== Genotype fitness ===
+We focus on the idea of the fitness of the genotype. The index i indicates the genotype and the number of type i genotypes in the child population is:
+
+n'i=∑jwjinj
+which gives fitness:
+
+wi=n'ini
+Since the individual mutability zi does not change, the average mutabilities will be:
+
+z=1n∑iziniz′=1n′∑izin'i
+with these definitions, the simple Price equation now applies.
+
+
+=== Lineage fitness ===
+In this case we want to look at the idea that fitness is measured by the number of children an organism has, regardless of their genotype. Note that we now have two methods of grouping, by lineage, and by genotype. It is this complication that will introduce the need for the full Price equation. The number of children an i-type organism has is:
+
+n'i=ni∑jwij
+which gives fitness:
+
+wi=n'ini=∑jwij
+We now have characters in the child population which are the average character of the i-th parent.
+
+z'j=∑iniziwij∑iniwij
+with global characters:
+
+z=1n∑iziniz′=1n′∑izin'i
+with these definitions, the full Price equation now applies.
+
+
+== Criticism ==
+The use of the change in average characteristic (z′−z) per generation as a measure of evolutionary progress is not always appropriate. There may be cases where the average remains unchanged (and the covariance between fitness and characteristic is zero) while evolution is nevertheless in progress. For example, if we have zi=(1,2,3), ni=(1,1,1), and wi=(1,4,1), then for the child population,  ni′=(1,4,1) showing that the peak fitness at w2=4 is in fact fractionally increasing the population of individuals with zi=2. However, the average characteristics are z=2 and z'=2 so that Δz=0. The covariance cov(zi,wi) is also zero. The simple Price equation is required here, and it yields 0=0. In other words, it yields no information regarding the progress of evolution in this system.
+A critical discussion of the use of the Price equation can be found in van Veelen (2005), van Veelen et al. (2012), and van Veelen (2020). Frank (2012) discusses the criticism in van Veelen et al. (2012).
+
+
+== Cultural references ==
+Price's equation features in the plot and title of the 2008 thriller film WΔZ.
+The Price equation also features in posters in the computer game BioShock 2, in which a consumer of a "Brain Boost" tonic is seen deriving the Price equation while simultaneously reading a book. The game is set in the 1950s, substantially before Price's work.

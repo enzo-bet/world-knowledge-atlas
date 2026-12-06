@@ -1,0 +1,141 @@
+In materials science and solid mechanics, Poisson's ratio (symbol: ν (nu)) is a measure of the Poisson effect, the deformation (expansion or contraction) of a material in directions perpendicular to the specific direction of loading. The value of Poisson's ratio is the negative of the ratio of transverse strain to axial strain. For small values of these changes, ν is the amount of transversal elongation divided by the amount of axial compression. 
+Most materials have Poisson's ratio values ranging between 0.0 and 0.5. For soft materials, such as rubber, where the bulk modulus is much higher than the shear modulus, Poisson's ratio is near 0.5. For open-cell polymer foams, Poisson's ratio is near zero, since the cells tend to collapse in compression. Many typical solids have Poisson's ratios in the range of 0.2 to 0.3. 
+The ratio is named after the French mathematician and physicist Siméon Poisson.
+
+
+== Definition ==
+Assuming that the material is stretched or compressed in only one direction (the x or y axis in the diagram):
+ν=−dεtransdεaxial=−dεydεx=−dεzdεx
+where
+
+ν is the resulting Poisson's ratio,
+εtrans is transverse strain
+εaxial is axial strain
+and positive strain indicates extension and negative strain indicates contraction.
+
+
+== Origin ==
+Poisson's ratio is a measure of the Poisson effect, the phenomenon in which a material tends to expand in directions perpendicular to the direction of compression. Conversely, if the material is stretched rather than compressed, it usually tends to contract in the directions transverse to the direction of stretching. It is a common observation when a rubber band is stretched, it becomes noticeably thinner. Again, the Poisson ratio will be the ratio of relative contraction to relative expansion and will have the same value as above. In certain rare cases, a material will actually shrink in the transverse direction when compressed (or expand when stretched), which will yield a negative value of the Poisson ratio.
+The Poisson's ratio of a stable, isotropic, linear elastic material must be between −1.0 and +0.5 because of the requirement for Young's modulus, the shear modulus and bulk modulus to have positive values. Most materials have Poisson's ratio values ranging between 0.0 and 0.5. A perfectly incompressible isotropic material deformed elastically at small strains would have a Poisson's ratio of exactly 0.5. Most steels and rigid polymers when used within their design limits (before yield) exhibit values of about 0.3, increasing to 0.5 for post-yield deformation which occurs largely at constant volume. Rubber has a Poisson ratio of nearly 0.5. Cork's Poisson ratio is close to 0, showing very little lateral expansion when compressed. Glass is between 0.18 and 0.30. Some materials, e.g. some polymer foams, origami folds, and certain cells can exhibit negative Poisson's ratio, and are referred to as auxetic materials. If these auxetic materials are stretched in one direction, they become thicker in the perpendicular direction. In contrast, some anisotropic materials, such as carbon nanotubes, zigzag-based folded sheet materials, and honeycomb auxetic metamaterials to name a few, can exhibit one or more Poisson's ratios above 0.5 in certain directions.
+
+
+== Changing geometry ==
+
+
+=== Length change ===
+
+For a cube stretched in the x-direction (see Figure 1) with a length increase of ΔL in the x-direction, and a length decrease of ΔL′ in the y- and z-directions, the infinitesimal diagonal strains are given by
+dεx=dxx,dεy=dyy,dεz=dzz.
+If Poisson's ratio is constant through deformation, integrating these expressions and using the definition of Poisson's ratio gives
+−ν∫LL+ΔLdxx=∫LL+ΔL′dyy=∫LL+ΔL′dzz.
+Solving and exponentiating, the relationship between ΔL and ΔL′ is then
+(1+ΔLL)−ν=1+ΔL′L.
+For very small values of ΔL and ΔL′, the first-order approximation yields:
+ν≈−ΔL′ΔL.
+
+
+=== Volumetric change ===
+The relative change of volume ⁠ΔV/V⁠ of a cube due to the stretch of the material can now be calculated. Since V = L3 and
+V+ΔV=(L+ΔL)(L+ΔL′)2
+one can derive
+ΔVV=(1+ΔLL)(1+ΔL′L)2−1
+Using the above derived relationship between ΔL and ΔL′:
+ΔVV=(1+ΔLL)1−2ν−1
+and for very small values of ΔL and ΔL′, the first-order approximation yields:
+ΔVV≈(1−2ν)ΔLL
+For isotropic materials we can use Lamé's relation
+ν≈12−E6K
+where K is bulk modulus and E is Young's modulus.
+
+
+=== Width change ===
+ 
+If a rod with diameter (or width, or thickness) d and length L is subject to tension so that its length will change by ΔL then its diameter d will change by:
+Δdd=−νΔLL
+The above formula is true only in the case of small deformations; if deformations are large then the following (more precise) formula can be used:
+Δd=−d(1−(1+ΔLL)−ν)
+where
+
+d is original diameter
+Δd is rod diameter change
+ν is Poisson's ratio
+L is original length, before stretch
+ΔL is the change of length.
+The value is negative because it decreases with increase of length
+
+
+== Characteristic materials ==
+
+
+=== Isotropic ===
+For a linear isotropic material subjected only to compressive (i.e. normal) forces, the deformation of a material in the direction of one axis will produce a deformation of the material along the other axis in three dimensions. Thus it is possible to generalize Hooke's law (for compressive forces) into three dimensions:
+εxx=1E[σxx−ν(σyy+σzz)]εyy=1E[σyy−ν(σzz+σxx)]εzz=1E[σzz−ν(σxx+σyy)]
+where:
+
+εxx, εyy, and εzz are strain in the direction of x, y and z
+σxx, σyy, and σzz are stress in the direction of x, y and z
+E is Young's modulus (the same in all directions for isotropic materials)
+ν is Poisson's ratio (the same in all directions for isotropic materials)
+these equations can be all synthesized in the following:
+εii=1E[σii(1+ν)−ν∑kσkk]
+In the most general case, also shear stresses will hold as well as normal stresses, and the full generalization of Hooke's law is given by:
+εij=1E[σij(1+ν)−νδij∑kσkk]
+where δij is the Kronecker delta. The Einstein notation is usually adopted:
+σkk≡∑lδklσkl
+to write the equation simply as:
+εij=1E[σij(1+ν)−νδijσkk]
+
+
+=== Anisotropic ===
+For anisotropic materials, the Poisson ratio depends on the direction of extension and transverse deformation
+ν(𝐧,𝐦)=−E(𝐧)sijαβninjmαmβE−1(𝐧)=sijαβninjnαnβ
+Here ν is Poisson's ratio, E is Young's modulus, n is a unit vector directed along the direction of extension, m is a unit vector directed perpendicular to the direction of extension. Poisson's ratio has a different number of special directions depending on the type of anisotropy.
+
+
+=== Orthotropic ===
+
+Orthotropic materials have three mutually perpendicular planes of symmetry in their material properties. An example is wood, which is most stiff (and strong) along the grain, and less so in the other directions.
+Then Hooke's law can be expressed in matrix form as
+[ϵxxϵyyϵzz2ϵyz2ϵzx2ϵxy]=[1Ex−νyxEy−νzxEz000−νxyEx1Ey−νzyEz000−νxzEx−νyzEy1Ez0000001Gyz0000001Gzx0000001Gxy][σxxσyyσzzσyzσzxσxy]
+where
+
+Ei is the Young's modulus along axis i
+Gij is the shear modulus in direction j on the plane whose normal is in direction i
+νij is the Poisson ratio that corresponds to a contraction in direction j when an extension is applied in direction i.
+The Poisson ratio of an orthotropic material is different in each direction (x, y and z). However, the symmetry of the stress and strain tensors implies that not all the six Poisson's ratios in the equation are independent.  There are only nine independent material properties: three elastic moduli, three shear moduli, and three Poisson's ratios.  The remaining three Poisson's ratios can be obtained from the relations
+νyxEy=νxyEx,νzxEz=νxzEx,νyzEy=νzyEz
+From the above relations we can see that if Ex > Ey then νxy > νyx.  The larger ratio (in this case νxy) is called the major Poisson ratio while the smaller one (in this case νyx) is called the minor Poisson ratio.  We can find similar relations between the other Poisson ratios.
+
+
+=== Transverse isotropy ===
+Transversely isotropic materials have a plane of isotropy in which the elastic properties are isotropic.  If we assume that this plane of isotropy is the yz-plane, then Hooke's law takes the form
+[ϵxxϵyyϵzz2ϵyz2ϵzx2ϵxy]=[1Ex−νyxEy−νzxEz000−νxyEx1Ey−νzyEz000−νxzEx−νyzEy1Ez0000001Gyz0000001Gzx0000001Gxy][σxxσyyσzzσyzσzxσxy]
+where we have used the yz-plane of isotropy to reduce the number of constants, that is,
+Ey=Ez,νxy=νxz,νyx=νzx.
+The symmetry of the stress and strain tensors implies that
+νxyEx=νyxEy,νyz=νzy.
+This leaves us with six independent constants Ex, Ey, Gxy, Gyz, νxy, νyz.  However, transverse isotropy gives rise to a further constraint between Gyz and Ey, νyz which is
+Gyz=Ey2(1+νyz).
+Therefore, there are five independent elastic material properties, two of which are Poisson's ratios.  For the assumed plane of symmetry, the larger of νxy and νyx is the major Poisson ratio.  The other major and minor Poisson ratios are equal.
+
+
+== Values for different materials ==
+
+
+=== Negative Poisson's ratio materials ===
+Some materials, known as auxetic, display a negative Poisson's ratio. When subjected to positive strain in a longitudinal axis, the transverse strain in the material will actually be positive (i.e. it will increase the cross sectional area). For these materials, it is usually due to uniquely oriented, hinged molecular bonds. In order for these bonds to stretch in the longitudinal direction, the hinges must 'open' in the transverse direction, effectively exhibiting a positive strain. This can also be done in a structured way and lead to new aspects in material design, such as for mechanical metamaterials.
+Studies have shown that certain solid wood types display negative Poisson's ratio exclusively during a compression creep test. Initially, the compression creep test shows positive Poisson's ratios, but gradually decreases until it reaches negative values. Consequently, this also shows that Poisson's ratio for wood is time-dependent during constant loading, meaning that the strain in the axial and transverse direction do not increase at the same rate.
+Media with engineered microstructure may exhibit negative Poisson's ratio. In a simple case auxeticity is obtained removing material and creating a periodic porous media. Lattices can reach lower values of Poisson's ratio, which can be indefinitely close to the limiting value −1 in the isotropic case.
+More than three hundred crystalline materials have negative Poisson's ratios; for example, lithium, sodium, potassium, copper, rubidium, silver, iron, nickel, cobalt, caesium, gold, beryllium, calcium, zinc, strontium, tin, molybdenum disulfide, and others.
+
+
+== Poisson function ==
+At finite strains, the relationship between the transverse and axial strains εtrans and εaxial is typically not well described by the Poisson ratio. In fact, the Poisson ratio is often considered a function of the applied strain in the large strain regime. In such instances, the Poisson ratio is replaced by the Poisson function, for which there are several competing definitions. Defining the transverse stretch λtrans = εtrans + 1 and axial stretch λaxial = εaxial + 1, where the transverse stretch is a function of the axial stretch, the most common are the Hencky, Biot, Green, and Almansi  functions:
+νHencky=−ln⁡λtransln⁡λaxialνBiot=1−λtransλaxial−1νGreen=1−λtrans2λaxial2−1νAlmansi=λtrans−2−11−λaxial−2
+
+
+== Applications of Poisson's effect ==
+One area in which Poisson's effect has a considerable influence is in pressurized pipe flow. When the air or liquid inside a pipe is highly pressurized it exerts a uniform force on the inside of the pipe, resulting in a hoop stress within the pipe material. Due to Poisson's effect, this hoop stress will cause the pipe to increase in diameter and slightly decrease in length. The decrease in length, in particular, can have a noticeable effect upon the pipe joints, as the effect will accumulate for each section of pipe joined in series. A restrained joint may be pulled apart or otherwise prone to failure.
+Another area of application for Poisson's effect is in the realm of structural geology. Rocks, like most materials, are subject to Poisson's effect while under stress. In a geological timescale, excessive erosion or sedimentation of Earth's crust can either create or remove large vertical stresses upon the underlying rock. This rock will expand or contract in the vertical direction as a direct result of the applied stress, and it will also deform in the horizontal direction as a result of Poisson's effect. This change in strain in the horizontal direction can affect or form joints and dormant stresses in the rock.
+Although cork was historically chosen to seal wine bottles for other reasons (including its inert nature, impermeability, flexibility, sealing ability, and resilience), cork's Poisson's ratio of zero provides another advantage. As the cork is inserted into the bottle, the upper part which is not yet inserted does not expand in diameter as it is compressed axially. The force needed to insert a cork into a bottle arises only from the friction between the cork and the bottle due to the radial compression of the cork. If the stopper were made of rubber, for example, with a Poisson's ratio of about 0.5, there would be a relatively large additional force required to overcome the radial expansion of the upper part of the rubber stopper.
+Most car mechanics are aware that it is hard to pull a rubber hose (such as a coolant hose) off a metal pipe stub, as the tension of pulling causes the diameter of the hose to shrink, gripping the stub tightly. (This is the same effect as shown in a Chinese finger trap.) Hoses can more easily be pushed off stubs instead using a wide flat blade.

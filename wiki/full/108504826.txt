@@ -1,0 +1,21 @@
+The Rma script (Northern Qiang: Rrmea bapa) is an alphabet with some abugida-like features devised for the Qiang language, spoken in Sichuan Province in the southwest of China. It was finalized in 2017 by scholar Wei Jiuqiao.
+The script fits the phonology of the standardized language of the Northern Qiang variety of Qugu, officially written with the Roman script using the Qiang Phonetic Alphabet Scheme. Whereas Northern Qiang varieties have length contrasts, Southern Qiang varieties have phonemic tone contrasts; thus a version with tonal diacritics has also been produced, and has been used for the Southern Qiang variety of Luobuzhai (Chinese: 萝卜寨; pinyin: Luóbozhài) in Wenchuan County. It has gained substantial recognition among the Qiang people, and various books have been published in it.
+In 2022, a preliminary proposal was made to encode this system in the Universal Character Set of Unicode.
+
+
+== Consonants ==
+The ordering of the consonants proceeds from labial stops to velar stops and then to the affricates; in this regard, its ordering is similar to the Bopomofo system for Standard Chinese.
+In contrast to true abugidas, the consonant glyphs do not have inherent vowels attached, and thus is closer to a true alphabet.
+
+
+== Vowels ==
+The Rma script has abugida-like features in its vowels, with its use of vowel diacritics around the consonant glyphs, and a zero consonant character.
+
+Note the use of the same glyph for vowel length marking and the glottal stop, in Northern Qiang: agvei. It is also the vowel carrier glyph.
+
+
+== Punctuation ==
+The Rma script has its own punctuation, including a special ligature for the Qiang people. It was from this sign that the writing system was devised.
+
+
+== Tones ==

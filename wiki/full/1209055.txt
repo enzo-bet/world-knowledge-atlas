@@ -1,0 +1,61 @@
+In trigonometry, Mollweide's formula is a pair of relationships between sides and angles in a triangle.
+A variant of one of the expressions in more geometrical style was first published by Isaac Newton in 1707. Both relations were published by Friedrich Wilhelm von Oppel in 1746, and then by Thomas Simpson in 1748. Karl Mollweide republished the same result in 1808 without citing those predecessors.
+It can be used to check the consistency of solutions of triangles.
+Let a, b, and c be the lengths of the three sides of a triangle.
+Let α, β, and γ be the measures of the angles opposite those three sides respectively.  Mollweide's formulas are
+
+a+bc=cos⁡12(α−β)sin⁡12γ,a−bc=sin⁡12(α−β)cos⁡12γ.
+
+
+== Relation to other trigonometric identities ==
+Because in a planar triangle 12γ=12π−12(α+β), these identities can alternately be written in a form in which they are more clearly a limiting case of Napier's analogies for spherical triangles (this was the form used by Von Oppel),
+
+a+bc=cos⁡12(α−β)cos⁡12(α+β),a−bc=sin⁡12(α−β)sin⁡12(α+β).
+Dividing one by the other to eliminate c results in the law of tangents,
+
+a+ba−b=tan⁡12(α+β)tan⁡12(α−β).
+In terms of half-angle tangents alone, Mollweide's formula can be written as 
+
+a+bc=1+tan⁡12αtan⁡12β1−tan⁡12αtan⁡12β,a−bc=tan⁡12α−tan⁡12βtan⁡12α+tan⁡12β,
+or equivalently
+
+tan⁡12αtan⁡12β=a+b−ca+b+c,tan⁡12αtan⁡12β=−a−b+c−a+b+c.
+Multiplying the respective sides of these identities gives one half-angle tangent in terms of the three sides,
+
+(tan⁡12α)2=(a+b−c)(a−b+c)(a+b+c)(−a+b+c).
+which becomes the law of cotangents after taking the square root,
+
+cot⁡12αs−a=cot⁡12βs−b=cot⁡12γs−c=s)(s−c)(s−b)(s−a)=1r,
+where s=12(a+b+c) is the semiperimeter and r the incircle radius.
+The identities can also be proven equivalent to the law of sines and law of cosines.
+
+
+== Dual relations ==
+In spherical trigonometry, the law of cosines and derived identities such as Napier's analogies have precise duals swapping central angles measuring the sides and dihedral angles at the vertices. In the infinitesimal limit, the law of cosines for sides reduces to the planar law of cosines and two of Napier's analogies reduce to Mollweide's formulas above. But the law of cosines for angles degenerates to 0=0. By dividing squared side length by the spherical excess E, we obtain a non-vanishing ratio, the spherical trigonometry relation:
+
+tan212ctan⁡12E=sin⁡γsin⁡αsin⁡β.
+In the infinitesimal limit, as the half-angle tangents of spherical sides reduce to lengths of planar sides, the half-angle tangent of spherical excess reduces to twice the area A of a planar triangle, so on the plane this is:
+
+c22A=sin⁡γsin⁡αsin⁡β,
+and likewise for a and b.
+As corollaries (multiplying or dividing the above formula in terms of a and b) we obtain two dual statements to Mollweide's formulas. The first expresses the area in terms of two sides and the included angle, and the other is the law of sines:
+
+ab2A=1sin⁡γ,
+ab=sin⁡αsin⁡β.
+We can alternately express the second formula in a form closer to one of Mollweide's formulas (again the law of tangents):
+
+tan⁡12(α−β)cot⁡12γ=a−ba+b.
+
+
+== Cyclic quadrilateral ==
+
+A generalization of Mollweide's formula holds for a cyclic quadrilateral ◻ABCD. Denote the lengths of sides |AB|=a, |BC|=b, |CD|=c, and |DA|=d and angle measures ∠DAB=α, ∠ABC=β, ∠BCD=γ, and ∠CDA=δ. If E is the point of intersection of the diagonals, denote ∠CED=θ. Then:
+
+a+cb+d=sin⁡12(α+β)cos⁡12(γ−δ)tan⁡12θ,a−cb−d=cos⁡12(α+β)sin⁡12(δ−γ)cot⁡12θ.
+Several variant formulas can be constructed by substituting based on the cyclic quadrilateral identities,
+
+sin⁡12(α+β)=−cos⁡12(β−γ)=−sin⁡12(γ+δ)=cos⁡12(δ−α),cos⁡12(α+β)=−sin⁡12(β−γ)=−cos⁡12(γ+δ)=sin⁡12(δ−α).
+As rational relationships in terms of half-angle tangents of two adjacent angles, these formulas can be written:
+
+a+cb+d=tan⁡12α+tan⁡12β1+tan⁡12αtan⁡12βtan⁡12θ,b−da−c=tan⁡12α−tan⁡12β1−tan⁡12αtan⁡12βtan⁡12θ.
+A triangle may be regarded as a quadrilateral with one side of length zero. From this perspective, as d approaches zero, a cyclic quadrilateral converges into a triangle △A′B′C′, and the formulas above simplify to the analogous triangle formulas. Relabeling to match the convention for triangles, in the limit a′=b, b′=c, c′=a, α′=α+δ−π=π−θ, β′=β, and γ′=γ.

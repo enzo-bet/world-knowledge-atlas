@@ -1,0 +1,424 @@
+In mathematics, the inequality of arithmetic and geometric means, or more briefly the AM–GM inequality, states that the arithmetic mean of a list of non-negative real numbers is greater than or equal to the geometric mean of the same list; and further, that the two means are equal if and only if every number in the list is the same (in which case they are both that number).
+The simplest non-trivial case is for two non-negative numbers x and y, that is,
+
+x+y2≥xy
+with equality if and only if x = y. This follows from the fact that the square of a real number is always non-negative (greater than or equal to zero) and from the identity (a ± b)2 = a2 ± 2ab + b2:
+
+0≤(x−y)2=x2−2xy+y2=x2+2xy+y2−4xy=(x+y)2−4xy.
+
+Hence (x + y)2 ≥ 4xy, with equality when (x − y)2 = 0, i.e. x = y. The AM–GM inequality then follows from taking the positive square root of both sides and then dividing both sides by 2.
+For a geometrical interpretation, consider a rectangle with sides of length x and y; it has perimeter 2x +  2y and area xy. Similarly, a square with all sides of length √xy has the perimeter 4√xy and the same area as the rectangle. The simplest non-trivial case of the AM–GM inequality implies for the perimeters that 2x +  2y ≥ 4√xy and that only the square has the smallest perimeter amongst all rectangles of equal area.
+The simplest case is implicit in Euclid's Elements, Book V, Proposition 25.
+Extensions of the AM–GM inequality treat weighted means and generalized means.
+
+
+== Background ==
+The arithmetic mean, or less precisely the average, of a list of n numbers x1, x2, . . . , xn is the sum of the numbers divided by n:
+
+x1+x2+⋯+xnn.
+The geometric mean is similar, except that it is only defined for a list of nonnegative real numbers, and uses multiplication and a root in place of addition and division:
+
+x1⋅x2⋯xnn.
+If x1, x2, . . . , xn > 0, this is equal to the exponential of the arithmetic mean of the natural logarithms of the numbers:
+
+exp⁡(ln⁡x1+ln⁡x2+⋯+ln⁡xnn).
+
+
+== The inequality ==
+Restating the inequality using mathematical notation, we have that for any list of n nonnegative real numbers x1, x2, . . . , xn,
+
+x1+x2+⋯+xnn≥x1⋅x2⋯xnn,
+and that equality holds if and only if x1 = x2 = · · · = xn.
+
+
+== Geometric interpretation ==
+In two dimensions, 2x1 +  2x2 is the perimeter of a rectangle with sides of length x1 and x2. Similarly, 4√x1x2 is the perimeter of a square with the same area, x1x2, as that rectangle. Thus for n = 2 the AM–GM inequality states that a rectangle of a given area has the smallest perimeter if that rectangle is also a square.
+The full inequality is an extension of this idea to n dimensions. Consider an n-dimensional  box with edge lengths  x1, x2, . . . , xn. 
+Every vertex of the box is connected to n edges of different directions, so the average length of edges incident to the vertex is (x1 + x2 +  · · · + xn)/n.
+On the other hand, x1x2⋯xnn is the edge length of an n-dimensional cube of equal volume, which therefore is also the average length of edges incident to a vertex of the cube.
+Thus the AM–GM inequality states that only the n-cube has the smallest average length of edges connected to each vertex amongst all n-dimensional boxes with the same volume.
+
+
+== Examples ==
+
+
+=== Example 1 ===
+If a,b,c>0, then the AM-GM inequality tells us that
+
+(1+a)(1+b)(1+c)≥21⋅a⋅21⋅b⋅21⋅c=8abc
+
+
+=== Example 2 ===
+A simple upper bound for n! can be found. AM-GM tells us
+
+1+2+⋯+n≥nn!n
+n(n+1)2≥nn!n
+and so
+
+(n+12)n≥n!
+with equality at n=1.
+Equivalently,
+
+(n+1)n≥2nn!
+
+
+=== Example 3 ===
+Consider the function
+
+f(x,y,z)=xy+yz+zx3
+for all positive real numbers x, y and z. Suppose we wish to find the minimal value of this function. It can be rewritten as:
+
+f(x,y,z)=6⋅xy+12yz+12yz+13zx3+13zx3+13zx36=6⋅x1+x2+x3+x4+x5+x66
+with
+
+x1=xy,x2=x3=12yz,x4=x5=x6=13zx3.
+Applying the AM–GM inequality for n = 6, we get
+
+f(x,y,z)≥6⋅xy⋅12yz⋅12yz⋅13zx3⋅13zx3⋅13zx36=6⋅12⋅2⋅3⋅3⋅3xyyzzx6=22/3⋅31/2.
+Further, we know that the two sides are equal exactly when all the terms of the mean are equal:
+
+f(x,y,z)=22/3⋅31/2whenxy=12yz=13zx3.
+All the points (x, y, z) satisfying these conditions lie on a half-line starting at the origin and are given by
+
+(x,y,z)=(t,233t,332t)witht>0.
+
+
+== Applications ==
+
+
+=== Cauchy-Schwarz inequality ===
+The AM-GM equality can be used to prove the Cauchy–Schwarz inequality.
+
+
+=== Annualized returns ===
+In financial mathematics, the AM-GM inequality shows that the annualized return, the geometric mean, is less than the average annual return, the arithmetic mean. 
+
+
+=== Graph theory ===
+In graph theory, the AM-GM inequality can be used to prove that the number of edges of a bipartite graph on n vertices is bounded from above by n24. The vertices of a bipartite graph with n vertices may be divided into two classes A and B. Since we can only draw edges between vertices in one class to another, the maximum number of edges is given by |A||B|. By the AM-GM inequality, we can bound |A||B| from above like so:
+|A||B|≤(|A|+|B|2)2≤n24
+
+
+=== Nonnegative polynomials ===
+The Motzkin polynomial x4y2+x2y4−3x2y2+1 is a nonnegative polynomial which is not a sum of square polynomials. It can be proven nonnegative using the AM-GM inequality with x1=x4y2, x2=x2y4, and x3=1, that is, (x4y2)⋅(x2y4)⋅(1)3≤(x4y2)+(x2y4)+(1)3. Simplifying and multiplying both sides by 3 gives 3x2y2≤x4y2+x2y4+1, so 0≤x4y2+x2y4−3x2y2+1.
+
+
+== Proofs of the AM–GM inequality ==
+The AM–GM inequality can be proven in many ways.
+
+
+=== Proof using Jensen's inequality ===
+Jensen's inequality states that the value of a concave function of an arithmetic mean is greater than or equal to the arithmetic mean of the function's values. Since the logarithm function is concave, we have
+
+log⁡(∑xin)≥1n∑log⁡xi=1nlog⁡(∏xi)=log⁡((∏xi)1/n).
+Taking antilogs (the exponential) of the far left and far right sides, we have the AM–GM inequality.
+
+
+=== Proof using Bernoulli's inequality ===
+If at least one xi is 0, then the geometric mean is 0 and the inequality trivially holds. Now assume all xi are positive. Let An=x1+x2+⋯+xnn and Gn=x1x2⋯xnn.
+Bernoulli's inequality states that if x>−1, then (1+x)n≥1+nx for all positive integers n.
+Since AnAn−1>0, by Bernoulli's inequality, 
+(AnAn−1)n=(1+(AnAn−1−1))n≥1+n(AnAn−1−1)
+=An−1+nAn−nAn−1An−1=nAn−(n−1)An−1An−1=xnAn−1.
+So Ann≥xn⋅An−1n−1. 
+Using this inequality successively, we obtain
+Ann≥xn⋅An−1n−1≥xn⋅xn−1⋅An−2n−2≥⋯≥xn⋅xn−1⋅⋯⋅x2⋅A11=xnxn−1⋯x2x1=Gnn. Thus An≥Gn.
+
+
+=== Proof by successive replacement of elements ===
+We have to show that
+
+α=x1+x2+⋯+xnn≥x1x2⋯xnn=β
+with equality only when all numbers are equal.
+If not all numbers are equal, then there exist xi,xj such that xi<α<xj. Replacing xi by α and xj by (xi+xj−α) will leave the arithmetic mean of the numbers unchanged, but will increase the geometric mean because
+
+α(xj+xi−α)−xixj=(α−xi)(xj−α)>0
+If the numbers are still not equal, we continue replacing numbers as above. After at most (n−1) such replacement steps all the numbers will have been replaced with α while the geometric mean strictly increases at each step. After the last step, the geometric mean will be αα⋯αn=α, proving the inequality.
+It may be noted that the replacement strategy works just as well from the right hand side. If any of the numbers is 0 then so will the geometric mean thus proving the inequality trivially. Therefore we may suppose that all the numbers are positive. If they are not all equal, then there exist  xi,xj such that 0<xi<β<xj. Replacing xi by β and xj by xixjβleaves the geometric mean unchanged but strictly decreases the arithmetic mean since
+
+xi+xj−β−xixjβ=(β−xi)(xj−β)β>0. The proof then follows along similar lines as in the earlier replacement.
+
+
+=== Induction proofs ===
+
+
+==== Proof by induction #1 ====
+Of the non-negative real numbers x1, . . . , xn, the AM–GM statement is equivalent to
+
+αn≥x1x2⋯xn
+with equality if and only if α = xi for all i ∈ {1, . . . , n}.
+For the following proof we apply mathematical induction and only well-known rules of arithmetic.
+Induction basis:  For n = 1 the statement is true with equality.
+Induction hypothesis: Suppose that the AM–GM statement holds for all choices of n non-negative real numbers.
+Induction step: Consider n + 1 non-negative real numbers x1, . . . , xn+1, . Their arithmetic mean α satisfies
+
+(n+1)α= x1+⋯+xn+xn+1.
+If all the xi are equal to α, then we have equality in the AM–GM statement and we are done. In the case where some are not equal to α, there must exist one number that is greater than the arithmetic mean α, and one that is smaller than α. Without loss of generality, we can reorder our xi in order to place these two particular elements at the end: xn > α and  xn+1 < α. Then
+
+xn−α>0α−xn+1>0
+⟹(xn−α)(α−xn+1)>0.(∗)
+Now define y with
+
+y:=xn+xn+1−α≥xn−α>0,
+and consider the n numbers x1, . . . , xn–1, y which are all non-negative. Since
+
+(n+1)α=x1+⋯+xn−1+xn+xn+1
+nα=x1+⋯+xn−1+xn+xn+1−α⏟=y,
+Thus, α is also the arithmetic mean of n numbers x1, . . . , xn–1, y and the induction hypothesis implies
+
+αn+1=αn⋅α≥x1x2⋯xn−1y⋅α.(∗∗)
+Due to (*) we know that
+
+(xn+xn+1−α⏟=y)α−xnxn+1=(xn−α)(α−xn+1)>0,
+hence
+
+yα>xnxn+1,(∗∗∗)
+in particular α > 0. Therefore, if at least one of the numbers x1, . . . , xn–1 is zero, then we already have strict inequality in (**). Otherwise the right-hand side of (**) is positive and strict inequality is obtained by using the estimate (***) to get a lower bound of the right-hand side of (**). Thus, in both cases we can substitute (***) into (**) to get
+
+αn+1>x1x2⋯xn−1xnxn+1,
+which completes the proof.
+
+
+==== Proof by induction #2 ====
+First of all we shall prove that for real numbers x1 < 1 and x2 > 1 there follows
+
+x1+x2>x1x2+1.
+Indeed, multiplying both sides of the inequality x2 > 1 by  1 – x1, gives
+
+x2−x1x2>1−x1,
+whence the required inequality is obtained immediately.
+Now, we are going to prove that for positive real numbers x1, . . . , xn satisfying
+x1 . . . xn = 1, there holds
+
+x1+⋯+xn≥n.
+The equality holds only if x1 = ... = xn = 1.
+Induction basis:  For n = 2 the statement is true because of the above property.
+Induction hypothesis: Suppose that the statement is true for all natural numbers up to n – 1.
+Induction step: Consider natural number n, i.e. for positive real numbers x1, . . . , xn, there holds x1 . . . xn = 1. There exists at least one xk < 1, so there must be at least one xj > 1. Without loss of generality, we let k =n – 1 and j = n.
+Further, the equality x1 . . . xn = 1 we shall write in the form of (x1 . . . xn–2) (xn–1 xn) = 1. Then, the induction hypothesis implies
+
+(x1+⋯+xn−2)+(xn−1xn)>n−1.
+However, taking into account the induction basis, we have
+
+x1+⋯+xn−2+xn−1+xn=(x1+⋯+xn−2)+(xn−1+xn)>(x1+⋯+xn−2)+xn−1xn+1>n,
+which completes the proof.
+For positive real numbers a1, . . . , an, let's denote
+
+x1=a1a1⋯ann,...,xn=ana1⋯ann.
+The numbers x1, . . . , xn satisfy the condition x1 . . . xn = 1. So we have
+
+a1a1⋯ann+⋯+ana1⋯ann≥n,
+whence we obtain
+
+a1+⋯+ann≥a1⋯ann,
+with the equality holding only for  a1 = ... = an.
+
+
+=== Proof by Cauchy using forward–backward induction ===
+The following proof by cases relies directly on well-known rules of arithmetic but employs the rarely used technique of forward-backward-induction. It is essentially from Augustin Louis Cauchy and can be found in his Cours d'analyse.
+
+
+==== The case where all the terms are equal ====
+If all the terms are equal:
+
+x1=x2=⋯=xn,
+then their sum is nx1, so their arithmetic mean is x1; and their product is x1n, so their geometric mean is x1; therefore, the arithmetic mean and geometric mean are equal, as desired.
+
+
+==== The case where not all the terms are equal ====
+It remains to show that if not all the terms are equal, then the arithmetic mean is greater than the geometric mean. Clearly, this is only possible when n > 1.
+This case is significantly more complex, and we divide it into subcases.
+
+
+===== The subcase where n = 2 =====
+If n = 2, then we have two terms, x1 and x2, and since (by our assumption) not all terms are equal, we have:
+
+(x1+x22)2−x1x2=14(x12+2x1x2+x22)−x1x2=14(x12−2x1x2+x22)=(x1−x22)2>0,
+hence
+
+x1+x22>x1x2
+as desired.
+
+
+===== The subcase where n = 2k =====
+Consider the case where n = 2k, where k is a positive integer. We proceed by mathematical induction.
+In the base case, k = 1, so n = 2. We have already shown that the inequality holds when n = 2, so we are done.
+Now, suppose that for a given k > 1, we have already shown that the inequality holds for n = 2k−1, and we wish to show that it holds for n = 2k. To do so, we apply the inequality twice for 2k-1 numbers and once for 2 numbers to obtain:
+
+x1+x2+⋯+x2k2k=x1+x2+⋯+x2k−12k−1+x2k−1+1+x2k−1+2+⋯+x2k2k−12≥x1x2⋯x2k−12k−1+x2k−1+1x2k−1+2⋯x2k2k−12≥x1x2⋯x2k−12k−1x2k−1+1x2k−1+2⋯x2k2k−1=x1x2⋯x2k2k
+where in the first inequality, the two sides are equal only if
+
+x1=x2=⋯=x2k−1
+and
+
+x2k−1+1=x2k−1+2=⋯=x2k
+(in which case the first arithmetic mean and first geometric mean are both equal to x1, and similarly with the second arithmetic mean and second geometric mean); and in the second inequality, the two sides are only equal if the two geometric means are equal. Since not all 2k numbers are equal, it is not possible for both inequalities to be equalities, so we know that:
+
+x1+x2+⋯+x2k2k>x1x2⋯x2k2k
+as desired.
+
+
+===== The subcase where n < 2k =====
+If n is not a natural power of 2, then it is certainly less than some natural power of 2, since the sequence 2, 4, 8, . . . , 2k, . . . is unbounded above. Therefore, without loss of generality, let m be some natural power of 2 that is greater than n.
+So, if we have n terms, then let us denote their arithmetic mean by α, and expand our list of terms thus:
+
+xn+1=xn+2=⋯=xm=α.
+We then have:
+
+α=x1+x2+⋯+xnn=mn(x1+x2+⋯+xn)m=x1+x2+⋯+xn+(m−n)n(x1+x2+⋯+xn)m)(∵x1+x2+⋯+xn=n(x1+x2+⋯+xn)n)=x1+x2+⋯+xn+(m−n)αm=x1+x2+⋯+xn+xn+1+⋯+xmm≥x1x2⋯xnxn+1⋯xmm=x1x2⋯xnαm−nm,
+so
+
+αm≥x1x2⋯xnαm−n
+and
+
+α≥x1x2⋯xnn
+as desired.
+
+
+=== Proof by induction using basic calculus ===
+The following proof uses mathematical induction and some basic differential calculus.
+Induction basis: For n = 1 the statement is true with equality.
+Induction hypothesis: Suppose that the AM–GM statement holds for all choices of n non-negative real numbers.
+Induction step: In order to prove the statement for n + 1 non-negative real numbers x1, . . . , xn, xn+1, we need to prove that
+
+x1+⋯+xn+xn+1n+1−(x1⋯xnxn+1)1n+1≥0
+with equality only if all the n + 1 numbers are equal.
+If all numbers are zero, the inequality holds with equality. If some but not all numbers are zero, we have strict inequality. Therefore, we may assume in the following, that all n + 1 numbers are positive.
+We consider the last number xn+1 as a variable and define the function
+
+f(t)=x1+⋯+xn+tn+1−(x1⋯xnt)1n+1,t>0.
+Proving the induction step is equivalent to showing that f(t) ≥ 0 for all t > 0, with f(t) = 0 only if x1, . . . , xn and t are all equal. This can be done by analyzing the critical points of f using some basic calculus.
+The first derivative of f is given by
+
+f′(t)=1n+1−1n+1(x1⋯xn)1n+1t−nn+1,t>0.
+A critical point t0 has to satisfy f′(t0) = 0, which means
+
+(x1⋯xn)1n+1t0−nn+1=1.
+After a small rearrangement we get
+
+t0nn+1=(x1⋯xn)1n+1,
+and finally
+
+t0=(x1⋯xn)1n,
+which is the geometric mean of x1, . . . , xn. This is the only critical point of f. Since f′′(t) > 0 for all t > 0, the function f is strictly convex and has a strict global minimum at t0. Next we compute the value of the function at this global minimum:
+
+f(t0)=x1+⋯+xn+(x1⋯xn)1/nn+1−(x1⋯xn)1n+1(x1⋯xn)1n(n+1)=x1+⋯+xnn+1+1n+1(x1⋯xn)1n−(x1⋯xn)1n=x1+⋯+xnn+1−nn+1(x1⋯xn)1n=nn+1(x1+⋯+xnn−(x1⋯xn)1n)≥0,
+where the final inequality holds due to the induction hypothesis. The hypothesis also says that we can have equality only when x1, . . . , xn are all equal. In this case, their geometric mean  t0 has the same value, Hence, unless x1, . . . , xn, xn+1 are all equal, we have f(xn+1) > 0. This completes the proof.
+This technique can be used in the same manner to prove the generalized AM–GM inequality and Cauchy–Schwarz inequality in Euclidean space Rn.
+
+
+=== Proof by Pólya using the exponential function ===
+George Pólya provided a proof similar to what follows. Let f(x) = ex–1  – x for all real x, with first derivative f′(x) = ex–1 – 1 and second derivative f′′(x) = ex–1. Observe that f(1) = 0, f′(1) = 0 and f′′(x) > 0 for all real x, hence f is strictly convex with the absolute minimum at x = 1. Hence x ≤ ex–1 for all real x with equality only for x = 1.
+Consider a list of non-negative real numbers x1, x2, . . . , xn. If they are all zero, then the AM–GM inequality holds with equality. Hence we may assume in the following for their arithmetic mean α > 0. By n-fold application of the above inequality, we obtain that
+
+x1αx2α⋯xnα≤ex1α−1ex2α−1⋯exnα−1=exp⁡(x1α−1+x2α−1+⋯+xnα−1),(∗)
+with equality if and only if xi = α for every i ∈ {1, . . . , n}. The argument of the exponential function can be simplified:
+
+x1α−1+x2α−1+⋯+xnα−1=x1+x2+⋯+xnα−n=nαα−n=0.
+Returning to (*),
+
+x1x2⋯xnαn≤e0=1,
+which produces x1 x2 ·  ·  · xn ≤ αn, hence the result
+
+x1x2⋯xnn≤α.
+
+
+=== Proof by Lagrangian multipliers ===
+If any of the xi are 0, then there is nothing to prove. So we may assume all the xi are strictly positive.
+Because the arithmetic and geometric means are homogeneous of degree 1, without loss of generality assume that ∏i=1nxi=1. Set G(x1,x2,…,xn)=∏i=1nxi, and F(x1,x2,…,xn)=1n∑i=1nxi. The inequality will be proved (together with the equality case) if we can show that the minimum of F(x1,x2,...,xn), subject to the constraint G(x1,x2,…,xn)=1, is equal to 1, and the minimum is only achieved when x1=x2=⋯=xn=1. Let us first show that the constrained minimization problem has a global minimum.
+Set K={(x1,x2,…,xn):0≤x1,x2,…,xn≤n}. Since the intersection K∩{G=1} is compact, the extreme value theorem guarantees that the minimum of F(x1,x2,...,xn) subject to the constraints G(x1,x2,…,xn)=1 and (x1,x2,…,xn)∈K is attained at some point inside K. On the other hand, observe that if any of the xi>n, then F(x1,x2,…,xn)>1, while F(1,1,…,1)=1, and (1,1,…,1)∈K∩{G=1}. This means that the minimum inside K∩{G=1} is in fact a global minimum, since the value of F at any point inside K∩{G=1} is certainly no smaller than the minimum, and the value of F at any point (y1,y2,…,yn) not inside K is strictly bigger than the value at (1,1,…,1), which is no smaller than the minimum.
+The method of Lagrange multipliers says that the global minimum is attained at a point (x1,x2,…,xn) where the gradient of F(x1,x2,…,xn) is λ times the gradient of G(x1,x2,…,xn), for some λ. We will show that the only point at which this happens is when x1=x2=⋯=xn=1 and  F(x1,x2,...,xn)=1.
+Compute
+∂F∂xi=1n
+and
+
+∂G∂xi=∏j≠ixj=G(x1,x2,…,xn)xi=1xi
+along the constraint. Setting the gradients proportional to one another therefore gives for each i that 1n=λxi, and so nλ=xi. Since the left-hand side does not depend on i, it follows that x1=x2=⋯=xn, and since G(x1,x2,…,xn)=1, it follows that x1=x2=⋯=xn=1 and F(x1,x2,…,xn)=1, as desired.
+
+
+== Generalizations ==
+
+
+=== Weighted AM–GM inequality ===
+There is a similar inequality for the weighted arithmetic mean and weighted geometric mean. Specifically, let the nonnegative numbers  x1, x2, . . . , xn and the nonnegative weights w1, w2, . . . , wn be given. Set w = w1 + w2 +  · · · + wn. If w > 0, then the inequality
+
+w1x1+w2x2+⋯+wnxnw≥x1w1x2w2⋯xnwnw
+holds with equality if and only if all the xk with wk > 0 are equal. Here the convention 00 = 1 is used.
+If all wk = 1, this reduces to the above inequality of arithmetic and geometric means.
+One stronger version of this, which also gives strengthened version of the unweighted version, is due to Aldaz. Specifically, let the nonnegative numbers  x1, x2, . . . , xn and the nonnegative weights w1, w2, . . . , wn be given.  Assume further that the sum of the weights is 1. Then
+
+∑i=1nwixi≥∏i=1nxiwi+∑i=1nwi(xi12−∑k=1nwkxk12)2.
+
+
+==== Proof using Jensen's inequality ====
+Using the finite form of Jensen's inequality for the natural logarithm, we can prove the inequality between the weighted arithmetic mean and the weighted geometric mean stated above.
+Since an xk with weight wk = 0 has no influence on the inequality, we may assume in the following that all weights are positive. If all xk are equal, then equality holds. Therefore, it remains to prove strict inequality if they are not all equal, which we will assume in the following, too. If at least one xk is zero (but not all), then the weighted geometric mean is zero, while the weighted arithmetic mean is positive, hence strict inequality holds. Therefore, we may assume also that all xk are positive.
+Since the natural logarithm is strictly concave, the finite form of Jensen's inequality and the functional equations of the natural logarithm imply
+
+ln⁡(w1x1+⋯+wnxnw)>w1wln⁡x1+⋯+wnwln⁡xn=ln⁡x1w1x2w2⋯xnwnw.
+Since the natural logarithm is strictly increasing,
+
+w1x1+⋯+wnxnw>x1w1x2w2⋯xnwnw.
+
+
+=== Matrix arithmetic–geometric mean inequality ===
+Most matrix generalizations of the arithmetic geometric mean inequality apply on the level of unitarily invariant norms, since, even if the matrices A and B are positive semi-definite, the matrix AB may not be positive semi-definite and hence may not have a canonical square root. In  Bhatia and Kittaneh proved that for any unitarily invariant norm |||⋅||| and positive semi-definite matrices A and B it is the case that
+
+|||AB|||≤12|||A2+B2|||
+Later, in  the same authors proved the stronger inequality that
+
+|||AB|||≤14|||(A+B)2|||
+Finally, it is known for dimension n=2 that the following strongest possible matrix generalization of the arithmetic-geometric mean inequality holds, and it is conjectured to hold for all n
+
+|||(AB)12|||≤12|||A+B|||
+This conjectured inequality was shown by Stephen Drury in 2012. Indeed, he proved
+
+σj(AB)≤12λj(A+B), j=1,…,n.
+
+
+=== Finance: Link to geometric asset returns ===
+In finance much research is concerned with accurately estimating the rate of return of an asset over multiple periods in the future. In the case of lognormal asset returns, there is an exact formula to compute the arithmetic asset return from the geometric asset return.
+For simplicity, assume we are looking at yearly geometric returns r1, r2, ... , rN over a time horizon of N years, i.e.
+
+rn=Vn−Vn−1Vn−1,
+where:
+
+Vn = value of the asset at time n,
+Vn−1 = value of the asset at time n−1.
+The geometric and arithmetic returns are respectively defined as
+
+gN=(∏n=1N(1+rn))1/N−1,
+aN=1N∑n=1Nrn.
+When the yearly geometric asset returns are lognormally distributed, then the following formula can be used to convert the geometric average return to the arithmetic average return:
+
+1+gN=1+aN1+σ2(1+aN)2,
+where σ2 is the variance of the observed asset returns This implicit equation for aN can be solved exactly as follows. First, notice that by setting
+
+z=(1+aN)2,
+we obtain a polynomial equation of degree 2:
+
+z2−(1+g)2−(1+g)2σ2=0.
+Solving this equation for z and using the definition of z, we obtain 4 possible solutions for aN:
+
+aN=±1+gN21±1+4σ2(1+gN)2−1.
+However, notice that
+
+1+4σ2(1+gN)2≥1.
+This implies that the only 2 possible solutions are (as asset returns are real numbers):
+
+aN=±1+gN21+1+4σ2(1+gN)2−1.
+Finally, we expect the derivative of aN with respect to gN to be non-negative as an increase in the geometric return should never cause a decrease in the arithmetic return. Indeed, both measure the average growth of an asset's value and therefore should move in similar directions. This leaves us with one solution to the implicit equation for aN, namely
+
+aN=1+gN21+1+4σ2(1+gN)2−1.
+Therefore, under the assumption of lognormally distributed asset returns, the arithmetic asset return is fully determined by the geometric asset return.
+
+
+=== Other generalizations ===
+
+Other generalizations of the inequality of arithmetic and geometric means include:
+
+Muirhead's inequality,
+Maclaurin's inequality,
+QM-AM-GM-HM inequalities,
+Generalized mean inequality,
+Means of complex numbers.

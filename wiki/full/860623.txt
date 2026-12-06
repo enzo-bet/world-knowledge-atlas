@@ -1,0 +1,100 @@
+In mathematics, the image of a function ⁠f:X→Y⁠ is the set of all ⁠f(x)⁠ such that ⁠x⁠ belongs to the domain  of ⁠f⁠. 
+The image by ⁠f⁠ of an element ⁠x⁠ of the domain of ⁠f⁠ is ⁠f(x)⁠, that is, the output corresponding to the input ⁠x⁠.
+The image by ⁠f⁠ of a subset ⁠S⁠ of the domain of ⁠f⁠ is the set of all ⁠f(x)⁠ such that ⁠x⁠ is in ⁠S⁠, that is, the set of the images of the elements of ⁠S⁠. Equivalently, it is the image of the restriction of ⁠f⁠ to ⁠S⁠.
+Preimages or inverse images are defined similarly, by exchanging the roles of the domain and the codomain:
+The preimage of an element ⁠y⁠ of the codomain of ⁠f⁠ is the set of all elements ⁠x⁠ of the domain of ⁠f⁠ such that ⁠f(x)=y⁠; it is empty if ⁠y⁠ does not belong to the image of ⁠f⁠.  The preimage of a subset ⁠T⁠ of the codomain of ⁠f⁠ is the set of all elements ⁠x⁠ of the domain of ⁠f⁠ such that ⁠f(x)∈T⁠. The preimage of the codomain of ⁠f⁠ is, by definition of a function, the domain of ⁠f⁠.
+Images and inverse images may also be defined similarly for general binary relations. in this generalization, images and preimages play symmetric roles: the images and the preimages of a relation are respectively the preimages and the images of the opposite relation.
+
+
+== Definition ==
+
+The word "image" is used in three related ways. In these definitions, f:X→Y is a function from the set X to the set Y.
+
+
+=== Image of an element ===
+If x is a member of X, then the image of x under f, denoted f(x), is the value of f when applied to x. f(x) is alternatively known as the output of f for argument x.
+Given y, the function f is said to take the value y or take y as a value if there exists some x in the function's domain such that f(x)=y.
+Similarly, given a set S, f is said to take a value in S if there exists some x in the function's domain such that f(x)∈S.
+However, f takes [all] values in S and f is valued in S means that f(x)∈S for every point x in the domain of f.
+
+
+=== Image of a subset ===
+Throughout, let f:X→Y be a function. 
+The image under f of a subset A of X is the set of all f(a) for a∈A. It is denoted by f[A], or by f(A) when there is no risk of confusion. Using set-builder notation, this definition can be written as
+f[A]={f(a):a∈A}
+This induces a function f[⋅]:𝒫(X)→𝒫(Y), where 𝒫(S) denotes the power set of a set S; that is the set of all subsets of S. See § Notation below for more.
+
+
+=== Image of a function ===
+The image of a function is the image of its entire domain, also known as the range of the function. This last usage should be avoided because the word "range" is also commonly used to mean the codomain of f.
+
+
+=== Generalization to binary relations ===
+If R is an arbitrary binary relation on X×Y, then the set {y∈Y:xRy for some x∈X} is called the image, or the range, of R. Dually, the set {x∈X:xRy for some y∈Y} is called the domain of R.
+
+
+== Inverse image ==
+
+Let f be a function from X to Y. The preimage or inverse image of a set B⊆Y under f, denoted by f−1[B], is the subset of X defined by
+f−1[B]={x∈X:f(x)∈B}.
+Other notations include f−1(B) and f−(B). 
+The inverse image of a singleton set, denoted by f−1[{y}] or by f−1(y), is also called the fiber (or fibre) over y, or the level set of y. The set of all the fibers over the elements of Y is a family of sets indexed by Y.
+For example, for the function f(x)=x2, the inverse image of {4} would be {−2,2}. Again, if there is no risk of confusion, f−1[B] can be denoted by f−1(B), and f−1 can also be thought of as a function from the power set of Y to the power set of X. The notation f−1 should not be confused with that for inverse function, although it coincides with the usual one for bijections in that the inverse image of B under f is the image of B under f−1.
+
+
+== Notation for image and inverse image ==
+The traditional notations used in the previous section do not distinguish the original function f:X→Y from the image-of-sets function f:𝒫(X)→𝒫(Y); likewise they do not distinguish the inverse function (assuming one exists) from the inverse image function (which again relates the powersets).  Given the right context, this keeps the notation light and usually does not cause confusion.  But if needed, an alternative is to give explicit names for the image and preimage as functions between power sets:
+
+
+=== Arrow notation ===
+f→:𝒫(X)→𝒫(Y) with f→(A)={f(a)|a∈A}
+f←:𝒫(Y)→𝒫(X) with f←(B)={a∈X|f(a)∈B}
+
+
+=== Star notation ===
+f⋆:𝒫(X)→𝒫(Y) instead of f→
+f⋆:𝒫(Y)→𝒫(X) instead of f←
+
+
+=== Other terminology ===
+An alternative notation for f[A] used in mathematical logic and set theory is f″A.
+Some texts refer to the image of f as the range of f, but this usage should be avoided because the word "range" is also commonly used to mean the codomain of f.
+
+
+== Examples ==
+f:{1,2,3}→{a,b,c,d} defined by {1↦a,2↦a,3↦c. The image of the set {2,3} under f is f({2,3})={a,c}. The image of the function f is {a,c}. The preimage of a is f−1({a})={1,2}. The preimage of {a,b} is also f−1({a,b})={1,2}. The preimage of {b,d} under f is the empty set { }=∅︀.
+f:ℝ→ℝ defined by f(x)=x2. The image of {−2,3} under f is f({−2,3})={4,9}, and the image of f is ℝ+ (the set of all positive real numbers and zero). The preimage of {4,9} under f is f−1({4,9})={−3,−2,2,3}. The preimage of set N={n∈ℝ:n<0} under f is the empty set, because the negative numbers do not have square roots in the set of reals.
+f:ℝ2→ℝ defined by f(x,y)=x2+y2. The fibers f−1({a}) are concentric circles about the origin, the origin itself, and the empty set (respectively), depending on whether a>0, a=0, or  a<0 (respectively). (If a≥0, then the fiber f−1({a}) is the set of all (x,y)∈ℝ2 satisfying the equation x2+y2=a, that is, the origin-centered circle with radius a.)
+If M is a manifold and π:TM→M is the canonical projection from the tangent bundle TM to M, then the fibers of π are the tangent spaces Tx(M) for x∈M. This is also an example of a fiber bundle.
+A quotient group is a homomorphic image.
+
+
+== Properties ==
+
+
+=== General ===
+For every function f:X→Y and all subsets A⊆X and B⊆Y, the following properties hold:
+
+Also:
+
+f(A)∩B=∅ if and only if A∩f−1(B)=∅
+
+
+=== Multiple functions ===
+For functions f:X→Y and g:Y→Z with subsets A⊆X and C⊆Z, the following properties hold:
+
+(g∘f)(A)=g(f(A))
+(g∘f)−1(C)=f−1(g−1(C))
+
+
+=== Multiple subsets of domain or codomain ===
+For function f:X→Y and subsets A,B⊆X and S,T⊆Y, the following properties hold:
+
+The results relating images and preimages to the (Boolean) algebra of intersection and union work for any collection of subsets, not just for pairs of subsets:
+
+f(⋃s∈SAs)=⋃s∈Sf(As)
+f(⋂s∈SAs)⊆⋂s∈Sf(As)
+f−1(⋃s∈SBs)=⋃s∈Sf−1(Bs)
+f−1(⋂s∈SBs)=⋂s∈Sf−1(Bs)
+(Here, S can be infinite, even uncountably infinite.)
+With respect to the algebra of subsets described above, the inverse image function is a lattice homomorphism, while the image function is only a semilattice homomorphism (that is, it does not always preserve intersections).

@@ -1,0 +1,77 @@
+In number theory, Euler's conjecture is a disproved conjecture related to Fermat's Last Theorem. It was presented by Leonhard Euler in 1778 to the Academy of Sciences of St. Petersburg. It states that for all integers n and k greater than 1, if the sum of n many kth powers of positive integers is itself a kth power, then n is greater than or equal to k:
+a1k+a2k+⋯+ank=bk⟹n≥k
+The conjecture represents an attempt to generalize Fermat's Last Theorem, which is the special case n = 2: if a1k+a2k=bk, then 2 ≥ k.
+Although the conjecture holds for the case k = 3 (which follows from Fermat's Last Theorem for the third powers), it was disproved for k = 4 and k = 5. It is unknown whether the conjecture fails or holds for any value k ≥ 6.
+
+
+== Background ==
+Euler was aware of the equality 594 + 1584 = 1334 + 1344 involving sums of four fourth powers; this, however, is not a counterexample because no term is isolated on one side of the equation. He also provided a complete solution to the four cubes problem as in Plato's number 33 + 43 + 53 = 63 or the taxicab number 1729. The general solution of the equation x13+x23=x33+x43
+is
+x1=λ(1−(a−3b)(a2+3b2))x2=λ((a+3b)(a2+3b2)−1)x3=λ((a+3b)−(a2+3b2)2)x4=λ((a2+3b2)2−(a−3b))
+where a, b and λ are any rational numbers.
+The conjecture was presented in 1778 but only published after Euler's death.
+
+
+== Counterexamples ==
+Euler's conjecture was disproven by L. J. Lander and T. R. Parkin in 1966 when, through a direct computer search on a CDC 6600, they found a counterexample for k = 5. This was published in a paper comprising just two sentences. A total of four primitive (that is, in which the summands do not all have a common factor) counterexamples are known:
+1445=275+845+1105+1335141325=(−220)5+50275+62375+140685853595=555+31835+289695+85282519568785=7191155+13316225+(−1340632)5+19562135
+(Lander & Parkin, 1966); (Scher & Seidl, 1996); (Frye, 2004); (Braun, 2026).
+In 1986, Noam Elkies found a counterexample for the k = 4 case, which was published in 1988. Elkies' method can be used to construct an infinite sequence of counterexamples for the k = 4 case, with his smallest counterexample being
+206156734=26824404+153656394+187967604.
+A particular case of Elkies' solutions can be reduced to the identity
+(85v2+484v−313)4+(68v2−586v+10)4+(2u)4=(357v2−204v+363)4,
+where
+u2=22030+28849v−56158v2+36941v3−31790v4.
+This is an elliptic curve with a rational point at v1 = −⁠31/467⁠. From this initial rational point, one can compute an infinite collection of others. Substituting v1 into the identity and removing common factors gives the numerical example cited above.
+In 1988, Roger Frye found the smallest possible counterexample
+958004+2175194+4145604=4224814
+for k = 4 by a direct computer search using techniques suggested by Elkies. This solution is the only one with values of the variables below 1,000,000.
+
+
+== Generalizations ==
+
+In 1967, L. J. Lander, T. R. Parkin, and John Selfridge conjectured that if
+
+∑i=1naik=∑j=1mbjk,
+where ai ≠ bj are positive integers for all 1 ≤ i ≤ n and 1 ≤ j ≤ m, then m + n ≥ k.  In the special case m = 1, the conjecture states that if
+
+∑i=1naik=bk
+(under the conditions given above) then n ≥ k − 1.
+The special case may be described as the problem of giving a partition of a perfect power into few like powers.  For k = 4, 5, 7, 8 and n = k or k − 1, there are many known solutions.  Some of these are listed below.
+See OEIS: A347773 for more data.
+
+
+=== k = 3 ===
+From Fermat's Last Theorem, we know that there can't be a solution to a3+b3=c3.
+(The minimum positive value of a sum of third powers is 93−83−63=1, which provides a solution to the equation (a = (1, 6, 8), b = 9), where however the smallest member isn't larger than 1.)
+The smallest solution with terms > 1 is
+33+43+53=63 (Plato's number 216)
+This is the case a = 1, b = 0 of Srinivasa Ramanujan's formula
+(3a2+5ab−5b2)3+(4a2−4ab+6b2)3+(5a2−5ab−3b2)3=(6a2−4ab+4b2)3
+A cube as the sum of three cubes can also be parameterized in one of two ways:
+a3(a3+b3)3=b3(a3+b3)3+a3(a3−2b3)3+b3(2a3−b3)3a3(a3+2b3)3=a3(a3−b3)3+b3(a3−b3)3+b3(2a3+b3)3.
+The number 2,100,0003 can be expressed as the sum of three positive cubes in nine different ways.
+
+
+=== k = 4 ===
+4224814=958004+2175194+41456043534=304+1204+2724+3154
+(R. Frye, 1988); (R. Norrie, smallest, 1911).
+
+
+=== k = 5 ===
+1445=275+845+1105+1335725=195+435+465+475+675945=215+235+375+795+8451075=75+435+575+805+1005
+(Lander & Parkin, 1966); (Lander, Parkin, Selfridge, smallest, 1967); (Lander, Parkin, Selfridge, second smallest, 1967); (Sastry, 1934, third smallest).
+
+
+=== k = 6 ===
+It has been known since 2002 that there are no solutions for k = 6 whose final term is ≤ 730000.
+
+
+=== k = 7 ===
+5687=1277+2587+2667+4137+4307+4397+5257
+(M. Dodrill, 1999).
+
+
+=== k = 8 ===
+14098=908+2238+4788+5248+7488+10888+11908+13248
+(S. Chase, 2000).

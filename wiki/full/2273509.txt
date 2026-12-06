@@ -1,0 +1,64 @@
+In applied mathematics, a transcendental equation is an equation over the real (or complex) numbers that is not algebraic, that is, if at least one of its sides describes a transcendental function.
+Examples include:
+
+x=e−xx=cos⁡x2x=x2
+A transcendental equation may involve also non-elementary functions, although most published examples do not.
+In some cases, a transcendental equation can be solved by transforming it into an equivalent algebraic equation.
+Some such transformations are sketched below; computer algebra systems may provide more elaborated transformations.
+In general, however, only approximate solutions can be found.
+
+
+== Transformation into an algebraic equation ==
+Ad hoc methods exist for some classes of transcendental equations in one variable to transform them into algebraic equations which then might be solved.
+
+
+=== Exponential equations ===
+If the unknown, say x, occurs only in exponents:
+
+applying the natural logarithm to both sides may yield an algebraic equation, e.g.
+4x=3x2−1⋅25x transforms to xln⁡4=(x2−1)ln⁡3+5xln⁡2, which simplifies to x2ln⁡3+x(5ln⁡2−ln⁡4)−ln⁡3=0, which has the solutions x=−3ln⁡2±9(ln⁡2)2−4(ln⁡3)22ln⁡3.
+This will not work if addition occurs "at the base line", as in 4x=3x2−1+25x.
+if all "base constants" can be written as integer or rational powers of some number q, then substituting y=qx may succeed, e.g.
+2x−1+4x−2−8x−2=0 transforms, using y=2x, to  12y+116y2−164y3=0 which has the solutions y∈{0,−4,8}, hence x=log28=3 is the only real solution.
+This will not work if a square or a higher power of x occurs in an exponent, or if the "base constants" do not "share" a common q.
+sometimes, substituting y=xex may obtain an algebraic equation; after the solutions for y are known, those for x can be obtained by applying the Lambert W function, e.g.:
+x2e2x+2=3xex transforms to y2+2=3y, which has the solutions y∈{1,2}, hence x∈{W0(1),W0(2),W−1(1),W−1(2)}, where W0 and W−1 denote the real-valued branches of the multivalued W function.
+
+
+=== Logarithmic equations ===
+If the unknown x occurs only in arguments of a logarithm function:
+
+applying exponentiation to both sides may yield an algebraic equation, e.g.
+2log5(3x−1)−log5(12x+1)=0 transforms, using exponentiation to base 5, to (3x−1)212x+1=1, which has the solutions x∈{0,2}. If only real numbers are considered, x=0 is not a solution, as it leads to a non-real subexpression log5(−1) in the given equation.
+This requires the original equation to consist of integer-coefficient linear combinations of logarithms w.r.t. a unique base, and the logarithm arguments to be polynomials in x.
+if all "logarithm calls" have a unique base b and a unique argument expression f(x), then substituting y=logb(f(x)) may lead to a simpler equation, e.g.
+5ln⁡(sin⁡x2)+6=7ln⁡(sin⁡x2)+8 transforms, using y=ln⁡(sin⁡x2), to 5y+6=7y+8, which is algebraic and has the single solution y=8925. After that, applying inverse operations to the substitution equation yields x=arcsin⁡exp⁡y=arcsin⁡exp⁡8925.
+
+
+=== Trigonometric equations ===
+If the unknown x occurs only as argument of trigonometric functions:
+
+applying Pythagorean identities and trigonometric sum and multiple formulas, arguments of the forms sin⁡(nx+a),cos⁡(mx+b),tan⁡(lx+c),... with integer n,m,l,... might all be transformed to arguments of the form, say, sin⁡x. After that, substituting y=sin⁡(x) yields an algebraic equation, e.g.
+sin⁡(x+a)=(cos2x)−1 transforms to (sin⁡x)(cos⁡a)+1−sin2x(sin⁡a)=1−(sin2x)−1, and, after substitution, to y(cos⁡a)+1−y2(sin⁡a)=−y2 which is algebraic and can be solved. After that, applying x=2kπ+arcsin⁡y obtains the solutions.
+
+
+=== Hyperbolic equations ===
+If the unknown x occurs only in linear expressions inside arguments of hyperbolic functions,
+
+unfolding them by their defining exponential expressions and substituting y=exp⁡(x) yields an algebraic equation, e.g.
+3cosh⁡x=4+sinh⁡(2x−6) unfolds to 32(ex+1ex)=4+12((ex)2e6−e6(ex)2), which transforms to the  equation 32(y+1y)=4+12(y2e6−e6y2), which is algebraic and can be solved. Applying x=ln⁡y obtains the solutions of the original equation.
+
+
+== Approximate solutions ==
+
+Approximate numerical solutions to transcendental equations can be found using numerical, analytical approximations, or graphical methods.
+These equations can be solved by direct iteration by reordering the equation into the form x=f(x) and
+making an initial guess x0, computing f(x) which becomes x1 and substituting it back into f(x), etc. Convergence may be very slow. Some reorderings may diverge, so some other reordering that converges must be found. f(x) must be continuous and "sufficiently smooth" or the method may fail. 
+Numerical methods for solving arbitrary equations are called root-finding algorithms. By rearranging the equation into the form f(x)=0, if f(x) is continuous and differentiable, Newton's method involving taking the derivative of f(x), is a common iterative method of approximating a root; an initial guess x0 must be "sufficiently close" to the root of interest to converge to it. 
+In some cases, the equation can be well approximated using  Taylor series near the zero. For example, for k≈1, the solutions of sin⁡x=kx are approximately those of (1−k)x−x3/6=0, namely x=0 and x=±61−k.
+For a graphical solution, one method is to set each side of a single-variable transcendental equation equal to a dependent variable and plot the two graphs, using their intersecting points to find solutions (see picture).
+
+
+== Other solutions ==
+Some transcendental systems of high-order equations can be solved by “separation” of the unknowns, reducing them to algebraic equations.
+The following can also be used when solving transcendental equations/inequalities: If x0 is a solution to the equation f(x)=g(x) and f(x)≤c≤g(x), then this solution must satisfy f(x0)=g(x0)=c. For example, we want to solve log2(3+2x−x2)=tan2(πx4)+cot2(πx4). The given equation is defined for −1<x<3. Let f(x)=log2(3+2x−x2) and g(x)=tan2(πx4)+cot2(πx4). It is easy to show that f(x)≤2 and g(x)≥2 so if there is a solution to the equation, it must satisfy f(x)=g(x)=2. From f(x)=2 we get x=1∈(−1,3). Indeed, f(1)=g(1)=2 and so x=1 is the only real solution to the equation.

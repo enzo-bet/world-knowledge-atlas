@@ -1,0 +1,32 @@
+In gas dynamics, Chaplygin's equation, named after Sergei Alekseevich Chaplygin (1902), is a partial differential equation useful in the study of transonic flow. It is
+
+∂2Φ∂θ2+v21−v2/c2∂2Φ∂v2+v∂Φ∂v=0.
+Here, c=c(v) is the speed of sound, determined by the equation of state of the fluid and conservation of energy. For polytropic gases, we have c2/(γ−1)=h0−v2/2, where γ is the specific heat ratio and h0 is the stagnation enthalpy, in which case the Chaplygin's equation reduces to
+
+∂2Φ∂θ2+v22h0−v22h0−(γ+1)v2/(γ−1)∂2Φ∂v2+v∂Φ∂v=0.
+The Bernoulli equation (see the derivation below) states that maximum velocity occurs when specific enthalpy is at the smallest value possible; one can take the specific enthalpy to be zero corresponding to absolute zero temperature as the reference value, in which case 2h0 is the maximum attainable velocity. The particular integrals of above equation can be expressed in terms of hypergeometric functions.
+
+
+== Derivation ==
+For two-dimensional potential flow, the continuity equation and the Euler equations (in fact, the compressible Bernoulli's equation due to irrotationality) in Cartesian coordinates (x,y) involving the variables fluid velocity (vx,vy), specific enthalpy h and density ρ are
+
+∂∂x(ρvx)+∂∂y(ρvy)=0,h+12v2=ho.
+with the equation of state ρ=ρ(s,h) acting as third equation. Here ho is the stagnation enthalpy, v2=vx2+vy2 is the magnitude of the velocity vector and s is the entropy. For isentropic flow, density can be expressed as a function only of enthalpy ρ=ρ(h), which in turn using Bernoulli's equation can be written as ρ=ρ(v).
+Since the flow is irrotational, a velocity potential ϕ exists and its differential is simply dϕ=vxdx+vydy. Instead of treating vx=vx(x,y) and vy=vy(x,y) as dependent variables, we use a coordinate transform such that x=x(vx,vy) and y=y(vx,vy) become new dependent variables. Similarly the velocity potential is replaced by a new function (Legendre transformation)
+
+Φ=xvx+yvy−ϕ
+such then its differential is dΦ=xdvx+ydvy, therefore
+
+x=∂Φ∂vx,y=∂Φ∂vy.
+Introducing another coordinate transformation  for the independent variables from (vx,vy) to (v,θ) according to the relation vx=vcos⁡θ and vy=vsin⁡θ, where v is the magnitude of the velocity vector and θ is the angle that the velocity vector makes with the vx-axis, the dependent variables become
+
+x=cos⁡θ∂Φ∂v−sin⁡θv∂Φ∂θ,y=sin⁡θ∂Φ∂v+cos⁡θv∂Φ∂θ,ϕ=−Φ+v∂Φ∂v.
+The continuity equation in the new coordinates become
+
+d(ρv)dv(∂Φ∂v+1v∂2Φ∂θ2)+ρv∂2Φ∂v2=0.
+For isentropic flow, dh=ρ−1c2dρ, where c is the speed of sound. Using the Bernoulli's equation we find
+
+d(ρv)dv=ρ(1−v2c2)
+where c=c(v). Hence, we have
+
+∂2Φ∂θ2+v21−v2c2∂2Φ∂v2+v∂Φ∂v=0.

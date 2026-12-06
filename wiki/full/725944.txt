@@ -1,0 +1,212 @@
+In numerical analysis, the Runge–Kutta methods (English:   RUUNG-ə-KUUT-tah) are a family of explicit and implicit iterative methods, which include the Euler method, used in discretization for the approximate solutions of differential equations. These methods were developed around 1900 by the German mathematicians Carl Runge and Wilhelm Kutta.
+
+
+== The fourth-order Runge–Kutta method ==
+
+The most widely known member of the Runge–Kutta family is generally referred to as "RK4", the "classic Runge–Kutta method" or simply as "the Runge–Kutta method".
+Let an initial value problem be specified as follows:
+
+dydt=f(t,y),y(t0)=y0.
+Here y is an unknown function (scalar or vector) of time t, which we would like to approximate; we are told that dydt, the rate at which y changes, is a function of t and of y itself. At the initial time t0 the corresponding y value is y0. The function f and the initial conditions t0,  y0 are given.
+Now we pick a step-size h > 0 and define:
+
+yn+1=yn+h6(k1+2k2+2k3+k4),tn+1=tn+h
+for n = 0, 1, 2, 3, ..., using
+
+k1= f(tn,yn),k2= f(tn+h2,yn+k1h2),k3= f(tn+h2,yn+k2h2),k4= f(tn+h,yn+hk3).
+(Note: the above equations have different but equivalent definitions in different texts.)
+Here yn+1 is the RK4 approximation of y(tn+1), and the next value (yn+1) is determined by the present value (yn) plus the weighted average of four increments, where each increment is the product of the size of the interval, h, and an estimated slope specified by function f on the right-hand side of the differential equation.
+
+k1 is the slope at the beginning of the interval, using y (Euler's method);
+k2 is the slope at the midpoint of the interval, using y and k1;
+k3 is again the slope at the midpoint, but now using y and k2;
+k4 is the slope at the end of the interval, using y and k3.
+In averaging the four slopes, greater weight is given to the slopes at the midpoint. If f is independent of y, so that the differential equation is equivalent to a simple integral, then RK4 is Simpson's rule.
+The RK4 method is a fourth-order method, meaning that the local truncation error is on the order of O(h5), while the  total accumulated error is on the order of O(h4).
+In many practical applications the function f is independent of t (so called autonomous system, or time-invariant system, especially in physics), and their increments are not computed at all and not passed to function f, with only the final formula for tn+1 used.
+
+
+== Explicit Runge–Kutta methods ==
+The family of explicit Runge–Kutta methods is a generalization of the RK4 method mentioned above. It is given by
+
+yn+1=yn+h∑i=1sbiki,
+where
+
+k1=f(tn,yn),k2=f(tn+c2h,yn+(a21k1)h),k3=f(tn+c3h,yn+(a31k1+a32k2)h),  ⋮ks=f(tn+csh,yn+(as1k1+as2k2+⋯+as,s−1ks−1)h).
+(Note: the above equations may have different but equivalent definitions in some texts.)
+To specify a particular method, one needs to provide the integer s (the number of stages), and the coefficients aij (for 1 ≤ j < i ≤ s), bi (for i = 1, 2, ..., s) and ci (for i = 2, 3, ..., s). The matrix [aij] is called the Runge–Kutta matrix, while the bi and ci are known as the weights and the nodes. These data are usually arranged in a mnemonic device, known as a Butcher tableau (after John C. Butcher):
+
+A Taylor series expansion shows that the Runge–Kutta method is consistent if and only if
+
+∑i=1sbi=1.
+There are also accompanying requirements if one requires the method to have a certain order p, meaning that the local truncation error is O(hp+1). These can be derived from the definition of the truncation error itself. For example, a two-stage method has order 2 if b1 + b2 = 1, b2c2 = 1/2, and b2a21 = 1/2. Note that a popular condition for determining coefficients is 
+
+∑j=1i−1aij=ci for i=2,…,s.
+This condition alone, however, is neither sufficient, nor necessary for consistency.
+
+In general, if an explicit s-stage Runge–Kutta method has order p, then it can be proven that the number of stages must satisfy s≥p and if p≥5, then s≥p+1.
+However, it is not known whether these bounds are sharp in all cases. In some cases, it is proven that the bound cannot be achieved. For instance, Butcher proved that for p>6, there is no explicit method with s=p+1 stages. Butcher also proved that for p>7, there is no explicit Runge-Kutta method with p+2 stages. In general, however, it remains an open problem what the precise minimum number of stages s is for an explicit Runge–Kutta method to have order p. Some values which are known are:
+
+p12345678min⁡s123467911
+The provable bound above then implies that we cannot find methods of orders p=1,2,…,6 that require fewer stages than the methods we already know for these orders. The work of Butcher also proves that 7th and 8th order methods have a minimum of 9 and 11 stages, respectively. An example of an explicit method of order 6 with 7 stages can be found in Ref. Explicit methods of order 7 with 9 stages and explicit methods of order 8 with 11 stages are also known. See Refs. for a summary.
+
+
+=== Examples ===
+The RK4 method falls in this framework. Its tableau is
+
+A slight variation of "the" Runge–Kutta method is also due to Kutta in 1901 and is called the 3/8-rule. The primary advantage this method has is that almost all of the error coefficients are smaller than in the popular method, but it requires slightly more floating-point operations per time step. Its Butcher tableau is
+
+However, the simplest Runge–Kutta method is the (forward) Euler method, given by the formula yn+1=yn+hf(tn,yn). This is the only consistent explicit Runge–Kutta method with one stage. The corresponding tableau is
+
+
+=== Second-order methods with two stages ===
+An example of a second-order method with two stages is provided by the explicit midpoint method:
+
+yn+1=yn+hf(tn+12h,yn+12hf(tn, yn)).
+The corresponding tableau is
+
+The midpoint method is not the only second-order Runge–Kutta method with two stages; there is a family of such methods, parameterized by α and given by the formula
+
+yn+1=yn+h((1−12α)f(tn,yn)+12αf(tn+αh,yn+αhf(tn,yn))).
+Its Butcher tableau is
+
+In this family, α=12 gives the midpoint method, α=1 is Heun's method, and α=23 is Ralston's method.
+
+
+== Use ==
+As an example, consider the two-stage second-order Runge–Kutta method with α = 2/3, also known as Ralston method. It is given by the tableau
+
+with the corresponding equations
+
+k1=f(tn, yn),k2=f(tn+23h, yn+23hk1),yn+1=yn+h(14k1+34k2).
+This method is used to solve the initial-value problem
+
+dydt=tan⁡(y)+1,y0=1, t∈[1,1.1]
+with step size h = 0.025, so the method needs to take four steps.
+The method proceeds as follows:
+
+The numerical solutions correspond to the underlined values.
+
+
+== Implicit Runge–Kutta methods ==
+Explicit Runge–Kutta methods are generally unsuitable for the solution of stiff equations because their region of absolute stability is small; in particular, it is bounded.
+This issue is especially important in the solution of partial differential equations.
+The instability of explicit Runge–Kutta methods motivates the development of implicit methods. An implicit Runge–Kutta method has the form
+
+yn+1=yn+h∑i=1sbiki,
+where
+
+ki=f(tn+cih, yn+h∑j=1saijkj),i=1,…,s.
+The difference with an explicit method is that in an explicit method, the sum over j only goes up to i − 1. This also shows up in the Butcher tableau: the coefficient matrix aij of an explicit method is lower triangular. In an implicit method, the sum over j goes up to s and the coefficient matrix is not strictly triangular, yielding a Butcher tableau of the form
+
+c1a11a12…a1sc2a21a22…a2s⋮⋮⋮⋱⋮csas1as2…assb1b2…bs=𝐜A𝐛𝐓
+The consequence of this difference is that at every step, a system of algebraic equations has to be solved. This increases the computational cost considerably. If a method with s stages is used to solve a differential equation with m components, then the system of algebraic equations has ms components. This can be contrasted with implicit linear multistep methods (the other big family of methods for ODEs): an implicit s-step linear multistep method needs to solve a system of algebraic equations with only m components, so the size of the system does not increase as the number of steps increases.
+
+
+=== Examples ===
+The simplest example of an implicit Runge–Kutta method is the backward Euler method:
+
+yn+1=yn+hf(tn+h, yn+1).
+The Butcher tableau for this is simply:
+
+111
+This Butcher tableau corresponds to the formulae
+
+k1=f(tn+h, yn+hk1)andyn+1=yn+hk1,
+which can be re-arranged to get the formula for the backward Euler method listed above.
+Another example for an implicit Runge–Kutta method is the trapezoidal rule. Its Butcher tableau is:
+
+00011212121210
+The trapezoidal rule is a collocation method (as discussed in that article). All collocation methods are implicit Runge–Kutta methods, but not all implicit Runge–Kutta methods are collocation methods.
+The Gauss–Legendre methods form a family of collocation methods based on Gauss quadrature. A Gauss–Legendre method with s stages has order 2s (thus, methods with arbitrarily high order can be constructed). The method with two stages (and thus order four) has Butcher tableau:
+
+12−1631414−16312+16314+16314121212+12312−123
+
+
+=== Stability ===
+The advantage of implicit Runge–Kutta methods over explicit ones is their greater stability, especially when applied to stiff equations. Consider the linear test equation y′=λy. A Runge–Kutta method applied to this equation reduces to the iteration yn+1=r(hλ)yn, with r given by
+
+r(z)=1+zbT(I−zA)−1e=det⁡(I−zA+zebT)det⁡(I−zA),
+where e stands for the vector of ones. The function r is called the stability function. It follows from the formula that r is the quotient of two polynomials of degree s if the method has s stages. Explicit methods have a strictly lower triangular matrix A, which implies that det(I − zA) = 1 and that the stability function is a polynomial.
+The numerical solution to the linear test equation decays to zero if | r(z) | < 1 with z = hλ. The set of such z is called the domain of absolute stability. In particular, the method is said to be absolute stable if all z with Re(z) < 0 are in the domain of absolute stability. The stability function of an explicit Runge–Kutta method is a polynomial, so explicit Runge–Kutta methods can never be A-stable.
+If the method has order p, then the stability function satisfies r(z)=ez+O(zp+1) as z→0. Thus, it is of interest to study quotients of polynomials of given degrees that approximate the exponential function the best. These are known as Padé approximants. A Padé approximant with numerator of degree m and denominator of degree n is A-stable if and only if m ≤ n ≤ m + 2.
+The Gauss–Legendre method with s stages has order 2s, so its stability function is the Padé approximant with m = n = s. It follows that the method is A-stable. This shows that A-stable Runge–Kutta can have arbitrarily high order. In contrast, the order of A-stable linear multistep methods cannot exceed two.
+
+
+== Adaptive Runge–Kutta methods ==
+Adaptive methods are designed to produce an estimate of the local truncation error of a single Runge–Kutta step. This is done by having two methods, one with order p and one with order p−1. These methods are interwoven, i.e., they have common intermediate steps. Thanks to this, estimating the error has little or negligible computational cost compared to a step with the higher-order method.
+During the integration, the step size is adapted such that the estimated error stays below a user-defined threshold: If the error is too high, a step is repeated with a lower step size; if the error is much smaller, the step size is increased to save time. This results in an (almost) optimal step size, which saves computation time. Moreover, the user does not have to spend time on finding an appropriate step size.
+The lower-order step is given by
+
+yn+1∗=yn+h∑i=1sbi∗ki,
+where ki are the same as for the higher-order method. Then the error is
+
+en+1=yn+1−yn+1∗=h∑i=1s(bi−bi∗)ki,
+which is O(hp). 
+The Butcher tableau for this kind of method is extended to give the values of bi∗:
+c1a11a12…a1sc2a21a22…a2s⋮⋮⋮⋱⋮csas1as2…assb1b2…bsb1∗b2∗…bs∗
+The Runge–Kutta–Fehlberg method has two methods of orders 5 and 4. Its extended Butcher tableau is:
+
+However, the simplest adaptive Runge–Kutta method involves combining Heun's method, which is order 2, with the Euler method, which is order 1. Its extended Butcher tableau is:
+
+Other adaptive Runge–Kutta methods are the Bogacki–Shampine method (orders 3 and 2), the Cash–Karp method and the Dormand–Prince method (both with orders 5 and 4).
+
+
+== Nonconfluent Runge–Kutta methods ==
+A Runge–Kutta method is said to be nonconfluent  if all the ci,i=1,2,…,s are distinct.
+
+
+== Runge–Kutta–Nyström methods ==
+Runge–Kutta–Nyström (RKN) methods are a family of methods based on the same principles as Runge–Kutta methods but for second-order initial value problems, hence problems of the form :
+
+d2ydt2=f(t,dydt,y),y(t0)=y0,dydt(t0)=y'0.
+There are two derivatives to approximate; a Runge-Kutta-Nyström method hence uses two Runge-Kutta matrices aij,a'ij, and two sets of weights bi,b'i, but still only needs one set of nodes ci. This yields a Butcher table with the form :
+c1a11a12…a1sc2a21a22…a2s⋮⋮⋮⋱⋮csas1as2…assa'11a'12…a'1sa'21a'22…a'2s⋮⋮⋱⋮a's1a's2…a'ssb1b2…bsb'1b'2…b's=𝐜𝐀𝐀′𝐛⊤𝐛′⊤
+Assume the approximations have been carried out up to tn, with yn the approximation of y(tn) and y'n the approximation of dydt(tn). The approximations yn+1,y'n+1 at tn+1=tn+h are the solutions of the following system :
+{gi=yn+cihy'n+h2∑j=1saijf(tn+cjh,g'j,gj),i=1,2,…,sg'i=y'n+h∑j=1sa'ijf(tn+cjh,g'j,gj),i=1,2,…,syn+1=yn+hy'n+h2∑j=1sbjf(tn+cjh,g'j,gj)y'n+1=y'n+h∑j=1sb'jf(tn+cjh,g'j,gj)
+Where gi,g'i are the intermediate approximations of y and dydt. It is strictly equivalent to work with the values kj=f(tn+cjh,g'j,gj) where the gj,g'j have been replaced with their formula, instead of working with gi,g'i, similarly to what we previously did with Runge-Kutta methods, but the system is easier to write this way.
+A Runge-Kutta-Nyström method is said to be explicit if both A,A′ are strictly lower triangular, and in this case, the sums ∑j=1s in the expressions of gi,g'i, may be replaced with ∑j=1i−1. Additionally, a Runge-Kutta-Nyström method is said to be of order p if the local truncation error of both yn+1,y'n+1 is O(hp+1).
+If the function f of the considered initial value problem is independent of dydt, one does not need to approximate the intermediate values g'i to compute the approximations, the weights a'ij are hence useless and instead we write a method made only for this special case using a tableau of the form :
+c1a11a12…a1sc2a21a22…a2s⋮⋮⋮⋱⋮csas1as2…assb1b2…bsb'1b'2…b's=𝐜𝐀𝐛⊤𝐛′⊤
+This special case is particularly interesting since it allows for greater order than what a Runge-Kutta-Nyström can achieve in general. For example, two fourth-order explicit RKN methods are given by the following Butcher tableau:
+ciaij3+360003−362−312003+360360bi3−2312123+2312b'i5−33243+3121+324
+ciaij3−360003+362+312003−360−360bi3+2312123−2312b'i5+33243−3121−324
+These two schemes also have the symplectic-preserving properties when the original equation is derived from a conservative classical mechanical system, i.e. when
+fi(x1,…,xn)=∂V∂xi(x1,…,xn)
+for some scalar function V.
+
+
+== B-stability ==
+The A-stability concept for the solution of differential equations is related to the linear autonomous equation y′=λy. Dahlquist (1963) proposed the investigation of stability of numerical schemes when applied to nonlinear systems that satisfy a monotonicity condition. The corresponding concepts were defined as G-stability for multistep methods (and the related one-leg methods) and B-stability (Butcher, 1975) for Runge–Kutta methods. A Runge–Kutta method applied to the non-linear system y′=f(y), which verifies ⟨f(y)−f(z), y−z⟩≤0, is called B-stable, if this condition implies ‖yn+1−zn+1‖≤‖yn−zn‖ for two numerical solutions.
+Let B, M and Q be three s×s matrices defined by
+B=diag⁡(b1,b2,…,bs),M=BA+ATB−bbT,Q=BA−1+A−TB−A−TbbTA−1.
+A Runge–Kutta method is said to be algebraically stable if the matrices B and M are both non-negative definite. A sufficient condition for B-stability is: B and Q are non-negative definite.
+
+
+== Derivation of the Runge–Kutta fourth-order method ==
+In general a Runge–Kutta method of order s can be written as:
+
+yt+h=yt+h⋅∑i=1saiki+𝒪(hs+1),
+where:
+
+ki=∑j=1sβijf(kj, tn+αih)
+are increments obtained evaluating the derivatives of yt at the i-th order.
+We develop the derivation for the Runge–Kutta fourth-order method using the general formula with s=4 evaluated, as explained above, at the starting point, the midpoint and the end point of any interval (t, t+h); thus, we choose:
+
+αiβijα1=0β21=12α2=12β32=12α3=12β43=1α4=1
+and βij=0 otherwise. We begin by defining the following quantities:
+
+yt+h1=yt+hf(yt, t)yt+h2=yt+hf(yt+h/21, t+h2)yt+h3=yt+hf(yt+h/22, t+h2)
+where yt+h/21=yt+yt+h12 and yt+h/22=yt+yt+h22.
+If we define:
+
+k1=f(yt, t)k2=f(yt+h/21, t+h2)=f(yt+h2k1, t+h2)k3=f(yt+h/22, t+h2)=f(yt+h2k2, t+h2)k4=f(yt+h3, t+h)=f(yt+hk3, t+h)
+and for the previous relations we can show that the following equalities hold up to 𝒪(h2):k2=f(yt+h/21, t+h2)=f(yt+h2k1, t+h2)=f(yt, t)+h2ddtf(yt, t)k3=f(yt+h/22, t+h2)=f(yt+h2f(yt+h2k1, t+h2), t+h2)=f(yt, t)+h2ddt[f(yt, t)+h2ddtf(yt, t)]k4=f(yt+h3, t+h)=f(yt+hf(yt+h2k2, t+h2), t+h)=f(yt+hf(yt+h2f(yt+h2f(yt, t), t+h2), t+h2), t+h)=f(yt, t)+hddt[f(yt, t)+h2ddt[f(yt, t)+h2ddtf(yt, t)]]
+where:ddtf(yt, t)=∂∂yf(yt, t)y˙t+∂∂tf(yt, t)=fy(yt, t)y˙t+ft(yt, t):=y¨t
+is the total derivative of f with respect to time.
+If we now express the general formula using what we just derived we obtain:yt+h=yt+h{a⋅f(yt, t)+b⋅[f(yt, t)+h2ddtf(yt, t)]++c⋅[f(yt, t)+h2ddt[f(yt, t)+h2ddtf(yt, t)]]++d⋅[f(yt, t)+hddt[f(yt, t)+h2ddt[f(yt, t)+h2ddtf(yt, t)]]]}+𝒪(h5)=yt+a⋅hft+b⋅hft+b⋅h22dftdt+c⋅hft+c⋅h22dftdt++c⋅h34d2ftdt2+d⋅hft+d⋅h2dftdt+d⋅h32d2ftdt2+d⋅h44d3ftdt3+𝒪(h5)
+and comparing this with the Taylor series of yt+h around t:yt+h=yt+hy˙t+h22y¨t+h36yt(3)+h424yt(4)+𝒪(h5)==yt+hf(yt, t)+h22ddtf(yt, t)+h36d2dt2f(yt, t)+h424d3dt3f(yt, t)
+we obtain a system of constraints on the coefficients:
+
+{a+b+c+d=112b+12c+d=1214c+12d=1614d=124
+which when solved gives a=16,b=13,c=13,d=16 as stated above.

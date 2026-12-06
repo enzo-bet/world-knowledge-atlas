@@ -1,0 +1,161 @@
+In probability theory, Markov's inequality gives an upper bound on the probability that a non-negative random variable is greater than or equal to some positive constant. Markov's inequality is tight in the sense that for each chosen positive constant, there exists a random variable such that the inequality is in fact an equality.
+It is named after the Russian mathematician Andrey Markov, although it appeared earlier in the work of Pafnuty Chebyshev (Markov's teacher), and many sources, especially in analysis, refer to it as Chebyshev's inequality (sometimes, calling it the first Chebyshev inequality, while referring to Chebyshev's inequality as the second Chebyshev inequality) or Bienaymé's inequality.
+Markov's inequality (and other similar inequalities) relate probabilities to expectations, and provide (frequently loose but still useful) bounds for the cumulative distribution function of a random variable. Mitzenmacher and Upfal note that Markov's inequality "is often too weak to yield useful results, but it is still a fundamental tool in developing more sophisticated bounds".
+Markov's inequality can also be used to upper bound the expectation of a non-negative random variable in terms of its distribution function.
+
+
+== Statement ==
+If X is a nonnegative random variable and a > 0, then the probability
+that X is at least a is at most the expectation of X divided by a:
+
+P⁡(X≥a)≤E⁡(X)a.
+When E⁡(X)>0, we can take a=a~⋅E⁡(X) for a~>0 to rewrite the previous inequality as
+
+P⁡(X≥a~⋅E⁡(X))≤1a~.
+In the language of measure theory, Markov's inequality states that if (X, Σ, μ) is a measure space, f is a measurable extended real-valued function, and ε > 0, then
+
+μ({x∈X:|f(x)|≥ε})≤1ε∫X|f|dμ.
+This measure-theoretic definition is sometimes referred to as Chebyshev's inequality.
+
+
+=== Extended version for nondecreasing functions ===
+If φ is a nondecreasing nonnegative function, X is a (not necessarily nonnegative) random variable, and φ(a) > 0, then
+
+P⁡(X≥a)≤E⁡(φ(X))φ(a).
+An immediate corollary, using higher moments of X supported on values larger than 0, is
+
+P⁡(|X|≥a)≤E⁡(|X|n)an.
+The respective measure-theoretic versions are
+
+μ({x∈X:|f(x)|≥ε})≤1φ(ε)∫Xφ(|f|).
+and
+
+μ({x∈X:|f(x)|≥ε})≤1εp∫X|f|p=1εp‖f‖Lpp.
+Where ‖⋅‖Lp denotes the Lp norm.
+
+
+=== The uniformly randomized Markov's inequality ===
+If X is a nonnegative random variable and a > 0, and  U is a uniformly distributed random variable on [0,1] that is independent of  X, then
+
+P⁡(X≥Ua)≤E⁡(X)a.
+Since U is almost surely smaller than one, this bound is strictly stronger than Markov's inequality. Remarkably, U cannot be replaced by any constant smaller than one, meaning that deterministic improvements to Markov's inequality cannot exist in general. While Markov's inequality holds with equality for distributions supported on {0,a}, the above randomized variant holds with equality for any distribution that is bounded on [0,a].
+
+
+== Proofs ==
+We begin with the case for discrete random variables.
+
+
+=== Discrete case ===
+We now provide a proof for the special case when X is a discrete random variable which only takes on non-negative integer values. 
+E[X]=∑iiP(X=i)≥∑i≥aiP(X=i)≥∑i≥aaP(X=i)=a∑i≥aP(X=i)=aP(X≥a) 
+Now we consider continuous random variables too. We separate the case in which the measure space is a probability space from the more general case because the probability case is more accessible for the general reader.
+
+
+=== Intuition ===
+E⁡(X)=P⁡(X<a)⋅E⁡(X|X<a)+P⁡(X≥a)⋅E⁡(X|X≥a) where E⁡(X|X<a) is larger than or equal to 0 as the random variable X is non-negative and E⁡(X|X≥a) is larger than or equal to a because the conditional expectation only takes into account of values larger than or equal to a which r.v. X can take.
+Property 1: P⁡(X<a)⋅E⁡(X∣X<a)≥0
+Given a non-negative random variable X, the conditional expectation E⁡(X∣X<a)≥0 because X≥0. Also, probabilities are always non-negative, i.e., P⁡(X<a)≥0. Thus, the product:
+P⁡(X<a)⋅E⁡(X∣X<a)≥0.
+This is intuitive since conditioning on X<a still results in non-negative values, ensuring the product remains non-negative.
+Property 2: P⁡(X≥a)⋅E⁡(X∣X≥a)≥a⋅P⁡(X≥a)
+For X≥a, the expected value given X≥a is at least a.E⁡(X∣X≥a)≥a. Multiplying both sides by P⁡(X≥a), we get:
+P⁡(X≥a)⋅E⁡(X∣X≥a)≥a⋅P⁡(X≥a).
+This is intuitive since all values considered are at least a, making their average also greater than or equal to a.
+Hence intuitively, E⁡(X)≥P⁡(X≥a)⋅E⁡(X|X≥a)≥a⋅P⁡(X≥a), which directly leads to P⁡(X≥a)≤E⁡(X)a.
+
+
+=== Probability-theoretic proof ===
+Method 1:
+From the definition of expectation: 
+
+E⁡(X)=∫−∞∞xf(x)dx
+However, X is a non-negative random variable thus,  
+
+E⁡(X)=∫−∞∞xf(x)dx=∫0∞xf(x)dx
+From this we can derive, 
+
+E⁡(X)=∫0axf(x)dx+∫a∞xf(x)dx≥∫a∞xf(x)dx≥∫a∞af(x)dx=a∫a∞f(x)dx=aPr⁡(X≥a)
+From here, dividing through by a allows us to see that 
+
+Pr⁡(X≥a)≤E⁡(X)/a
+Method 2:
+For any event E, let IE be the indicator random variable of E, that is, IE=1 if E occurs and IE=0 otherwise.
+Using this notation, we have I(X≥a)=1 if the event X≥a occurs, and I(X≥a)=0 if X<a.  Then, given a>0,
+
+aI(X≥a)≤X
+which is clear if we consider the two possible values of X≥a.  If X<a, then I(X≥a)=0, and so aI(X≥a)=0≤X.  Otherwise, we have X≥a, for which IX≥a=1 and so aIX≥a=a≤X.
+Since E is a monotonically increasing function, taking expectation of both sides of an inequality cannot reverse it. Therefore,
+
+E⁡(aI(X≥a))≤E⁡(X).
+Now, using linearity of expectations, the left side of this inequality is the same as
+
+aE⁡(I(X≥a))=a(1⋅P⁡(X≥a)+0⋅P⁡(X<a))=aP⁡(X≥a).
+Thus we have
+
+aP⁡(X≥a)≤E⁡(X)
+and since a > 0, we can divide both sides by a.
+
+
+=== Measure-theoretic proof ===
+We may assume that the function f is non-negative, since only its absolute value enters in the equation. Now, consider the real-valued function s on X given by
+
+s(x)={ε,if f(x)≥ε0,if f(x)<ε
+Then 0≤s(x)≤f(x). By the definition of the Lebesgue integral
+
+∫Xf(x)dμ≥∫Xs(x)dμ=εμ({x∈X:f(x)≥ε})
+and since ε>0, both sides can be divided by ε, obtaining
+
+μ({x∈X:f(x)≥ε})≤1ε∫Xfdμ.
+The extended version may be proved in the same fashion:
+
+φ(ε)⋅μ({x∈X:|f(x)|≥ε})=∫{x∈X:|f(x)|≥ε}φ(ε)dμ≤∫{x∈X:|f(x)|≥ε}φ(|f|)dμ≤∫Xφ(|f|)dμ.
+Diving through by φ(ε) yields the result:
+
+μ({x∈X:|f(x)|≥ε})≤1φ(ε)∫Xφ(|f|)dμ.
+
+
+=== Chebyshev's inequality ===
+Chebyshev's inequality uses the variance to bound the probability that a random variable deviates far from the mean. Specifically, 
+
+P⁡(|X−E⁡(X)|≥a)≤Var⁡(X)a2,
+for any a > 0. Here Var(X) is the variance of X, defined as:
+
+Var⁡(X)=E⁡[(X−E⁡(X))2].
+Chebyshev's inequality follows from Markov's inequality by considering the random variable
+
+(X−E⁡(X))2
+and the constant a2, for which Markov's inequality reads
+
+P⁡((X−E⁡(X))2≥a2)≤Var⁡(X)a2.
+This argument can be summarized (where "MI" indicates use of Markov's inequality):
+
+P⁡(|X−E⁡(X)|≥a)=P⁡((X−E⁡(X))2≥a2)≤MIE⁡((X−E⁡(X))2)a2=Var⁡(X)a2.
+
+
+=== Other corollaries ===
+The "monotonic" result can be demonstrated by:
+P⁡(|X|≥a)=P⁡(φ(|X|)≥φ(a))≤MIE⁡(φ(|X|))φ(a)
+
+The result that, for a nonnegative random variable X,  the quantile function of X satisfies:
+QX(1−p)≤E⁡(X)p,
+the proof using
+p≤P⁡(X≥QX(1−p))≤MIE⁡(X)QX(1−p).
+
+Let M⪰0 be a self-adjoint matrix-valued random variable and A≻0. Then
+P⁡(M⋠A)≤Tr⁡(E⁡(M)A−1)
+which can be proved similarly.
+
+
+== Examples ==
+
+
+=== Example 1: Income distribution in populations ===
+Assuming no income is negative, Markov's inequality shows that no more than 10% (1/10) of the population can have more than 10 times the average income.
+
+
+=== Example 2: Distribution of test scores ===
+Another simple example is as follows: Andrew makes 4 mistakes on average on his Statistics course tests. The best upper bound on the probability that Andrew will make at least 10 mistakes is 0.4 as P⁡(X≥10)≤E⁡(X)α=410. Note that Andrew might do exactly 10 mistakes with probability 0.4 and make no mistakes with probability 0.6; the expectation is exactly 4 mistakes.
+
+
+=== Example 3: Heads in a sequence of coin flips ===
+We want to find the probability of finding more than 3n/4 heads in a sequence of n coin flips. Since the coin flips form a binomial distribution, the expected number of heads is np=n2, by Markov's inequality it follows that Pr⁡(X≥3n/4)≤n/23n/4=2/3.

@@ -1,0 +1,168 @@
+The Hungarian algorithm or Hungarian method is a combinatorial optimization algorithm that solves the assignment problem in polynomial time and which anticipated later primal–dual methods. It was developed and published in 1955 by Harold Kuhn, who gave it the name "Hungarian method" because the algorithm was largely based on the earlier works of two Hungarian mathematicians, Dénes Kőnig and Jenő Egerváry. However, in 2006 it was discovered that Carl Gustav Jacobi had solved the assignment problem in the 19th century, and the solution had been published posthumously in 1890 in Latin.
+James Munkres reviewed the algorithm in 1957 and observed that it is (strongly) polynomial. Since then the algorithm has been known also as the Kuhn–Munkres algorithm or Munkres assignment algorithm. The time complexity of the original algorithm was O(n4), however Edmonds and Karp, and independently Tomizawa, noticed that it can be modified to achieve an O(n3) running time.  Ford and Fulkerson extended the method to general maximum flow problems in the form of the Ford–Fulkerson algorithm.
+
+
+== The problem ==
+
+
+=== Example ===
+In this simple example, there are three workers: Alice, Bob and Carol. One of them has to clean the bathroom, another sweep the floors and the third washes the windows, but they each demand different pay for the various tasks. The problem is to find the lowest-cost way to assign the jobs. The problem can be represented in a matrix of the costs of the workers doing the jobs. For example:
+
+The Hungarian method, when applied to the above table, would give the minimum cost: this is $15, achieved by having Alice clean the bathroom, Carol sweep the floors, and Bob wash the windows. This can be confirmed using brute force:
+
+ (the unassigned person washes the windows)
+
+
+=== Matrix formulation ===
+In the matrix formulation, we are given an n×n matrix, where the element in the i-th row and j-th column represents the cost of assigning the j-th job to the i-th worker. We have to find an assignment of the jobs to the workers, such that each job is assigned to one worker and each worker is assigned one job, such that the total cost of assignment is minimum.
+This can be expressed as permuting the rows of a cost matrix C to minimize the trace of a matrix,
+
+minPTr⁡(PC),
+where P is a permutation matrix. (Equivalently, the columns can be permuted using CP.)
+If the goal is to find the assignment that yields the maximum cost, the problem can be solved by negating the cost matrix C.
+
+
+=== Bipartite graph formulation ===
+The algorithm can equivalently be described by formulating the problem using a bipartite graph. We have a complete bipartite graph G=(S,T;E) with n worker vertices (S) and n job vertices (T), and the edges (E) each have a cost c(i,j). We want to find a perfect matching with a minimum total cost.
+
+
+== The algorithm in terms of bipartite graphs ==
+Let us call a function y:(S∪T)→ℝ a potential if y(i)+y(j)≤c(i,j) for each i∈S,j∈T. 
+The value of potential y is the sum of the potential over all vertices: 
+
+∑v∈S∪Ty(v).
+The cost of each perfect matching is at least the value of each potential. This can be seen by first noticing that the total cost of the matching is the sum of costs of all edges it contains. The cost of each edge is at least the sum of potentials of its endpoints. Since the matching is perfect, each vertex is an endpoint of exactly one edge. Hence, the total cost is at least the total potential.
+The Hungarian method finds a perfect matching and a potential such that the matching cost equals the potential value. This proves that both of them are optimal. In fact, the Hungarian method finds a perfect matching of tight edges: an edge ij is called tight for a potential y if y(i)+y(j)=c(i,j). Let us denote the subgraph of tight edges by Gy. The cost of a perfect matching in Gy (if there is one) equals the value of y.
+During the algorithm we maintain a potential  y and an orientation of Gy (denoted by Gy→) which has the property that the edges oriented from T to S form a matching M. Initially, y is 0 everywhere, and all edges are oriented from S to T (so M is empty). In each step, either we modify y so that its value increases, or modify the orientation to obtain a matching with more edges. We maintain the invariant that all the edges of M are tight.  We are done if M is a perfect matching.
+In a general step, let RS⊆S and RT⊆T be the vertices not covered by M (so RS consists of the vertices in S with no incoming edge and RT consists of the vertices in T with no outgoing edge). Let Z be the set of vertices reachable in Gy→ from RS by a directed path. This can be computed by breadth-first search.
+If RT∩Z is nonempty, then reverse the orientation of all edges along a directed path in Gy→ from RS to RT. Thus the size of the corresponding matching increases by 1.
+If RT∩Z is empty, then let
+
+Δ:=min⁡{c(i,j)−y(i)−y(j):i∈Z∩S,j∈T∖Z}.
+Δ is well defined because at least one such edge ij must exist whenever the matching is not yet of maximum possible size (see the following section); it is positive because there are no tight edges between Z∩S and T∖Z. Increase y by Δ on the vertices of Z∩S and decrease y by Δ on the vertices of Z∩T. The resulting y is still a potential, and although the graph Gy changes, it still contains M (see the next subsections). We orient the new edges from S to T. By the definition of Δ the set Z of vertices reachable from RS increases (note that the number of tight edges does not necessarily increase). If the vertex added to Z∩T is unmatched (that is, it is also in  RT), then at the next iteration the graph will have an augmenting path. 
+We repeat these steps until M is a perfect matching, in which case it gives a minimum cost assignment. The running time of this version of the method is O(n4): M is augmented n times, and in a phase where M is unchanged, there are at most n potential changes (since Z increases every time). The time sufficient for a potential change is O(n2).
+
+
+=== Proof that the algorithm makes progress ===
+We must show that as long as the matching is not of maximum possible size, the algorithm is always able to make progress — that is, to either increase the number of matched edges, or tighten at least one edge. It suffices to show that at least one of the following holds at every step:
+
+M is of maximum possible size.
+Gy contains an augmenting path.
+G contains a loose-tailed path: a path from some vertex in RS to a vertex in T∖Z that consists of any number (possibly zero) of tight edges followed by a single loose edge. The trailing loose edge of a loose-tailed path is thus from Z∩S, guaranteeing that Δ is well defined.
+If M is of maximum possible size, we are of course finished. Otherwise, by Berge's lemma, there must exist an augmenting path P with respect to M in the underlying graph G. However, this path may not exist in Gy: Although every even-numbered edge in P is tight by the definition of M, odd-numbered edges may be loose and thus absent from Gy. One endpoint of P is in RS, the other in RT; w.l.o.g., suppose it begins in RS. If every edge on P is tight, then it remains an augmenting path in Gy and we are done. Otherwise, let uv be the first loose edge on P. If v∉Z then we have found a loose-tailed path and we are done. Otherwise, v is reachable from some other path Q of tight edges from a vertex in RS. Let Pv be the subpath of P beginning at v and continuing to the end, and let P′ be the path formed by traveling along Q until a vertex on Pv is reached, and then continuing to the end of Pv. Observe that P′ is an augmenting path in G with at least one fewer loose edge than P. P can be replaced with P′ and this reasoning process iterated (formally, using induction on the number of loose edges) until either an augmenting path in Gy or a loose-tailed path in G is found.
+
+
+=== Proof that adjusting the potential y leaves M unchanged ===
+To show that every edge in M remains after adjusting y, it suffices to show that for an arbitrary edge in M, either both of its endpoints, or neither of them, are in Z. To this end let vu be an edge in M from T to S. It is easy to see that if v is in Z then u must be too, since every edge in M is tight. Now suppose, toward contradiction, that u∈Z but v∉Z. u itself cannot be in RS because it is the endpoint of a matched edge, so there must be some directed path of tight edges from a vertex in RS to u. This path must avoid v, since that is by assumption not in Z, so the vertex immediately preceding u in this path is some other vertex v′∈T. v′u is a tight edge from T to S and is thus in M. But then M contains two edges that share the vertex u, contradicting the fact that M is a matching. Thus every edge in M has either both endpoints or neither endpoint in Z.
+
+
+=== Proof that y remains a potential ===
+To show that y remains a potential after being adjusted, it suffices to show that no edge has its total potential increased beyond its cost. This is already established for edges in M by the preceding paragraph, so consider an arbitrary edge uv from S to T. If y(u) is increased by Δ, then either v∈Z∩T, in which case y(v) is decreased by Δ, leaving the total potential of the edge unchanged, or v∈T∖Z, in which case the definition of Δ guarantees that y(u)+y(v)+Δ≤c(u,v). Thus y remains a potential.
+
+
+== The algorithm in O(n3) time ==
+Suppose there are J jobs and W workers (J≤W). We describe how to compute for each prefix of jobs the minimum total cost to assign each of these jobs to distinct workers. Specifically, we add the jth job and update the total cost in time O(jW), yielding an overall time complexity of O(∑j=1JjW)=O(J2W). Note that this is better than O(W3) when the number of jobs is small relative to the number of workers.
+
+
+=== Adding the j-th job in O(jW) time ===
+We use the same notation as the previous section, though we modify their definitions as necessary. Let Sj denote the set of the first j jobs and T denote the set of all workers. 
+Before the jth step of the algorithm, we assume that we have a matching on Sj−1∪T that matches all jobs in Sj−1 and potentials y satisfying the following condition: the matching is tight with respect to the potentials, and the potentials of all unmatched workers are zero, and the potentials of all matched workers are non-positive. Note that such potentials certify the optimality of the matching.
+During the jth step, we add the jth job to Sj−1 to form Sj and initialize Z={j}. At all times, every vertex in Z will be reachable from the jth job in Gy. While Z does not contain a worker that has not been assigned a job, let 
+
+Δ:=min⁡{c(j,w)−y(j)−y(w):j∈Z∩Sj,w∈T∖Z}
+and wnext denote any w at which the minimum is attained. After adjusting the potentials in the way described in the previous section, there is now a tight edge from Z to wnext.
+
+If wnext is unmatched, then we have an augmenting path in the subgraph of tight edges from j to wnext. After toggling the matching along this path, we have now matched the first j jobs, and this procedure terminates.
+Otherwise, we add wnext and the job matched with it to Z.
+Adjusting potentials takes O(W) time. Recomputing Δ and wnext after changing the potentials and Z also can be done in O(W) time. Case 1 can occur at most j−1 times before case 2 occurs and the procedure terminates, yielding the overall time complexity of O(jW).
+
+
+=== Implementation in C++ ===
+For convenience of implementation, the code below adds an additional worker wW such that y(wW) stores the negation of the sum of all Δ computed so far. After the jth job is added and the matching updated, the cost of the current matching equals the sum of all Δ computed so far, or −y(wW).
+This code is adapted from e-maxx :: algo.
+
+
+== Connection to successive shortest paths ==
+The Hungarian algorithm can be seen to be equivalent to the successive shortest path algorithm for minimum cost flow, where the reweighting technique from Johnson's algorithm is used to find the shortest paths.
+The implementation from the previous section is rewritten below in such a way as to emphasize this 
+connection; it can be checked that the potentials h for workers 0…W−1 are equal to the potentials y from the previous solution up to a constant offset. When the graph is sparse (there are only M allowed job, worker pairs), it is possible
+to optimize this algorithm to run in O(JM+J2log⁡W) time by using a Fibonacci heap to determine 
+wnext instead of iterating over all W workers to find the one with minimum distance (alluded to here).
+
+
+== Matrix interpretation ==
+This variant of the algorithm follows the formulation given by Flood, and later described more explicitly by Munkres, who proved it runs in 𝒪(n4) time. Instead of keeping track of the potentials of the vertices, the algorithm operates only on a matrix:
+
+aij:=c(i,j)−y(i)−y(j)
+where c(i,j) is the original cost matrix and y(i),y(j) are the potentials from the graph interpretation. Changing the potentials corresponds to adding or subtracting from rows or columns of this matrix. The algorithm starts with aij=c(i,j). As such, it can be viewed as taking the original cost matrix and modifying it.
+Given n workers and tasks, the problem is written in the form of an n×n cost matrix
+
+where a, b, c and d are workers who have to perform tasks 1, 2, 3 and 4. a1, a2, a3, and a4 denote the penalties incurred when worker "a" does task 1, 2, 3, and 4 respectively.
+The problem is equivalent to assigning each worker a unique task such that the total penalty is minimized. Note that each task can only be worked on by one worker.
+
+
+=== Step 1 ===
+For each row, its minimum element is subtracted from every element in that row. This causes all elements to have nonnegative values. Therefore, an assignment with a total penalty of 0 is by definition a minimum assignment.
+This also leads to at least one zero in each row. As such, a naive greedy algorithm can attempt to assign all workers a task with a penalty of zero. This is illustrated below.
+
+The zeros above would be the assigned tasks.
+Worst-case there are n! combinations to try, since multiple zeroes can appear in a row if multiple elements are the minimum. So at some point this naive algorithm should be short circuited.
+
+
+=== Step 2 ===
+Sometimes it may turn out that the matrix at this stage cannot be used for assigning, as is the case for the matrix below.
+
+To overcome this, we repeat the above procedure for all columns (i.e. the minimum element in each column is subtracted from all the elements in that column) and then check if an assignment with penalty 0 is possible.
+In most situations this will give the result, but if it is still not possible then we need to keep going.
+
+
+=== Step 3 ===
+All zeros in the matrix must be covered by marking as few rows and/or columns as possible. Steps 3 and 4 form one way to accomplish this.
+For each row, try to assign an arbitrary zero. Assigned tasks are represented by starring a zero. Note that assignments can't be in the same row or column.
+
+We assign the first zero of Row 1. The second zero of Row 1 can't be assigned.
+We assign the first zero of Row 2. The second zero of Row 2 can't be assigned.
+Zeros on Row 3 and Row 4 can't be assigned, because they are on the same column as the zero assigned on Row 1.
+We could end with another assignment if we choose another ordering of the rows and columns.
+
+
+=== Step 4 ===
+Cover all columns containing a (starred) zero.
+
+Find a non-covered zero and prime it (mark it with a prime symbol). If no such zero can be found, meaning all zeroes are covered, skip to step 5.
+
+If the zero is on the same row as a starred zero, cover the corresponding row, and uncover the column of the starred zero.
+Then, GOTO "Find a non-covered zero and prime it."
+Here, the second zero of Row 1 is uncovered. Because there is another zero starred on Row 1, we cover Row 1 and uncover Column 1.
+Then, the second zero of Row 2 is uncovered. We cover Row 2 and uncover Column 2.
+
+Else the non-covered zero has no assigned zero on its row. We make a path starting from the zero by performing the following steps:
+Substep 1: Find a starred zero on the corresponding column. If there is one, go to Substep 2, else, stop.
+Substep 2: Find a primed zero on the corresponding row (there should always be one). Go to Substep 1.
+The zero on Row 3 is uncovered. We add to the path the first zero of Row 1, then the second zero of Row 1, then we are done.
+
+(Else branch continued) For all zeros encountered during the path, star primed zeros and unstar starred zeros.
+As the path begins and ends by a primed zero when swapping starred zeros, we have assigned one more zero.
+
+(Else branch continued) Unprime all primed zeroes and uncover all lines.
+Repeat the previous steps (continue looping until the above "skip to step 5" is reached).
+We cover columns 1, 2 and 3. The second zero on Row 2 is uncovered, so we cover Row 2 and uncover Column 2:
+
+All zeros are now covered with a minimal number of rows and columns.
+The aforementioned detailed description is just one way to draw the minimum number of lines to cover all the 0s. Other methods work as well.
+
+
+=== Step 5 ===
+If the number of starred zeros is n (or in the general case min(n,m), where n is the number of people and m is the number of jobs), the algorithm terminates. See the Result subsection below on how to interpret the results.
+Otherwise, find the lowest uncovered value. Subtract this from every uncovered element and add it to every element covered by two lines. Go back to step 4.
+This is equivalent to subtracting a number from all rows which are not covered and adding the same number to all columns which are covered. These operations do not change optimal assignments.
+
+
+=== Result ===
+If following this specific version of the algorithm, the starred zeros form the minimum assignment.
+From Kőnig's theorem, the minimum number of lines (minimum vertex cover) will be n (the size of maximum matching). Thus, when n  lines are required, minimum cost assignment can be found by looking at only zeroes in the matrix.
+
+
+== Applications ==
+The Hungarian algorithm is often used to solve classic assignment problems that involve matching the elements of two sets in a one-to-one relationship, such as tasks to agents or resources. For example, the problem may require assigning jobs to either workers or machines. Extensions of the classic problem (e.g., multidimensional assignment problems, or problems introducing different constraints) may require other methods.
+Another example is found in object tracking, an area of computer vision. Object tracking requires detecting objects in video footage and associating detections across successive frames (for example, to preserve identity or avoid double-counting). In this context, a tracking algorithm may formulate the association between new object detections and existing tracks as an assignment problem, which can be solved by the Hungarian algorithm.

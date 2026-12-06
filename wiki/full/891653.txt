@@ -1,0 +1,145 @@
+The Boltzmann equation or Boltzmann transport equation (BTE) describes the statistical behaviour of a thermodynamic system not in a state of equilibrium; it was devised by Ludwig Boltzmann in 1872.
+The classic example of such a system is a fluid with temperature gradients in space causing heat to flow from hotter regions to colder ones, by the random but biased transport of the particles making up that fluid. In the modern literature the term Boltzmann equation is often used in a more general sense, referring to any kinetic equation that describes the change of a macroscopic quantity in a thermodynamic system, such as energy, charge or particle number.
+The equation arises not by analyzing the individual positions and momenta of each particle in the fluid but rather by considering a probability distribution for the position and momentum of a typical particle—that is, the probability that the particle occupies a given very small region of space (mathematically the volume element d3𝐫) centered at the position 𝐫, and has momentum nearly equal to a given momentum vector 𝐩 (thus occupying a very small region of momentum space d3𝐩), at an instant of time.
+The Boltzmann equation can be used to determine how physical quantities change, such as heat energy and momentum, when a fluid is in transport. One may also derive other properties characteristic to fluids such as viscosity, thermal conductivity, and electrical conductivity (by treating the charge carriers in a material as a gas). See also convection–diffusion equation.
+The equation is a nonlinear integro-differential equation, and the unknown function in the equation is a probability density function in six-dimensional space of a particle position and momentum. The problem of existence and uniqueness of solutions is still not fully resolved, but some recent results are quite promising.
+
+
+== Overview ==
+
+
+=== The phase space and density function ===
+The set of all possible positions r and momenta p is called the phase space of the system; in other words a set of three coordinates for each position coordinate x, y, z, and three more for each momentum component px, py, pz. The entire space is 6-dimensional: a point in this space is (r, p) = (x, y, z, px, py, pz), and each coordinate is parameterized by time t. A relevant differential element is written 
+d3𝐫d3𝐩=dxdydzdpxdpydpz.
+Since the probability of N molecules, which all have r and p within d3𝐫d3𝐩, is in question, at the heart of the equation is a quantity f which gives this probability per unit phase-space volume, or probability per unit length cubed per unit momentum cubed, at an instant of time t. This is a probability density function: f(r, p, t), defined so that,
+dN=f(𝐫,𝐩,t)d3𝐫d3𝐩
+is the number of molecules which all have positions lying within a volume element d3𝐫 about r and momenta lying within a momentum space element d3𝐩 about p, at time t. Integrating over a region of position space and momentum space gives the total number of particles which have positions and momenta in that region:
+N=∫momentad3𝐩∫positionsd3𝐫f(𝐫,𝐩,t)=∭momenta∭positionsf(x,y,z,px,py,pz,t)dxdydzdpxdpydpz
+which is a 6-fold integral. While f is associated with a number of particles, the phase space is for one-particle (not all of them, which is usually the case with deterministic many-body systems), since only one r and p is in question. It is not part of the analysis to use r1, p1 for particle 1, r2, p2 for particle 2, etc. up to rN, pN for particle N.
+It is assumed the particles in the system are identical (so each has an identical mass m). For a mixture of more than one chemical species, one distribution is needed for each, see below.
+
+
+=== Principal statement ===
+The general equation can then be written as
+dfdt=(∂f∂t)force+(∂f∂t)diff+(∂f∂t)coll,
+where the "force" term corresponds to the forces exerted on the particles by an external influence (not by the particles themselves), the "diff" term represents the diffusion of particles, and "coll" is the collision term – accounting for the forces acting between particles in collisions. Expressions for each term on the right side are provided below.
+Note that some authors use the particle velocity v instead of momentum p; they are related in the definition of momentum by p = mv.
+
+
+== The force and diffusion terms ==
+Consider particles described by f, each experiencing an external force F not due to other particles (see the collision term for the latter treatment).
+Suppose at time t some number of particles all have position r within element d3𝐫 and momentum p within d3𝐩. If a force F instantly acts on each particle, then at time t + Δt their position will be 𝐫+Δ𝐫=𝐫+𝐩mΔt and momentum 𝐩+Δ𝐩=𝐩+𝐅Δt. Then, in the absence of collisions, f must satisfy
+f(𝐫+𝐩mΔt,𝐩+𝐅Δt,t+Δt)d3𝐫d3𝐩=f(𝐫,𝐩,t)d3𝐫d3𝐩
+Note that we have used the fact that the phase space volume element d3𝐫d3𝐩 is constant, which can be shown using Hamilton's equations (see the discussion under Liouville's theorem). However, since collisions do occur, the particle density in the phase-space volume d3𝐫d3𝐩 changes, so
+
+where Δf is the total change in f. Dividing (1) by d3𝐫d3𝐩Δt and taking the limits Δt → 0 and Δf → 0, we have
+
+The total differential of f is:
+
+where ∇ is the gradient operator, · is the dot product,
+∂f∂𝐩=𝐞̂x∂f∂px+𝐞̂y∂f∂py+𝐞̂z∂f∂pz=∇𝐩f
+is a shorthand for the momentum analogue of ∇, and êx, êy, êz are Cartesian unit vectors.
+
+
+=== Final statement ===
+Dividing (3) by dt and substituting into (2) gives:
+∂f∂t+𝐩m⋅∇f+𝐅⋅∂f∂𝐩=(∂f∂t)coll
+In this context, F(r, t) is the force field acting on the particles in the fluid, and m is the mass of the particles. The term on the right hand side is added to describe the effect of collisions between particles; if it is zero then the particles do not collide. The collisionless Boltzmann equation, where individual collisions are replaced with long-range aggregated interactions, e.g. Coulomb interactions, is often called the Vlasov equation.
+This equation is more useful than the principal one above, yet still incomplete, since f cannot be solved unless the collision term in f is known. This term cannot be found as easily or generally as the others – it is a statistical term representing the particle collisions, and requires knowledge of the statistics the particles obey, like the Maxwell–Boltzmann, Fermi–Dirac or Bose–Einstein distributions.
+
+
+== The collision term (Stosszahlansatz) and molecular chaos ==
+
+
+=== Two-body collision term ===
+A key insight applied by Boltzmann was to determine the collision term resulting solely from two-body collisions between particles that are assumed to be uncorrelated prior to the collision. This assumption was referred to by Boltzmann as the "Stosszahlansatz" and is also known as the "molecular chaos assumption". Under this assumption the collision term can be written as a momentum-space integral over the product of one-particle distribution functions:
+(∂f∂t)coll(𝐫,𝐩A,t)=∬gI(g,Ω)[f(𝐫,𝐩'A,t)f(𝐫,𝐩'B,t)−f(𝐫,𝐩A,t)f(𝐫,𝐩B,t)]dΩd3𝐩B,
+where pA and pB are the momenta of any two particles (labeled as A and B for convenience) before a collision (for the loss term) or after the collision (for the gain term), p′A and p′B are the momenta after the collision (for the loss term) or before the collision (for the gain term),
+g=|𝐩Bm−𝐩Am|=|𝐩'Bm−𝐩'Am|
+is the magnitude of the relative velocity, and I(g, Ω) is the differential cross section of the collision, in which the relative momenta of the colliding particles turns through an angle θ into the element of the solid angle dΩ, due to the collision. Note that g is a function of pA and pB, and p′A together with p′B are functions of pA, pB, and θ (hidden in dΩ).
+
+
+=== Simplifications to the collision term ===
+Since much of the challenge in solving the Boltzmann equation originates with the complex collision term, attempts have been made to "model" and simplify the collision term.  The best known model equation is due to Bhatnagar, Gross and Krook.  The assumption in the BGK approximation is that the effect of molecular collisions is to force a non-equilibrium distribution function at a point in physical space back to a Maxwellian equilibrium distribution function and that the rate at which this occurs is proportional to the molecular collision frequency.  The Boltzmann equation is therefore modified to the BGK form:
+∂f∂t+𝐩m⋅∇f+𝐅⋅∂f∂𝐩=ν(f0−f),
+where ν is the molecular collision frequency, and f0 is the local Maxwellian distribution function given the gas temperature at this point in space. This is also called "relaxation time approximation".
+
+
+== General equation (for a mixture) ==
+For a mixture of chemical species labelled by indices i=1,2,3,…,n the equation for species i is
+∂fi∂t+𝐩imi⋅∇fi+𝐅⋅∂fi∂𝐩i=(∂fi∂t)coll,
+where fi = fi(r, pi, t), and the collision term is
+(∂fi∂t)coll(𝐫,𝐩i,t)=∑j=1n∬gijIij(gij,Ω)[f'if'j−fifj]dΩd3𝐩′,
+where f′ = f′(p′i, t), the magnitude of the relative velocities is
+gij=|𝐩imi−𝐩jmj|=|𝐩'imi−𝐩'jmj|,
+and Iij is the differential cross-section, as before, between particles i and j. The integration is over the momentum components in the integrand (which are labelled i and j). The sum of integrals describes the entry and exit of particles of species i in or out of the phase-space element.
+
+
+== Applications and extensions ==
+
+
+=== Conservation equations ===
+The Boltzmann equation can be used to derive the fluid dynamic conservation laws for mass, charge, momentum, and energy. For a fluid consisting of only one kind of particle, the number density n is given by
+n=∫fd3𝐩.
+The average value of any function A is
+⟨A⟩=1n∫Afd3𝐩.
+Since the conservation equations involve tensors, the Einstein summation convention will be used where repeated indices in a product indicate summation over those indices. Thus 𝐱↦xi and 𝐩↦pi=mvi, where vi is the particle velocity vector. Define A(pi) as some function of momentum pi only, whose total value is conserved in a collision. Assume also that the force Fi is a function of position only, and that f is zero for pi→±∞. Multiplying the Boltzmann equation by A and integrating over momentum yields four terms, which, using integration by parts, can be expressed as
+∫A∂f∂td3𝐩=∂∂t(n⟨A⟩),
+∫pjAm∂f∂xjd3𝐩=1m∂∂xj(n⟨Apj⟩),
+∫AFj∂f∂pjd3𝐩=−nFj⟨∂A∂pj⟩,
+∫A(∂f∂t)colld3𝐩=∂∂tcoll(n⟨A⟩)=0,
+where the last term is zero, since A is conserved in a collision. The values of A correspond to moments of velocity vi (and momentum pi, as they are linearly dependent).
+
+
+==== Zeroth moment ====
+Letting A=m(vi)0=m, the mass of the particle, the integrated Boltzmann equation becomes the conservation of mass equation:
+∂∂tρ+∂∂xj(ρVj)=0,
+where ρ=mn is the mass density, and Vi=⟨vi⟩ is the average fluid velocity.
+
+
+==== First moment ====
+Letting A=m(vi)1=pi, the momentum of the particle, the integrated Boltzmann equation becomes the conservation of momentum equation:
+∂∂t(ρVi)+∂∂xj(ρViVj+Pij)−nFi=0,
+where Pij=ρ⟨(vi−Vi)(vj−Vj)⟩ is the pressure tensor (the viscous stress tensor plus the hydrostatic pressure).
+
+
+==== Second moment ====
+Letting A=m(vi)22=pipi2m, the kinetic energy of the particle, the integrated Boltzmann equation becomes the conservation of energy equation:
+∂∂t(u+12ρViVi)+∂∂xj(uVj+12ρViViVj+Jqj+PijVi)−nFiVi=0,
+where u=12ρ⟨(vi−Vi)(vi−Vi)⟩ is the kinetic thermal energy density, and Jqi=12ρ⟨(vi−Vi)(vk−Vk)(vk−Vk)⟩ is the heat flux vector.
+
+
+=== Hamiltonian mechanics ===
+In Hamiltonian mechanics, the Boltzmann equation is often written more generally as
+𝐋̂[f]=𝐂[f],
+where L is the Liouville operator (note that the Liouville operator is defined via the Hamiltonian in the linked article rather than forces) describing the evolution of a phase space volume and C is the collision operator. The non-relativistic form of L is
+𝐋̂NR=∂∂t+𝐩m⋅∇+𝐅⋅∂∂𝐩.
+
+
+=== Quantum theory and violation of particle number conservation ===
+It is possible to write down relativistic quantum Boltzmann equations for relativistic quantum systems in which the number of particles is not conserved in collisions. This has several applications in physical cosmology, including the formation of the light elements in Big Bang nucleosynthesis, the production of dark matter and baryogenesis. It is not a priori clear that the state of a quantum system can be characterized by a classical phase space density f. However, for a wide class of applications a well-defined generalization of f exists which is the solution of an effective Boltzmann equation that can be derived from first principles of quantum field theory.
+
+
+=== General relativity and astronomy ===
+The Boltzmann equation is of use in galactic dynamics. A galaxy, under certain assumptions, may be approximated as a continuous fluid; its mass distribution is then represented by f; in galaxies, physical collisions between the stars are very rare, and the effect of gravitational collisions can be neglected for times far longer than the age of the universe.
+Its generalization in general relativity is
+𝐋̂GR[f]=pα∂f∂xα−Γβγαpβpγ∂f∂pα=C[f],
+where Γαβγ is the Christoffel symbol of the second kind (this assumes there are no external forces, so that particles move along geodesics in the absence of collisions), with the important subtlety that the density is a function in mixed contravariant-covariant (xi, pi) phase space as opposed to fully contravariant (xi, pi) phase space.
+In physical cosmology the fully covariant approach has been used to study the cosmic microwave background radiation. More generically the study of processes in the early universe often attempt to take into account the effects of quantum mechanics and general relativity. In the very dense medium formed by the primordial plasma after the Big Bang, particles are continuously created and annihilated. In such an environment quantum coherence and the spatial extension of the wavefunction can affect the dynamics, making it questionable whether the classical phase space distribution f that appears in the Boltzmann equation is suitable to describe the system. In many cases it is, however, possible to derive an effective Boltzmann equation for a generalized distribution function from first principles of quantum field theory. This includes the formation of the light elements in Big Bang nucleosynthesis, the production of dark matter and baryogenesis.
+
+
+== Solving the equation ==
+Exact solutions to the Boltzmann equations have been proven to exist in some cases; this analytical approach provides insight, but is not generally usable in practical problems. Assuming a specific inverse power law between interacting particles, fully closed-form solutions to boundary value problems involving gross, spatially homogenous rates of deformation can be found and studied analytically.
+Instead, numerical methods (including finite elements and lattice Boltzmann methods) are generally used to find approximate solutions to the various forms of the Boltzmann equation. Example applications range from hypersonic aerodynamics in rarefied gas flows to plasma flows. An application of the Boltzmann equation in electrodynamics is the calculation of the electrical conductivity - the result is in leading order identical with the semiclassical result.
+Close to local equilibrium, solution of the Boltzmann equation can be represented by an asymptotic expansion in powers of Knudsen number (the Chapman–Enskog expansion). The first two terms of this expansion give the Euler equations and the Navier–Stokes equations. The higher terms have singularities. The problem of developing mathematically the limiting processes, which lead from the atomistic view (represented by Boltzmann's equation) to the laws of motion of continua, is an important part of Hilbert's sixth problem.
+
+
+== Limitations and further uses of the Boltzmann equation ==
+The Boltzmann equation is valid only under several assumptions. For instance, the particles are assumed to be pointlike, i.e. without having a finite size. There exists a generalization of the Boltzmann equation that is called the Enskog equation. The collision term is modified in Enskog equations such that particles have a finite size, for example they can be modelled as spheres having a fixed radius.
+No further degrees of freedom besides translational motion are assumed for the particles. If there are internal degrees of freedom, the Boltzmann equation has to be generalized and might possess inelastic collisions.
+Many real fluids like liquids or dense gases have besides the features mentioned above more complex forms of collisions, there will be not only binary, but also ternary and higher order collisions. These must be derived by using the BBGKY hierarchy.
+Boltzmann-like equations are also used for the movement of cells. Since cells are composite particles that carry internal degrees of freedom, the corresponding generalized Boltzmann equations must have inelastic collision integrals. Such equations can describe invasions of cancer cells in tissue, morphogenesis, and chemotaxis-related effects.
+
+
+== Long-time derivation of the Boltzmann equation from Newtonian mechanics ==
+In 2024, Yu Deng, Zaher Hani, and Xiao Ma established a major extension of Lanford's theorem by proving that the Boltzmann equation can be rigorously derived from the Newtonian mechanics of a dilute gas of hard spheres for practically unlimited time intervals. This result extends the 1975 breakthrough by Oscar Lanford, which was restricted to very short times, and provides a complete microscopic-to-mesoscopic derivation valid as long as the corresponding Boltzmann equation admits a classical solution. This work addresses a key aspect of Hilbert's sixth problem by rigorously linking particle-level Newtonian dynamics with the mesoscopic kinetic description, and contributes to understanding how macroscopic irreversibility emerges from time-reversible microscopic laws.

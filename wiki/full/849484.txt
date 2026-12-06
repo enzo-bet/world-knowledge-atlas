@@ -1,0 +1,62 @@
+In physics, the Rayleigh–Jeans law is an approximation to the spectral radiance of electromagnetic radiation as a function of wavelength from a black body at a given temperature through classical arguments. For wavelength λ, it is
+Bλ(T)=2ckBTλ4,
+where Bλ is the spectral radiance (the power emitted per unit emitting area, per steradian, per unit wavelength), c is the speed of light, kB is the Boltzmann constant, and T is the temperature in kelvins. For frequency ν, the expression is instead
+Bν(T)=2ν2kBTc2.
+The Rayleigh–Jeans law agrees with experimental results at large wavelengths (low frequencies) but strongly disagrees at short wavelengths (high frequencies). This inconsistency between observations and the predictions of classical physics is commonly known as the ultraviolet catastrophe. Planck's law, which gives the correct radiation at all frequencies, has the Rayleigh–Jeans law as its low-frequency limit.
+
+
+== Historical development ==
+In 1900, the British physicist Lord Rayleigh derived the λ−4 dependence of the Rayleigh–Jeans law based on classical physical arguments, relying upon the equipartition theorem. This law predicted an energy output that diverges towards infinity as wavelength approaches zero (as frequency tends to infinity).  Measurements of the spectral emission of actual black bodies revealed that the emission agreed with Rayleigh's calculation at low frequencies but diverged at high frequencies, reaching a maximum and then falling with frequency, so the total energy emitted is finite. Rayleigh recognized the unphysical behavior of his formula at high frequencies and introduced an ad hoc cutoff to correct it, but experimentalists found that his cutoff did not agree with data. Hendrik Lorentz also presented a derivation of the wavelength dependence in 1903. More complete derivations, which included the proportionality constant, were presented in 1905 by Rayleigh and Sir James Jeans and independently by Albert Einstein. Rayleigh believed that this discrepancy could be resolved by the equipartition theorem failing to be valid for high-frequency vibrations, while Jeans argued that the underlying cause was matter and luminiferous aether not being in thermal equilibrium.
+Rayleigh published his first derivation of the frequency dependence in June 1900. Planck discovered the curve now known as Planck's law in October of that year and presented it in December. Planck's original intent was to find a satisfactory derivation of Wien's expression for the blackbody radiation curve, which accurately described the data at high frequencies. Planck found Wien's original derivation inadequate and devised his own. Then, after learning that the most recent experimental results disagreed with his predictions for low frequencies, Planck revised his calculation, obtaining what is now called Planck's law.
+
+
+== Comparison to Planck's law ==
+In 1900 Max Planck empirically obtained an expression for black-body radiation expressed in terms of wavelength λ = c/ν (Planck's law):
+Bλ(T)=2hc2λ51ehcλkBT−1,
+where h is the Planck constant, and kB is the Boltzmann constant. Planck's law does not suffer from an ultraviolet catastrophe and agrees well with the experimental data, but its full significance (which ultimately led to quantum theory) was only appreciated several years later. Since
+ex=1+x+x22!+x33!+⋯,
+then in the limit of high temperatures or long wavelengths, the term in the exponential becomes small, and the exponential is well approximated with the Taylor polynomial's first-order term:
+ehcλkBT≈1+hcλkBT.
+So
+1ehcλkBT−1≈1hcλkBT=λkBThc.
+This results in Planck's blackbody formula reducing to
+Bλ(T)=2ckBTλ4,
+which is identical to the classically derived Rayleigh–Jeans expression.
+The same argument can be applied to the blackbody radiation expressed in terms of frequency ν = c/λ. In the limit of small frequencies, that is hν≪kBT,
+Bν(T)=2hν3c21ehνkBT−1≈2hν3c2⋅kBThν=2ν2kBTc2.
+This last expression is the Rayleigh–Jeans law in the limit of small frequencies.
+
+
+== Consistency of frequency- and wavelength-dependent expressions ==
+When comparing the frequency- and wavelength-dependent expressions of the Rayleigh–Jeans law, it is important to remember that
+dPdλ=Bλ(T)
+and
+dPdν=Bν(T).
+Note that these two expressions then have different units, as a step dλ in wavelength is not equivalent to a step dν in frequency. Therefore, 
+Bλ(T)≠Bν(T),
+even after substituting the value λ=c/ν, because Bλ(T) has units of energy emitted per unit time per unit area of emitting surface, per unit solid angle, per unit wavelength, whereas Bν(T) has units of energy emitted per unit time per unit area of emitting surface, per unit solid angle, per unit frequency. To be consistent, we must use the equality
+Bλdλ=dP=Bνdν,
+where both sides now have units of power (energy emitted per unit time) per unit area of emitting surface, per unit solid angle.
+Starting with the Rayleigh–Jeans law in terms of wavelength, we get
+Bλ(T)=Bν(T)dνdλ,
+where
+dνdλ=ddλ(cλ)=−cλ2.
+This leads to
+Bλ(T)=2kBT(cλ)2c2×cλ2=2ckBTλ4.
+
+
+== Other forms of Rayleigh–Jeans law ==
+Depending on the application, the Planck function can be expressed in 3 different forms.  The first involves energy emitted per unit time per unit area of emitting surface, per unit solid angle, per spectral unit.  In this form, the Planck function and associated Rayleigh–Jeans limits are given by
+Bλ(T)=2hc2λ51ehcλkBT−1≈2ckBTλ4
+or
+Bν(T)=2hν3c21ehνkBT−1≈2kBTν2c2.
+Alternatively, Planck's law can be written as an expression I(ν,T)=πBν(T) for emitted power integrated over all solid angles.  In this form, the Planck function and associated Rayleigh–Jeans limits are given by
+I(λ,T)=2πhc2λ51ehcλkBT−1≈2πckBTλ4
+or
+I(ν,T)=2πhν3c21ehνkBT−1≈2πkBTν2c2.
+In other cases, Planck's law is written as
+u(ν,T)=4πcBν(T)
+for energy per unit volume (energy density).  In this form, the Planck function and associated Rayleigh–Jeans limits are given by
+u(λ,T)=8πhcλ51ehcλkBT−1≈8πkBTλ4
+or
+u(ν,T)=8πhν3c31ehνkBT−1≈8πkBTν2c3.

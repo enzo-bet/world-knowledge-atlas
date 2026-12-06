@@ -1,0 +1,45 @@
+In physics, the Bekenstein bound (named after Jacob Bekenstein) is an upper limit on the thermodynamic entropy S, or Shannon entropy H, that can be contained within a given finite region of space which has a finite amount of energy—or equivalently, the maximum amount of information that is required to perfectly describe a given physical system down to the quantum level. It implies that the information of a physical system, or the information necessary to perfectly describe that system, must be finite if the region of space and the energy are finite.
+
+
+== Equations ==
+The universal form of the bound was originally found by Jacob Bekenstein in 1981 as the inequality
+S≤2πkREℏc,
+where S is the entropy, k is the Boltzmann constant, R is the radius of a sphere that can enclose the given system, E is the total mass–energy including any rest masses, ħ is the reduced Planck constant, and c is the speed of light. Note that while gravity sometimes plays a significant role in its enforcement (e.g., in a black hole), the expression for the bound does not contain the gravitational constant G, so the bound ought to apply to quantum field theory in curved spacetime.
+The Bekenstein–Hawking boundary entropy of three-dimensional black holes exactly saturates the bound. The Schwarzschild radius is given by
+rs=2GMc2,
+where M is the mass of the stellar-sized object
+and so the two-dimensional area of the black hole's event horizon is
+A=4πrs2=16πG2M2/c4,
+and using the Planck length
+lP2=ℏG/c3,
+the Bekenstein–Hawking entropy is
+S=kA4 lP2=4πkGM2ℏc.
+One interpretation of the bound makes use of the microcanonical formula for entropy,
+S=klog⁡Ω,
+where Ω is the number of energy eigenstates accessible to the system. This is equivalent to saying that the dimension of the Hilbert space describing the system is
+dim⁡ℋ=exp⁡(2πREℏc).
+The bound is closely associated with black hole thermodynamics, the holographic principle and the covariant entropy bound of quantum gravity, and can be derived from a conjectured strong form of the latter.
+
+
+== Origins ==
+Bekenstein derived the bound from heuristic arguments involving black holes. If a system exists that violates the bound, i.e., by having too much entropy, Bekenstein argued that it would be possible to violate the second law of thermodynamics by lowering it into a black hole. In 1995, Ted Jacobson demonstrated that the Einstein field equations (i.e., general relativity) can be derived by assuming that the Bekenstein bound and the laws of thermodynamics are true. However, while a number of arguments were devised which show that some form of the bound must exist in order for the laws of thermodynamics and general relativity to be mutually consistent, the precise formulation of the bound was a matter of debate until Horacio Casini's work in 2008.
+The following is a heuristic derivation that shows S≤KkRE/ℏc for some constant ⁠K⁠. Showing that K=2π requires a more technical analysis.
+Suppose we have a black hole of mass ⁠M⁠, then the Schwarzschild radius of the black hole is ⁠Rbh∼GM/c2⁠, and the Bekenstein–Hawking entropy of the black hole is ⁠∼kc3Rbh2ℏG∼kGM2/ℏc⁠.
+Now take a box of energy ⁠E⁠, entropy ⁠S⁠, and side length ⁠R⁠. If we throw the box into the black hole, the mass of the black hole goes up to ⁠M+E/c2⁠, and the entropy goes up by ⁠kGME/ℏc3⁠. Since entropy does not decrease, ⁠kGME/ℏc3≳S⁠.
+In order for the box to fit inside the black hole, ⁠R≲GM/c2⁠. If the two are comparable, ⁠R∼GM/c2⁠, then we have derived the BH bound: ⁠S≲kRE/ℏc⁠.
+
+
+== Proof in quantum field theory ==
+A proof of the Bekenstein bound in the framework of quantum field theory was given in 2008 by Casini. One of the crucial insights of the proof was to find a proper interpretation of the quantities appearing on both sides of the bound.
+Naive definitions of entropy and energy density in Quantum Field Theory suffer from ultraviolet divergences. In the case of the Bekenstein bound, ultraviolet divergences can be avoided by taking differences between quantities computed in an excited state and the same quantities computed in the vacuum state. For example, given a spatial region ⁠V⁠, Casini defines the entropy on the left-hand side of the Bekenstein bound as 
+SV=S(ρV)−S(ρV0)=−tr(ρVlog⁡ρV)+tr(ρV0log⁡ρV0)
+where S(ρV) is the Von Neumann entropy of the reduced density matrix ρV associated with V in the excited state ⁠ρ⁠, and S(ρV0) is the corresponding Von Neumann entropy for the vacuum state ⁠ρ0⁠.
+On the right-hand side of the Bekenstein bound, a difficult point is to give a rigorous interpretation of the quantity ⁠2πRE⁠, where R is a characteristic length scale of the system and E is a characteristic energy. This product has the same units as the generator of a Lorentz boost, and the natural analog of a boost in this situation is the modular Hamiltonian of the vacuum state ⁠K=−log⁡ρV0⁠. Casini defines the right-hand side of the Bekenstein bound as the difference between the expectation value of the modular Hamiltonian in the excited state and the vacuum state,
+KV=tr(KρV)−tr(KρV0).
+With these definitions, the bound reads
+SV≤KV,
+which can be rearranged to give
+tr(ρVlog⁡ρV)−tr(ρVlog⁡ρV0)≥0.
+This is simply the statement of positivity of quantum relative entropy, which proves the Bekenstein bound.
+However, the modular Hamiltonian can only be interpreted as a weighted form of energy for conformal field theories, and when V is a sphere.
+This construction allows us to make sense of the Casimir effect where the localized energy density is lower than that of the vacuum, i.e. a negative localized energy. The localized entropy of the vacuum is nonzero, and so, the Casimir effect is possible for states with a lower localized entropy than that of the vacuum. Hawking radiation can be explained by dumping localized negative energy into a black hole.

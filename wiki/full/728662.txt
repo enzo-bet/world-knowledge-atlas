@@ -1,0 +1,137 @@
+In mathematics, Bernoulli's inequality (named after Jacob Bernoulli) is an inequality that approximates exponentiations of 1+x. It is often employed in real analysis. It has several useful variants:
+
+
+== Integer exponent ==
+Case 1: (1+x)r≥1+rx for every integer r≥1 and real number x≥−1. The inequality is strict if x≠0 and r≥2.
+Case 2: (1+x)r≥1+rx for every integer r≥0 and every real number x≥−2.
+Case 3: (1+x)r≥1+rx for every even integer r≥0 and every real number x.
+
+
+== Real exponent ==
+(1+x)r≥1+rx for every real number r≥1 and x≥−1. The inequality is strict if x≠0 and r≠1.
+(1+x)r≤1+rx for every real number 0≤r≤1 and x≥−1.
+
+
+== History ==
+Jacob Bernoulli first published the inequality in his treatise "Positiones Arithmeticae de Seriebus Infinitis" (Basel, 1689), where he used the inequality often.
+According to Joseph E. Hofmann, Über die Exercitatio Geometrica des M. A. Ricci (1963), p. 177, the inequality is actually due to Sluse in his Mesolabum (1668 edition), Chapter IV "De maximis & minimis".
+
+
+== Proof for integer exponent ==
+The first case has a simple inductive proof:
+Suppose the statement is true for r=k:
+
+(1+x)k≥1+kx.
+Then it follows that
+
+(1+x)k+1=(1+x)k(1+x)≥(1+kx)(1+x)=1+kx+x+kx2=1+x(k+1)+kx2≥1+(k+1)x
+Bernoulli's inequality can be proved for case 2, in which r is a non-negative integer and x≥−2, using mathematical induction in the following form:
+
+we prove the inequality for r∈{0,1},
+from validity for some r we deduce validity for r+2.
+For r=0,
+
+(1+x)0≥1+0x
+is equivalent to 1≥1 which is true.
+Similarly, for r=1 we have
+
+(1+x)r=1+x≥1+rx.
+Now suppose the statement is true for r=k:
+
+(1+x)k≥1+kx.
+Then it follows that
+
+(1+x)k+2=(1+x)k(1+x)2≥(1+kx)(1+2x+x2) by hypothesis and (1+x)2≥0=1+2x+x2+kx+2kx2+kx3=1+(k+2)x+kx2(x+2)+x2≥1+(k+2)x
+since x2≥0 as well as x+2≥0. By the modified induction we conclude the statement is true for every non-negative integer r.
+By noting that if x<−2, then 1+rx is negative gives case 3.
+
+
+== Generalizations ==
+
+
+=== Generalization of exponent ===
+The exponent r can be generalized to an arbitrary real number as follows: if x>−1, then
+
+(1+x)r≥1+rx
+for r≤0 or ≥1, and
+
+(1+x)r≤1+rx
+for 0≤r≤1.
+This generalization can be proved by convexity (see below) or by comparing derivatives. The strict versions of these inequalities require x≠0 and r≠0,1.
+The case 0≤r≤1 can also be derived from the case r≥1 by noting that (using the main case result) (1+xr)r≥1+x=[(1+x)1r]r and by using the fact that f(x)=xr is monotonic. We can conclude that 1+x/r≥(1+x)1r for r≥1, therefore (1+x)l≤1+lx for 0<l=1/r≤1. The leftover case l=0 is verified separately.
+
+
+=== Generalization of base ===
+Instead of (1+x)n the inequality holds also in the form (1+x1)(1+x2)…(1+xr)≥1+x1+x2+⋯+xr where x1,x2,…,xr are real numbers, all greater than −1, all with the same sign. Bernoulli's inequality is a special case when x1=x2=⋯=xr=x. This generalized inequality can be proved by mathematical induction.
+
+
+=== Strengthened version ===
+The following theorem presents a strengthened version of the Bernoulli inequality, incorporating additional terms to refine the estimate under specific conditions. Let the exponent r be a nonnegative integer and let x be a real number with x≥−2  if r is odd and greater than 1. Then
+(1+x)r≥1+rx+⌊r/2⌋x2 
+with equality if and only if r∈{0,1,2} or x∈{−2,0}. 
+
+
+== Related inequalities ==
+The following inequality estimates the r-th power of 1+x from the other side. For any real numbers x and r with r>0, one has
+
+(1+x)r≤erx,
+where e= 2.718.... This may be proved using the inequality
+
+(1+1k)k<e.
+
+
+== Alternative form ==
+An alternative form of Bernoulli's inequality for t≥1 and 0≤x≤1 is:
+
+(1−x)t≥1−xt.
+This can be proved (for any integer t) by using the formula for geometric series: (using y=1−x)
+
+t=1+1+⋯+1≥1+y+y2+…+yt−1=1−yt1−y,
+or equivalently xt≥1−(1−x)t.
+
+
+== Alternative proofs ==
+
+
+=== Arithmetic and geometric means ===
+An elementary proof for 0≤r≤1 and x≥−1 can be given using weighted AM-GM.
+Let λ1,λ2 be two non-negative real constants. By weighted AM-GM on 1,1+x with weights λ1,λ2 respectively, we get
+
+λ1⋅1+λ2⋅(1+x)λ1+λ2≥(1+x)λ2λ1+λ2.
+Note that
+
+λ1⋅1+λ2⋅(1+x)λ1+λ2=λ1+λ2+λ2xλ1+λ2=1+λ2λ1+λ2x
+and
+
+(1+x)λ2λ1+λ2=(1+x)λ2λ1+λ2,
+so our inequality is equivalent to
+
+1+λ2λ1+λ2x≥(1+x)λ2λ1+λ2.
+After substituting r=λ2λ1+λ2 (bearing in mind that this implies 0≤r≤1) our inequality turns into
+
+1+rx≥(1+x)r
+which is Bernoulli's inequality for 0≤r≤1.
+The case r≥1 can be derived from 0≤r≤1 in the same way as the case 0≤r≤1 can be derived from r≥1 (see above "Generalization of exponent").
+
+
+=== Geometric series ===
+Bernoulli's inequality
+
+is equivalent to
+
+and by the formula for geometric series (using y = 1 + x) we get
+
+  
+which leads to
+
+Now if x≥0 then, by monotony of the powers, each summand (1+x)k−1=(1+x)k−1k≥0, and therefore their sum is greater than 0 and hence the product on the LHS of (4).
+If 0≥x≥−2 then, by the same arguments, 1≥(1+x)k and thus all addends (1+x)k−1 are non-positive and hence so is their sum. Since the product of two non-positive numbers is non-negative, we get again (4).
+
+
+=== Binomial theorem ===
+One can prove Bernoulli's inequality for x ≥ 0 using the binomial theorem. It is true trivially for r = 0, so suppose r is a positive integer. Then (1+x)r=1+rx+(r2)x2+...+(rr)xr. Clearly (r2)x2+...+(rr)xr≥0, and hence (1+x)r≥1+rx as required.
+
+
+=== Using convexity ===
+For 0≠x>−1 the function h(α)=(1+x)α is strictly convex. Therefore, for 0<α<1 holds (1+x)α=h(α)=h((1−α)⋅0+α⋅1)<(1−α)h(0)+αh(1)=1+αx and the reversed inequality is valid for α<0 and α>1.
+Another way of using convexity is to re-cast the desired inequality to log⁡(1+x)≥1rlog⁡(1+rx) for real r≥1 and real  x>−1/r. This inequality can be proved using the fact that the log function is concave, and then using Jensen's inequality in the form log⁡(pa+(1−p)b)≥plog⁡(a)+(1−p)log⁡(b) to give: log⁡(1+x)=log⁡(1r(1+rx)+r−1r)≥1rlog⁡(1+rx)+r−1rlog⁡1=1rlog⁡(1+rx) which is the desired inequality.

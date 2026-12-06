@@ -1,0 +1,73 @@
+In mathematics, a Riccati equation in the narrowest sense is any first-order ordinary differential equation that is quadratic in the unknown function. In other words, it is an equation of the form
+y′(x)=q0(x)+q1(x)y(x)+q2(x)y2(x)
+where q0(x)≠0 and q2(x)≠0.   If q0(x)=0 the equation reduces to a Bernoulli equation, while if q2(x)=0 the equation becomes a first order linear ordinary differential equation.
+The equation is named after Jacopo Riccati (1676–1754) though John Bernoulli was the first to publish an equation of this form (1694) and James Bernoulli was the first to discover a solution (1703).
+The term Riccati equation is now used very generally to refer to matrix equations with an analogous quadratic term, which occur in both continuous-time and discrete-time linear-quadratic-Gaussian control.  The steady-state (non-dynamic) version of these is referred to as the algebraic Riccati equation.
+
+
+== Conversion to a second order linear equation ==
+The quadratic non-linear ordinary differential equation (ODE) known as the Riccati equation can be converted to a second order linear ordinary differential equation.
+First, we show that there is a standard form where the Riccati equation's quadratic coefficient is unity.  For a given y′=q0(x)+q1(x)y+q2(x)y2, wherever q2 is non-zero and differentiable, we may substitute v=yq2, and find
+v′=(yq2)′=y′q2+yq2′=(q0+q1y+q2y2)q2+vq2′q2=q0q2+(q1+q2′q2)v+v2=S(x)+R(x)v+v2
+with S=q0q2 and R=q1+q2′/q2.
+Given this standard form, let us suppose there exists an unknown
+function u(x) such that u′=−uv.
+Then u″=−u′v−v′u=v2u−v′u=v2u−(S(x)+R(x)v+v2)u=−uS(x)−R(x)uv=−uS(x)+R(x)u′.
+Thus, the solution of y(x) of a 
+Riccati equation can be derived from the solution
+of the system
+y=v/q20=u′+uv0=u″−R(x)u′+S(x)u.
+If the general solution u(x) of the linear
+equation is known, then
+y=−u′q2u=−q2−1[log⁡(u)]′ 
+suffices to have global knowledge of the general solution of the Riccati equation by the formula:
+y=−q2−1[log⁡(c1u1+c2u2)]′.
+Conversely, second order linear homogeneous ODEs link the Bessel equation can be transformed to a system equations based on a Riccati equation.
+
+
+== Complex analysis ==
+In complex analysis, the Riccati equation occurs as the first-order nonlinear ODE in the complex plane of the form
+dwdz=F(w,z)=P(w,z)Q(w,z),
+where P and Q are polynomials in w and locally analytic functions of z∈ℂ, i.e., F is a complex rational function. The only equation of this form that is of Painlevé type, is the Riccati equation
+dw(z)dz=A0(z)+A1(z)w+A2(z)w2,
+where Ai(z) are (possibly matrix) functions of z.
+
+
+=== Application to the Schwarzian equation ===
+An important application of the Riccati equation is to the 3rd order Schwarzian differential equation
+S(w):=(w″w′)′−12(w″w′)2=f
+which occurs in the theory of conformal mapping and univalent functions. In this case the ODEs are in the complex domain and differentiation is with respect to a complex variable. (The Schwarzian derivative S(w) has the remarkable property that it is invariant under Möbius transformations, i.e. S(aw+bcw+d)=S(w) whenever ad−bc is non-zero.) The function y=w″w′
+satisfies the Riccati equation
+y′=12y2+f.
+By the above y=−2u′u where u is a solution of the linear ODE
+u″+12fu=0.
+Since w″w′=−2u′u, integration gives w′=Cu2
+for some constant C. On the other hand any other independent solution U of the linear ODE
+has constant non-zero Wronskian U′u−Uu′ which can be taken to be C after scaling.
+Thus
+w′=U′u−Uu′u2=(Uu)′
+so that the Schwarzian equation has solution w=Uu.
+
+
+== Obtaining solutions by quadrature ==
+The correspondence between Riccati equations and second-order linear ODEs has other consequences. For example, if one solution of a 2nd order ODE is known, then it is known that another solution can be obtained by quadrature, i.e., a simple integration. The same holds true for the Riccati equation. In fact, if one particular solution y1 can be found, the general solution is obtained as
+y=y1+u
+Substituting
+y1+u
+in the Riccati equation yields
+y1′+u′=q0+q1⋅(y1+u)+q2⋅(y1+u)2,
+and since
+y1′=q0+q1y1+q2y12,
+it follows that
+u′=q1u+2q2y1u+q2u2
+or
+u′−(q1+2q2y1)u=q2u2,
+which is a Bernoulli equation. The substitution that is needed to solve this Bernoulli equation is
+z=1u
+Substituting
+y=y1+1z
+directly into the Riccati equation yields the linear equation
+z′+(q1+2q2y1)z=−q2
+A set of solutions to the Riccati equation is then given by
+y=y1+1z
+where z is the general solution to the aforementioned linear equation.

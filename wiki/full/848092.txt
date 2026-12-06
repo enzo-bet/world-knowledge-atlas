@@ -1,0 +1,89 @@
+In topology, the Borsuk–Ulam theorem states that every continuous map from the sphere to the plane maps some pair of antipodal points to the same point. The theorem is named after mathematicians Karol Borsuk and Stanisław Ulam.
+Informally, for a "balloon animal" (or any arbitrarily distorted shape) made out of a spherical balloon, if it is squashed into a plane (letting the air out somehow), then at least one pair of points that were opposite each other on the original sphere will be squashed onto the same point of the plane.
+An analogous statement is true in higher dimensions (see below).
+
+
+== General statement ==
+Formally, the theorem states that every continuous function from an n-sphere into n-dimensional Euclidean space must map some pair of antipodal points to the same point. Two points on a sphere are called antipodal if they lie in exactly opposite directions from the center—like the North and South Poles.
+The Borsuk–Ulam theorem has several equivalent statements in terms of odd functions. Recall that Sn is the n-sphere and Bn is the n-ball:
+
+If g:Sn→ℝn is a continuous odd function, then there exists an x∈Sn such that:  g(x)=0.
+If g:Bn→ℝn is a continuous function which is odd on Sn−1 (the boundary of Bn), then there exists an x∈Bn such that:  g(x)=0.
+
+
+== Examples ==
+More compactly: if f:Sn→ℝn is continuous then there exists an x∈Sn such that:  f(−x)=f(x).
+The case n=1 can be illustrated by saying that there always exist a pair of opposite points on the Earth's equator with the same temperature. The same is true for any circle. This assumes the temperature varies continuously in space, which is, however, not always the case.
+The case n=2 is often illustrated by saying that at any moment, there is always a pair of antipodal points on the Earth's surface with equal temperatures and equal barometric pressures, assuming that both parameters vary continuously in space.
+
+
+== History ==
+According to Matoušek (2003, p. 25), the first historical mention of the statement of the Borsuk–Ulam theorem appears in Lyusternik & Shnirel'man (1930).  The first proof was given by Karol Borsuk (1933), where the formulation of the problem was attributed to Stanisław Ulam.  Since then, many alternative proofs have been found by various authors, as collected by Steinlein (1985).
+
+
+== Equivalent statements ==
+The following statements are equivalent to the Borsuk–Ulam theorem.
+
+
+=== With odd functions ===
+A function g is called odd (aka antipodal or antipode-preserving) if for every x, g(−x)=−g(x).
+The Borsuk–Ulam theorem is equivalent to each of the following statements:
+(1) Each continuous odd function Sn→ℝn has a zero.
+(2) There is no continuous odd function Sn→Sn−1.
+Here is a proof that the Borsuk-Ulam theorem is equivalent to (1): 
+(⟹) If the theorem is correct, then it is specifically correct for odd functions, and for an odd function, g(−x)=g(x) iff g(x)=0. Hence every odd continuous function has a zero.
+(⟸) For every continuous function f:Sn→ℝn, the following function is continuous and odd: g(x)=f(x)−f(−x). If every odd continuous function has a zero, then g has a zero, and therefore, f(x)=f(−x). 
+To prove that (1) and (2) are equivalent, we use the following continuous odd maps:
+
+the obvious inclusion i:Sn−1→ℝn∖{0},
+and the radial projection map p:ℝn∖{0}→Sn−1 given by x↦x|x|.
+The proof now writes itself.
+((1)⟹(2)) We prove the contrapositive. If there exists a continuous odd function f:Sn→Sn−1, then i∘f is a continuous odd function Sn→ℝn∖{0}.
+((1)⟸(2)) Again we prove the contrapositive. If there exists a continuous odd function f:Sn→ℝn∖{0}, then p∘f is a continuous odd function Sn→Sn−1.
+
+
+== Proofs ==
+
+
+=== 1-dimensional case ===
+The 1-dimensional case can easily be proved using the intermediate value theorem (IVT).
+Let g be the odd real-valued continuous function on a circle defined by g(x)=f(x)−f(−x). Pick an arbitrary x. If g(x)=0 then we are done. Otherwise, without loss of generality, g(x)>0. But g(−x)<0. Hence, by the IVT, there is a point y at which g(y)=0.
+
+
+=== General case ===
+
+
+==== Algebraic topological proof ====
+Assume that h:Sn→Sn−1 is an odd continuous function with n≥2 (the case n=1 is treated above). Note that the case n=2 can also be handled using basic covering theory.
+By passing to orbits under the antipodal action, we then get an induced continuous function h′:ℝℙn→ℝℙn−1 between real projective spaces, and it induces an isomorphism on fundamental groups because h is odd. 
+By the Hurewicz theorem and the universal coefficient theorem for cohomology, the induced homomorphism on cohomology with ℤ/2ℤ coefficients,
+H1(ℝℙn;ℤ/2ℤ)←H1(ℝℙn−1;ℤ/2ℤ),
+is an isomorphism. Let a be the generator of H1(ℝℙn;ℤ/2ℤ)≅ℤ/2ℤ and b be that of H1(ℝℙn−1;ℤ/2ℤ)≅ℤ/2ℤ. Then the isomorphism sends b to a. Therefore, the induced cohomology ring homomorphism,
+(ℤ/2ℤ)[a]/an+1=H∗(ℝℙn;ℤ/2ℤ)←H∗(ℝℙn−1;ℤ/2ℤ)=(ℤ/2ℤ)[b]/bn,
+sends bn=0 to an≠0, a contradiction.
+One can also show the stronger statement that any odd map Sn−1→Sn−1 has odd degree and then deduce the theorem from this result.
+
+
+==== Combinatorial proof ====
+The Borsuk–Ulam theorem can be proved from Tucker's lemma.
+Let g:Sn→ℝn be a continuous odd function. Because g is continuous on a compact domain, it is uniformly continuous. Therefore, for every ϵ>0, there is a δ>0 such that, for every two points of Sn which are within δ of each other, their images under g are within ϵ of each other.
+Define a triangulation of Sn with edges of length at most δ. Label each vertex v of the triangulation with a label l(v)∈±1,±2,…,±n in the following way:
+
+The absolute value of the label is the index of the coordinate with the highest absolute value of g: |l(v)|=arg⁡maxk(|g(v)k|).
+The sign of the label is the sign of g at the above coordinate, so that: l(v)=sgn⁡(g(v)|l(v)|)|l(v)|.
+Because g is odd, the labeling is also odd: l(−v)=−l(v). Hence, applying Tucker's lemma to a hemisphere of Sn yields two adjacent vertices u,v with opposite labels. Assume w.l.o.g. that the labels are l(u)=1,l(v)=−1. By the definition of l, this means that in both g(u) and g(v), coordinate #1 is the largest coordinate: in g(u) this coordinate is positive while in g(v) it is negative. By the construction of the triangulation, the distance between g(u) and g(v) is at most ϵ, so in particular |g(u)1−g(v)1|=|g(u)1|+|g(v)1|≤ϵ (since g(u)1 and g(v)1 have opposite signs) and so |g(u)1|≤ϵ. But since the largest coordinate of g(u) is coordinate #1, this means that  |g(u)k|≤ϵ for each  1≤k≤n. So |g(u)|≤cnϵ, where cn is some constant depending on n and the norm |⋅| which you have chosen.
+The above is true for every ϵ>0; since  Sn is compact there must hence be a point u in which |g(u)|=0.
+
+
+== Corollaries ==
+No subset of ℝn is homeomorphic to Sn
+The ham sandwich theorem: For any compact sets A1, ..., An in ℝn we can always find a hyperplane dividing each of them into two subsets of equal measure.
+
+
+== Generalizations ==
+In the original theorem, the domain of the function f is the unit n-sphere (the boundary of the unit n-ball). In general, it is true also when the domain of f is the boundary of any open bounded symmetric subset of ℝn containing the origin (Here, symmetric means that if x is in the subset then -x is also in the subset).
+More generally, if M is a compact n-dimensional Riemannian manifold, and f:M→ℝn is continuous, there exists a pair of points x and y in M such that f(x)=f(y) and x and y are joined by a geodesic of length δ, for any prescribed δ>0.
+Consider the function A which maps a point to its antipodal point: A(x)=−x. Note that A(A(x))=x. The original theorem claims that there is a point x in which f(A(x))=f(x). In general, this is true also for every function A for which A(A(x))=x. However, in general this is not true for other functions A.
+
+
+== Equivalent results ==

@@ -1,0 +1,56 @@
+In probability theory and statistics, the F-distribution or F-ratio, also known as Snedecor's F distribution or the Fisher–Snedecor distribution (after Ronald Fisher and George W. Snedecor), is a continuous probability distribution that arises frequently as the null distribution of a test statistic, most notably in the analysis of variance (ANOVA) and other F-tests.
+
+
+== Definitions ==
+The F-distribution with ⁠d1⁠ and ⁠d2⁠ degrees of freedom is the distribution of
+X=U1/d1U2/d2
+where U1 and U2 are independent random variables with chi-square distributions with respective degrees of freedom ⁠d1⁠ and ⁠d2⁠.
+It can be shown to follow that the probability density function (PDF) for ⁠X⁠ is given by
+f(x;d1,d2)=(d1x)d1d2d2(d1x+d2)d1+d2xB⁡(d12,d22)=(d1d2)d12x(d1d2)d12−1(1+d1d2x)−d1+d22B⁡(d12,d22)
+for real ⁠x>0⁠. Here B is the beta function. In many applications, the parameters ⁠d1⁠ and ⁠d2⁠ are positive integers, but the distribution is well-defined for positive real values of these parameters.
+The cumulative distribution function is
+F(x;d1,d2)=Id1x(d1x+d2)(d12,d22),
+where ⁠Ix(a,b)⁠ is the regularized incomplete beta function.
+
+
+== Properties ==
+The expectation, variance, and other details about the F-distribution ⁠F(d1,d2)⁠ are given in the sidebox; for ⁠d2>8⁠, the excess kurtosis is
+γ2=12d1(5d2−22)(d1+d2−2)+(d2−4)(d2−2)2d1(d2−6)(d2−8)(d1+d2−2).
+The k-th moment of an ⁠F(d1,d2)⁠ distribution exists and is finite only when ⁠2k<d2⁠ and it is equal to
+μX(k)=(d2d1)kΓ(d12+k)Γ(d12)Γ(d22−k)Γ(d22).
+The F-distribution is a particular parametrization of the beta prime distribution, which is also called the beta distribution of the second kind.
+The characteristic function is listed incorrectly in many standard references (e.g.,). The correct expression  is
+φd1,d2F(s)=Γ(d1+d22)Γ(d22)U(d12,1−d22,−d2d1ıs)
+where ⁠U(a,b,z)⁠ is the confluent hypergeometric function of the second kind.
+
+
+== Related distributions ==
+
+
+=== Relation to the chi-squared distribution ===
+In instances where the F-distribution is used, for example in the analysis of variance, independence of ⁠U1⁠ and ⁠U2⁠ (defined above) might be demonstrated by applying Cochran's theorem.
+Equivalently, since the chi-squared distribution is the sum of squares of independent standard normal random variables, the random variable of the F-distribution may also be written
+X=s12σ12÷s22σ22,
+where s12=S12d1 and ⁠s22=S22d2⁠, S12 is the sum of squares of d1 random variables from normal distribution N(0,σ12) and S22 is the sum of squares of d2 random variables from normal distribution ⁠N(0,σ22)⁠.
+In a frequentist context, a scaled F-distribution therefore gives the probability ⁠p(s12/s22∣σ12,σ22)⁠, with the F-distribution itself, without any scaling, applying where σ12  is being taken equal to ⁠σ22⁠. This is the context in which the F-distribution most generally appears in F-tests: where the null hypothesis is that two independent normal variances are equal, and the observed sums of some appropriately selected squares are then examined to see whether their ratio is significantly incompatible with this null hypothesis.
+The quantity X has the same distribution in Bayesian statistics, if an uninformative rescaling-invariant Jeffreys prior is taken for the prior probabilities of σ12 and ⁠σ22⁠. In this context, a scaled F-distribution thus gives the posterior probability ⁠p(σ22/σ12∣s12,s22)⁠, where the observed sums s12 and s22 are now taken as known.
+
+
+=== In general ===
+If X∼χd12 and Y∼χd22 (Chi squared distribution) are independent, then ⁠X/d1Y/d2∼F(d1,d2)⁠.
+If Xk∼Γ(αk,βk) (Gamma distribution) are independent, then ⁠α2β1X1α1β2X2∼F(2α1,2α2)⁠.
+If X∼Beta⁡(d12,d22) (Beta distribution) then ⁠d2Xd1(1−X)∼F⁡(d1,d2)⁠.
+Equivalently, if ⁠X∼F(d1,d2)⁠, then ⁠d1X/d21+d1X/d2∼Beta⁡(d12,d22)⁠.
+If ⁠X∼F(d1,d2)⁠, then d1d2X has a beta prime distribution: ⁠d1d2X∼β′⁡(d12,d22)⁠.
+If X∼F(d1,d2) then Y=limd2→∞d1X has the chi-squared distribution ⁠χd12⁠.
+F(d1,d2) is equivalent to the scaled Hotelling's T-squared distribution ⁠d2d1(d1+d2−1)T2(d1,d1+d2−1)⁠.
+If X∼F(d1,d2) then ⁠X−1∼F(d2,d1)⁠.
+If ⁠X∼t(n)⁠ –  Student's t-distribution –  then: X2∼F⁡(1,n),X−2∼F⁡(n,1).
+F-distribution is a special case of type 6 Pearson distribution.
+If X and Y are independent, with ⁠X,Y∼Laplace⁡(μ,b)⁠ (Laplace distribution), then |X−μ||Y−μ|∼F⁡(2,2).
+If X∼F(n,m) then log⁡X2∼FisherZ⁡(n,m) (Fisher's z-distribution).
+The noncentral F-distribution simplifies to the F-distribution if ⁠λ=0⁠.
+The doubly noncentral F-distribution simplifies to the F-distribution if ⁠λ1=λ2=0⁠
+If QX(p) is the quantile ⁠p⁠ for X∼F(d1,d2) and QY(1−p) is the quantile 1−p for ⁠Y∼F(d2,d1)⁠, then QX(p)=1QY(1−p).
+F-distribution is an instance of ratio distributions.
+W-distribution is a unique parametrization of F-distribution.

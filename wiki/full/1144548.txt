@@ -1,0 +1,83 @@
+In magnetism, the Curie–Weiss law describes the magnetic susceptibility  χ of a ferromagnet in the paramagnetic region above the Curie temperature:
+
+χ=CT−TC
+where  C is a material-specific Curie constant,  T is the absolute temperature, and  TC is the Curie temperature, both measured in kelvin. The law predicts a singularity in the susceptibility at  T = TC. Below this temperature, the ferromagnet has a spontaneous magnetization. It was developed by Pierre Weiss in 1907, extending Curie's law, named after Pierre Curie.
+
+
+== Background ==
+
+A magnetic moment which is present even in the absence of the external magnetic field is called spontaneous magnetization. Materials with this property are known as ferromagnets, such as iron, nickel, and magnetite. However, when these materials are heated up, at a certain temperature they lose their spontaneous magnetization, and become paramagnetic. This threshold temperature below which a material is ferromagnetic is called the Curie temperature and is different for each material.
+The Curie–Weiss law describes the changes in a material's magnetic susceptibility, χ, near its Curie temperature. The magnetic susceptibility is the ratio between the material's magnetization and the applied magnetic field.
+
+
+== Limitations ==
+In many materials, the Curie–Weiss law fails to describe the susceptibility in the immediate vicinity of the Curie point, since it is based on a mean-field approximation. Instead, there is a critical behavior of the form
+
+χ∝1(T−TC)γ
+with the critical exponent  γ. However, at temperatures  T ≫ TC the expression of the Curie–Weiss law still holds true, but with  TC replaced by a temperature Θ that is somewhat higher than the actual Curie temperature. Some authors call  Θ the Weiss constant to distinguish it from the temperature of the actual Curie point.
+
+
+== Classical approaches to magnetic susceptibility and Bohr–van Leeuwen theorem ==
+According to the Bohr–van Leeuwen theorem, when statistical mechanics and classical mechanics are applied consistently, the thermal average of the magnetization is always zero. Magnetism cannot be explained without quantum mechanics. That means that it can not be explained without taking into account that matter consists of atoms. Next are listed some semi-classical approaches to it, using a simple atom model, as they are easy to understand and relate to even though they are not perfectly correct.
+The magnetic moment of a free atom is due to the orbital angular momentum and spin of its electrons and nucleus. When the atoms are such that their shells are completely filled, they do not have any net magnetic dipole moment in the absence of an external magnetic field. When present, such a field distorts the trajectories (classical concept) of the electrons so that the applied field could be opposed as predicted by the Lenz's law. In other words, the net magnetic dipole induced by the external field is in the opposite direction, and such materials are repelled by it. These are called diamagnetic materials.
+Sometimes an atom has a net magnetic dipole moment even in the absence of an external magnetic field. The contributions of the individual electrons and nucleus to the total angular momentum do not cancel each other. This happens when the shells of the atoms are not fully filled up (Hund's Rule). A collection of such atoms however, may not have any net magnetic moment as these dipoles are not aligned. An external magnetic field may serve to align them to some extent and develop a net magnetic moment per volume. Such alignment is temperature dependent as thermal agitation acts to disorient the dipoles. Such materials are called paramagnetic.
+In some materials, the atoms (with net magnetic dipole moments) can interact with each other to align themselves even in the absence of any external magnetic field when the thermal agitation is low enough. Alignment could be parallel (ferromagnetism) or anti-parallel. In the case of anti-parallel, the dipole moments may or may not cancel each other (antiferromagnetism, ferrimagnetism).
+
+
+== Density matrix approach to magnetic susceptibility ==
+We take a very simple situation in which each atom can be approximated as a two state system. The thermal energy is so low that the atom is in the ground state. In this ground state, the atom is assumed to have no net orbital angular momentum but only one unpaired electron to give it a spin of the half. In the presence of an external magnetic field, the ground state will split into two states having an energy difference proportional to the applied field. The spin of the unpaired electron is parallel to the field in the higher energy state and anti-parallel in the lower one.
+A density matrix, ρ, is a matrix that describes a quantum system in a mixed state, a statistical ensemble of several quantum states (here several similar 2-state atoms). This should be contrasted with a single state vector that describes a quantum system in a pure state. The expectation value of a measurement, A, over the ensemble is ⟨A⟩=Tr⁡(Aρ). In terms of a complete set of states, |i⟩, one can write
+
+ρ=∑ijρij|i⟩⟨j|.
+Von Neumann's equation tells us how the density matrix evolves with time.
+
+iℏddtρ(t)=[H,ρ(t)]
+In equilibrium,
+one has [H,ρ]=0, and the allowed density matrices are f(H).
+The canonical ensemble has ρ=exp⁡(−H/T)/Z, where Z=Tr⁡exp⁡(−H/T).
+For the 2-state system, we can write
+H=−γℏBσ3.
+Here γ is the gyromagnetic ratio.
+Hence Z=2cosh⁡(γℏB/(2T)), and
+
+ρ(B,T)=12cosh⁡(γℏB/(2T))(exp⁡(−γℏB/(2T))00exp⁡(γℏB/(2T))).
+From which 
+
+⟨Jx⟩=⟨Jy⟩=0,⟨Jz⟩=−ℏ2tanh⁡(γℏB/(2T)).
+
+
+== Explanation of para and diamagnetism using perturbation theory ==
+In the presence of a uniform external magnetic field B along the z-direction, the Hamiltonian of the atom changes by
+
+ΔH=αJzB+βB2∑i(xi2+yi2),
+where α,β are positive real numbers which are independent of which atom we are looking at but depend on the mass and the charge of the electron. i corresponds to individual electrons of the atom.
+We apply second order perturbation theory to this situation. This is justified by the fact that even for highest presently attainable field strengths, the shifts in the energy level due to ΔH is quite small w.r.t. atomic excitation energies. Degeneracy of the original Hamiltonian is handled by choosing a basis which diagonalizes ΔH in the degenerate subspaces. Let |n⟩ be such a basis for the state of the atom (rather the electrons in the atom). Let ΔEn be the change in energy in |n⟩. So we get
+
+ΔEn=⟨n|ΔH|n⟩+∑m,Em≠En|⟨n|ΔH|m⟩|2En−Em.
+In our case we can ignore B3 and higher order terms. We get
+
+ΔEn=αB⟨n|Jz|n⟩+α2B2∑m,Em≠En|⟨n|Jz|m⟩|2En−Em+βB2∑i⟨n|xi2+yi2|n⟩.
+In case of diamagnetic material, the first two terms are absent as they don't have any angular momentum in their ground state. In case of paramagnetic material all the three terms contribute.
+
+
+== Adding spin–spin interaction in the Hamiltonian: Ising model ==
+So far, we have assumed that the atoms do not interact with each other. Even though this is a reasonable assumption in the case of diamagnetic and paramagnetic substances, this assumption fails in the case of ferromagnetism, where the spins of the atom try to align with each other to the extent permitted by the thermal agitation. In this case, we have to consider the Hamiltonian of the ensemble of the atom. Such a Hamiltonian will contain all the terms described above for individual atoms and terms corresponding to the interaction among the pairs of the atom. Ising model is one of the simplest approximations of such pairwise interaction.
+
+Hpairs=−12∑R,R′S(R)⋅S(R′)J(R−R′)
+Here the two atoms of a pair are at R,R′. Their interaction J is determined by their distance vector R−R′. In order to simplify the calculation, it is often assumed that interaction happens between neighboring atoms only and J is a constant. The effect of such interaction is often approximated as a mean field and, in our case, the Weiss field.
+
+
+== Modification of Curie's law due to Weiss field ==
+The Curie–Weiss law is an adapted version of Curie's law, which for a paramagnetic material may be written in SI units as follows, assuming χ≪1:
+χ=MH≈Mμ0B=CT.
+Here μ0 is the permeability of free space;  M the magnetization (magnetic moment per unit volume), B = μ0H is the magnetic field, and C the material-specific Curie constant:
+C=μ0μB23kBNg2J(J+1),
+where kB is the Boltzmann constant, N the number of magnetic atoms (or molecules) per unit volume, g the Landé g-factor, μB the Bohr magneton,  J the angular momentum quantum number.
+For the Curie-Weiss Law the total magnetic field is B + λM where λ is the Weiss molecular field constant and then
+χ=Mμ0B→Mμ0B+λM=CT
+which can be rearranged to get
+χ=CT−Cλμ0
+which is the Curie-Weiss Law
+χ=CT−TC
+where the Curie temperature TC is
+TC=Cλμ0

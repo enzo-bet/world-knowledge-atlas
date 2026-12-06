@@ -1,0 +1,321 @@
+In mathematics, the Laplace operator or Laplacian is a differential operator given by the divergence of the gradient of a scalar function on Euclidean space. It is usually denoted by the symbols ⁠∇⋅∇⁠, ∇2 (where ∇ is the nabla operator), or ⁠Δ⁠. In a Cartesian coordinate system, the Laplacian is given by the sum of second partial derivatives of the function with respect to each independent variable. In other coordinate systems, such as cylindrical and spherical coordinates, the Laplacian also has a useful form. Informally, the Laplacian Δf (p) of a function f at a point p measures by how much the average value of  f over small spheres or balls centered at p deviates from f (p).
+The Laplace operator is named after the French mathematician Pierre-Simon de Laplace (1749–1827), who first applied the operator to the study of celestial mechanics: the Laplacian of the gravitational potential due to a given mass density distribution is a constant multiple of that density distribution. Solutions of Laplace's equation Δf = 0 are called harmonic functions and represent the possible gravitational potentials in regions of vacuum.
+The Laplacian occurs in many differential equations describing physical phenomena. Poisson's equation describes  electric and gravitational potentials; the diffusion equation describes heat and fluid flow; the wave equation describes wave propagation; and the Schrödinger equation describes the wave function in quantum mechanics. In image processing and computer vision, the Laplacian operator has been used for various tasks, such as blob and edge detection. The Laplacian is the simplest elliptic operator and is at the core of Hodge theory as well as the results of de Rham cohomology. It is also essentially the infinitesimal generator of standard Brownian motion on ⁠𝐑n⁠.
+
+
+== Definition ==
+The Laplace operator is a second-order differential operator in the n-dimensional Euclidean space, defined as the divergence (⁠∇⋅⁠) of the gradient (⁠∇f⁠). Thus if f is a twice-differentiable real-valued function, then the Laplacian of f is the real-valued function defined by:
+
+where the latter notations derive from formally writing:
+∇=(∂∂x1,…,∂∂xn).
+Explicitly, the Laplacian of f is thus the sum of all the unmixed second partial derivatives in the Cartesian coordinates xi:
+
+As a second-order differential operator, the Laplace operator maps Ck functions to Ck−2 functions for k ≥ 2. It is a linear operator Δ : Ck(Rn) → Ck−2(Rn), or more generally, an operator Δ : Ck(Ω) → Ck−2(Ω) for any open set Ω ⊆ Rn.
+Alternatively, the Laplace operator can be defined as:
+∇2f(x→)=limR→02nR2(fshellR−f(x→))=limR→02nAn−1R1+n∫shellRf(r→)−f(x→)drn−1
+where n is the dimension of the space, fshellR is the average value of f on the (n-1)-sphere of radius ⁠R⁠ centered at x→, ∫shellRf(r→)drn−1 is the surface integral over the (n-1)-sphere, and An−1 is the hypervolume of a unit (n-1)-sphere.
+
+
+== Sign conventions ==
+There is no single standard sign convention for the Laplace operator. In Euclidean coordinates, one common convention is
+Δ=∇⋅∇=∑j=1n∂2∂xj2,
+so that for every smooth compactly supported function φ,
+∫𝐑nφ(x)‾Δφ(x)dx=−∫𝐑n|∇φ(x)|2dx,
+and hence Δ is negative semidefinite on L2.
+Another common convention inserts a minus sign and defines instead
+Δ=−∇⋅∇=−∑j=1n∂2∂xj2,
+so that the Laplacian is nonnegative.
+Both conventions occur in the literature, and authors usually state explicitly which one they are using. In this article, unless otherwise noted, Δ denotes the Euclidean Laplacian
+Δ=∇⋅∇=∑j=1n∂2∂xj2.
+
+
+== Motivation ==
+
+
+=== Diffusion ===
+In the physical theory of diffusion, the Laplace operator arises naturally in the mathematical description of equilibrium. Specifically, if u is the density at equilibrium of some quantity such as a chemical concentration, then the net flux of u through the  boundary ∂V (also called S) of any smooth region V is zero, provided there is no source or sink within V:
+∫S∇u⋅𝐧dS=0,
+where n is the outward unit normal to the boundary of V. By the divergence theorem,
+∫Vdiv⁡∇udV=∫S∇u⋅𝐧dS=0.
+Since this holds for all smooth regions V, one can show that it implies:
+div⁡∇u=Δu=0.
+The left-hand side of this equation is the Laplace operator, and the entire equation Δu = 0 is known as Laplace's equation. Solutions of the Laplace equation, i.e. functions whose Laplacian is identically zero, thus represent possible equilibrium densities under diffusion.
+The Laplace operator itself has a physical interpretation for non-equilibrium diffusion as the extent to which a point represents a source or sink of chemical concentration, in a sense made precise by the diffusion equation. This interpretation of the Laplacian is also explained by the following fact about averages.
+
+
+=== Averages ===
+Given a twice continuously differentiable function f:ℝn→ℝ and a point ⁠p∈ℝn⁠, the average value of f over the ball with radius h centered at p is:
+f‾B(p,h)=f(p)+Δf(p)2(n+2)h2+o(h2)forh→0
+Similarly, the average value of f over the sphere (the boundary of a ball) with radius h centered at p is:
+f‾S(p,h)=f(p)+Δf(p)2nh2+o(h2)forh→0.
+
+
+=== Density associated with a potential ===
+If φ denotes the electrostatic potential associated to a charge distribution q, then the charge distribution itself is given by the negative of the Laplacian of φ:
+q=−ε0Δφ,
+where ε0 is the electric constant.
+This is a consequence of Gauss's law. Indeed, if V is any smooth region with boundary ∂V, then by Gauss's law the flux of the electrostatic field E across the boundary is proportional to the charge enclosed:
+∫∂V𝐄⋅𝐧dS=∫Vdiv⁡𝐄dV=1ε0∫VqdV.
+where the first equality is due to the divergence theorem. Since the electrostatic field is the (negative) gradient of the potential, this gives:
+−∫Vdiv⁡(grad⁡φ)dV=1ε0∫VqdV.
+Since this holds for all regions V, we must have
+div⁡(grad⁡φ)=−1ε0q
+The same approach implies that the negative of the Laplacian of the gravitational potential is the mass distribution. Often the charge (or mass) distribution are given, and the associated potential is unknown. Finding the potential function subject to suitable boundary conditions is equivalent to solving Poisson's equation.
+
+
+=== Energy minimization ===
+Another motivation for the Laplacian appearing in physics is that solutions to Δf = 0 in a region U are functions that make the Dirichlet energy functional stationary:
+E(f)=12∫U‖∇f‖2dx.
+To see this, suppose f : U → R is a function, and u : U → R is a function that vanishes on the boundary of U. Then:
+ddε|ε=0E(f+εu)=∫U∇f⋅∇udx=−∫UuΔfdx
+where the last equality follows using Green's first identity. This calculation shows that if Δf = 0, then E is stationary around f. Conversely, if E is stationary around f, then Δf = 0 by the fundamental lemma of calculus of variations.
+
+
+== Coordinate expressions ==
+
+
+=== Two dimensions ===
+The Laplace operator in two dimensions is given by:
+In Cartesian coordinates,
+Δf=∂2f∂x2+∂2f∂y2
+where x and y are the standard Cartesian coordinates of the xy-plane.
+In polar coordinates,
+Δf=1r∂∂r(r∂f∂r)+1r2∂2f∂θ2=∂2f∂r2+1r∂f∂r+1r2∂2f∂θ2,
+where r represents the radial distance and θ the angle.
+
+
+=== Three dimensions ===
+
+In three dimensions, it is common to work with the Laplacian in a variety of different coordinate systems.
+In Cartesian coordinates,
+Δf=∂2f∂x2+∂2f∂y2+∂2f∂z2.
+In cylindrical coordinates,
+Δf=1ρ∂∂ρ(ρ∂f∂ρ)+1ρ2∂2f∂φ2+∂2f∂z2,
+where ρ represents the radial distance, φ the azimuth angle and z the height.
+In spherical coordinates:
+Δf=1r2∂∂r(r2∂f∂r)+1r2sin⁡θ∂∂θ(sin⁡θ∂f∂θ)+1r2sin2θ∂2f∂φ2,
+or 
+Δf=1r∂2∂r2(rf)+1r2sin⁡θ∂∂θ(sin⁡θ∂f∂θ)+1r2sin2θ∂2f∂φ2,
+by expanding the first and second term, these expressions read
+Δf=∂2f∂r2+2r∂f∂r+1r2sin⁡θ(cos⁡θ∂f∂θ+sin⁡θ∂2f∂θ2)+1r2sin2θ∂2f∂φ2,
+where φ represents the azimuthal angle and θ the zenith angle or co-latitude. In particular, the above is equivalent to
+Δf=∂2f∂r2+2r∂f∂r+1r2ΔS2f,
+where ΔS2f is the Laplace-Beltrami operator on the unit sphere. 
+In general curvilinear coordinates (ξ1, ξ2, ξ3):
+Δ=∇ξm⋅∇ξn∂2∂ξm∂ξn+∇2ξm∂∂ξm=gmn(∂2∂ξm∂ξn−Γmnl∂∂ξl),
+where summation over the repeated indices is implied,
+gmn is the inverse metric tensor and  Γl mn are the Christoffel symbols for the selected coordinates.
+
+
+=== N dimensions ===
+In arbitrary curvilinear coordinates (ξ1,…,ξN) on 𝐑N, the Laplacian can be written in terms of the inverse metric tensor gij as
+Δf=1|g|∂∂ξi(|g|gij∂f∂ξj),|g|=det⁡(gij).
+This is the Euclidean special case of the Laplace–Beltrami operator.
+In spherical coordinates on 𝐑N, write
+x=rω,r=|x|>0,ω∈SN−1
+where SN−1 is the unit (N–1)-sphere in 𝐑N. Then the Laplacian decomposes into radial and angular parts:
+Δf=∂2f∂r2+N−1r∂f∂r+1r2ΔSN−1f,
+or equivalently
+Δf=1rN−1∂∂r(rN−1∂f∂r)+1r2ΔSN−1f,
+where ΔSN−1 is the Laplace–Beltrami operator on SN−1, often called the spherical Laplacian.
+This decomposition is the starting point for separation of variables in Laplace's equation. If one seeks solutions of the form
+u(r,ω)=R(r)Y(ω),
+then the angular factor must satisfy the eigenvalue equation
+−ΔSN−1Y=λY.
+The eigenvalues are
+λℓ=ℓ(ℓ+N−2),ℓ=0,1,2,…,
+and the corresponding eigenfunctions are the spherical harmonics of degree ℓ on SN−1.
+Substituting u(r,ω)=R(r)Y(ω) into Δu=0 gives the radial equation
+r2R″(r)+(N−1)rR′(r)−ℓ(ℓ+N−2)R(r)=0.
+For N≥3, its solutions are
+R(r)=Arℓ+Br−ℓ−(N−2),
+while in the exceptional case N=2 and ℓ=0 one obtains
+R(r)=A+Blog⁡r.
+These give the classical solid harmonics.
+In particular, if f(x)=F(r) is radial, then the angular term vanishes and
+Δf=F″(r)+N−1rF′(r)=1rN−1ddr(rN−1F′(r)).
+Thus every radial harmonic function on an annulus in 𝐑N has the form
+F(r)={A+Br2−N,N≠2,A+Blog⁡r,N=2.
+As a consequence, the spherical Laplacian of a function on SN−1 may be computed by extending the function to 𝐑N∖{0} so that it is constant along rays (that is, homogeneous of degree 0) and then applying the ordinary Laplacian.
+
+
+== Euclidean invariance ==
+The Laplacian is equivariant under pullback by every Euclidean transformation. More precisely, if
+g(x)=Ux+a
+is a Euclidean isometry of 𝐑n, with U∈O(n) and a∈𝐑n, then for every f∈C2(𝐑n),
+Δ(f∘g)=(Δf)∘g.
+Thus the Laplacian commutes with translations and with orthogonal transformations, hence in particular with rotations and reflections.
+In two dimensions, this says that for every angle θ and every translation vector (a,b),
+Δ(f(xcos⁡θ−ysin⁡θ+a,xsin⁡θ+ycos⁡θ+b))=(Δf)(xcos⁡θ−ysin⁡θ+a,xsin⁡θ+ycos⁡θ+b).
+Equivalently, Δ is invariant under the natural action of the Euclidean group E(n)=O(n)⋉𝐑n on functions on 𝐑n.
+More generally, among scalar linear differential operators on 𝐑n with constant coefficients, those that commute with all Euclidean isometries are exactly the polynomial expressions in the Laplacian:
+P(Δ)=a0+a1Δ+⋯+amΔm.
+In this sense, the Laplacian generates the algebra of Euclidean-invariant scalar constant-coefficient differential operators.
+From the viewpoint of Lie theory, the rotational invariance of the Laplacian is reflected in the action of the orthogonal group O(n). In particular, the angular part of the Euclidean Laplacian is, up to sign convention, the quadratic Casimir operator of the rotation group. In three dimensions this appears in the spherical-coordinate decomposition
+Δ𝐑3=1r∂2∂r2(r⋅)−J2r2=∂2∂r2+2r∂∂r+1r2ΔS2,
+where J2 is the quadratic Casimir of 𝔰𝔬(3); equivalently, ΔS2=−J2 up to convention.
+More generally, on homogeneous spaces such as spheres, the Laplace–Beltrami operator is obtained from the quadratic Casimir of the acting Lie group, and on a compact Lie group with a bi-invariant metric the Laplacian is the image of the Casimir element of the Lie algebra.
+
+
+== Properties ==
+The Laplace operator has several basic structural properties that make it the prototype of an elliptic operator.
+
+
+=== Linearity and ellipticity ===
+The Laplace operator is linear:
+Δ(af+bg)=aΔf+bΔg
+for all functions f and g and scalars a and b.
+For the sign convention used in this article,
+Δ=∑j=1n∂2∂xj2,
+the principal symbol of Δ is
+σ2(Δ)(ξ)=−|ξ|2,
+which is nonzero for every ξ≠0. Thus Δ is an elliptic differential operator.
+
+
+=== Green's identities and formal self-adjointness ===
+If Ω⊂𝐑n is a bounded C1 domain and u,v∈C2(Ω¯), then Green's identities give
+∫ΩuΔvdx=−∫Ω∇u⋅∇vdx+∫∂Ωu∂v∂νdS,
+and
+∫ΩuΔvdx=∫ΩvΔudx+∫∂Ω(u∂v∂ν−v∂u∂ν)dS.
+In particular, if the boundary term vanishes (for example, for compactly supported functions), then
+∫ΩuΔvdx=∫ΩvΔudx,
+so the Laplacian is formally self-adjoint. Taking u=v gives the energy identity
+∫ΩuΔudx=−∫Ω|∇u|2dx+∫∂Ωu∂u∂νdS,
+which underlies uniqueness results for boundary value problems.
+
+
+=== Harmonic, subharmonic, and superharmonic functions ===
+A twice continuously differentiable function u is called harmonic if Δu=0, subharmonic if Δu≥0, and superharmonic if Δu≤0.
+If u is harmonic in an open set Ω and Br(x)⊂Ω, then u(x) equals both the average of u over the ball Br(x) and the average of u over the sphere ∂Br(x). This is the mean value property for harmonic functions.
+A nonconstant harmonic function cannot attain an interior maximum or minimum. Consequently, if Ω is bounded and u∈C2(Ω)∩C(Ω¯) is harmonic, then
+maxΩ¯u=max∂Ωu,minΩ¯u=min∂Ωu.
+These are the maximum principle and minimum principle for harmonic functions.
+
+
+=== Regularity ===
+Because the Laplacian is elliptic, solutions of equations involving Δ are more regular than might initially be assumed. In particular, if Δu is locally square-integrable, then u is locally in the Sobolev space H2. In particular, harmonic functions are smooth, and in fact real analytic. More generally, Weyl's lemma states that if u is a distributional solution of Δu=0, then u is smooth.
+The corresponding qualitative theory of harmonic functions, including the maximum principle and Harnack's inequality, is discussed in more detail in Laplace's equation and harmonic function.
+
+
+== Fourier transform ==
+For sufficiently regular functions on 𝐑n, the Laplacian is particularly simple after applying the Fourier transform. With the convention
+f^(ξ)=∫𝐑nf(x)e−2πix⋅ξdx,
+one has
+∂jf^(ξ)=2πiξjf^(ξ),
+and therefore
+Δf^(ξ)=−4π2|ξ|2f^(ξ).
+Thus the Laplacian is a Fourier multiplier with symbol −4π2|ξ|2.
+This representation makes several basic features of the Laplacian transparent. The symbol depends only on |ξ|, reflecting the rotational invariance of the operator, and it is nonzero for ξ≠0, reflecting ellipticity. It also allows one to define functions of the Laplacian by functional calculus: for example, the heat semigroup corresponds to multiplication by
+e−4π2t|ξ|2,
+and, more generally, fractional powers of the Laplacian correspond to multiplication by
+(4π2|ξ|2)α/2.
+Under other common Fourier-transform conventions, the factor 4π2 is redistributed, but the essential statement remains the same: the Fourier transform diagonalizes the Laplacian.
+
+
+== Spectral theory ==
+
+The spectral theory of the Laplacian depends strongly on the underlying space and on the boundary conditions imposed.
+On L2(𝐑n), the Fourier transform diagonalizes −Δ, turning it into multiplication by 4π2|ξ|2. It follows that the spectrum of −Δ on 𝐑n is the interval
+[0,∞),
+and that this spectrum is purely continuous rather than discrete. In this setting, plane waves are generalized eigenfunctions of the Laplacian.
+If Ω⊂𝐑n is a bounded domain and one imposes boundary conditions such as Dirichlet or Neumann conditions, then the corresponding realization of the Laplacian is a self-adjoint operator with compact resolvent. Consequently its spectrum is discrete: there is a sequence of eigenvalues
+0≤λ1≤λ2≤⋯→∞
+(counted with multiplicity), and the associated eigenfunctions form an orthonormal basis of L2(Ω). The eigenvalue equation
+−Δu=λu
+is the Helmholtz equation.
+More generally, on a compact Riemannian manifold, the Laplace–Beltrami operator likewise has discrete nonnegative spectrum, and its eigenfunctions form an orthonormal basis of L2(M).  On the round sphere, these eigenfunctions are the spherical harmonics.
+
+
+=== Fractional Laplacian ===
+A nonlocal generalization of the Laplace operator is given by the fractional Laplacian (−Δ)α/2, where 0<α<2. For Schwartz functions on 𝐑n, it may be defined by its Fourier transform:
+ℱ((−Δ)α/2f)(ξ)=(4π2|ξ|2)α/2f^(ξ),
+using the Fourier-transform convention above.
+Equivalently, the fractional Laplacian can be defined by a singular integral:
+(−Δ)α/2f(x)=cn,αPV⁡∫𝐑nf(x)−f(y)|x−y|n+αdy,
+where PV denotes the Cauchy principal value. Unlike the ordinary Laplacian, this is a nonlocal operator: its value at a point depends on the values of the function on all of 𝐑n.
+The inverse of the fractional Laplacian is closely related to the Riesz potential. For 0<α<n, the Riesz potential of order α is convolution with the kernel cn,α|x|α−n:
+Iαf(x)=cn,α∫𝐑nf(y)|x−y|n−αdy.
+Where both sides are defined, one has
+(−Δ)α/2Iαf=f.
+A related family of operators is given by the Bessel potentials. For s∈𝐑, the Bessel potential operator is defined by
+ℱ((I−Δ)−s/2f)(ξ)=(1+4π2|ξ|2)−s/2f^(ξ).
+The associated function spaces are the Bessel potential spaces Hs,p(𝐑n). Riesz and Bessel potentials are closely related smoothing operators, but Bessel potentials involve I−Δ rather than −Δ and therefore behave better at low frequencies.
+
+
+== Vector Laplacian ==
+The vector Laplace operator, also denoted by ⁠∇2⁠, is a differential operator defined over a vector field. The vector Laplacian is similar to the scalar Laplacian; whereas the scalar Laplacian applies to a scalar field and returns a scalar quantity, the vector Laplacian applies to a vector field, returning a vector quantity. When computed in orthonormal Cartesian coordinates, the returned vector field is equal to the vector field of the scalar Laplacian applied to each vector component.
+The vector Laplacian of a vector field 𝐀 is defined as
+∇2𝐀=∇(∇⋅𝐀)−∇×(∇×𝐀).
+This definition can be seen as the Helmholtz decomposition of the vector Laplacian.
+In Cartesian coordinates, this reduces to the much simpler expression
+∇2𝐀=(∇2Ax,∇2Ay,∇2Az),
+where Ax, Ay, and Az are the components of the vector field 𝐀, and ∇2 just on the left of each vector field component is the (scalar) Laplace operator. This can be seen to be a special case of Lagrange's formula; see Vector triple product.
+For expressions of the vector Laplacian in other coordinate systems see Del in cylindrical and spherical coordinates.
+
+
+=== Generalization ===
+The Laplacian of any tensor field 𝐓 ("tensor" includes scalar and vector) is defined as the divergence of the gradient of the tensor:
+∇2𝐓=(∇⋅∇)𝐓.
+For the special case where 𝐓 is a scalar (a tensor of degree zero), the Laplacian takes on the familiar form.
+If 𝐓 is a vector (a tensor of first degree), the gradient is a covariant derivative which results in a tensor of second degree, and the divergence of this is again a vector. The formula for the vector Laplacian above may be used to avoid tensor math and may be shown to be equivalent to the divergence of the Jacobian matrix shown below for the gradient of a vector:
+∇𝐓=(∇Tx,∇Ty,∇Tz)=[TxxTxyTxzTyxTyyTyzTzxTzyTzz], where Tuv≡∂Tu∂v.
+And, in the same manner, a dot product, which evaluates to a vector, of a vector by the gradient of another vector (a tensor of 2nd degree) can be seen as a product of matrices:
+𝐀⋅∇𝐁=[AxAyAz]∇𝐁=[𝐀⋅∇Bx𝐀⋅∇By𝐀⋅∇Bz].
+This identity is a coordinate dependent result, and is not general.
+
+
+=== Use in physics ===
+An example of the usage of the vector Laplacian is the Navier-Stokes equations for a Newtonian incompressible flow:
+ρ(∂𝐯∂t+(𝐯⋅∇)𝐯)=ρ𝐟−∇p+μ(∇2𝐯),
+where the term with the vector Laplacian of the velocity field μ(∇2𝐯) represents the viscous stresses in the fluid.
+Another example is the wave equation for the electric field that can be derived from Maxwell's equations in the absence of charges and currents:
+∇2𝐄−μ0ϵ0∂2𝐄∂t2=0.
+This equation can also be written as:
+◻𝐄=0,
+where ◻≡1c2∂2∂t2−∇2, is the d'Alembertian, used in the Klein–Gordon equation.
+
+
+== Semigroup and heat kernel ==
+
+The Laplace operator generates the heat semigroup (etΔ)t ≥ 0. If u(x, t) solves the heat equation
+∂tu=Δu
+on 𝐑n with initial data u(x,0)=f(x), then
+u(x,t)=(etΔf)(x)=∫𝐑nΓt(x−y)f(y)dy,
+where
+Γt(x)=1(4πt)n/2e−|x|2/4t
+is the Euclidean heat kernel. The kernels satisfy
+Γs+t=Γs∗Γt,
+equivalently
+e(s+t)Δ=esΔetΔ.
+On L2(𝐑n) this is a strongly continuous contraction semigroup whose generator is the Laplacian; more generally, the heat semigroup acts contractively on Lp for 1 ≤ p ≤ ∞.
+A basic feature of the heat semigroup is its smoothing effect: for every t > 0, the function etΔf is smoother than the initial data f. In Euclidean space this is reflected in derivative estimates such as
+‖∇NetΔf‖Lp≤CNt−N/2‖f‖Lp,
+and, more generally, in Sobolev estimates of the form
+‖etΔf‖Hs,p≤Ct−s/2‖f‖Lp.
+This instantaneous regularization is important in the theory of parabolic partial differential equations and underlies Gaussian smoothing and scale-space methods in image processing.
+On bounded domains and on Riemannian manifolds, the same construction defines a heat semigroup whose integral kernel is again called the heat kernel. Its short-time asymptotic behaviour encodes geometric and spectral information about the underlying space.
+
+
+== Generalizations ==
+A version of the Laplacian can be defined wherever the Dirichlet energy functional makes sense, which is the theory of Dirichlet forms.  For spaces with additional structure, one can give more explicit descriptions of the Laplacian, as follows.
+
+
+=== Laplace–Beltrami operator ===
+
+The Laplacian also can be generalized to an elliptic operator called the Laplace–Beltrami operator defined on a Riemannian manifold. The Laplace–Beltrami operator, when applied to a function, is the trace (tr) of the function's Hessian:
+Δf=tr⁡(H(f))
+where the trace is taken with respect to the inverse of the metric tensor. The Laplace–Beltrami operator also can be generalized to an operator (also called the Laplace–Beltrami operator) which operates on tensor fields, by a similar formula.
+Another generalization of the Laplace operator that is available on pseudo-Riemannian manifolds uses the exterior derivative, in terms of which the "geometer's Laplacian" is expressed as
+Δf=δdf.
+Here δ is the codifferential, which can also be expressed in terms of the Hodge star and the exterior derivative. This operator differs in sign from the "analyst's Laplacian" defined above. More generally, the "Hodge" Laplacian is defined on differential forms α by
+Δα=δdα+dδα.
+This is known as the Laplace–de Rham operator, which is related to the Laplace–Beltrami operator by the Weitzenböck identity.
+
+
+=== D'Alembertian ===
+The Laplacian can be generalized in certain ways to non-Euclidean spaces, where it may be elliptic, hyperbolic, or ultrahyperbolic.
+In Minkowski space the Laplace–Beltrami operator becomes the D'Alembert operator ◻ or D'Alembertian:
+◻=1c2∂2∂t2−∂2∂x2−∂2∂y2−∂2∂z2.
+It is the generalization of the Laplace operator in the sense that it is the differential operator which is invariant under the isometry group of the underlying space and it reduces to the Laplace operator if restricted to time-independent functions. The overall sign of the metric here is chosen such that the spatial parts of the operator admit a negative sign, which is the usual convention in high-energy particle physics. The D'Alembert operator is also known as the wave operator because it is the differential operator appearing in the wave equations, and it is also part of the Klein–Gordon equation, which reduces to the wave equation in the massless case.
+The additional factor of c in the metric is needed in physics if space and time are measured in different units; a similar factor would be required if, for example, the x direction were measured in meters while the y direction were measured in centimeters. Indeed, theoretical physicists usually work in units such that c = 1 in order to simplify the equation.
+The d'Alembert operator generalizes to a hyperbolic operator on pseudo-Riemannian manifolds.

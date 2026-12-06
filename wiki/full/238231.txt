@@ -1,0 +1,48 @@
+In geometry, a disk (also spelled disc) is the region in a plane bounded by a circle. A disk is said to be closed if it contains the circle that constitutes its boundary, and open if it does not.
+For a radius r, an open disk is usually denoted as Dr, and a closed disk is Dr‾. However in the field of topology the closed disk is usually denoted as D2, while the open disk is int⁡D2.
+
+
+== Formulas ==
+In Cartesian coordinates, the open disk with center (a,b) and radius R is given by the formula
+D={(x,y)∈ℝ2:(x−a)2+(y−b)2<R2},
+while the closed disk with the same center and radius is given by
+D‾={(x,y)∈ℝ2:(x−a)2+(y−b)2≤R2}.
+The area of a closed or open disk of radius R is πR2 (see area of a disk).
+
+
+== Properties ==
+The disk has circular symmetry.
+The open disk and the closed disk are not topologically equivalent (that is, they are not homeomorphic), as they have different topological properties from each other. For instance, every closed disk is compact whereas every open disk is not compact. However from the viewpoint of algebraic topology they share many properties: both of them are contractible and so are homotopy equivalent to a single point. This implies that their fundamental groups are trivial, and all homology groups are trivial except the 0th one, which is isomorphic to Z. The Euler characteristic of a point (and therefore also that of a closed or open disk) is 1.
+Every continuous map from the closed disk to itself has at least one fixed point (we don't require the map to be bijective or even surjective); this is the case n=2 of the Brouwer fixed-point theorem. The statement is false for the open disk:
+Consider for example the function
+f(x,y)=(x+1−y22,y)
+which maps every point of the open unit disk to another point on the open unit disk to the right of the given one. But for the closed unit disk it fixes every point on the half circle x2+y2=1,x>0.
+
+
+== As a statistical distribution ==
+A uniform distribution on a unit circular disk is occasionally encountered in statistics. It most commonly occurs in operations research in the mathematics of urban planning, where it may be used to model a population within a city. Other uses may take advantage of the fact that it is a distribution for which it is easy to compute the probability that a given set of linear inequalities will be satisfied. (Gaussian distributions in the plane require numerical quadrature.)
+"An ingenious argument via elementary functions" shows the mean Euclidean distance between two points in the disk to be ⁠128/45π⁠ ≈ 0.90541, while direct integration in polar coordinates shows the mean squared distance to be 1.
+If we are given an arbitrary location at a distance q from the center of the disk, it is also of interest to determine the average distance b(q) from points in the distribution to this location and the average square of such distances. The latter value can be computed directly as q2+⁠1/2⁠.
+
+
+=== Average distance to an arbitrary internal point ===
+To find b(q) we need to look separately at the cases in which the location is internal or external, i.e. in which q ≶ 1, and we find that in both cases the result can only be expressed in terms of complete elliptic integrals.
+If we consider an internal location, our aim (looking at the diagram) is to compute the expected value of r under a distribution whose density is ⁠1/π⁠ for 0 ≤ r ≤ s(θ), integrating in polar coordinates centered on the fixed location for which the area of a cell is r dr dθ ; hence
+b(q)=1π∫02πdθ∫0s(θ)r2dr=13π∫02πs(θ)3dθ.
+Here s(θ) can be found in terms of q and θ using the Law of cosines. The steps needed to evaluate the integral, together with several references, will be found in the paper by Lew et al.; the result is that
+b(q)=49π{4(q2−1)K(q2)+(q2+7)E(q2)}
+where K and E are complete elliptic integrals of the first and second kinds. b(0) = ⁠2/3⁠; b(1) = ⁠32/9π⁠ ≈ 1.13177.
+
+
+=== Average distance to an arbitrary external point ===
+Turning to an external location, we can set up the integral in a similar way, this time obtaining
+b(q)=23π∫0sin−11q{s+(θ)3−s−(θ)3}dθ
+where the law of cosines tells us that s+(θ) and s–(θ) are the roots for s of the equation
+s2−2qscosθ+q2−1=0.
+Hence
+b(q)=43π∫0sin−11q{3q2cos2θ1−q2sin2θ+(1−q2sin2θ)32}dθ.
+We may substitute u = q sinθ  to get 
+b(q)=43π∫01{3q2−u21−u2+(1−u2)32q2−u2}du=43π∫01{4q2−u21−u2−q2−1q1−u2q2−u2}du=43π{4q3((q2+1)E(1q2)−(q2−1)K(1q2))−(q2−1)(qE(1q2)−q2−1qK(1q2))}=49π{q(q2+7)E(1q2)−q2−1q(q2+3)K(1q2)}
+using standard integrals.
+Hence again b(1) = ⁠32/9π⁠, while also
+limq→∞b(q)=q+18q.

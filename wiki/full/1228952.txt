@@ -1,0 +1,202 @@
+A Savitzky–Golay filter is a digital filter that can be applied to a set of digital data points for the purpose of smoothing the data, that is, to increase the precision of the data without distorting the signal tendency. This is achieved, in a process known as convolution, by fitting successive sub-sets of adjacent data points with a low-degree polynomial by the method of linear least squares. When the data points are equally spaced, an analytical solution to the least-squares equations can be found, in the form of a single set of "convolution coefficients" that can be applied to all data sub-sets, to give estimates of the smoothed signal, (or derivatives of the smoothed signal) at the central point of each sub-set. The method, based on established mathematical procedures, was popularized by Abraham Savitzky and Marcel J. E. Golay, who published tables of convolution coefficients for various polynomials and sub-set sizes in 1964. Some errors in the tables have been corrected. The method has been extended for the treatment of 2- and 3-dimensional data.
+Savitzky and Golay's paper is one of the most widely cited papers in the journal Analytical Chemistry and is classed by that journal as one of its "10 seminal papers" saying "it can be argued that the dawn of the computer-controlled analytical instrument can be traced to this article".
+
+
+== Applications ==
+The data consists of a set of points {(xj,yj)}j=1n, where xj is an independent variable and yj is an observed value. They are treated with a set of m convolution coefficients, Ci, according to the expression
+Yj=∑i=−ssCiyj+i,s+1≤j≤n−s,s=m−12
+Selected convolution coefficients are shown in the tables, below. For example, for smoothing by a 5-point quadratic polynomial, m=5,i=−2,−1,0,1,2 and the j-th smoothed data point, Yj, is given by
+Yj=135(−3yj−2+12yj−1+17yj+12yj+1−3yj+2),
+where, C−2=−3/35,C−1=12/35, etc. There are numerous applications of smoothing, such as avoiding the propagation of noise through an algorithm chain, or sometimes simply to make the data appear to be less noisy than it really is.
+The following are applications of numerical differentiation of data. Note When calculating the nth derivative, an additional scaling factor of n!hn may be applied to all calculated data points to obtain absolute values (see expressions for dnYdxn, below, for details).
+
+Location of maxima and minima in experimental data curves. This was the application that first motivated Savitzky. The first derivative of a function is zero at a maximum or minimum. The diagram shows data points belonging to a synthetic Lorentzian curve, with added noise (blue diamonds). Data are plotted on a scale of half width, relative to the peak maximum at zero. The smoothed curve (red line) and 1st derivative (green) were calculated with 7-point cubic Savitzky–Golay filters. Linear interpolation of the first derivative values at positions either side of the zero-crossing gives the position of the peak maximum. 3rd derivatives can also be used for this purpose.
+Location of an end-point in a titration curve. An end-point is an inflection point where the second derivative of the function is zero. The titration curve for malonic acid illustrates the power of the method. The first end-point at 4 ml is barely visible, but the second derivative allows its value to be easily determined by linear interpolation to find the zero crossing.
+Baseline flattening. In analytical chemistry it is sometimes necessary to measure the height of an absorption band against a curved baseline. Because the curvature of the baseline is much less than the curvature of the absorption band, the second derivative effectively flattens the baseline. Three measures of the derivative height, which is proportional to the absorption band height, are the "peak-to-valley" distances h1 and h2, and the height from baseline, h3.
+Resolution enhancement in spectroscopy. Bands in the second derivative of a spectroscopic curve are narrower than the bands in the spectrum: they have reduced half-width. This allows partially overlapping bands to be "resolved" into separate (negative) peaks. The diagram illustrates how this may be used also for chemical analysis, using measurement of "peak-to-valley" distances. In this case the valleys are a property of the 2nd derivative of a Lorentzian. (x-axis position is relative to the position of the peak maximum on a scale of half width at half height).
+Resolution enhancement with 4th derivative (positive peaks). The minima are a property of the 4th derivative of a Lorentzian.
+
+
+=== Moving average ===
+
+The "moving average filter" is a trivial example of a Savitzky–Golay filter that is commonly used with time series data to smooth out short-term fluctuations and highlight longer-term trends or cycles. Each subset of the data set is fit with a straight horizontal line as opposed to a higher order polynomial. An unweighted moving average filter is the simplest convolution filter.
+The moving average is often used for a quick technical analysis of financial data, like stock prices, returns or trading volumes. It is also used in economics to examine gross domestic product, employment or other macroeconomic time series.
+It was not included in some tables of Savitzky-Golay convolution coefficients as all the coefficient values are identical, with the value 1m.
+
+
+== Derivation of convolution coefficients ==
+When the data points are equally spaced, an analytical solution to the least-squares equations can be found. This solution forms the basis of the convolution method of numerical smoothing and differentiation. Suppose that the data consists of a set of n points (xj, yj) (j = 1, ..., n), where xj is an independent variable and yj is a datum value. A polynomial will be fitted by linear least squares to a set of m (an odd number) adjacent data points, each separated by an interval h. Firstly, a change of variable is made
+z=x−x¯h
+where x¯ is the value of the central point. z takes the values −s,…,0,…,s where s=m−12 (e.g. m = 5 → z = −2, −1, 0, 1, 2). The polynomial, of degree k is defined as
+Y=a0+a1z+a2z2+⋯+akzk.
+The coefficients a0, a1 etc. are obtained by solving the normal equations (bold a represents a vector, bold J represents a matrix).
+𝐚=(𝐉𝖳𝐉)−1𝐉𝖳𝐲,
+where 𝐉 is a Vandermonde matrix, that is i-th row of 𝐉 has values 1,zi,zi2,….
+For example, for a cubic polynomial fitted to 5 points, z = −2, −1, 0, 1, 2 the normal equations are solved as follows.
+𝐉=(1−24−81−11−1100011111248)
+𝐉𝖳𝐉=(m∑z∑z2∑z3∑z∑z2∑z3∑z4∑z2∑z3∑z4∑z5∑z3∑z4∑z5∑z6)=(m0∑z200∑z20∑z4∑z20∑z400∑z40∑z6)=(501000100341003400340130)
+Now, the normal equations can be factored into two separate sets of equations, by rearranging rows and columns, with
+𝐉𝖳𝐉even=(5101034)and𝐉𝖳𝐉odd=(103434130)
+Expressions for the inverse of each of these matrices can be obtained using Cramer's rule
+(𝐉𝖳𝐉)even−1=170(34−10−105)and(𝐉𝖳𝐉)odd−1=1144(130−34−3410)
+The normal equations become
+(a0a2)j=170(34−10−105)(1111141014)(yj−2yj−1yjyj+1yj+2)
+and
+(a1a3)j=1144(130−34−3410)(−2−1012−8−1018)(yj−2yj−1yjyj+1yj+2)
+Multiplying out and removing common factors,
+a0,j=135(−3yj−2+12yj−1+17yj+12yj+1−3yj+2)a1,j=112(yj−2−8yj−1+8yj+1−yj+2)a2,j=114(2yj−2−yj−1−2yj−yj+1+2yj+2)a3,j=112(−yj−2+2yj−1−2yj+1+yj+2)
+The coefficients of y in these expressions are known as convolution coefficients. They are elements of the matrix
+𝐂=(𝐉𝖳𝐉)−1𝐉𝖳
+In general,
+(C⊗y)j =Yj=∑i=−ssCiyj+i,s+1≤j≤n−s,s=m−12
+In matrix notation this example is written as
+(Y3Y4Y5⋮)=135(−3121712−300⋯0−3121712−30⋯00−3121712−3⋯⋮⋮⋮⋮⋮⋮⋮⋱)(y1y2y3y4y5y6y7⋮)
+Tables of convolution coefficients, calculated in the same way for m up to 25, were published for the Savitzky–Golay smoothing filter in 1964, The value of the central point, z = 0, is obtained from a single set of coefficients, a0 for smoothing, a1 for 1st derivative etc. The numerical derivatives are obtained by differentiating Y. This means that the derivatives are calculated for the smoothed data curve.  For a cubic polynomial
+Y=a0+a1z+a2z2+a3z3=a0 at z=0,x=x¯dYdx=1h(a1+2a2z+3a3z2)=1ha1 at z=0,x=x¯d2Ydx2=1h2(2a2+6a3z)=2h2a2 at z=0,x=x¯d3Ydx3=6h3a3
+In general, polynomials of degree (0 and 1), (2 and 3), (4 and 5) etc. give the same coefficients for smoothing and even derivatives. Polynomials of degree (1 and 2), (3 and 4) etc. give the same coefficients for odd derivatives.
+
+
+=== Algebraic expressions ===
+It is not necessary always to use the Savitzky–Golay tables. The summations in the matrix JTJ can be evaluated in closed form,
+∑z=−ssz2=m(m2−1)12,s=m−12∑zz4=m(m2−1)(3m2−7)240∑zz6=m(m2−1)(3m4−18m2+31)1344
+so that algebraic formulae can be derived for the convolution coefficients. Functions that are suitable for use with a curve that has an inflection point are:
+
+Smoothing, polynomial degree 2,3 : C0i=(3m2−7−20i2)/4m(m2−4)/3;1−m2≤i≤m−12 (the range of values for i also applies to the expressions below)
+1st derivative: polynomial degree 3,4 C1i=5(3m4−18m2+31)i−28(3m2−7)i3m(m2−1)(3m4−39m2+108)/15
+2nd derivative: polynomial degree 2,3 C2i=12mi2−m(m2−1)m2(m2−1)(m2−4)/30
+3rd derivative: polynomial degree 3,4 C3i=−(3m2−7)i+20i3m(m2−1)(3m4−39m2+108)/420
+Simpler expressions that can be used with curves that don't have an inflection point are:
+
+Smoothing, polynomial degree 0,1 (moving average): C0i=1m
+1st derivative, polynomial degree 1,2: C1i=im(m2−1)/12
+Higher derivatives can be obtained. For example, a fourth derivative can be obtained by performing two passes of a second derivative function.
+
+
+=== Use of orthogonal polynomials ===
+An alternative to fitting m data points by a simple polynomial in the subsidiary variable, z, is to use orthogonal polynomials.
+Y=b0P0(z)+b1P1(z)⋯+bkPk(z).
+where P0, ..., Pk is a set of mutually orthogonal polynomials of degree 0, ..., k. Full details on how to obtain expressions for the orthogonal polynomials and the relationship between the coefficients b and a are given by Guest.  Expressions for the convolution coefficients are easily obtained because the normal equations matrix, JTJ, is a diagonal matrix as the product of any two orthogonal polynomials is zero by virtue of their mutual orthogonality. Therefore, each non-zero element of its inverse is simply the reciprocal of the corresponding element in the normal equation matrix. The calculation is further simplified by using recursion to build orthogonal Gram polynomials. The whole calculation can be coded in a few lines of PASCAL, a computer language well-adapted for calculations involving recursion.
+
+
+=== Treatment of first and last points ===
+Savitzky–Golay filters are most commonly used to obtain the smoothed or derivative value at the central point, z = 0, using a single set of convolution coefficients. (m − 1)/2 points at the start and end of the series cannot be calculated using this process. Various strategies can be employed to avoid this inconvenience.
+
+The data could be artificially extended by adding, in reverse order, copies of the first (m − 1)/2 points at the beginning and copies of the last (m − 1)/2 points at the end. For instance, with m = 5, two points are added at the start and end of the data y1, ..., yn.
+y3,y2,y1, ... ,yn, yn−1, yn−2.
+Looking again at the fitting polynomial, it is obvious that data can be calculated for all values of z by using all sets of convolution coefficients for a single polynomial, a0 .. ak.  For a cubic polynomial Y=a0+a1z+a2z2+a3z3dYdx=1h(a1+2a2z+3a3z2)d2Ydx2=1h2(2a2+6a3z)d3Ydx3=6h3a3
+Convolution coefficients for the missing first and last points can also be easily obtained. This is also equivalent to fitting the first (m + 1)/2 points with the same polynomial, and similarly for the last points.
+
+
+=== Weighting the data ===
+It is implicit in the above treatment that the data points are all given equal weight. Technically, the objective function
+U=∑iwi(Yi−yi)2
+being minimized in the least-squares process has unit weights, wi = 1. When weights are not all the same the normal equations become
+𝐚=(𝐉𝖳𝐖𝐉)−1𝐉𝖳𝐖𝐲,Wi,i≠1
+
+If the same set of diagonal weights is used for all data subsets, W=diag(w1,w2,...,wm), an analytical solution to the normal equations can be written down. For example, with a quadratic polynomial,
+𝐉𝖳𝐖𝐉=(∑wi   ∑wizi∑wizi2∑wizi∑wizi2∑wizi3∑wizi2∑wizi3∑wizi4)
+An explicit expression for the inverse of this matrix can be obtained using Cramer's rule. A set of convolution coefficients may then be derived as
+𝐂=(𝐉𝖳𝐖𝐉)−1𝐉𝖳𝐖.
+Alternatively the coefficients, C, could be calculated in a spreadsheet, employing a built-in matrix inversion routine to obtain the inverse of the normal equations matrix. This set of coefficients, once calculated and stored, can be used with all calculations in which the same weighting scheme applies. A different set of coefficients is needed for each different weighting scheme.
+It was shown that Savitzky–Golay filter can be improved by introducing weights that decrease at the ends of the fitting interval.
+
+
+== Two-dimensional convolution coefficients ==
+Two-dimensional smoothing and differentiation can also be applied to tables of data values, such as intensity values in a photographic image which is composed of a rectangular grid of pixels. Such a grid is referred as a kernel, and the data points that constitute the kernel are referred as nodes. The trick is to transform the rectangular kernel into a single row by a simple ordering of the indices of the nodes.  Whereas the one-dimensional filter coefficients are found by fitting a polynomial in the subsidiary variable z to a set of m data points, the two-dimensional coefficients are found by fitting a polynomial in subsidiary variables v and w to a set of the values at the m × n kernel nodes. The following example, for a bivariate polynomial of total degree 3, m = 7, and n = 5, illustrates the process, which parallels the process for the one dimensional case, above.
+v=x−x¯h(x);w=y−y¯h(y)
+Y=a00+a10v+a01w+a20v2+a11vw+a02w2+a30v3+a21v2w+a12vw2+a03w3
+The rectangular kernel of 35 data values, d1 − d35
+
+becomes a vector when the rows are placed one after another.
+
+The Jacobian has 10 columns, one for each of the parameters a00 − a03, and 35 rows, one for each pair of v and w values. Each row has the form
+Jrow=(1vwv2vww2v3v2wvw2w3)
+The convolution coefficients are calculated as
+𝐂=(𝐉𝖳𝐉)−1𝐉𝖳
+The first row of C contains 35 convolution coefficients, which can be multiplied with the 35 data values, respectively, to obtain the polynomial coefficient a00, which is the smoothed value at the central node of the kernel (i.e. at the 18th node of the above table). Similarly, other rows of C can be multiplied with the 35 values to obtain other polynomial coefficients, which, in turn, can be used to obtain smoothed values and different smoothed partial derivatives at different nodes.
+Nikitas and Pappa-Louisi showed that depending on the format of the used polynomial, the quality of smoothing may vary significantly. They recommend using the polynomial of the form
+Y=∑i=0p∑j=0qaijviwj
+because such polynomials can achieve good smoothing both in the central and in the near-boundary regions of a kernel, and therefore they can be confidently used in smoothing both at the internal and at the near-boundary data points of a sampled domain. In order to avoid ill-conditioning when solving the least-squares problem, p < m and q < n. For software that calculates the two-dimensional coefficients and for a database of such C's, see the section on multi-dimensional convolution coefficients, below.
+
+
+== Multi-dimensional convolution coefficients ==
+The idea of two-dimensional convolution coefficients can be extended to the higher spatial dimensions as well, in a straightforward manner, by arranging multidimensional distribution of the kernel nodes in a single row. Following the aforementioned finding by Nikitas and Pappa-Louisi in two-dimensional cases, usage of the following form of the polynomial is recommended in multidimensional cases:
+Y=∑i1=0p1∑i2=0p2⋯∑iD=0pD(ai1i2⋯iD×u1i1u2i2⋯uDiD)
+where D is the dimension of the space, a's are the polynomial coefficients, and u's are the coordinates in the different spatial directions. Algebraic expressions for partial derivatives of any order, be it mixed or otherwise, can be easily derived from the above expression. Note that C depends on the manner in which the kernel nodes are arranged in a row and on the manner in which the different terms of the expanded form of the above polynomial is arranged, when preparing the Jacobian.
+Accurate computation of C in multidimensional cases becomes challenging, as precision of standard floating point numbers available in computer programming languages no longer remain sufficient. The insufficient precision causes the floating point truncation errors to become comparable to the magnitudes of some C elements, which, in turn, severely degrades its accuracy and renders it useless. Chandra Shekhar has brought forth two open source software, Advanced Convolution Coefficient Calculator (ACCC) and Precise Convolution Coefficient Calculator (PCCC), which handle these accuracy issues adequately. ACCC performs the computation by using floating point numbers, in an iterative manner. The precision of the floating-point numbers is gradually increased in each iteration, by using GNU MPFR. Once the obtained C's in two consecutive iterations start having same significant digits until a pre-specified distance, the convergence is assumed to have reached. If the distance is sufficiently large, the computation yields a highly accurate C. PCCC employs rational number calculations, by using GNU Multiple Precision Arithmetic Library, and yields a fully accurate C, in the rational number format. In the end, these rational numbers are converted into floating point numbers, until a pre-specified number of significant digits.
+A database of C's that are calculated by using ACCC, for symmetric kernels and both symmetric and asymmetric polynomials, on unity-spaced kernel nodes, in the 1, 2, 3, and 4 dimensional spaces, is made available. Chandra Shekhar has also laid out a mathematical framework that describes usage of C calculated on unity-spaced kernel nodes to perform filtering and partial differentiations (of various orders) on non-uniformly spaced kernel nodes, allowing usage of C provided in the aforementioned database. Although this method yields approximate results only, they are acceptable in most engineering applications, provided that non-uniformity of the kernel nodes is weak.
+
+
+== Some properties of convolution ==
+The sum of convolution coefficients for smoothing is equal to one. The sum of coefficients for odd derivatives is zero.
+The sum of squared convolution coefficients for smoothing is equal to the value of the central coefficient.
+Smoothing of a function leaves the area under the function unchanged.
+Convolution of a symmetric function with even-derivative coefficients conserves the centre of symmetry.
+Properties of derivative filters.
+
+
+=== Signal distortion and noise reduction ===
+It is inevitable that the signal will be distorted in the convolution process. From property 3 above, when data which has a peak is smoothed the peak height will be reduced and the half-width will be increased. Both the extent of the distortion and S/N (signal-to-noise ratio) improvement:
+
+decrease as the degree of the polynomial increases
+increase as the width, m of the convolution function increases
+
+For example, If the noise in all data points is uncorrelated and has a constant standard deviation, σ, the standard deviation on the noise will be decreased by convolution with an m-point smoothing function to
+
+polynomial degree 0 or 1:1mσ (moving average)
+polynomial degree 2 or 3: 3(3m2−7)4m(m2−4)σ.
+These functions are shown in the plot at the right. For example, with a 9-point linear function (moving average) two thirds of the noise is removed and with a 9-point quadratic/cubic smoothing function only about half the noise is removed. Most of the noise remaining is low-frequency noise(see Frequency characteristics of convolution filters, below).
+Although the moving average function gives better noise reduction it is unsuitable for smoothing data which has curvature over m points. A quadratic filter function is unsuitable for getting a derivative of a data curve with an inflection point because a quadratic polynomial does not have one. The optimal choice of polynomial order and number of convolution coefficients will be a compromise between noise reduction and distortion.
+
+
+==== Multipass filters ====
+One way to mitigate distortion and improve noise removal is to use a filter of smaller width and perform more than one convolution with it. For two passes of the same filter this is equivalent to one pass of a filter obtained by convolution of the original filter with itself. For example, 2 passes of the filter with coefficients (1/3, 1/3, 1/3) is equivalent to 1 pass of the filter with coefficients
+(1/9, 2/9, 3/9, 2/9, 1/9).
+The disadvantage of multipassing is that the equivalent filter width for n passes of an m–point function is n(m−1)+1 so multipassing is subject to greater end-effects. Nevertheless, multipassing has been used to great advantage. For instance, some 40–80 passes on data with a signal-to-noise ratio of only 5 gave useful results.  The noise reduction formulae given above do not apply because correlation between calculated data points increases with each pass.
+
+
+=== Frequency characteristics of convolution filters ===
+
+Convolution maps to multiplication in the Fourier co-domain. The discrete Fourier transform of a convolution filter is a real-valued function which can be represented as
+FT(θ)=∑j=−ssCjcos⁡(jθ),s=m−12
+θ runs from 0 to 180 degrees, after which the function merely repeats itself. The plot for a 9-point quadratic/cubic smoothing function is typical. At very low angle, the plot is almost flat, meaning that low-frequency components of the data will be virtually unchanged by the smoothing operation. As the angle increases the value decreases so that higher frequency components are more and more attenuated. This shows that the convolution filter can be described as a low-pass filter: the noise that is removed is primarily high-frequency noise and low-frequency noise passes through the filter. Some high-frequency noise components are attenuated more than others, as shown by undulations in the Fourier transform at large angles. This can give rise to small oscillations in the smoothed data and phase reversal, i.e., high-frequency oscillations in the data get inverted by Savitzky–Golay filtering.
+
+
+=== Convolution and correlation ===
+Convolution affects the correlation between errors in the data. The effect of convolution can be expressed as a linear transformation.
+Yj =∑i=−ssCiyj+i,s=m−12
+By the law of error propagation, the variance-covariance matrix of the data, A  will be transformed into B according to
+𝐁=𝐂𝐀𝐂𝖳
+To see how this applies in practice, consider the effect of a 3-point moving average on the first three calculated points, Y2 − Y4, assuming that the data points have equal variance and that there is no correlation between them. A will be an identity matrix multiplied by a constant, σ2, the variance at each point.
+𝐁=σ29(111000111000111)(1000001000001000001000001)(100110111011001)=σ29(321232123)
+In this case the correlation coefficients,
+ρij=BijBiiBjj, (i≠j)
+between calculated points i and j will be
+ρi,i+1=23=0.66,ρi,i+2=13=0.33
+In general, the calculated values are correlated even when the observed values are not correlated.  The correlation extends over m − 1 calculated points at a time.
+
+
+==== Multipass filters ====
+To illustrate the effect of multipassing on the noise and correlation of a set of data, consider the effects of a second pass of a 3-point moving average filter. For the second pass
+𝐂𝐁𝐂𝖳=σ281(111000111000111)(3210023200123000000000000)(100110111011001)=σ281(19161041161916104101619161041016191614101619)
+After two passes, the standard deviation of the central point has decreased to 1981σ=0.48σ, compared to 0.58σ for one pass. The noise reduction is a little less than would be obtained with one pass of a 5-point moving average which, under the same conditions, would result in the smoothed points having the smaller standard deviation of 0.45σ.
+Correlation now extends over a span of 4 sequential points with correlation coefficients
+ρi,i+1=1619=0.84,ρi,i+2=1019=0.53,ρi,i+3=419=0.21,ρi,i+4=119=0.05
+The advantage obtained by performing two passes with the narrower smoothing function is that it introduces less distortion into the calculated data.
+
+
+== Comparison with other filters and alternatives ==
+Compared with other smoothing filters, e.g. convolution with a Gaussian or multi-pass moving-average filtering, Savitzky–Golay filters have an initially flatter response and sharper cutoff in the frequency domain, especially for high orders of the fit polynomial (see frequency characteristics). For data with limited signal bandwidth, this means that Savitzky–Golay filtering can provide better signal-to-noise ratio than many other filters; e.g., peak heights of spectra are better preserved than for other filters with similar noise suppression. Disadvantages of the Savitzky–Golay filters are comparably poor suppression of some high frequencies (poor stopband suppression) and artifacts when using polynomial fits for the first and last points.
+Alternative smoothing methods that share the advantages of Savitzky–Golay filters and mitigate at least some of their disadvantages are Savitzky–Golay filters with properly chosen alternative fitting weights, Whittaker–Henderson smoothing and Hodrick–Prescott filter (equivalent methods closely related to smoothing splines), and convolution with a windowed sinc function.
+
+
+== Implementations in programming languages ==
+
+
+=== MATLAB ===
+sgolayfilt from Signal Processing Toolbox. Available since before version R2006b.
+
+
+=== Python ===
+flatten from module Lightkurve. Lightkurve is the official library for analysis of Kepler & TESS Telescope data.
+scipy.signal.savgol_filter from module SciPy. SciPy is a robust library widely used for scientific computing in the academic community.

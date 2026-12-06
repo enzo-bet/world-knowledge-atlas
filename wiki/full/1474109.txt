@@ -1,0 +1,106 @@
+In thermodynamics, the fundamental thermodynamic relation are four fundamental equations which demonstrate how four important thermodynamic quantities depend on variables that can be controlled and measured experimentally. Thus, they are essentially equations of state, and using the fundamental equations, experimental data can be used to determine sought-after quantities like G (Gibbs free energy) or H (enthalpy). The relation is generally expressed as a microscopic change in internal energy in terms of microscopic changes in entropy, and volume for a closed system in thermal equilibrium in the following way.
+dU=TdS−PdV
+Here, U is internal energy, T is absolute temperature, S is entropy, P is pressure, and V is volume.
+This is only one expression of the fundamental thermodynamic relation. It may be expressed in other ways, using different variables (e.g. using thermodynamic potentials). For example, the fundamental relation may be expressed in terms of the enthalpy H as
+dH=TdS+VdP,
+in terms of the Helmholtz free energy F as
+dF=−SdT−PdV,
+and in terms of the Gibbs free energy G as
+dG=−SdT+VdP.
+
+
+== The first and second laws of thermodynamics ==
+The first law of thermodynamics states that:
+dU=δQ−δW
+where δQ and δW are infinitesimal amounts of heat supplied to the system by its surroundings and work done by the system on its surroundings, respectively.
+According to the second law of thermodynamics we have for a reversible process:
+dS=δQT
+Hence:
+δQ=TdS
+By substituting this into the first law, we have:
+dU=TdS−δW
+Letting δW be reversible pressure-volume work done by the system on its surroundings,
+δW =PdV
+we have:
+dU=TdS−PdV
+This equation has been derived in the case of reversible changes. However, since U, S, and V are thermodynamic state functions that depend on only the initial and final states of a thermodynamic process, the above relation holds also for non-reversible changes, if it is assumed that U depends only on S and V. In fact, if U is function only of the parameters S and V (i.e. U (S, V)) then dU can be written as
+dU=(∂U∂S)VdS+(∂U∂V)SdV
+and therefore one can define T and P as:
+T=(∂U∂S)V
+P=−(∂U∂V)S
+If the composition, i.e. the amounts ni of the chemical components, in a system of uniform temperature and pressure can also change, e.g. due to a chemical reaction, the fundamental thermodynamic relation generalizes to:
+dU=TdS−PdV +∑iμidni
+The μi are the chemical potentials corresponding to particles of type i.
+If the system has more external parameters than just the volume that can change, the fundamental thermodynamic relation generalizes to
+dU=TdS+∑jXjdxj+∑iμidni
+Here the Xj are the generalized forces corresponding to the external parameters xj. (The negative sign used with pressure is unusual and arises because pressure represents a compressive stress that tends to decrease volume. Other generalized forces tend to increase their conjugate displacements.)
+
+
+== Relationship to statistical mechanics ==
+The fundamental thermodynamic relation and statistical mechanical principles can be derived from one another.
+
+
+=== Derivation from statistical mechanical principles ===
+The above derivation uses the first and second laws of thermodynamics. The first law of thermodynamics is essentially a definition of heat, i.e. heat is the change in the internal energy of a system that is not caused by a change of the external parameters of the system.
+However, the second law of thermodynamics is not a defining relation for the entropy. The fundamental definition of entropy of an isolated system containing an amount of energy E is:
+S=kBlog⁡[Ω(E)]
+where Ω(E) is the number of microstates in a small interval between E and E+δE. Here δE is a macroscopically small energy interval that is kept fixed. Strictly speaking this means that the entropy depends on the choice of δE. However, in the thermodynamic limit (i.e. in the limit of infinitely large system size), the specific entropy (entropy per unit volume or per unit mass) does not depend on δE. The entropy is thus a measure of the uncertainty about exactly which microstate the system is in, given that we know its energy to be in some interval of size δE.
+Deriving the fundamental thermodynamic relation from first principles thus amounts to proving that the above definition of entropy implies that for reversible processes we have:
+dS=δQT
+The relevant assumption from statistical mechanics is that all the Ω(E) states at a particular energy are equally likely. This allows us to extract all the thermodynamical quantities of interest. The temperature is defined as:
+1kBT≡β≡dlog⁡[Ω(E)]dE
+This definition can be derived from the microcanonical ensemble, which is a system of a constant number of particles, a constant volume and that does not exchange energy with its environment. Suppose that the system has some external parameter, x, that can be changed. In general, the energy eigenstates of the system will depend on x. According to the adiabatic theorem of quantum mechanics, in the limit of an infinitely slow change of the system's Hamiltonian, the system will stay in the same energy eigenstate and thus change its energy according to the change in energy of the energy eigenstate it is in.
+The generalized force, X, corresponding to the external parameter x is defined such that Xdx is the work performed by the system if x is increased by an amount dx. E.g., if x is the volume, then X is the pressure. The generalized force for a system known to be in energy eigenstate Er is given by:
+X=−dErdx
+Since the system can be in any energy eigenstate within an interval of δE, we define the generalized force for the system as the expectation value of the above expression:
+X=−⟨dErdx⟩
+To evaluate the average, we partition the Ω(E) energy eigenstates by counting how many of them have a value for dErdx within a range between Y and Y+δY. Calling this number ΩY(E), we have:
+Ω(E)=∑YΩY(E)
+The average defining the generalized force can now be written:
+X=−1Ω(E)∑YYΩY(E)
+We can relate this to the derivative of the entropy with respect to x at constant energy E as follows. Suppose we change x to x + dx. Then Ω(E) will change because the energy eigenstates depend on x, causing energy eigenstates to move into or out of the range between E and E+δE. Let's focus again on the energy eigenstates for which dErdx lies within the range between Y and Y+δY. Since these energy eigenstates increase in energy by Y dx, all such energy eigenstates that are in the interval ranging from E − Y dx to E move from below E to above E. There are
+NY(E)=ΩY(E)δEYdx
+such energy eigenstates. If Ydx≤δE, all these energy eigenstates will move into the range between E and E+δE and contribute to an increase in Ω. The number of energy eigenstates that move from below E+δE to above E+δE  is, of course, given by NY(E+δE). The difference
+NY(E)−NY(E+δE)
+is thus the net contribution to the increase in Ω. Note that if Y dx is larger than δE there will be energy eigenstates that move from below E to above E+δE. They are counted in both NY(E) and NY(E+δE), therefore the above expression is also valid in that case.
+Expressing the above expression as a derivative with respect to E and summing over Y yields the expression:
+(∂Ω∂x)E=−∑YY(∂ΩY∂E)x=(∂(ΩX)∂E)x
+The logarithmic derivative of Ω with respect to x is thus given by:
+(∂log⁡(Ω)∂x)E=βX+(∂X∂E)x
+The first term is intensive, i.e. it does not scale with system size. In contrast, the last term scales as the inverse system size and thus vanishes in the thermodynamic limit. We have thus found that:
+(∂S∂x)E=XT
+Combining this with
+(∂S∂E)x=1T
+Gives:
+dS=(∂S∂E)xdE+(∂S∂x)Edx=dET+XTdx
+which we can write as:
+dE=TdS−Xdx
+
+
+=== Derivation of statistical mechanical principles from the fundamental thermodynamic relation ===
+It has been shown that the fundamental thermodynamic relation together with the following three postulates
+
+is sufficient to build the theory of statistical mechanics without the equal a priori probability postulate.
+For example, in order to derive the Boltzmann distribution, we assume the probability density of microstate i satisfies Pr⁡(i)∝f(Ei,T). The normalization factor (partition function) is therefore
+Z=∑if(Ei,T).
+The entropy is therefore given by
+S=kB∑if(Ei,T)Zlog⁡(f(Ei,T)Z).
+If we change the temperature T by dT while keeping the volume of the system constant, the change of entropy satisfies
+dS=(∂S∂T)VdT
+where
+(∂S∂T)V=−kB∑iZ⋅∂f(Ei,T)∂T⋅log⁡f(Ei,T)−∂Z∂T⋅f(Ei,T)⋅log⁡f(Ei,T)Z2=−kB∑i∂∂T(f(Ei,T)Z)⋅log⁡f(Ei,T)
+Considering that
+⟨E⟩=∑if(Ei,T)Z⋅Ei
+we have
+d⟨E⟩=∑i∂∂T(f(Ei,T)Z)⋅Ei⋅dT
+From the fundamental thermodynamic relation, we have
+−dSkB+d⟨E⟩kBT+PkBTdV=0
+Since we kept V constant when perturbing T, we have dV=0. Combining the equations above, we have
+∑i∂∂T(f(Ei,T)Z)⋅[log⁡f(Ei,T)+EikBT]⋅dT=0
+Physics laws should be universal, i.e., the above equation must hold for arbitrary systems, and the only way for this to happen is
+log⁡f(Ei,T)+EikBT=0
+That is
+f(Ei,T)=exp⁡(−EikBT).
+It has been shown that the third postulate in the above formalism can be replaced by the following:
+
+However, the mathematical derivation will be much more complicated.

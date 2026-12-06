@@ -1,0 +1,61 @@
+The metabolic equivalent of task (MET) is the objective measure of the ratio of the rate at which a person expends energy, relative to the mass of that person, while performing some specific physical activity compared to a reference, currently set by convention at an absolute 3.5 mL of oxygen per kg per minute, which is the energy expended when sitting quietly by a reference individual, chosen to be roughly representative of the general population, and thereby suited to epidemiological surveys. A Compendium of Physical Activities is available online, which provides MET values for hundreds of activities.
+A primary use of METs is to grade activity levels for common household activities (such as cleaning) and common exercise modalities (such as running). Vigorous household chores can add up to as much energy expenditure as dedicated exercise, so it is necessary to include both, suitably pro rata, in an assessment of general fitness.
+An earlier convention defined the MET as a multiple of the resting metabolic rate (RMR) for the individual concerned. An individual's resting metabolic rate can be measured by absolute gas exchange, absolute thermal output, or steady-state diet in a sedentary condition (with no reference to body mass); or it can be estimated from age, sex, height, body mass, and estimated fitness level (which in part functions as a proxy for lean body mass). As a relative measure, it might correlate better with rating of perceived exertion. This definition is more common in colloquial use on the Internet concerning personal fitness, and less common in the recent academic literature. As a relative measure suited to judge exertion level for the individual athlete, many coaches now prefer a measure indexed to maximum heart rate, which is easy to monitor continuously with modern consumer electronics. Exercise equipment with an accurate delivered-wattage indicator permits the use of relative METs for the same purpose, assuming a known ratio of biological efficiency in converting metabolic energy to mechanical energy, commonly estimated as around 25%. A benefit of relative METs over heart rate is that it tracks fairly directly to caloric consumption, and can be used to judge the impact of task exertion on fed or fasted states in various dietary regimes, such as intermittent fasting; fast duration in this context is sometimes denominated in MET⋅hours (effectively RMR⋅hours), where sedentary hours count as unitary.
+An alternative convention for the absolute MET replaces the mass of a reference individual with the body surface area of a chosen reference individual.
+Health and fitness studies often bracket cohort activity levels in MET⋅hours/week.
+
+
+== Quantitative definitions ==
+
+
+=== Based on oxygen utilization and body mass ===
+The original definition of metabolic equivalent of task is the oxygen used by a person in milliliters per minute per kilogram body mass divided by 3.5.
+Other definitions which roughly produce the same numbers have been devised, such as:
+
+1 MET =1kcalkg×h =4.184kJkg×h=1.162Wkg
+where
+
+kcal = kilocalorie
+kg   = kilogram
+h    = hour
+kJ   = kilojoule
+W    = watt
+
+
+=== Based on watts produced and body surface area ===
+Still another definition is based on the body surface area, BSA,  and energy itself, where the BSA is expressed in m2:
+
+1 MET =58.2Js×BSA =58.2Wm2=18.4Btuh×ft2
+which is equal to the rate of energy produced per unit surface area of an average person seated at rest. The BSA of an average person is 1.8 m2 (19 ft2). Metabolic rate is usually expressed in terms of the unit area of the total body surface (ANSI/ASHRAE Standard 55).
+
+
+=== Based on resting metabolic rate ===
+Originally, 1 MET was considered as the resting metabolic rate (RMR) obtained during quiet sitting.
+Although the RMR of any person may deviate from the reference value, MET can be thought of as an index of the intensity of activities: for example, an activity with a MET value of 2, such as walking at a slow pace (e.g., 3 km/h) would require twice the energy that an average person consumes at rest (e.g., sitting quietly).
+
+
+== Use ==
+MET: The ratio of the work metabolic rate to the resting metabolic rate. One MET is defined as 1 kcal/kg/hour and is roughly equivalent to the energy cost of sitting quietly. A MET also is defined as oxygen uptake in ml/kg/min with one MET equal to the oxygen cost of sitting quietly, equivalent to 3.5 ml/kg/min. The MET concept was primarily designed to be used in epidemiological surveys, where survey respondents answer the amount of time they spend on specific physical activities.
+MET is used to provide general medical thresholds and guidelines to a population. A MET is the ratio of the rate of energy expended during an activity to the rate of energy expended at rest. For example, 1 MET is the rate of energy expenditure while at rest. A 4 MET activity expends 4 times the energy used by the body at rest. If a person does a 4 MET activity for 30 minutes, he or she has done 4 x 30 = 120 MET-minutes (or 2.0 MET-hours) of physical activity. A person could also achieve 120 MET-minutes by doing an 8 MET activity for 15 minutes.
+In a systematic review of physical activity and major chronic diseases, a meta‐analysis of an 11.25 MET h/week increase in physical activity was associated with a 23% lower risk of cardiovascular disease mortality (0.77 relative risk (RR), 95% confidence interval (CI), 0.71-0.84), and 26% lower risk of type 2 diabetes (0.74 RR, 95% CI, 0.72-0.77).
+
+
+== Exercise guidelines ==
+The American College of Sports Medicine and American Heart Association guidelines count periods of at least 10 minutes of moderate MET level activity towards their recommended daily amounts of exercise. For healthy adults aged 18 to 65, the guidelines recommend moderate exercise for 30 minutes five days a week, or vigorous aerobic exercise for 20 minutes three days a week.
+
+
+== Reference values ==
+
+
+=== Activities ===
+
+
+=== Peak estimated METs percentiles by age and sex group ===
+
+
+== Limitations ==
+The definition of MET is problematic when used for specific persons. By convention, 1 MET is considered equivalent to the consumption of 3.5 ml O2·kg−1·min−1 (or 3.5 ml of oxygen per kilogram of body mass per minute) and is roughly equivalent to the expenditure of 1 kcal per kilogram of body weight per hour. This value was first experimentally derived from the resting oxygen consumption of a particular subject (a healthy 40-year-old, 70 kg man) and must therefore be treated as a convention. Since the RMR of a person depends mainly on lean body mass (and not total weight) and other physiological factors such as health status and age, actual RMR (and thus 1-MET energy equivalents) may vary significantly from the kcal/(kg·h) rule of thumb. RMR measurements by calorimetry in medical surveys have shown that the conventional 1-MET value overestimates the actual resting O2 consumption and energy expenditures by about 20% to 30% on the average;  body composition (ratio of body fat to lean body mass) accounted for most of the variance.
+
+
+== Standardized definition for research ==
+The Compendium of Physical Activities (https://pacompendium.com/) was developed for use in epidemiologic studies to standardize the assignment of MET intensities in physical activity questionnaires. Dr. Bill Haskell from Stanford University conceptualized the compendium and developed a prototype for the document. The compendium was used first in the Survey of Activity, Fitness, and Exercise (SAFE study – 1987 to 1989) to code and score physical activity records. Since then, the compendium has been used in studies worldwide to assign intensity units to physical activity questionnaires and to develop innovative ways to assess energy expenditure in physical activity studies. The compendium was published in 1993 and updated in 2000, 2011, and 2024. The 2024 update included a new Older Adult Compendium and an updated Compendium for Wheelchair Users.

@@ -1,0 +1,112 @@
+Belief propagation, also known as sum–product message passing, is a message-passing algorithm for performing inference on graphical models, such as Bayesian networks and Markov random fields. It calculates the marginal distribution for each unobserved node (or variable), conditional on any observed nodes (or variables). Belief propagation is commonly used in artificial intelligence and information theory, and has demonstrated empirical success in numerous applications, including low-density parity-check codes, turbo codes, free energy approximation, and satisfiability.
+The algorithm was first proposed by Judea Pearl in 1982, who formulated it as an exact inference algorithm on trees, later extended to polytrees. While the algorithm is not exact on general graphs, it has been shown to be a useful approximate algorithm.
+
+
+== Motivation ==
+Given a finite set of discrete random variables X1,…,Xn with joint probability mass function p, a common task is to compute the marginal distributions of the Xi. The marginal of a single Xi is defined to be
+
+pXi(xi)=∑𝐱′:x'i=xip(𝐱′)
+where 𝐱′=(x'1,…,x'n) is a vector of possible values for the Xi, and the notation 𝐱′:x'i=xi means that the sum is taken over those 𝐱′ whose ith coordinate is equal to xi.
+Computing marginal distributions using this formula quickly becomes computationally prohibitive as the number of variables grows. For example, given 100 binary variables X1,…,X100, computing a single marginal Xi using p and the above formula would involve summing over 299≈6.34×1029 possible values for 𝐱′. If it is known that the probability mass function p factors in a convenient way, belief propagation allows the marginals to be computed much more efficiently.
+
+
+== Description of the sum-product algorithm ==
+Variants of the belief propagation algorithm exist for several types of graphical models (Bayesian networks and Markov random fields in particular). We describe here the variant that operates on a factor graph. A factor graph is a bipartite graph containing nodes corresponding to variables V and factors F, with edges between variables and the factors in which they appear. We can write the joint mass function:
+
+p(𝐱)=∏a∈Ffa(𝐱a)
+where 𝐱a is the vector of neighboring variable nodes to the factor node a. Any Bayesian network or Markov random field can be represented as a factor graph by using a factor for each node with its parents or a factor for each node with its neighborhood respectively.
+The algorithm works by passing real valued functions called messages along the edges between the nodes. More precisely, if v is a variable node and a is a factor node connected to v in the factor graph, then the messages μv→a from v to a and the messages μa→v from a to v are real-valued functions μv→a,μa→v:Dom⁡(v)→ℝ, whose domain is the set of values that can be taken by the random variable associated with v, denoted Dom⁡(v). These messages contain the "influence" that one variable exerts on another. The messages are computed differently depending on whether the node receiving the message is a variable node or a factor node. Keeping the same notation:
+
+A message μv→a:Dom⁡(v)→ℝ from a variable node v to a factor node a is defined by μv→a(xv)=∏a∗∈N(v)∖{a}μa∗→v(xv)for xv∈Dom⁡(v), where N(v) is the set of neighboring factor nodes of v. If N(v)∖{a} is empty then μv→a(xv) is set to the uniform distribution over Dom⁡(v).
+A message μa→v:Dom⁡(v)→ℝ from a factor node a to a variable node v is defined to be the product of the factor with messages from all other nodes, marginalized over all variables except the one associated with v,μa→v(xv)=∑𝐱'a:x'v=xv(fa(𝐱'a)∏v∗∈N(a)∖{v}μv∗→a(x'v∗))for xv∈Dom⁡(v), where N(a) is the set of neighboring (variable) nodes to a. If N(a)∖{v} is empty, then μa→v(xv)=fa(xv), since in this case xv=xa.
+As shown by the previous formula: the complete marginalization is reduced to a sum of products of simpler terms than the ones appearing in the full joint distribution. This is the reason that belief propagation is sometimes called sum-product message passing, or the sum-product algorithm.
+In a typical run, each message will be updated iteratively from the previous value of the neighboring messages. Different scheduling can be used for updating the messages. In the case where the graphical model is a tree, an optimal scheduling converges after computing each message exactly once (see next sub-section).  When the factor graph has cycles, such an optimal scheduling does not exist, and a typical choice is to update all messages simultaneously at each iteration.
+Upon convergence (if convergence happened), the estimated marginal distribution of each node is proportional to the product of all messages from adjoining factors (missing the normalization constant):
+
+pXv(xv)∝∏a∈N(v)μa→v(xv).
+Likewise, the estimated joint marginal distribution of the set of variables belonging to one factor is proportional to the product of the factor and the messages from the variables:
+
+pXa(𝐱a)∝fa(𝐱a)∏v∈N(a)μv→a(xv).
+In the case where the factor graph is acyclic (i.e. is a tree or a forest), these estimated marginal actually converge to the true marginals in a finite number of iterations. This can be shown by mathematical induction.
+
+
+== Exact algorithm for trees ==
+In the case when the factor graph is a tree, the belief propagation algorithm will compute the exact marginals. Furthermore, with proper scheduling of the message updates, it will terminate after two full passes through the tree. This optimal scheduling can be described as follows:
+Before starting, the graph is oriented by designating one node as the root; any non-root node which is connected to only one other node is called a leaf.
+In the first step, messages are passed inwards: starting at the leaves, each node passes a message along the (unique) edge towards the root node. The tree structure guarantees that it is possible to obtain messages from all other adjoining nodes before passing the message on. This continues until the root has obtained messages from all of its adjoining nodes.
+The second step involves passing the messages back out: starting at the root, messages are passed in the reverse direction. The algorithm is completed when all leaves have received their messages.
+
+
+== Approximate algorithm for general graphs ==
+Although it was originally designed for acyclic graphical models, the Belief Propagation algorithm can be used in general graphs. The algorithm is then sometimes called loopy belief propagation, because graphs typically contain cycles, or loops.  The initialization and scheduling of message updates must be adjusted slightly (compared with the previously described schedule for acyclic graphs) because graphs might not contain any leaves.  Instead, one initializes all variable messages to 1 and uses the same message definitions above, updating all messages at every iteration (although messages coming from known leaves or tree-structured subgraphs may no longer need updating after sufficient iterations).  It is easy to show that in a tree, the message definitions of this modified procedure will converge to the set of message definitions given above within a number of iterations equal to the diameter of the tree.
+The precise conditions under which loopy belief propagation will converge are still not well understood; it is known that on graphs containing a single loop it converges in most cases, but the probabilities obtained might be incorrect. Several sufficient (but not necessary) conditions for convergence of loopy belief propagation to a unique fixed point exist. There exist graphs which will fail to converge, or which will oscillate between multiple states over repeated iterations.  Techniques like EXIT charts can provide an approximate visualization of the progress of belief propagation and an approximate test for convergence.
+There are other approximate methods for marginalization including variational methods and Monte Carlo methods.
+One method of exact marginalization in general graphs is called the junction tree algorithm, which is simply belief propagation on a modified graph guaranteed to be a tree.  The basic premise is to eliminate cycles by clustering them into single nodes.
+
+
+== Related algorithm and complexity issues ==
+A similar algorithm is commonly referred to as the Viterbi algorithm, but also known as a special case of the max-product or min-sum algorithm, which solves the related problem of maximization, or most probable explanation.  Instead of attempting to solve the marginal, the goal here is to find the values 𝐱 that maximizes the global function (i.e. most probable values in a probabilistic setting), and it can be defined using the arg max:
+
+∗⁡arg⁡max𝐱g(𝐱).
+An algorithm that solves this problem is nearly identical to belief propagation, with the sums replaced by maxima in the definitions.
+It is worth noting that inference problems like marginalization and maximization are NP-hard to solve exactly and approximately (at least for relative error) in a graphical model.  More precisely, the marginalization problem defined above is #P-complete and maximization is NP-complete.
+The memory usage of belief propagation can be reduced through the use of the Island algorithm (at a small cost in time complexity).
+
+
+== Relation to free energy ==
+The sum-product algorithm is related to the calculation of free energy in thermodynamics. Let Z be the partition function. A probability distribution
+
+P(𝐗)=1Z∏fjfj(xj)
+(as per the factor graph representation) can be viewed as a measure of the internal energy present in a system, computed as
+
+E(𝐗)=−log⁡∏fjfj(xj).
+The free energy of the system is then
+
+F=U−H=∑𝐗P(𝐗)E(𝐗)+∑𝐗P(𝐗)log⁡P(𝐗).
+It can then be shown that the points of convergence of the sum-product algorithm represent the points where the free energy in such a system is minimized.  Similarly, it can be shown that a fixed point of the iterative belief propagation algorithm in graphs with cycles is a stationary point of a free energy approximation.
+
+
+== Generalized belief propagation (GBP) ==
+Belief propagation algorithms are normally presented as message update equations on a factor graph, involving messages between variable nodes and their neighboring factor nodes and vice versa. Considering messages between regions in a graph is one way of generalizing the belief propagation algorithm. There are several ways of defining the set of regions in a graph that can exchange messages. One method uses ideas introduced by Kikuchi in the physics literature, and is known as Kikuchi's cluster variation method.
+Improvements in the performance of belief propagation algorithms are also achievable by breaking the replicas symmetry in the distributions of the fields (messages). This generalization leads to a new kind of algorithm called survey propagation (SP), which have proved to be very efficient in NP-complete problems like satisfiability and graph coloring.
+The cluster variational method and the survey propagation algorithms are two different improvements to belief propagation. The name generalized survey propagation (GSP) is waiting to be assigned to the algorithm that merges both generalizations.
+
+
+== Gaussian belief propagation (GaBP) ==
+Gaussian belief propagation is a variant of the belief propagation algorithm when the underlying distributions are Gaussian.  The first work analyzing this special model was the seminal work of Weiss and Freeman.
+The GaBP algorithm solves the following marginalization problem:
+
+P(xi)=1Z∫j≠iexp⁡(−12xTAx+bTx)dxj
+where Z is a normalization constant, A is a symmetric positive definite matrix (inverse covariance matrix a.k.a. precision matrix) and b is the shift vector.
+Equivalently, it can be shown that using the Gaussian model, the solution of the marginalization problem is equivalent to the MAP assignment problem:
+
+argmaxx P(x)=1Zexp⁡(−12xTAx+bTx).
+This problem is also equivalent to the following minimization problem of the quadratic form:
+
+minx 1/2xTAx−bTx.
+Which is also equivalent to the linear system of equations
+
+Ax=b.
+Convergence of the GaBP algorithm is easier to analyze (relatively to the general BP case) and there are two known sufficient convergence conditions.  The first one was formulated by Weiss et al. in the year 2000, when the information matrix A is diagonally dominant. The second convergence condition was formulated by Johnson et al. in 2006, when the spectral radius of the matrix
+
+ρ(I−|D−1/2AD−1/2|)<1
+where D = diag(A). Later, Su and Wu established the necessary and sufficient convergence conditions for synchronous GaBP and damped GaBP, as well as another sufficient convergence condition for asynchronous GaBP.  For each case, the convergence condition involves verifying 1) a set (determined by A) being non-empty, 2) the spectral radius of a certain matrix being smaller than one, and 3) the singularity issue (when converting BP message into belief) does not occur.
+The GaBP algorithm was linked to the linear algebra domain, and it was shown that the GaBP algorithm can be viewed as an iterative algorithm for solving the linear system of equations Ax = b where A is the information matrix and b is the shift vector. Empirically, the GaBP algorithm is shown to converge faster than classical iterative methods like the Jacobi method, the Gauss–Seidel method, successive over-relaxation, and others. Additionally, the GaBP algorithm is shown to be immune to numerical problems of the preconditioned conjugate gradient method.
+
+
+== Syndrome-based BP decoding ==
+The previous description of BP algorithm is called the codeword-based decoding, which calculates the approximate marginal probability P(x|X), given received codeword X. There is an equivalent form, which calculate P(e|s), where s is the syndrome of the received codeword X and e is the decoded error. The decoded input vector is x=X+e. This variation only changes the interpretation of the mass function fa(Xa). 
+Explicitly, the messages are
+
+∀xv∈Dom⁡(v),μv→a(xv)=P(Xv)∏a∗∈N(v)∖{a}μa∗→v(xv).
+where P(Xv) is the prior error probability on variable v,
+
+∀xv∈Dom⁡(v),μa→v(xv)=∑𝐱'a:x'v=xvδ(syndrome(𝐱'v)=𝐬)∏v∗∈N(a)∖{v}μv∗→a(x'v∗).
+This syndrome-based decoder doesn't require information on the received bits, thus can be adapted to quantum codes, where the only information is the measurement syndrome.
+In the binary case, xi∈{0,1}, those messages can be simplified to cause an exponential reduction of 2|{v}|+|N(v)| in the complexity.
+Define log-likelihood ratio lv=log⁡uv→a(xv=0)uv→a(xv=1), La=log⁡ua→v(xv=0)ua→v(xv=1), then
+
+v→a:lv=lv(0)+∑a∗∈N(v)∖{a}(La∗)
+a→v:La=(−1)sa2tanh−1∏v∗∈N(a)∖{v}tanh⁡(lv∗/2)
+where lv(0)=log⁡P(xv=0)P(xv=1)=const
+The posterior log-likelihood ratio can be estimated as lv=lv(0)+∑a∈N(v)(La)

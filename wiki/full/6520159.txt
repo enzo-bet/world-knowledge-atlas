@@ -1,0 +1,484 @@
+In mathematics, the Fourier transform (FT) is an integral transform that takes a function as input and outputs another function that describes the extent to which various frequencies are present in the original function. The output of the transform is a complex valued function of frequency. The term Fourier transform refers to both the mathematical operation and to this complex-valued function. When a distinction needs to be made, the output of the operation is sometimes called the frequency domain representation of the original function. The Fourier transform is analogous to decomposing the sound of a musical chord into the intensities of its constituent pitches.
+
+Functions that are localized in the time domain have Fourier transforms that are spread out across the frequency domain and vice versa, a phenomenon known as the uncertainty principle. The critical case for this principle is the Gaussian function, of substantial importance in probability theory and statistics as well as in the study of physical phenomena exhibiting normal distribution  (e.g., diffusion). The Fourier transform of a Gaussian function is another Gaussian function. Joseph Fourier introduced sine and cosine transforms (which correspond to the imaginary and real components of the modern Fourier transform) in his study of heat transfer, where Gaussian functions appear as solutions of the heat equation.
+The Fourier transform can be formally defined as an improper Riemann integral, making it an integral transform, although this definition is not suitable for many applications requiring a more sophisticated integration theory. For example, many relatively simple applications use the Dirac delta function, which can be treated formally as if it were a function, but the justification requires a mathematically more sophisticated viewpoint.
+The Fourier transform can also be generalized to functions of several variables on Euclidean space, sending a function of 3-dimensional "position space" to a function of 3-dimensional momentum (or a function of space and time to a function of 4-momentum). This idea makes the spatial Fourier transform very natural in the study of waves, as well as in quantum mechanics, where it is important to be able to represent wave solutions as functions of either position or momentum and sometimes both. In general, functions to which Fourier methods are applicable are complex-valued, and possibly vector-valued. Still further generalization is possible to functions on groups, which, besides the original Fourier transform on R or Rn, notably includes the discrete-time Fourier transform (DTFT, group = Z), the discrete Fourier transform (DFT, group = Z mod N) and the Fourier series or circular Fourier transform (group = S1, the unit circle ≈ closed finite interval with endpoints identified). The latter is routinely employed to handle periodic functions. The fast Fourier transform (FFT) is an algorithm for computing the DFT.
+
+
+== Definition ==
+The Fourier transform of a Lebesgue integrable complex-valued function f(x) on the real line is the complex valued function ⁠f^(ξ)⁠ defined by the integral
+
+When f(x) is (Lebesgue) integrable over the whole real line, the above integral converges for all ξ∈ℝ, and f^(ξ) is a uniformly continuous function of ξ which decays to zero as ⁠ξ→∞⁠.
+However, the Fourier transform can also be defined for (generalized) functions for which the Lebesgue integral Eq.1 does not make sense. Interpreting the integral suitably (e.g. as an improper integral for locally integrable functions) extends the Fourier transform to functions that are not necessarily integrable over the whole real line. More generally, the Fourier transform also applies to generalized functions like the Dirac delta (and all other tempered distributions), in which case it is defined by duality rather than an integral.
+First introduced in Fourier's Analytical Theory of Heat, the corresponding inversion formula for functions satisfying sufficient regularity and decay properties is given by the Fourier inversion theorem, i.e., 
+
+The functions f and f^ are referred to as a Fourier transform pair. A common notation for designating transform pairs is:
+f(x) ⟷ℱ f^(ξ).
+For example, the Fourier transform of the delta function is the constant function ⁠1⁠:
+δ(x) ⟷ℱ 1.
+
+
+=== Angular frequency (ω) ===
+When the independent variable (⁠x⁠) represents time (often denoted by ⁠t⁠), the transform variable (⁠ξ⁠) represents frequency (often denoted by ⁠f⁠). For example, if time has the unit second, then frequency has the unit hertz. The transform variable can also be written in terms of angular frequency, ⁠ω=2πξ⁠, with the unit radian per second.
+The substitution ξ=ω2π into Eq.1 produces this convention, where function f^ is relabeled ⁠f^1⁠:
+f^3(ω)≜∫−∞∞f(x)⋅e−iωxdx=f^1(ω2π),f(x)=12π∫−∞∞f^3(ω)⋅eiωxdω.
+Unlike the Eq.1 definition, the Fourier transform is no longer a unitary transformation, and there is less symmetry between the formulas for the transform and its inverse.  Those properties are restored by splitting the 2π factor evenly between the transform and its inverse, which leads to another convention:
+f^2(ω)≜12π∫−∞∞f(x)⋅e−iωxdx=12π  f^1(ω2π),f(x)=12π∫−∞∞f^2(ω)⋅eiωxdω.
+Variations of all three conventions can be created by conjugating the complex-exponential kernel of both the forward and the reverse transform. The signs must be opposites.
+
+
+=== Lebesgue integrable functions ===
+
+A measurable function f:ℝ→ℂ is called (Lebesgue) integrable if the Lebesgue integral of its absolute value is finite:
+‖f‖1=∫ℝ|f(x)|dx<∞.
+If f is Lebesgue integrable then the Fourier transform, given by Eq.1, is well-defined for all ⁠ξ∈ℝ⁠. Furthermore, f^∈L∞∩C0(ℝ) is bounded, uniformly continuous and (by the Riemann–Lebesgue lemma) vanishing at infinity. Here C0(ℝ) denotes the space of continuous functions on ℝ that approach 0 as x approaches positive or negative infinity.
+The space L1(ℝ) is the space of measurable functions for which the norm ‖f‖1 is finite, modulo the equivalence relation of equality almost everywhere.  The Fourier transform on L1(ℝ) is one-to-one.  However, there is no easy characterization of the image, and thus no easy characterization of the inverse transform.  In particular, Eq.2 is no longer valid, as it was stated only under the hypothesis that f(x) was "sufficiently nice" (e.g., f(x) decays with all derivatives).
+While Eq.1 defines the Fourier transform for (complex-valued) functions in ⁠L1(ℝ)⁠, it is not well-defined for other integrability classes, most importantly the space of square-integrable functions ⁠L2(ℝ)⁠. For example, the function f(x)=(1+x2)−1/2 is in L2 but not ∑n=0N−1 and therefore the Lebesgue integral Eq.1 does not exist. However, the Fourier transform on the dense subspace L1∩L2(ℝ)⊂L2(ℝ) admits a unique continuous extension to a unitary operator on ⁠L2(ℝ)⁠. This extension is important in part because, unlike the case of ⁠L1⁠, the Fourier transform is an automorphism of the space ⁠L2(ℝ)⁠.
+In such cases, the Fourier transform can be obtained explicitly by regularizing the integral, and then passing to a limit. In practice, the integral is often regarded as an improper integral instead of a proper Lebesgue integral, but sometimes for convergence one needs to use weak limit or principal value instead of the (pointwise) limits implicit in an improper integral. Titchmarsh (1986) and Dym & McKean (1985) each give three rigorous ways of extending the Fourier transform to square integrable functions using this procedure.  A general principle in working with the L2 Fourier transform is that finite linear combinations of Gaussians are dense in ⁠L1∩L2⁠, and the various features of the Fourier transform, such as its unitarity, are easily inferred for Gaussians.  Many of the  properties of the Fourier transform can then be proven from two facts about Gaussians:
+
+that e−πx2 is its own Fourier transform; and
+that the Gaussian integral ⁠∫−∞∞e−πx2dx=1⁠.
+A feature of the L1 Fourier transform is that it is a homomorphism of Banach algebras from L1 equipped with the convolution operation to the Banach algebra of continuous functions under the L∞ (supremum) norm.  The conventions chosen in this article are those of harmonic analysis, such that the Fourier transform is both unitary on ⁠L2⁠ and an algebra homomorphism from ⁠1⁠ to ⁠L∞⁠, without renormalizing the Lebesgue measure.
+
+
+== Background ==
+
+
+=== History ===
+
+In 1822, Fourier claimed (see Joseph Fourier § The Analytic Theory of Heat) that any function, whether continuous or discontinuous, can be expanded into a series of sines. That important work was corrected and expanded upon by others to provide the foundation for the various forms of the Fourier transform used since.
+
+
+=== Complex sinusoids ===
+
+In general, the coefficients f^(ξ) are complex numbers, which have two equivalent forms (see Euler's formula):
+f^(ξ)=Aeiθ⏟polar coordinate form=Acos⁡(θ)+iAsin⁡(θ)⏟rectangular coordinate form.
+The product with ei2πξx (Eq.2) has these forms:
+f^(ξ)⋅ei2πξx=Aeiθ⋅ei2πξx=Aei(2πξx+θ)⏟polar coordinate form=Acos⁡(2πξx+θ)+iAsin⁡(2πξx+θ)⏟rectangular coordinate form,
+which conveys both amplitude and phase of frequency ⁠ξ⁠. Likewise, the intuitive interpretation of Eq.1 is that multiplying f(x) by e−i2πξx has the effect of subtracting ξ from every frequency component of function ⁠f(x)⁠. Only the component that was at frequency ξ can produce a non-zero value of the infinite integral, because (at least formally) all the other shifted components are oscillatory and integrate to zero (see § Example).
+It is noteworthy how easily the product was simplified using the polar form, and how easily the rectangular form was deduced by an application of Euler's formula.
+
+
+=== Negative frequency ===
+
+Euler's formula introduces the possibility of negative ⁠ξ⁠. Eq.1 is defined ⁠∀ξ∈ℝ⁠.  Only certain complex-valued f(x) have transforms ⁠f^=0, ∀ ξ<0⁠. (See Analytic signal; a simple example is ⁠ei2πξ0x (ξ0>0)⁠.) But negative frequency is necessary to characterize all other complex-valued ⁠f(x)⁠, found in signal processing, partial differential equations, radar, nonlinear optics, quantum mechanics, and others.
+For a real-valued ⁠f(x)⁠,  Eq.1 has the symmetry property f^(−ξ)=f^∗(ξ)  (see § Conjugation below). This redundancy enables Eq.2 to distinguish f(x)=cos⁡(2πξ0x) from ⁠ei2πξ0x⁠.  But it cannot determine the actual sign of ⁠ξ0⁠, because cos⁡(2πξ0x) and cos⁡(2π(−ξ0)x) are indistinguishable on just the real numbers line.
+
+
+=== Fourier transform for periodic functions ===
+The Fourier transform of a periodic function cannot be defined using the integral formula directly.  In order for integral in Eq.1 to be defined the function must be absolutely integrable.  Instead it is common to use Fourier series.  It is possible to extend the definition to include periodic functions by viewing them as tempered distributions.
+This makes it possible to see a connection between the Fourier series and the Fourier transform for periodic functions that have a convergent Fourier series.  If f(x) is a periodic function, with period ⁠P⁠, that has a convergent Fourier series, then:
+f^(ξ)=∑n=−∞∞cn⋅δ(ξ−nP),
+where cn are the Fourier series coefficients of ⁠f⁠, and δ is the Dirac delta function.  In other words, the Fourier transform is a Dirac comb function whose teeth are multiplied by the Fourier series coefficients.
+
+
+=== Sampling the Fourier transform ===
+
+The Fourier transform of an integrable function f can be sampled at regular intervals of arbitrary length ⁠1/P⁠. These samples can be deduced from one cycle of a periodic function ⁠fP⁠, which has Fourier series coefficients proportional to those samples by the Poisson summation formula:
+fP(x)≜∑n=−∞∞f(x+nP)=1P∑k=−∞∞f^(kP)ei2πkPx,∀k∈ℤ.
+The integrability of f ensures the periodic summation converges.  Therefore, the samples f^(kP) can be determined by Fourier series analysis:
+f^(kP)=∫PfP(x)⋅e−i2πkPxdx.
+When f(x) has compact support, fP(x) has a finite number of terms within the interval of integration.  When f(x) does not have compact support, numerical evaluation of fP(x) requires an approximation, such as tapering f(x) or truncating the number of terms.
+
+
+== Units ==
+
+The frequency variable must have inverse units to the units of the original function's domain (typically named t or ⁠x⁠). For example, if t is measured in seconds, ξ should be in cycles per second or hertz. If the scale of time is in units of 2π seconds, then another Greek letter ω is typically used instead to represent angular frequency (where ⁠ω=2πξ⁠) in units of radians per second. If using x for units of length, then ξ must be in inverse length, e.g., wavenumbers. That is to say, there are two versions of the real line: one that is the range of t and measured in units of ⁠t⁠, and the other that is the range of ξ and measured in inverse units to the units of ⁠t⁠. These two distinct versions of the real line cannot be equated with each other. Therefore, the Fourier transform goes from one space of functions to a different space of functions: functions that have a different domain of definition.
+In general, ξ must always be taken to be a linear form on the space of its domain, which is to say that the second real line is the dual space of the first real line. (See the article Linear algebra for a more formal explanation and for more details.) This point of view becomes essential in generalizations of the Fourier transform to general symmetry groups, including the case of Fourier series.
+That there is no one preferred way (often, one says "no canonical way") to compare the two versions of the real line that are involved in the Fourier transform—fixing the units on one line does not force the scale of the units on the other line—is the reason for the plethora of rival conventions on the definition of the Fourier transform. The various definitions resulting from different choices of units differ by various constants.
+In other conventions, the Fourier transform has i in the exponent instead of −i, and vice versa for the inversion formula. This convention is common in modern physics and is the default for Wolfram Alpha, and does not mean that the frequency has become negative, since there is no canonical definition of positivity for frequency of a complex wave. It simply means that f^(ξ) is the amplitude of the wave ⁠e−i2πξx⁠ instead of the wave ei2πξx (the former, with its minus sign, is often seen in the time dependence for sinusoidal plane-wave solutions of the electromagnetic wave equation, or in the time dependence for quantum wave functions). Many of the identities involving the Fourier transform remain valid in those conventions, provided all terms that explicitly involve i have it replaced by −i.  In electrical engineering the letter j is typically used for the imaginary unit instead of i because i is used for current.
+When using dimensionless units, the constant factors might not be written in the transform definition. For instance, in probability theory, the characteristic function Φ of the probability density function ⁠f⁠ of a random variable ⁠X⁠ of continuous type is defined without a negative sign in the exponential, and since the units of ⁠x⁠ are ignored, there is no ⁠2π⁠ either:
+φ(λ)=∫−∞∞f(x)eiλxdx.
+In probability theory and mathematical statistics, the use of the Fourier—Stieltjes transform is preferred, because many random variables are not of continuous type, and do not possess a density function, and one must treat not functions but distributions, i.e., measures that possess "atoms".
+From the higher point of view of group characters, which is much more abstract, all these arbitrary choices disappear, as will be explained in the later section of this article, which treats the notion of the Fourier transform of a function on a locally compact abelian group.
+
+
+== Properties ==
+Let f(x) and h(x) represent integrable functions Lebesgue-measurable on the real line satisfying:
+∫−∞∞|f(x)|dx<∞.
+We denote the Fourier transforms of these functions as f^(ξ) and h^(ξ) respectively.
+
+
+=== Basic properties ===
+The Fourier transform has the following basic properties:
+
+
+==== Linearity ====
+a f(x)+b h(x)  ⟺ℱ  a f^(ξ)+b h^(ξ); a,b∈ℂ
+
+
+==== Time shifting ====
+f(x−x0)  ⟺ℱ  e−i2πx0ξ f^(ξ); x0∈ℝ
+
+
+==== Frequency shifting ====
+ei2πξ0xf(x)  ⟺ℱ  f^(ξ−ξ0); ξ0∈ℝ
+
+
+==== Time scaling ====
+f(ax)  ⟺ℱ  1|a|f^(ξa); a≠0
+The case a=−1 leads to the time-reversal property:
+f(−x)  ⟺ℱ  f^(−ξ)
+
+
+==== Symmetry ====
+When the real and imaginary parts of a complex function are decomposed into their even and odd parts, there are four components, denoted below by the subscripts RE, RO, IE, and IO.  And there is a one-to-one mapping between the four components of a complex time function and the four components of its complex frequency transform:
+
+𝖳𝗂𝗆𝖾 𝖽𝗈𝗆𝖺𝗂𝗇f=fRE+fRO+i fIE+i fIO⏟⇕ℱ⇕ℱ  ⇕ℱ  ⇕ℱ  ⇕ℱ𝖥𝗋𝖾𝗊𝗎𝖾𝗇𝖼𝗒 𝖽𝗈𝗆𝖺𝗂𝗇f^=f^RE+i f^IO⏞+i f^IE+f^RO
+From this, various relationships are apparent, for example:
+
+The transform of a real-valued function (⁠fRE+fRO⁠) is the conjugate symmetric function ⁠f^RE+i f^IO⁠.  Conversely, a conjugate symmetric transform implies a real-valued time-domain.
+The transform of an imaginary-valued function (⁠i fIE+i fIO⁠) is the conjugate antisymmetric function ⁠f^RO+i f^IE⁠, and the converse is true.
+The transform of a conjugate symmetric function (fRE+i fIO) is the real-valued function ⁠f^RE+f^RO⁠, and the converse is true.
+The transform of a conjugate antisymmetric function (fRO+i fIE) is the imaginary-valued function ⁠i f^IE+i f^IO⁠, and the converse is true.
+
+
+==== Conjugation ====
+(f(x))∗  ⟺ℱ  (f^(−ξ))∗
+(Note: the ⁠∗⁠ denotes complex conjugation.)
+In particular, if f is real, then f^ is conjugate symmetric (a.k.a. Hermitian function):
+f^(−ξ)=(f^(ξ))∗.
+If f is purely imaginary, then f^ is odd symmetric:
+f^(−ξ)=−(f^(ξ))∗.
+
+
+==== Real and imaginary parts ====
+Re⁡{f(x)}  ⟺ℱ  12(f^(ξ)+(f^(−ξ))∗)
+Im⁡{f(x)}  ⟺ℱ  12i(f^(ξ)−(f^(−ξ))∗)
+
+
+==== Zero frequency component ====
+Substituting ξ=0 in the definition, we obtain:
+f^(0)=∫−∞∞f(x)dx.
+The integral of f over its domain is the total mass or DC bias of the function.
+
+
+=== Uniform continuity and the Riemann–Lebesgue lemma ===
+
+The Fourier transform may be defined in some cases for non-integrable functions, but the Fourier transforms of integrable functions have several strong properties.
+The Fourier transform f^ of any integrable function f is uniformly continuous and
+‖f^‖∞≤‖f‖1
+By the Riemann–Lebesgue lemma,
+f^(ξ)→0 as |ξ|→∞.
+However, f^ need not be integrable. For example, the Fourier transform of the rectangular function, which is integrable, is the sinc function, which is not Lebesgue integrable, because its improper integrals behave analogously to the alternating harmonic series, in converging to a sum without being absolutely convergent.
+It is not generally possible to write the inverse transform as a Lebesgue integral. However, when both f and f^ are integrable, the inverse equality
+f(x)=∫−∞∞f^(ξ)ei2πxξdξ holds for almost every x.  As a result, the Fourier transform is injective on L1(R).
+
+
+=== Plancherel theorem and Parseval's theorem ===
+
+Let ⁠f(x)⁠ and ⁠g(x)⁠ be integrable, and let ⁠f^⁠ and ⁠g^⁠ be their Fourier transforms. If ⁠f(x)⁠ and ⁠g(x)⁠ are also square-integrable, then the Parseval formula follows:
+⟨f,g⟩L2=∫−∞∞f(x)g(x)‾dx=∫−∞∞f^(ξ)g^(ξ)‾dξ,
+where the bar denotes complex conjugation.
+The Plancherel theorem, which follows from the above, states that
+‖f‖L22=∫−∞∞|f(x)|2dx=∫−∞∞|f^(ξ)|2dξ.
+Plancherel's theorem makes it possible to extend the Fourier transform, by a continuity argument, to a unitary operator on ⁠L2(ℝ)⁠. On ⁠L1(ℝ)∩L2(ℝ)⁠, this extension agrees with original Fourier transform defined on ⁠L1(ℝ)⁠, thus enlarging the domain of the Fourier transform to ⁠L1(ℝ)+L2(ℝ)⁠ (and consequently to ⁠Lp(ℝ)⁠ for ⁠1≤p≤2⁠). Plancherel's theorem has the interpretation in the sciences that the Fourier transform preserves the energy of the original quantity. The terminology of these formulas is not quite standardised. Parseval's theorem was proved only for Fourier series, and was first proved by Lyapunov. But Parseval's formula makes sense for the Fourier transform as well, and so even though in the context of the Fourier transform it was proved by Plancherel, it is still often referred to as Parseval's formula, or Parseval's relation, or even Parseval's theorem.
+See Pontryagin duality for a general formulation of this concept in the context of locally compact abelian groups.
+
+
+=== Convolution theorem ===
+
+The Fourier transform translates between convolution and multiplication of functions. If ⁠f(x)⁠ and ⁠g(x)⁠ are integrable functions with Fourier transforms ⁠f^⁠ and ⁠g^(ξ)⁠ respectively, then the Fourier transform of the convolution is given by the product of the Fourier transforms ⁠f^⁠ and ⁠g^⁠ (under other conventions for the definition of the Fourier transform a constant factor may appear).
+This means that if:
+h(x)=(f∗g)(x)=∫−∞∞f(y)g(x−y)dy,
+where ∗ denotes the convolution operation, then:
+h^(ξ)=f^(ξ)g^(ξ).
+In linear time invariant (LTI) system theory, it is common to interpret ⁠g(x)⁠ as the impulse response of an LTI system with input ⁠f(x)⁠ and output ⁠h(x)⁠, since substituting the unit impulse for ⁠f(x)⁠ yields ⁠h(x)=g(x)⁠. In this case, ⁠g^(ξ)⁠ represents the frequency response of the system.
+Conversely, if ⁠f(x)⁠ can be decomposed as the product of two square integrable functions ⁠p(x)⁠ and ⁠q(x)⁠, then the Fourier transform of ⁠f(x)⁠ is given by the convolution of the respective Fourier transforms ⁠p^(ξ)⁠ and ⁠q^(ξ)⁠.
+
+
+=== Cross-correlation theorem ===
+
+In an analogous manner, it can be shown that if ⁠h(x)⁠ is the cross-correlation of ⁠f(x)⁠ and ⁠g(x)⁠:
+h(x)=(f⋆g)(x)=∫−∞∞f(y)‾g(x+y)dy
+then the Fourier transform of ⁠h(x)⁠ is:
+h^(ξ)=f^(ξ)‾g^(ξ).
+As a special case, the autocorrelation of function ⁠f(x)⁠ is:
+h(x)=(f⋆f)(x)=∫−∞∞f(y)‾f(x+y)dy
+for which
+h^(ξ)=f^(ξ)‾f^(ξ)=|f^(ξ)|2.
+
+
+=== Differentiation ===
+Suppose f(x) is differentiable almost everywhere, and both ⁠f⁠ and its derivative ⁠f′⁠ are integrable (in ⁠L1(ℝ)⁠). Then the Fourier transform of the derivative is given by
+f′^(ξ)=ℱ{ddxf(x)}=i2πξf^(ξ).
+More generally, the Fourier transformation of the ⁠n⁠th derivative ⁠f(n)⁠ is given by
+f(n)^(ξ)=ℱ{dndxnf(x)}=(i2πξ)nf^(ξ).
+Analogously, ⁠ℱ−1{dndξnf^(ξ)}=(−i2πx)nf(x)⁠, so ⁠ℱ{xnf(x)}=(i2π)ndndξnf^(ξ)⁠.
+By applying the Fourier transform and using these formulas, some ordinary differential equations can be transformed into algebraic equations, which are much easier to solve. These formulas also give rise to the rule of thumb "⁠f(x)⁠ is smooth if and only if ⁠f^(ξ)⁠ quickly falls to ⁠0⁠ for ⁠|ξ|→∞⁠". By using the analogous rules for the inverse Fourier transform, one can also say "⁠f(x)⁠ quickly falls to ⁠0⁠ for ⁠|x|→∞⁠ if and only if ⁠f^(ξ)⁠ is smooth".
+
+
+=== Eigenfunctions ===
+
+The Fourier transform is a linear transform that has eigenfunctions obeying ⁠ℱ[ψ]=λψ⁠, with ⁠λ∈ℂ⁠.
+A set of eigenfunctions is found by noting that the homogeneous differential equation 
+[U(12πddx)+U(x)]ψ(x)=0 
+leads to eigenfunctions ψ(x) of the Fourier transform ℱ as long as the form of the equation remains invariant under Fourier transform. In other words, every solution ψ(x) and its Fourier transform ψ^(ξ) obey the same equation. Assuming uniqueness of the solutions, every solution ψ(x) must therefore be an eigenfunction of the Fourier transform. The form of the equation remains unchanged under Fourier transform if U(x) can be expanded in a power series in which for all terms the same factor of either one of ⁠±1⁠, ⁠±i⁠ arises from the factors in introduced by the differentiation rules upon Fourier transforming the homogeneous differential equation because this factor may then be cancelled. The simplest allowable U(x)=x leads to the standard normal distribution.
+More generally, a set of eigenfunctions is also found by noting that the differentiation rules imply that the ordinary differential equation 
+[W(i2πddx)+W(x)]ψ(x)=Cψ(x)
+with C constant and W(x) being a non-constant even function remains invariant in form when applying the Fourier transform ℱ to both sides of the equation. The simplest example is provided by ⁠W(x)=x2⁠, which is equivalent to considering the Schrödinger equation for the quantum harmonic oscillator. The corresponding solutions provide an important choice of an orthonormal basis for L2(R) and are given by the "physicist's" Hermite functions. Equivalently one may use
+ψn(x)=24n!e−πx2Hen(2xπ),
+where ⁠Hen(x)⁠ are the "probabilist's" Hermite polynomials, defined as
+Hen(x)=(−1)ne12x2(ddx)ne−12x2.
+Under this convention for the Fourier transform, we have that
+ψ^n(ξ)=(−i)nψn(ξ).
+In other words, the Hermite functions form a complete orthonormal system of eigenfunctions for the Fourier transform on ⁠L2(ℝ)⁠. However, this choice of eigenfunctions is not unique. Because of ℱ4=id there are only four different eigenvalues of the Fourier transform (the fourth roots of unity ⁠±1⁠ and ⁠±i⁠) and any linear combination of eigenfunctions with the same eigenvalue gives another eigenfunction. As a consequence of this, it is possible to decompose L2(R) as a direct sum of four spaces H0, H1, H2, and H3 where the Fourier transform acts on Hk simply by multiplication by ik.
+Since the complete set of Hermite functions ψn provides a resolution of the identity they diagonalize the Fourier operator, i.e. the Fourier transform can be represented by such a sum of terms weighted by the above eigenvalues, and these sums can be explicitly summed:
+ℱ[f](ξ)=∫dxf(x)∑n≥0(−i)nψn(x)ψn(ξ) .
+This approach to define the Fourier transform was first proposed by Norbert Wiener. Among other properties, Hermite functions decrease exponentially fast in both frequency and time domains, and they are thus used to define a generalization of the Fourier transform, namely the fractional Fourier transform used in time–frequency analysis. In physics, this transform was introduced by Edward Condon. This change of basis becomes possible because the Fourier transform is a unitary transform when using the right conventions. Consequently, under the proper conditions it may be expected to result from a self-adjoint generator N via
+ℱ[ψ]=e−itNψ.
+The operator N is the number operator of the quantum harmonic oscillator written as
+N≡14π(2πx−∂∂x)(2πx+∂∂x)=−14π∂2∂x2+πx2−12.
+It can be interpreted as the generator of fractional Fourier transforms for arbitrary values of t, and of the conventional continuous Fourier transform ℱ for the particular value ⁠t=π/2⁠, with the Mehler kernel implementing the corresponding active transform. The eigenfunctions of N are the Hermite functions ⁠ψn(x)⁠, which are therefore also eigenfunctions of ⁠ℱ⁠.
+Upon extending the Fourier transform to distributions the Dirac comb is also an eigenfunction of the Fourier transform.
+
+
+=== Inversion and periodicity ===
+
+Under suitable conditions on the function ⁠f⁠, it can be recovered from its Fourier transform ⁠f^⁠. Indeed, denoting the Fourier transform operator by ⁠ℱ⁠, so ⁠ℱf:=f^⁠, then for suitable functions, applying the Fourier transform twice simply flips the function: ⁠(ℱ2f)(x)=f(−x)⁠, which can be interpreted as "reversing time". Since reversing time is two-periodic, applying this twice yields ⁠ℱ4(f)=f⁠, so the Fourier transform operator is four-periodic, and similarly the inverse Fourier transform can be obtained by applying the Fourier transform three times: ⁠ℱ3(f^)=f⁠. In particular the Fourier transform is invertible (under suitable conditions).
+More precisely, defining the parity operator 𝒫 such that ⁠(𝒫f)(x)=f(−x)⁠, we have:
+ℱ0=id,ℱ1=ℱ,ℱ2=𝒫,ℱ3=ℱ−1=𝒫∘ℱ=ℱ∘𝒫,ℱ4=id
+These equalities of operators require careful definition of the space of functions in question, defining equality of functions (equality at every point? equality almost everywhere?) and defining equality of operators – that is, defining the topology on the function space and operator space in question. These are not true for all functions, but are true under various conditions, which are the content of the various forms of the Fourier inversion theorem.
+This fourfold periodicity of the Fourier transform is similar to a rotation of the plane by 90°, particularly as the two-fold iteration yields a reversal, and in fact this analogy can be made precise. While the Fourier transform can simply be interpreted as switching the time domain and the frequency domain, with the inverse Fourier transform switching them back, more geometrically it can be interpreted as a rotation by 90° in the time–frequency domain (considering time as the ⁠x⁠-axis and frequency as the ⁠y⁠-axis), and the Fourier transform can be generalized to the fractional Fourier transform, which involves rotations by other angles. This can be further generalized to linear canonical transformations, which can be visualized as the action of the special linear group SL2(R) on the time–frequency plane, with the preserved symplectic form corresponding to the uncertainty principle, below. This approach is particularly studied in signal processing, under time–frequency analysis.
+
+
+=== Connection with the Heisenberg group ===
+The Heisenberg group is a certain group of unitary operators on the Hilbert space L2(R) of square integrable complex valued functions f on the real line, generated by the translations (Ty f)(x) = f (x + y) and multiplication by ei2πξx, (Mξ f)(x) = ei2πξx f (x). These operators do not commute, as their (group) commutator is
+(Mξ−1Ty−1MξTyf)(x)=ei2πξyf(x),
+which is multiplication by the constant (independent of x) ei2πξy ∈ U(1) (the circle group of unit modulus complex numbers). As an abstract group, the Heisenberg group is the three-dimensional Lie group of triples (x, ξ, z) ∈ R2 × U(1), with the group law
+(x1,ξ1,t1)⋅(x2,ξ2,t2)=(x1+x2,ξ1+ξ2,t1t2e−2iπx1ξ2).
+Denote the Heisenberg group by H1. The above procedure describes not only the group structure, but also a standard unitary representation of H1 on a Hilbert space, which we denote by ρ : H1 → B(L2(R)). Define the linear automorphism of R2 by
+J(xξ)=(−ξx)
+so that J2 = −I. This J can be extended to a unique automorphism of H1:
+j(x,ξ,t)=(−ξ,x,te−i2πξx).
+According to the Stone–von Neumann theorem, the unitary representations ρ and ρ ∘ j are unitarily equivalent, so there is a unique intertwiner W ∈ U(L2(R)) such that
+ρ∘j=WρW∗.
+This operator W is the Fourier transform.
+Many of the standard properties of the Fourier transform are immediate consequences of this more general framework. For example, the square of the Fourier transform, W2, is an intertwiner associated with J2 = −I, and so we have (W2f)(x) = f (−x) is the reflection of the original function f.
+
+
+== Complex domain ==
+The integral for the Fourier transform
+f^(ξ)=∫−∞∞e−2iπtξf(t)dt
+can be studied for complex values of its argument ξ. Depending on the properties of f, this might not converge off the real axis at all, or it might converge to a complex analytic function for all values of ξ = σ + iτ, or something in between.
+The Paley–Wiener theorem says that f is smooth (i.e., n-times differentiable for all positive integers n) and compactly supported if and only if f̂ (σ + iτ) is a holomorphic function for which there exists a constant a > 0 such that for any integer n ≥ 0,
+|ξnf^(ξ)|≤Cne2πa|τ|
+for some constant C_n. (In this case, f is supported on [−a, a].) This can be expressed by saying that f̂ is an entire function that is rapidly decreasing in σ (for fixed τ) and of exponential growth in τ (uniformly in σ).
+(If f is not smooth, but only L2, a corresponding version holds with the rapid-decrease condition replaced by the appropriate L2 condition.) The space of such functions of a complex variable is called the Paley–Wiener space. This theorem has been generalised to semisimple Lie groups.
+If f is supported on the half-line t ≥ 0, then f is said to be "causal" because the impulse response function of a physically realisable filter must have this property, as no effect can precede its cause. Paley and Wiener showed that then, under suitable integrability hypotheses, f̂ extends to a holomorphic function on the complex lower half-plane τ < 0 that tends to zero as τ goes to −∞. A simple converse in this form is false; precise converses require additional growth or Hardy-space hypotheses.
+
+
+=== Laplace transform ===
+
+The Fourier transform f̂(ξ) is related to the Laplace transform F(s), which is also used for the solution of differential equations and the analysis of filters.
+It may happen that a function f for which the Fourier integral does not converge on the real axis at all nevertheless has a complex Fourier transform defined in some region of the complex plane.
+For example, if f is causal and of exponential growth, i.e.,
+f(t)=0(t<0),|f(t)|<Ceat(t≥0)
+for some constants C, a ≥ 0, then
+f^(iτ)=∫0∞e2πτtf(t)dt,
+convergent for all 2πτ < −a, is a one-sided Laplace transform of f.
+The usual one-sided version of the Laplace transform is
+F(s)=∫0∞f(t)e−stdt.
+If f is causal and the integrals converge, then ⁠f^(iτ)=F(−2πτ)⁠. Thus, extending the Fourier transform to the complex domain means it includes the Laplace transform as a special case in the case of causal functions—but with the change of variable s = i2πξ.
+From another, perhaps more classical viewpoint, the Laplace transform by its form involves an additional exponential regulating term that lets it converge outside of the imaginary line where the Fourier transform is defined. As such it can converge for functions and integrals with at most exponential growth in the regulated direction, whereas the original Fourier decomposition cannot, enabling analysis of systems with divergent or critical elements. Two particular examples from linear signal processing are the construction of allpass filter networks from critical comb and mitigating filters via exact pole-zero cancellation on the unit circle. Such designs are common in audio processing, where highly nonlinear phase response is sought for, as in reverb.
+Furthermore, when extended pulselike impulse responses are sought for signal processing work, the easiest way to produce them is to have one circuit that produces a divergent time response, and then to cancel its divergence through a delayed opposite and compensatory response. There, only the delay circuit in-between admits a classical Fourier description, which is critical. Both the circuits to the side are unstable, and do not admit a convergent Fourier decomposition. However, they do admit a Laplace domain description, with compatible half-planes of convergence in the complex plane (or in the discrete case, the Z-plane), wherein their effects cancel.
+In modern mathematics the Laplace transform is conventionally subsumed under the aegis of Fourier methods. Both of them are subsumed by the far more general, and more abstract, idea of harmonic analysis.
+
+
+=== Inversion ===
+Still with ⁠ξ=σ+iτ⁠, if f^ is complex analytic for a ≤ τ ≤ b and has sufficient decay in horizontal strips, then
+∫−∞∞f^(σ+ia)ei2π(σ+ia)tdσ=∫−∞∞f^(σ+ib)ei2π(σ+ib)tdσ
+by Cauchy's integral theorem. Therefore, the Fourier inversion formula can use integration along different lines, parallel to the real axis.
+Theorem: If f(t) = 0 for t < 0, and |f(t)| < Ceat for some constants C, a > 0 and t ≥ 0, then
+f(t)=∫−∞∞f^(σ+iτ)ei2π(σ+iτ)tdσ,
+for any τ < −⁠a/2π⁠, under the usual hypotheses for Fourier inversion.
+This theorem implies the Mellin inversion formula for the Laplace transformation,
+f(t)=1i2π∫b−i∞b+i∞F(s)estds
+for any b > a, where F(s) is the Laplace transform of f(t).
+The hypotheses can be weakened, as in standard Fourier inversion results, to f(t) e−at being L1, provided that f be of bounded variation in a closed neighborhood of t (cf. Dini test), the value of f at t be taken to be the arithmetic mean of the left and right limits, and that the integrals be taken in the sense of Cauchy principal values.
+L2 versions of these inversion formulas are also available.
+
+
+== Fourier transform on Euclidean space ==
+The Fourier transform can be defined in any arbitrary number of dimensions n. As with the one-dimensional case, there are many conventions. For an integrable function f(x), this article takes the definition:
+f^(𝝃)=ℱ(f)(𝝃)=∫ℝnf(𝐱)e−i2π𝝃⋅𝐱d𝐱
+where x and ξ are n-dimensional vectors, and x · ξ is the dot product of the vectors. Alternatively, ξ can be viewed as belonging to the dual vector space ⁠ℝn⋆⁠, in which case the dot product becomes the contraction of x and ξ, usually written as ⟨x, ξ⟩.
+All of the basic properties listed above hold for the n-dimensional Fourier transform, as do Plancherel's and Parseval's theorem. When the function is integrable, the Fourier transform is still uniformly continuous and the Riemann–Lebesgue lemma holds.
+
+
+=== Uncertainty principle ===
+
+Generally speaking, the more concentrated f(x) is, the more spread out its Fourier transform f̂(ξ) must be. In particular, the scaling property of the Fourier transform may be seen as saying: if we squeeze a function in x, its Fourier transform stretches out in ξ. It is not possible to arbitrarily concentrate both a function and its Fourier transform.
+The trade-off between the compaction of a function and its Fourier transform can be formalized in the form of an uncertainty principle by viewing a function and its Fourier transform as conjugate variables with respect to the symplectic form on the time–frequency domain: from the point of view of the linear canonical transformation, the Fourier transform is rotation by 90° in the time–frequency domain, and preserves the symplectic form.
+Suppose f(x) is an integrable and square-integrable function. Without loss of generality, assume that f(x) is normalized:
+∫−∞∞|f(x)|2dx=1.
+It follows from the Plancherel theorem that f̂(ξ) is also normalized.
+The spread around x = 0 may be measured by the dispersion about zero defined by
+D0(f)=∫−∞∞x2|f(x)|2dx.
+In probability terms, this is the second moment of |f(x)|2 about zero.
+The uncertainty principle states that, if f(x) is absolutely continuous and the functions x·f(x) and f′(x) are square integrable, then
+D0(f)D0(f^)≥116π2.
+The equality is attained only in the case
+f(x)=C1e−πx2σ2∴f^(ξ)=σC1e−πσ2ξ2
+where σ > 0 is arbitrary and C1 = ⁠4√2/√σ⁠ so that f is L2-normalized. In other words, where f is a (normalized) Gaussian function with variance σ2/2π, centered at zero, and its Fourier transform is a Gaussian function with variance σ−2/2π.  Gaussian functions are examples of Schwartz functions (see the discussion on tempered distributions below).
+In fact, this inequality implies that:
+(∫−∞∞(x−x0)2|f(x)|2dx)(∫−∞∞(ξ−ξ0)2|f^(ξ)|2dξ)≥116π2,∀x0,ξ0∈ℝ.
+In quantum mechanics, the momentum and position wave functions are Fourier transform pairs, up to a factor of the Planck constant. With this constant properly taken into account, the inequality above becomes the statement of the Heisenberg uncertainty principle.
+A stronger uncertainty principle is the Hirschman uncertainty principle, which is expressed as:
+H(|f|2)+H(|f^|2)≥log⁡(e2)
+where H(p) is the differential entropy of the probability density function p(x):
+H(p)=−∫−∞∞p(x)log⁡(p(x))dx
+where the logarithms may be in any base that is consistent. The equality is attained for a Gaussian, as in the previous case.
+
+
+=== Sine and cosine transforms ===
+
+Fourier's original formulation of the transform did not use complex numbers, but rather sines and cosines. Statisticians and others still use this form. An absolutely integrable function f for which Fourier inversion holds can be expanded in terms of genuine frequencies (avoiding negative frequencies, which are sometimes considered hard to interpret physically) λ by
+f(t)=∫0∞(a(λ)cos⁡(2πλt)+b(λ)sin⁡(2πλt))dλ.
+This is called an expansion as a trigonometric integral, or a Fourier integral expansion. The coefficient functions a and b can be found by using variants of the Fourier cosine transform and the Fourier sine transform (the normalisations are, again, not standardised):
+a(λ)=2∫−∞∞f(t)cos⁡(2πλt)dt
+and
+b(λ)=2∫−∞∞f(t)sin⁡(2πλt)dt.
+Older literature refers to the two transform functions, the Fourier cosine transform, a, and the Fourier sine transform, b.
+The function f can be recovered from the sine and cosine transform using
+f(t)=2∫0∞∫−∞∞f(τ)cos⁡(2πλ(τ−t))dτdλ.
+together with trigonometric identities. This is referred to as Fourier's integral formula.
+
+
+=== Spherical harmonics ===
+Let the set of homogeneous harmonic polynomials of degree k on Rn be denoted by Ak. The set Ak consists of the solid spherical harmonics of degree k. The solid spherical harmonics play a similar role in higher dimensions to the Hermite polynomials in dimension one. Specifically, if f(x) = e−π|x|2P(x) for some P(x) in Ak, then ⁠f^(ξ)=i−kf(ξ)⁠. Let the set Hk be the closure in L2(Rn) of linear combinations of functions of the form f(|x|)P(x) where P(x) is in Ak. The space L2(Rn) is then a direct sum of the spaces Hk and the Fourier transform maps each space Hk to itself and it is possible to characterize the action of the Fourier transform on each space Hk.
+Let f(x) = f0(|x|)P(x) (with P(x) in Ak), then
+f^(ξ)=F0(|ξ|)P(ξ)
+where
+F0(r)=2πi−kr−n+2k−22∫0∞f0(s)Jn+2k−22(2πrs)sn+2k2ds.
+Here J(n + 2k − 2)/2 denotes the Bessel function of the first kind with order ⁠n + 2k − 2/2⁠. When k = 0 this gives a useful formula for the Fourier transform of a radial function. This is essentially the Hankel transform. Moreover, there is a simple recursion relating the cases n + 2 and n allowing to compute, e.g., the three-dimensional Fourier transform of a radial function from the one-dimensional one.
+
+
+=== Restriction problems ===
+
+In higher dimensions it becomes interesting to study restriction problems for the Fourier transform. The Fourier transform of an integrable function is continuous and the restriction of this function to any set is defined. But for a square-integrable function the Fourier transform could be a general class of square integrable functions. As such, the restriction of the Fourier transform of an L2(Rn) function cannot be defined on sets of measure 0. It is still an active area of study to understand restriction problems in Lp for 1 < p < 2. It is possible in some cases to define the restriction of a Fourier transform to a set S, provided S has non-zero curvature. The case when S is the unit sphere in Rn is of particular interest. In this case the Tomas–Stein restriction theorem states that the restriction of the Fourier transform to the unit sphere in Rn is a bounded operator on Lp provided 1 ≤ p ≤ ⁠2n + 2/n + 3⁠.
+One notable difference between the Fourier transform in 1 dimension versus higher dimensions concerns the partial sum operator. Consider an increasing collection of measurable sets ER indexed by R ∈ (0, ∞): such as balls of radius R centered at the origin, or cubes of side 2R. For a given integrable function f, consider the function fR defined by:
+fR(x)=∫ERf^(ξ)ei2πx⋅ξdξ,x∈ℝn.
+Suppose in addition that f ∈ Lp(Rn). For n = 1 and 1 < p < ∞, if one takes ER = (−R, R), then fR converges to f in Lp as R tends to infinity, by the boundedness of the Hilbert transform. Naively one may hope the same holds true for n > 1. In the case that ER is taken to be a cube with side length R, then convergence still holds. Another natural candidate is the Euclidean ball ER = {ξ : |ξ| < R}. In order for this partial sum operator to converge, it is necessary that the multiplier for the unit ball be bounded in Lp(Rn). For n ≥ 2 it is a celebrated theorem of Charles Fefferman that the multiplier for the unit ball is never bounded unless p = 2. In fact, when p ≠ 2, this shows that not only may fR fail to converge to f in Lp, but for some functions f ∈ Lp(Rn), fR is not even an element of Lp.
+
+
+== Fourier transform on function spaces ==
+
+The definition of the Fourier transform naturally extends from L1(ℝ) to ⁠L1(ℝn)⁠. That is, if f∈L1(ℝn) then the Fourier transform 
+ℱ:L1(ℝn)→L∞(ℝn) is given by f(x)↦f^(ξ)=∫ℝnf(x)e−i2πξ⋅xdx,∀ξ∈ℝn.
+This operator is bounded as
+supξ∈ℝn|f^(ξ)|≤∫ℝn|f(x)|dx,
+which shows that its operator norm is bounded by 1. The Riemann–Lebesgue lemma shows that if f∈L1(ℝn) then its Fourier transform actually belongs to the space of continuous functions that vanish at infinity, i.e., ⁠f^∈C0(ℝn)⊂L∞(ℝn)⁠. Furthermore, the image of L1 under ℱ is a strict subset of ⁠C0(ℝn)⁠.
+Similarly to the case of one variable, the Fourier transform can be defined on ⁠L2(ℝn)⁠. The Fourier transform in L2(ℝn) is no longer given by an ordinary Lebesgue integral, although it can be computed by an improper integral, i.e.,
+f^(ξ)=limR→∞∫|x|≤Rf(x)e−i2πξ⋅xdx
+where the limit is taken in the L2 sense.
+Furthermore, ℱ:L2(ℝn)→L2(ℝn) is a unitary operator. For an operator to be unitary it is sufficient to show that it is bijective and preserves the inner product. The Fourier inversion theorem implies that the transform is bijective. Also, for any f, g ∈ L2(Rn) we have
+∫ℝnf(x)ℱg(x)dx=∫ℝnℱf(x)g(x)dx.
+So
+∫ℝnℱf(x)‾ℱg(x)dx=∫ℝnℱ−1f(x)‾ℱg(x)dx=∫ℝnℱℱ−1f(x)‾g(x)dx=∫ℝnf(x)‾g(x)dx
+So the transform preserves the inner product.
+
+
+=== On other Lp ===
+For ⁠1<p<2⁠, the Fourier transform can be defined on Lp(ℝ) by Riesz–Thorin interpolation, which amounts to decomposing such functions into a fat tail part |f|≤1 in L2 plus a fat body part |f|>1 in L1. In each of these spaces, the Fourier transform of a function in Lp(Rn) is in Lq(Rn), where q = ⁠p/p − 1⁠ is the Hölder conjugate of p (by the Hausdorff–Young inequality). However, except for p = 2, the image is not easily characterized. Further extensions become more technical. The Fourier transform of functions in Lp for the range 2 < p < ∞ requires the study of distributions. In fact, it can be shown that there are functions in Lp with p > 2 so that the Fourier transform is not defined as a function.
+
+
+=== Tempered distributions ===
+
+One might consider enlarging the domain of the Fourier transform from L1+L2 by considering generalized functions, or distributions. A distribution on ℝn is a continuous linear functional on the space Cc∞(ℝn) of compactly supported smooth functions (i.e. bump functions), equipped with a suitable topology.  Since Cc∞(ℝn) is dense in ⁠L2(ℝn)⁠, the Plancherel theorem allows one to extend the definition of the Fourier transform to general functions in L2(ℝn) by continuity arguments. The strategy is then to consider the action of the Fourier transform on Cc∞(ℝn) and pass to distributions by duality. The obstruction to doing this is that the Fourier transform does not map Cc∞(ℝn) to ⁠Cc∞(ℝn)⁠. In fact the Fourier transform of an element in Cc∞(ℝn) can not vanish on an open set; see the above discussion on the uncertainty principle.
+The Fourier transform can also be defined for tempered distributions ⁠𝒮′(ℝn)⁠, dual to the space of Schwartz functions ⁠𝒮(ℝn)⁠. A Schwartz function is a smooth function that decays at infinity, along with all of its derivatives, hence Cc∞(ℝn)⊂𝒮(ℝn) and:
+ℱ:Cc∞(ℝn)→𝒮(ℝn)∖Cc∞(ℝn). The Fourier transform is an automorphism of the Schwartz space and, by duality, also an automorphism of the space of tempered distributions. The tempered distributions include well-behaved functions of polynomial growth, distributions of compact support as well as all the integrable functions mentioned above.
+For the definition of the Fourier transform of a tempered distribution, let f and g be integrable functions, and let f^ and g^ be their Fourier transforms respectively. Then the Fourier transform obeys the following multiplication formula,
+∫ℝnf^(x)g(x)dx=∫ℝnf(x)g^(x)dx.
+Every integrable function f defines (induces) a distribution Tf by the relation
+Tf(φ)=∫ℝnf(x)φ(x)dx,∀φ∈𝒮(ℝn).
+So it makes sense to define the Fourier transform of a tempered distribution Tf∈𝒮′(ℝ) by the duality:
+⟨T^f,φ⟩=⟨Tf,φ^⟩,∀φ∈𝒮(ℝn).
+Extending this to all tempered distributions T gives the general definition of the Fourier transform.
+Distributions can be differentiated and the above-mentioned compatibility of the Fourier transform with differentiation and convolution remains true for tempered distributions.
+
+
+== Generalizations ==
+
+
+=== Fourier–Stieltjes transform on measurable spaces ===
+
+The Fourier transform of a finite Borel measure μ on Rn, given by the bounded, uniformly continuous function:
+μ^(ξ)=∫ℝne−i2πx⋅ξdμ,
+is called the Fourier–Stieltjes transform due to its connection with the Riemann-Stieltjes integral representation of (Radon) measures. If μ is the probability distribution of a random variable X then its Fourier–Stieltjes transform is, by definition, a characteristic function. If, in addition, the probability distribution has a probability density function, this definition is subject to the usual Fourier transform. Stated more generally, when μ is absolutely continuous with respect to the Lebesgue measure, i.e., 
+dμ=f(x)dx,
+then
+μ^(ξ)=f^(ξ),
+and the Fourier-Stieltjes transform reduces to the usual definition of the Fourier transform. That is, the notable difference with the Fourier transform of integrable functions is that the Fourier-Stieltjes transform need not vanish at infinity, i.e., the Riemann–Lebesgue lemma fails for measures.
+Bochner's theorem characterizes which functions may arise as the Fourier–Stieltjes transform of a positive measure on the circle.
+One example of a finite Borel measure that is not a function is the Dirac measure. Its Fourier transform is a constant function (whose value depends on the form of the Fourier transform used).
+
+
+=== Locally compact abelian groups ===
+
+The Fourier transform may be generalized to any locally compact abelian group, i.e., an abelian group that is also a locally compact Hausdorff space such that the group operation is continuous. If G is a locally compact abelian group, it has a translation invariant measure μ, called Haar measure. For a locally compact abelian group G, the set of irreducible, i.e. one-dimensional, unitary representations are called its characters. With its natural group structure and the topology of uniform convergence on compact sets (that is, the topology induced by the compact-open topology on the space of all continuous functions from G to the circle group), the set of characters Ĝ is itself a locally compact abelian group, called the Pontryagin dual of G. For a function f in L1(G), its Fourier transform is defined by
+f^(ξ)=∫Gξ(x)‾f(x)dμfor any ξ∈G^.
+The Riemann–Lebesgue lemma holds in this case; f̂(ξ) is a function vanishing at infinity on Ĝ.
+The Fourier transform on T = R/Z is an example; here T is a locally compact abelian group, and the Haar measure μ on T can be thought of as the Lebesgue measure on [0,1). Consider a representation of T on the complex plane C thought of as a 1-dimensional complex vector space. There is a group of such representations (which are irreducible since C is 1-dim) {ek:T→GL1(C)=C∗∣k∈Z} where ek(x)=ei2πkx for ⁠x∈T⁠.
+The character of such representation, that is the trace of ek(x) (thought of as a one-by-one matrix) for each x∈T and ⁠k∈Z⁠, is ei2πkx itself. Now, in the case of representations of finite groups, the character table of a group G consists of rows of vectors such that each row is the character of one irreducible representation of G, and these vectors form an orthonormal basis of the space of class (meaning conjugation-invariant) functions that map from G to C by Schur's lemma. The group T is no longer finite but still compact, and it preserves the orthonormality of the character table. Each row of the table is the function ek(x) of ⁠x∈T⁠, and the inner product between two class functions (all functions being class functions since T is abelian) f,g∈L2(T,dμ) is defined as ⟨f,g⟩=1|T|∫[0,1)f(y)g‾(y)dμ(y) with the normalizing factor ⁠|T|=1⁠. The sequence {ek∣k∈Z} is an orthonormal basis of the space of class functions ⁠L2(T,dμ)⁠.
+For any representation V of a finite group G, χv can be expressed as the span ∑i⟨χv,χvi⟩χvi (Vi are the irreducible representations of G), such that ⁠⟨χv,χvi⟩=1|G|∑g∈Gχv(g)χ‾vi(g)⁠. Similarly for G=T and ⁠f∈L2(T,dμ)⁠, ⁠f(x)=∑k∈Zf^(k)ek⁠. The Pontriagin dual T^ is {ek}(k∈Z) and for ⁠f∈L2(T,dμ)⁠, f^(k)=1|T|∫[0,1)f(y)e−i2πkydy is its Fourier transform for ⁠ek∈T^⁠.
+
+
+=== Gelfand transform ===
+
+The Fourier transform is also a special case of the Gelfand transform. In this particular context, it is closely related to the Pontryagin duality map defined above.
+Given an abelian locally compact Hausdorff topological group G, as before we consider the space L1(G), defined using a Haar measure. With convolution as multiplication, L1(G) is an abelian Banach algebra. It also has an involution * given by
+f∗(g)=f(g−1)‾.
+Taking the completion with respect to the largest possible C*-norm gives its enveloping C*-algebra, called the group C*-algebra C*(G) of G. (Any C*-norm on L1(G) is bounded by the L1 norm, therefore their supremum exists.)
+Given any abelian C*-algebra A, the Gelfand transform gives an isomorphism between A and C0(A^), where A^ is the multiplicative linear functionals, i.e. one-dimensional representations, on A with the weak-* topology. The map is simply given by
+a↦(φ↦φ(a)).
+It turns out that the multiplicative linear functionals of C*(G), after suitable identification, are exactly the characters of G, and the Gelfand transform, when restricted to the dense subset L1(G), is the Fourier–Pontryagin transform.
+
+
+=== Compact non-abelian groups ===
+The Fourier transform can also be defined for functions on a non-abelian group, provided that the group is compact. Removing the assumption that the underlying group is abelian, irreducible unitary representations need not always be one-dimensional. This means the Fourier transform on a non-abelian group takes values as Hilbert space operators. The Fourier transform on compact groups is a major tool in representation theory and non-commutative harmonic analysis.
+Let G be a compact Hausdorff topological group, and let λ be its normalized Haar measure. Let Σ denote the collection of all isomorphism classes of finite-dimensional irreducible unitary representations, along with a definite choice of representation U(σ) on the Hilbert space Hσ of finite dimension dσ for each σ ∈ Σ.
+For f ∈ L1(G), the Fourier transform of f at σ is the operator on Hσ defined by
+f^(σ)=∫Gf(g)Ug−1(σ)dλ(g).
+Equivalently,
+⟨f^(σ)ξ,η⟩Hσ=∫Gf(g)⟨Ug−1(σ)ξ,η⟩dλ(g).
+Since U(σ) is unitary, this may also be written using the adjoint U(σ)g∗.
+If μ is a finite complex Borel measure on G, then the Fourier–Stieltjes transform of μ is the operator on Hσ defined by
+μ^(σ)=∫GUg−1(σ)dμ(g),
+or, weakly,
+⟨μ^(σ)ξ,η⟩Hσ=∫G⟨Ug−1(σ)ξ,η⟩dμ(g).
+If μ is absolutely continuous with respect to λ, represented as
+dμ=fdλ
+for some f ∈ L1(G), one identifies the Fourier transform of f with the Fourier–Stieltjes transform of μ.
+The mapping
+μ↦μ^
+is injective and sends finite measures to bounded fields of operators (\widehat\mu(\sigma))σ∈Σ, with
+supσ∈Σ‖μ^(σ)‖≤‖μ‖.
+Thus it may be viewed as a representation of the Banach algebra M(G) of finite Borel measures, with multiplication given by convolution of measures. With the convention above, convolution corresponds to operator multiplication with the order reversed:
+μ∗ν^(σ)=ν^(σ)μ^(σ).
+Using the alternative convention \widehat f(\sigma)=\int_G f(g)U^{(\sigma)}_g\,d\lambda(g) reverses this order. The involution on M(G) is given, for absolutely continuous measures, by
+f∗(g)=f(g−1)‾,
+since compact groups are unimodular.
+The Peter–Weyl theorem holds, and a version of the Fourier inversion formula follows: if f ∈ L2(G), then
+f(g)=∑σ∈Σdσtr⁡(f^(σ)Ug(σ)),
+where the summation is understood as convergent in the L2 sense. The corresponding Plancherel formula is
+‖f‖22=∑σ∈Σdσ‖f^(σ)‖HS2,
+where ||·||HS denotes the Hilbert–Schmidt norm.
+The generalization of the Fourier transform to the noncommutative situation has also in part contributed to the development of noncommutative geometry. In this context, a categorical generalization of the Fourier transform to noncommutative groups is Tannaka–Krein duality, which replaces the group of characters with the category of representations. However, this is no longer simply a transform of scalar-valued functions into scalar-valued functions.
+
+
+== Alternatives ==
+In signal processing terms, a function (of time) is a representation of a signal with perfect time resolution, but no frequency information, while the Fourier transform has perfect frequency resolution, but no time information: the magnitude of the Fourier transform at a point is how much frequency content there is, but location is only given by phase (argument of the Fourier transform at a point), and standing waves are not localized in time – a sine wave continues out to infinity, without decaying. This limits the usefulness of the Fourier transform for analyzing signals that are localized in time, notably transients, or any signal of finite extent.
+As alternatives to the Fourier transform, in time–frequency analysis, one uses time–frequency transforms or time–frequency distributions to represent signals in a form that has some time information and some frequency information – by the uncertainty principle, there is a trade-off between these. These can be generalizations of the Fourier transform, such as the short-time Fourier transform, fractional Fourier transform, synchrosqueezing Fourier transform, or other functions to represent signals, as in wavelet transforms and chirplet transforms, with the wavelet analog of the Fourier transform being the continuous wavelet transform.
+
+
+== Example ==
+The following figures provide a visual illustration of how the Fourier transform's integral measures whether a frequency is present in a particular function. The first image depicts the function ⁠f(t)=cos⁡(2π 3t) e−πt2⁠, which is a 3 Hz cosine wave (the first term) shaped by a Gaussian envelope function (the second term) that smoothly turns the wave on and off. The next 2 images show the product ⁠f(t)e−i2π3t⁠, which must be integrated to calculate the Fourier transform at +3 Hz. The real part of the integrand has a non-negative average value, because the alternating signs of f(t) and Re⁡(e−i2π3t) oscillate at the same rate and in phase, whereas f(t) and Im⁡(e−i2π3t) oscillate at the same rate but with orthogonal phase. The absolute value of the Fourier transform at +3 Hz is 0.5, which is relatively large. When added to the Fourier transform at −3 Hz (which is identical because we started with a real signal), we find that the amplitude of the 3 Hz frequency component is 1.
+
+However, when you try to measure a frequency that is not present, both the real and imaginary component of the integral vary rapidly between positive and negative values. For instance, the red curve is looking for 5 Hz. The absolute value of its integral is nearly zero, indicating that almost no 5 Hz component was in the signal. The general situation is usually more complicated than this, but heuristically this is how the Fourier transform measures how much of an individual frequency is present in a function ⁠f(t)⁠.
+To reinforce an earlier point, the reason for the response at ξ=−3 Hz is because cos⁡(2π3t) and cos⁡(2π(−3)t) are indistinguishable.  The transform of ei2π3t⋅e−πt2 would have just one response, whose amplitude is the integral of the smooth envelope: ⁠e−πt2⁠, whereas Re⁡(f(t)⋅e−i2π3t) is ⁠e−πt2(1+cos⁡(2π6t))/2⁠.
+
+
+== Applications ==
+
+[…]

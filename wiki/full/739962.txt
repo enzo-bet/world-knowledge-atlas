@@ -1,0 +1,332 @@
+Loop quantum gravity (LQG) is a theory of quantum gravity that incorporates matter of the Standard Model into the framework established for the intrinsic quantum gravity case.
+It is an attempt to develop a quantum theory of gravity based directly on Albert Einstein's geometric formulation, general relativity. As a theory, LQG postulates that the structure of space and time is composed of finite loops woven into an extremely fine fabric or network. These networks of loops are called spin networks. The evolution of a spin network, or spin foam, has a scale on the order of a Planck length, approximately 10−35 meters, and smaller scales are meaningless. Consequently, not just matter, but space itself, prefers an atomic structure.
+The areas of research, which involve about 30 research groups worldwide, share the basic physical assumptions and the mathematical description of quantum space. Research has evolved in two directions: the more traditional canonical loop quantum gravity, and the newer covariant loop quantum gravity, called spin foam theory. The most well-developed theory that has been advanced as a direct result of loop quantum gravity is called loop quantum cosmology (LQC). LQC advances the study of the early universe, incorporating the concept of the Big Bang into the broader theory of the Big Bounce, which envisions the Big Bang as the beginning of a period of expansion, that follows a period of contraction, which has been described as the Big Crunch.
+
+
+== History ==
+
+In 1986, Abhay Ashtekar reformulated Einstein's general relativity in a language closer to that of the rest of fundamental physics, specifically Yang–Mills theory. Shortly after, Ted Jacobson and Lee Smolin realized that the formal equation of quantum gravity, called the Wheeler–DeWitt equation, admitted solutions labelled by loops when rewritten in the new Ashtekar variables. Carlo Rovelli and Smolin defined a nonperturbative and background-independent quantum theory of gravity in terms of these loop solutions. Jorge Pullin and Jerzy Lewandowski understood that the intersections of the loops are essential for the consistency of the theory, and the theory should be formulated in terms of intersecting loops, or graphs.
+In 1994, Rovelli and Smolin showed that the quantum operators of the theory associated to area and volume have a discrete spectrum. That is, geometry is quantized. This result defines an explicit basis of states of quantum geometry, which turned out to be labelled by Roger Penrose's spin networks, which are graphs labelled by spins.
+The canonical version of the dynamics was established by Thomas Thiemann, who defined an anomaly-free Hamiltonian operator and showed the existence of a mathematically consistent background-independent theory. The covariant, or "spin foam", version of the dynamics was developed jointly over several decades by research groups in France, Canada, UK, Poland, and Germany. It was completed in 2008, leading to the definition of a family of transition amplitudes, which in the classical limit can be shown to be related to a family of truncations of general relativity. The finiteness of these amplitudes was proven in 2011. It requires the existence of a positive cosmological constant, which is consistent with observed acceleration in the expansion of the Universe.
+
+
+== Background independence ==
+LQG is formally background independent, meaning the equations of LQG are not embedded in, or dependent on, space and time (except for its invariant topology). Instead, they are expected to give rise to space and time. The issue of background independence in LQG still has some unresolved subtleties. For example, some derivations require a fixed choice of the topology, while any consistent quantum theory of gravity should include topology change as a dynamical process.
+Spacetime as a "container" over which physics takes place has no objective physical meaning and instead the gravitational interaction is represented as just one of the fields forming the world. This is known as the relationalist interpretation of spacetime. In LQG this aspect of general relativity is taken seriously and this symmetry is preserved by requiring that the physical states remain invariant under the generators of diffeomorphisms. The interpretation of this condition is well understood for purely spatial diffeomorphisms. However, the understanding of diffeomorphisms involving time (the Hamiltonian constraint) is more subtle because it is related to dynamics and the so-called "problem of time" in general relativity. A generally accepted calculational framework to account for this constraint has yet to be found. A plausible candidate for the quantum Hamiltonian constraint is the operator introduced by Thiemann.
+
+
+== Constraints and their Poisson bracket algebra ==
+
+
+=== Dirac observables ===
+The constraints define a constraint surface in the original phase space. The gauge motions of the constraints apply to all phase space but have the feature that they leave the constraint surface where it is, and thus the orbit of a point in the hypersurface under gauge transformations will be an orbit entirely within it. Dirac observables are defined as phase space functions, O, that Poisson commute with all the constraints when the constraint equations are imposed,
+{Gj,O}Gj=Ca=H=0={Ca,O}Gj=Ca=H=0={H,O}Gj=Ca=H=0=0,
+that is, they are quantities defined on the constraint surface that are invariant under the gauge transformations of the theory.
+Then, solving only the constraint Gj=0 and determining the Dirac observables with respect to it leads us back to the Arnowitt–Deser–Misner (ADM) phase space with constraints H,Ca. The dynamics of general relativity is generated by the constraints, it can be shown that six Einstein equations describing time evolution (really a gauge transformation) can be obtained by calculating the Poisson brackets of the three-metric and its conjugate momentum with a linear combination of the spatial diffeomorphism and Hamiltonian constraint. The vanishing of the constraints, giving the physical phase space, are the four other Einstein equations.
+
+
+== Quantization of the constraints – the equations of quantum general relativity ==
+
+
+=== Pre-history and Ashtekar new variables ===
+
+Many of the technical problems in canonical quantum gravity revolve around the constraints. Canonical general relativity was originally formulated in terms of metric variables, but there seemed to be insurmountable mathematical difficulties in promoting the constraints to quantum operators because of their highly non-linear dependence on the canonical variables. The equations were much simplified with the introduction of Ashtekar's new variables. Ashtekar variables describe canonical general relativity in terms of a new pair of canonical variables closer to those of gauge theories. The first step consists of using densitized triads E~ia (a triad Eia is simply three orthogonal vector fields labeled by i=1,2,3 and the densitized triad is defined by E~ia=det⁡(q)Eia) to encode information about the spatial metric,
+det⁡(q)qab=E~iaE~jbδij.
+(where δij is the flat space metric, and the above equation expresses that qab, when written in terms of the basis Eia, is locally flat). (Formulating general relativity with triads instead of metrics was not new.) The densitized triads are not unique, and in fact one can perform a local in space rotation with respect to the internal indices i. The canonically conjugate variable is related to the extrinsic curvature by Kai=KabE~ai/det⁡(q). But problems similar to using the metric formulation arise when one tries to quantize the theory. Ashtekar's new insight was to introduce a new configuration variable,
+Aai=Γai−iKai
+that behaves as a complex SU⁡(2) connection where Γai is related to the so-called spin connection via Γai=Γajkϵjki. Here Aai is called the chiral spin connection. It defines a covariant derivative 𝒟a. It turns out that E~ia is the conjugate momentum of Aai, and together these form Ashtekar's new variables.
+The expressions for the constraints in Ashtekar variables; Gauss's theorem, the spatial diffeomorphism constraint and the (densitized) Hamiltonian constraint then read:
+Gi=𝒟aE~ia=0
+Ca=E~ibFabi−Aai(𝒟bE~ib)=Va−AaiGi=0,
+H~=ϵijkE~iaE~jbFabk=0
+respectively, where Fabi is the field strength tensor of the connection Aai and where Va is referred to as the vector constraint. The above-mentioned local in space rotational invariance is the original of the SU⁡(2) gauge invariance here expressed by Gauss's theorem. Note that these constraints are polynomial in the fundamental variables, unlike the constraints in the metric formulation. This dramatic simplification seemed to open up the way to quantizing the constraints. (See the article Self-dual Palatini action for a derivation of Ashtekar's formalism).
+With Ashtekar's new variables, given the configuration variable Aai, it is natural to consider wavefunctions Ψ(Aai). This is the connection representation. It is analogous to ordinary quantum mechanics with configuration variable q and wavefunctions ψ(q). The configuration variable gets promoted to a quantum operator via:
+ÂaiΨ(A)=AaiΨ(A),
+(analogous to q̂ψ(q)=qψ(q)) and the triads are (functional) derivatives,
+Eia~̂Ψ(A)=−iδΨ(A)δAai.
+(analogous to p̂ψ(q)=−iℏdψ(q)/dq). In passing over to the quantum theory the constraints become operators on a kinematic Hilbert space (the unconstrained SU⁡(2) Yang–Mills Hilbert space). Note that different ordering of the A's and E~'s when replacing the E~'s with derivatives give rise to different operators – the choice made is called the factor ordering and should be chosen via physical reasoning. Formally they read
+Ĝj|ψ⟩=0
+Ĉa|ψ⟩=0
+H~̂|ψ⟩=0.
+There are still problems in properly defining all these equations and solving them. For example, the Hamiltonian constraint Ashtekar worked with was the densitized version instead of the original Hamiltonian, that is, he worked with H~=det⁡(q)H. There were serious difficulties in promoting this quantity to a quantum operator. Moreover, although Ashtekar variables had the virtue of simplifying the Hamiltonian, they are complex. When one quantizes the theory, it is difficult to ensure that one recovers real general relativity as opposed to complex general relativity.
+
+
+=== Quantum constraints as the equations of quantum general relativity ===
+The classical result of the Poisson bracket of the smeared Gauss' law G(λ)=∫d3xλj(DaEa)j with the connections is
+{G(λ),Aai}=∂aλi+gϵijkAajλk=(Daλ)i.
+The quantum Gauss' law reads
+ĜjΨ(A)=−iDaδλΨ[A]δAaj=0.
+If one smears the quantum Gauss' law and study its action on the quantum state one finds that the action of the constraint on the quantum state is equivalent to shifting the argument of Ψ by an infinitesimal (in the sense of the parameter λ small) gauge transformation,
+[1+∫d3xλj(x)Ĝj]Ψ(A)=Ψ[A+Dλ]=Ψ[A],
+and the last identity comes from the fact that the constraint annihilates the state. So the constraint, as a quantum operator, is imposing the same symmetry that its vanishing imposed classically: it is telling us that the functions Ψ[A] have to be gauge invariant functions of the connection. The same idea is true for the other constraints.
+Therefore, the two step process in the classical theory of solving the constraints CI=0 (equivalent to solving the admissibility conditions for the initial data) and looking for the gauge orbits (solving the 'evolution' equations) is replaced by a one step process in the quantum theory, namely looking for solutions Ψ of the quantum equations ĈIΨ=0. This is because it solves the constraint at the quantum level and it simultaneously looks for states that are gauge invariant because ĈI is the quantum generator of gauge transformations (gauge invariant functions are constant along the gauge orbits and thus characterize them). Recall that, at the classical level, solving the admissibility conditions and evolution equations was equivalent to solving all of Einstein's field equations, this underlines the central role of the quantum constraint equations in canonical quantum gravity.
+
+
+=== Introduction of the loop representation ===
+
+It was in particular the inability to have good control over the space of solutions to Gauss's law and spatial diffeomorphism constraints that led Rovelli and Smolin to consider the loop representation in gauge theories and quantum gravity.
+LQG includes the concept of a holonomy. A holonomy is a measure of how much the initial and final values of a spinor or vector differ after parallel transport around a closed loop; it is denoted
+hγ[A].
+Knowledge of the holonomies is equivalent to knowledge of the connection, up to gauge equivalence. Holonomies can also be associated with an edge; under a Gauss Law these transform as
+(h'e)αβ=Uαγ−1(x)(he)γσUσβ(y).
+For a closed loop x=y and assuming α=β, yields
+(h'e)αα=Uαγ−1(x)(he)γσUσα(x)=[Uσα(x)Uαγ−1(x)](he)γσ=δσγ(he)γσ=(he)γγ
+or
+Tr⁡h'γ=Tr⁡hγ.
+The trace of an holonomy around a closed loop is written
+Wγ[A]
+and is called a Wilson loop. Thus Wilson loops are gauge invariant. The explicit form of the Holonomy is
+hγ[A]=𝒫exp⁡{−∫γ0γ1dsγ˙aAai(γ(s))Ti}
+where γ is the curve along which the holonomy is evaluated, and s is a parameter along the curve, 𝒫 denotes path ordering meaning factors for smaller values of s appear to the left, and Ti are matrices that satisfy the SU⁡(2) algebra
+[Ti,Tj]=2iϵijkTk.
+The Pauli matrices satisfy the above relation. It turns out that there are infinitely many more examples of sets of matrices that satisfy these relations, where each set comprises (N+1)×(N+1) matrices with N=1,2,3,…, and where none of these can be thought to 'decompose' into two or more examples of lower dimension. They are called different irreducible representations of the SU⁡(2) algebra. The most fundamental representation being the Pauli matrices. The holonomy is labelled by a half integer N/2 according to the irreducible representation used.
+The use of Wilson loops explicitly solves the Gauss gauge constraint. Loop representation is required to handle the spatial diffeomorphism constraint. With Wilson loops as a basis, any Gauss gauge invariant function expands as,
+Ψ[A]=∑γΨ[γ]Wγ[A].
+This is called the loop transform and is analogous to the momentum representation in quantum mechanics (see Position and momentum space). The QM representation has a basis of states exp⁡(ikx) labelled by a number k and expands as
+ψ[x]=∫dkψ(k)exp⁡(ikx).
+and works with the coefficients of the expansion ψ(k).
+The inverse loop transform is defined by
+Ψ[γ]=∫[dA]Ψ[A]Wγ[A].
+This defines the loop representation. Given an operator Ô in the connection representation,
+Φ[A]=ÔΨ[A]Eq1,
+one should define the corresponding operator Ô′ on Ψ[γ] in the loop representation via,
+Φ[γ]=Ô′Ψ[γ]Eq2,
+where Φ[γ] is defined by the usual inverse loop transform,
+Φ[γ]=∫[dA]Φ[A]Wγ[A]Eq3.
+A transformation formula giving the action of the operator Ô′ on Ψ[γ] in terms of the action of the operator Ô on Ψ[A] is then obtained by equating the R.H.S. of Eq2 with the R.H.S. of Eq3 with Eq1 substituted into Eq3, namely
+Ô′Ψ[γ]=∫[dA]Wγ[A]ÔΨ[A],
+or
+Ô′Ψ[γ]=∫[dA](Ô†Wγ[A])Ψ[A],
+where Ô† means the operator Ô but with the reverse factor ordering (remember from simple quantum mechanics where the product of operators is reversed under conjugation). The action of this operator on the Wilson loop is evaluated as a calculation in the connection representation and the result is rearranged purely as a manipulation in terms of loops (with regard to the action on the Wilson loop, the chosen transformed operator is the one with the opposite factor ordering compared to the one used for its action on wavefunctions Ψ[A]). This gives the physical meaning of the operator Ô′. For example, if Ô† corresponded to a spatial diffeomorphism, then this can be thought of as keeping the connection field A of Wγ[A] where it is while performing a spatial diffeomorphism on γ instead. Therefore, the meaning of Ô′ is a spatial diffeomorphism on γ, the argument of Ψ[γ].
+In the loop representation, the spatial diffeomorphism constraint is solved by considering functions of loops Ψ[γ] that are invariant under spatial diffeomorphisms of the loop γ. That is, knot invariants are used. This opens up an unexpected connection between knot theory and quantum gravity.
+Any collection of non-intersecting Wilson loops satisfy Ashtekar's quantum Hamiltonian constraint. Using a particular ordering of terms and replacing E~ia by a derivative, the action of the quantum Hamiltonian constraint on a Wilson loop is
+H~̂†Wγ[A]=−ϵijkF̂abkδδAaiδδAbjWγ[A].
+When a derivative is taken it brings down the tangent vector, γ˙a, of the loop, γ. So,
+F̂abiγ˙aγ˙b.
+However, as Fabi is anti-symmetric in the indices a and b this vanishes (this assumes that γ is not discontinuous anywhere and so the tangent vector is unique).
+With regard to loop representation, the wavefunctions Ψ[γ] vanish when the loop has discontinuities and are knot invariants. Such functions solve the Gauss law, the spatial diffeomorphism constraint and (formally) the Hamiltonian constraint. This yields an infinite set of exact (if only formal) solutions to all the equations of quantum general relativity! This generated a lot of interest in the approach and eventually led to LQG.
+
+
+=== Geometric operators, the need for intersecting Wilson loops and spin network states ===
+The easiest geometric quantity is the area. Let us choose coordinates so that the surface Σ is characterized by x3=0. The area of small parallelogram of the surface Σ is the product of length of each side times sin⁡θ where θ is the angle between the sides. Say one edge is given by the vector u→ and the other by v→ then,
+A=‖u→‖‖v→‖sin⁡θ=‖u→‖2‖v→‖2(1−cos2θ)=‖u→‖2‖v→‖2−(u→⋅v→)2
+In the space spanned by x1 and x2 there is an infinitesimal parallelogram described by u→=e→1dx1 and v→=e→2dx2. Using qAB(2)=e→A⋅e→B (where the indices A and B run from 1 to 2), yields the area of the surface Σ given by
+AΣ=∫Σdx1dx2det⁡(q(2))
+where det⁡(q(2))=q11q22−q122 and is the determinant of the metric induced on Σ. The latter can be rewritten det⁡(q(2))=ϵABϵCDqACqBD/2 where the indices A…D go from 1 to 2. This can be further rewritten as
+det⁡(q(2))=ϵ3abϵ3cdqacqbc2.
+The standard formula for an inverse matrix is
+qab=ϵbcdϵaefqceqdf2!det⁡(q).
+There is a similarity between this and the expression for det⁡(q(2)). But in Ashtekar variables, E~iaE~bi=det⁡(q)qab. Therefore,
+AΣ=∫Σdx1dx2E~i3E~3i.
+According to the rules of canonical quantization the triads E~i3 should be promoted to quantum operators,
+E~̂i3∼δδA3i.
+The area AΣ can be promoted to a well defined quantum operator despite the fact that it contains a product of two functional derivatives and a square-root. Putting N=2J (J-th representation),
+∑iTiTi=J(J+1)1.
+This quantity is important in the final formula for the area spectrum. The result is
+ÂΣWγ[A]=8πℓPlanck2β∑IjI(jI+1)Wγ[A]
+where the sum is over all edges I of the Wilson loop that pierce the surface Σ.
+The formula for the volume of a region R is given by
+V=∫Rd3xdet⁡(q)=∫Rdx313!ϵabcϵijkE~iaE~jbE~kc.
+The quantization of the volume proceeds the same way as with the area. Each time the derivative is taken, it brings down the tangent vector γ˙a, and when the volume operator acts on non-intersecting Wilson loops the result vanishes. Quantum states with non-zero volume must therefore involve intersections. Given that the anti-symmetric summation is taken over in the formula for the volume, it needs intersections with at least three non-coplanar lines. At least four-valent vertices are needed for the volume operator to be non-vanishing.
+Assuming the real representation where the gauge group is SU⁡(2), Wilson loops are an over complete basis as there are identities relating different Wilson loops. These occur because Wilson loops are based on matrices (the holonomy) and these matrices satisfy identities. Given any two SU⁡(2) matrices 𝔸 and 𝔹,
+Tr⁡(𝔸)Tr⁡(𝔹)=Tr⁡(𝔸𝔹)+Tr⁡(𝔸𝔹−1).
+This implies that given two loops γ and η that intersect,
+Wγ[A]Wη[A]=Wγ∘η[A]+Wγ∘η−1[A]
+where by η−1 we mean the loop η traversed in the opposite direction and γ∘η means the loop obtained by going around the loop γ and then along η. See figure below. Given that the matrices are unitary one has that Wγ[A]=Wγ−1[A]. Also given the cyclic property of the matrix traces (i.e. Tr⁡(𝔸𝔹)=Tr⁡(𝔹𝔸)) one has that Wγ∘η[A]=Wη∘γ[A]. These identities can be combined with each other into further identities of increasing complexity adding more loops. These identities are the so-called Mandelstam identities. Spin networks certain are linear combinations of intersecting Wilson loops designed to address the over-completeness introduced by the Mandelstam identities (for trivalent intersections they eliminate the over-completeness entirely) and actually constitute a basis for all gauge invariant functions.
+
+As mentioned above the holonomy tells one how to propagate test spin half particles. A spin network state assigns an amplitude to a set of spin half particles tracing out a path in space, merging and splitting. These are described by spin networks γ: the edges are labelled by spins together with 'intertwiners' at the vertices which are prescription for how to sum over different ways the spins are rerouted. The sum over rerouting are chosen as such to make the form of the intertwiner invariant under Gauss gauge transformations.
+
+
+=== Hamiltonian constraint of LQG ===
+
+In the long history of canonical quantum gravity, formulating the Hamiltonian constraint as a quantum operator (the Wheeler–DeWitt equation) in a mathematically rigorous manner has been a formidable problem. It was in the loop representation that a mathematically well-defined Hamiltonian constraint was finally formulated in 1996. We leave further details of its construction to the article:  Hamiltonian constraint of LQG. This, together with the quantum versions of the Gauss law and spatial diffeomorphism constrains written in the loop representation, are the central equations of LQG (modern canonical quantum General relativity).
+Finding the states that are annihilated by these constraints (the physical states), and finding the corresponding physical inner product, and observables is the main goal of the technical side of LQG.
+An important aspect of the Hamiltonian operator is that it only acts at vertices (a consequence of this is that Thiemann's Hamiltonian operator, like Ashtekar's operator, annihilates non-intersecting loops except now it is not just formal and has rigorous mathematical meaning). More precisely, its action is non-zero on at least vertices of valence three and greater and results in a linear combination of new spin networks where the original graph has been modified by the addition of lines at each vertex together and a change in the labels of the adjacent links of the vertex.
+
+
+=== Chiral fermions and the fermion doubling problem ===
+A significant challenge in theoretical physics lies in unifying LQG, a theory of quantum spacetime, with the Standard Model of particle physics, which describes fundamental forces and particles. A major obstacle in this endeavor is the fermion doubling problem, which arises when incorporating chiral fermions into the LQG framework.
+Chiral fermions, such as electrons and quarks, are fundamental particles characterized by their "handedness" or chirality. This property dictates that a particle and its mirror image behave differently under weak interactions. This asymmetry is fundamental to the Standard Model's success in explaining numerous physical phenomena.
+However, attempts to integrate chiral fermions into LQG often result in the appearance of spurious, mirror-image particles. Instead of a single left-handed fermion, for instance, the theory predicts the existence of both a left-handed and a right-handed version. This "doubling" contradicts the observed chirality of the Standard Model and disrupts its predictive power. 
+The fermion doubling problem poses a significant hurdle in constructing a consistent theory of quantum gravity. The Standard Model's accuracy in describing the universe at the smallest scales relies heavily on the unique properties of chiral fermions. Without a solution to this problem, incorporating matter and its interactions into a unified framework of quantum gravity remains a significant challenge.
+
+
+=== Lorentz invariance and observational constraints ===
+
+Whether loop quantum gravity preserves local Lorentz invariance at observable energies remains an open problem. Early semiclassical calculations modeling field propagation over discrete LQG "weave" states—such as those by Rodolfo Gambini and Jorge Pullin (1999) for electromagnetic waves and by Jorge Alfaro, Hugo A. Morales-Técotl, and Luis F. Urrutia (2000) for spin-1/2 particles—yielded modified dispersion relations suppressed by a single power of the Planck scale (E/EPl), governed by dimensionless coefficients naturally expected to be of order unity.
+A stronger argument that microscopic Lorentz breaking yields order-unity effects at low energies comes from effective field theory. In 2004, John Collins, Alejandro Perez, Daniel Sudarsky, Luis Urrutia, and Héctor Vucetich demonstrated that combining standard particle physics interactions with a Planck-scale preferred frame or Lorentz-violating granularity introduces an order-unity contribution from Planck-scale momenta via radiative loop corrections. Unless the bare parameters of the theory undergo extreme fine-tuning, these quantum corrections percolate into low-energy, dimension-four operators and produce Lorentz violations at roughly the percent level, about 20 orders of magnitude larger than naive Planck-suppressed estimates. Joseph Polchinski (2012) reinforced this analysis, arguing that outside supersymmetric models, proposed Lorentz-violating theories of quantum gravity generically induce unacceptably large low-energy violations.
+
+
+==== Experimental and observational constraints ====
+
+Astrophysical observations and terrestrial precision experiments have placed stringent bounds on Lorentz-violating effects, suppressing allowed deviations by many orders of magnitude:
+
+Astrophysical vacuum birefringence: In Gambini and Pullin's semiclassical electrodynamics, photon dispersion depends on helicity, producing vacuum birefringence parameterized by a dimensionless coefficient ξ (or χ) in E±2=p2±2ξp3/MPl. Using optical and ultraviolet polarization measurements from distant astrophysical sources, Reinaldo J. Gleiser and Carlos N. Kozameh (2001) bounded this parameter to χ<5×10−5. Later gamma-ray burst (GRB) polarimetry tightened these constraints further: Philippe Laurent et al. (2011) used INTEGRAL observations of GRB 041219A to establish a limit of approximately 1.1×10−14, and Kenji Toma et al. (2012) analyzed three polarized GRBs to constrain |ξ|<2×10−15—more than 15 orders of magnitude below order unity.
+Time-of-flight and synchrotron limits: Observations of GRB 090510 by the Fermi Gamma-ray Space Telescope (Abdo et al., 2009) found no linear energy-dependent variation in the speed of light, constraining the quantum-gravity scale for linear dispersion to at least 1.2 times the Planck scale. In addition, Ted Jacobson, Stefano Liberati, and David Mattingly (2003) used 100 MeV synchrotron radiation from the Crab Nebula to rule out Planck-scale linear Lorentz violation in electrons up to effective scales of 1026 GeV.
+Laboratory and clock-comparison tests: Daniel Sudarsky, Luis Urrutia, and Héctor Vucetich (2002) used existing Hughes–Drever atomic and nuclear data to bound linear Planck-suppressed Lorentz violations several orders of magnitude below unity (|η1|<3×10−5 and |θ1|<2×10−9). Within the Standard-Model Extension (SME), modern clock-comparison and electromagnetic cavity experiments constrain low-energy Lorentz-violating coefficients far below percent-level radiative predictions—placing limits of 10−14 to 10−10 on electromagnetic cavity anisotropy coefficients and 10−27 to 10−32 GeV on proton and neutron spin-anisotropy parameters, while Robert C. Myers and Maxim Pospelov (2003) showed that clock-comparison data bound dimension-five Lorentz-violating operators in electrons, photons, and light quarks at 10−5/MPl.
+
+
+==== Implications for loop quantum gravity ====
+Critics argue that the stark discrepancy between predicted Lorentz-breaking effects and observational bounds disfavors formulations of loop quantum gravity that violate local Lorentz invariance at the Planck scale. Without a mechanism that automatically protects Lorentz symmetry, reconciling microscopic Lorentz violation with low-energy measurements requires unnatural fine-tuning across more than 20 orders of magnitude.
+Proponents of loop quantum gravity emphasize that early predictions of modified dispersion relations relied on specific, non-covariant semiclassical approximations rather than on the full theory, whose semiclassical continuum limit has not yet been fully established. Several theoretical responses have been proposed to reconcile LQG with empirical Lorentz invariance:
+
+Manifest Lorentz covariance: Carlo Rovelli and Simone Speziale (2003, 2011) argued that discrete spectra for geometric operators such as area and volume do not conflict with Lorentz symmetry—analogous to how discrete angular momentum eigenvalues in ordinary quantum mechanics remain compatible with rotational invariance—and showed that covariant spin foam dynamics can be formulated with manifest local SL(2,ℂ) Lorentz invariance.
+Suppression of radiative percolation: Rodolfo Gambini, Saeed Rastgoo, and Jorge Pullin (2011) argued that discrete quantum-gravity models might evade large low-energy Lorentz violations (a claim disputed by Polchinski); Gambini and Pullin (2014) subsequently explored non-local matter interactions to avoid large Lorentz violations, and Alessio Belenchia, Andrea Gambassi, and Stefano Liberati (2016) demonstrated that separating the effective field theory validity scale from the Lorentz-violation scale can hinder low-energy percolation.
+Deformed symmetries: Other approaches consider doubly special relativity, in which Lorentz transformations are deformed at the Planck scale rather than broken by a preferred frame.
+
+
+== Spin foams ==
+
+In loop quantum gravity (LQG), a spin network represents a "quantum state" of the gravitational field on a 3-dimensional hypersurface. The set of all possible spin networks (or, more accurately, "s-knots" – that is, equivalence classes of spin networks under diffeomorphisms) is countable; it constitutes a basis of LQG Hilbert space.
+In physics, a spin foam is a topological structure made out of two-dimensional faces that represents one of the configurations that must be summed to obtain a Feynman's path integral (functional integration) description of quantum gravity. It is closely related to loop quantum gravity.
+
+
+=== Spin foam derived from the Hamiltonian constraint operator ===
+The Hamiltonian constraint generates 'time' evolution. Solving the Hamiltonian constraint should tell us how quantum states evolve in 'time' from an initial spin network state to a final spin network state. One approach to solving the Hamiltonian constraint starts with what is called the Dirac delta function. The summation of which over different sequences of actions can be visualized as a summation over different histories of 'interaction vertices' in the 'time' evolution sending the initial spin network to the final spin network. Each time a Hamiltonian operator acts it does so by adding a new edge at the vertex.
+This then naturally gives rise to the two-complex (a combinatorial set of faces that join along edges, which in turn join on vertices) underlying the spin foam description; we evolve forward an initial spin network sweeping out a surface, the action of the Hamiltonian constraint operator is to produce a new planar surface starting at the vertex. We are able to use the action of the Hamiltonian constraint on the vertex of a spin network state to associate an amplitude to each "interaction" (in analogy to Feynman diagrams). See figure below. This opens a way of trying to directly link canonical LQG to a path integral description. Just as a spin networks describe quantum space, each configuration contributing to these path integrals, or sums over history, describe 'quantum spacetime'. Because of their resemblance to soap foams and the way they are labeled John Baez gave these 'quantum spacetimes' the name 'spin foams'.
+
+There are however severe difficulties with this particular approach, for example the Hamiltonian operator is not self-adjoint, in fact it is not even a normal operator (i.e. the operator does not commute with its adjoint) and so the spectral theorem cannot be used to define the exponential in general. The most serious problem is that the Ĥ(x)'s are not mutually commuting, it can then be shown the formal quantity ∫[dN]ei∫d3xN(x)Ĥ(x) cannot even define a (generalized) projector. The master constraint (see below) does not suffer from these problems and as such offers a way of connecting the canonical theory to the path integral formulation.
+
+
+=== Spin foams from BF theory ===
+It turns out there are alternative routes to formulating the path integral, however their connection to the Hamiltonian formalism is less clear. One way is to start with the BF theory. This is a simpler theory than general relativity, it has no local degrees of freedom and as such depends only on topological aspects of the fields. BF theory is what is known as a topological field theory. Surprisingly, it turns out that general relativity can be obtained from BF theory by imposing a constraint, BF theory involves a field BabIJ and if one chooses the field B to be the (anti-symmetric) product of two tetrads
+BabIJ=12(EaIEbJ−EbIEaJ)
+(tetrads are like triads but in four spacetime dimensions), one recovers general relativity. The condition that the B field be given by the product of two tetrads is called the simplicity constraint. The spin foam dynamics of the topological field theory is well understood. Given the spin foam 'interaction' amplitudes for this simple theory, one then tries to implement the simplicity conditions to obtain a path integral for general relativity. The non-trivial task of constructing a spin foam model is then reduced to the question of how this simplicity constraint should be imposed in the quantum theory. The first attempt at this was the famous Barrett–Crane model. However this model was shown to be problematic, for example there did not seem to be enough degrees of freedom to ensure the correct classical limit. It has been argued that the simplicity constraint was imposed too strongly at the quantum level and should only be imposed in the sense of expectation values just as with the Lorenz gauge condition ∂μÂμ in the Gupta–Bleuler formalism of quantum electrodynamics. New models have now been put forward, sometimes motivated by imposing the simplicity conditions in a weaker sense.
+Another difficulty here is that spin foams are defined on a discretization of spacetime. While this presents no problems for a topological field theory as it has no local degrees of freedom, it presents problems for GR. This is known as the problem triangularization dependence.
+
+
+=== Modern formulation of spin foams ===
+Just as imposing the classical simplicity constraint recovers general relativity from BF theory, it is expected that an appropriate quantum simplicity constraint will recover quantum gravity from quantum BF theory.
+Progress has been made with regard to this issue by Engle, Pereira, and Rovelli, Freidel and Krasnov and Livine and Speziale in defining spin foam interaction amplitudes with better behaviour.
+An attempt to make contact between EPRL-FK spin foam and the canonical formulation of LQG has been made.
+
+
+=== Spin foam derived from the master constraint operator ===
+See below.
+
+
+== The semiclassical limit and loop quantum gravity ==
+The Classical limit is the ability of a physical theory to approximate classical mechanics. It is used with physical theories that predict non-classical behavior. Any candidate theory of quantum gravity must be able to reproduce Einstein's theory of general relativity as a classical limit of a quantum theory. This is not guaranteed because of a feature of quantum field theories which is that they have different sectors, these are analogous to the different phases that come about in the thermodynamical limit of statistical systems. Just as different phases are physically different, so are different sectors of a quantum field theory. It may turn out that LQG belongs to an unphysical sector – one in which one does not recover general relativity in the semiclassical limit or there might not be any physical sector.
+Moreover, the physical Hilbert space Hphys must contain enough semiclassical states to guarantee that the quantum theory obtained can return to the classical theory when ℏ→0 avoiding quantum anomalies; otherwise there will be restrictions on the physical Hilbert space that have no counterpart in the classical theory, implying that the quantum theory has fewer degrees of freedom than the classical theory.
+Theorems establishing the uniqueness of the loop representation as defined by Ashtekar et al. (i.e. a certain concrete realization of a Hilbert space and associated operators reproducing the correct loop algebra) have been given by two groups (Lewandowski, Okołów, Sahlmann and Thiemann; and Christian Fleischhack). Before this result was established it was not known whether there could be other examples of Hilbert spaces with operators invoking the same loop algebra – other realizations not equivalent to the one that had been used. These uniqueness theorems imply no others exist, so if LQG does not have the correct semiclassical limit then the theorems would mean the end of the loop representation of quantum gravity.
+
+
+=== Difficulties and progress checking the semiclassical limit ===
+There are a number of difficulties in trying to establish LQG gives Einstein's theory of general relativity in the semiclassical limit:
+
+There is no operator corresponding to infinitesimal spatial diffeomorphisms (it is not surprising that the theory has no generator of infinitesimal spatial 'translations' as it predicts spatial geometry has a discrete nature, compare to the situation in condensed matter). Instead it must be approximated by finite spatial diffeomorphisms and so the Poisson bracket structure of the classical theory is not exactly reproduced. This problem can be circumvented with the introduction of the so-called master constraint (see below).
+There is the problem of reconciling the discrete combinatorial nature of the quantum states with the continuous nature of the fields of the classical theory.
+There are serious difficulties arising from the structure of the Poisson brackets involving the spatial diffeomorphism and Hamiltonian constraints. In particular, the algebra of (smeared) Hamiltonian constraints does not close: It is proportional to a sum over infinitesimal spatial diffeomorphisms (which, as noted above, does not exist in the quantum theory) where the coefficients of proportionality are not constants but have non-trivial phase space dependence – as such it does not form a Lie algebra. However, the situation is improved by the introduction of the master constraint.
+The semiclassical machinery developed so far is only appropriate to non-graph-changing operators, however, Thiemann's Hamiltonian constraint is a graph-changing operator – the new graph it generates has degrees of freedom upon which the coherent state does not depend and so their quantum fluctuations are not suppressed. There is also the restriction, so far, that these coherent states are only defined at the Kinematic level, and now one has to lift them to the level of ℋDiff and ℋPhys. It can be shown that Thiemann's Hamiltonian constraint is required to be graph-changing in order to resolve problem 3 in some sense. The master constraint algebra however is trivial and so the requirement that it be graph-changing can be lifted and indeed non-graph-changing master constraint operators have been defined. As far as is currently known, this problem is still out of reach.
+Formulating observables for classical general relativity is a formidable problem because of its non-linear nature and spacetime diffeomorphism invariance. A systematic approximation scheme to calculate observables has been recently developed.
+Difficulties in trying to examine the semiclassical limit of the theory should not be confused with it having the wrong semiclassical limit.
+Concerning issue number 2 above, consider so-called weave states. Ordinary measurements of geometric quantities are macroscopic, and Planckian discreteness is smoothed out. The fabric of a T-shirt is analogous: at a distance it is a smooth curved two-dimensional surface, but on closer inspection we see that it is actually composed of thousands of one-dimensional linked threads. The image of space given in LQG is similar. Consider a large spin network formed by a large number of nodes and links, each of Planck scale. Probed at a macroscopic scale, it appears as a three-dimensional continuous metric geometry.
+To make contact with low energy physics it is mandatory to develop approximation schemes both for the physical inner product and for Dirac observables; the spin foam models that have been intensively studied can be viewed as avenues toward approximation schemes for said physical inner product.
+Markopoulou, et al. adopted the idea of noiseless subsystems in an attempt to solve the problem of the low energy limit in background independent quantum gravity theories. The idea has led to the possibility of matter of the Standard Model being identified with emergent degrees of freedom from some versions of LQG (see section below: LQG and related research programs).
+As Wightman emphasized in the 1950s, in Minkowski QFTs the n− point functions
+W(x1,…,xn)=⟨0|ϕ(xn)…ϕ(x1)|0⟩,
+completely determine the theory. In particular, one can calculate the scattering amplitudes from these quantities. As explained below in the section on the Background independent scattering amplitudes, in the background-independent context, the n− point functions refer to a state and in gravity that state can naturally encode information about a specific geometry which can then appear in the expressions of these quantities. To leading order, LQG calculations have been shown to agree in an appropriate sense with the n−point functions calculated in the effective low energy quantum general relativity.
+
+
+== Improved dynamics and the master constraint ==
+
+
+=== The master constraint ===
+Thiemann's Master Constraint Programme for Loop Quantum Gravity (LQG) was proposed as a classically equivalent way to impose the infinite number of Hamiltonian constraint equations in terms of a single master constraint M, which involves the square of the constraints in question. An initial objection to the use of the master constraint was that on first sight it did not seem to encode information about the observables; because the Master constraint is quadratic in the constraint, when one computes its Poisson bracket with any quantity, the result is proportional to the constraint, therefore it vanishes when the constraints are imposed and as such does not select out particular phase space functions. However, it was realized that the condition 
+{O,{O,M}}M=0=0,
+is where O is at least a twice differentiable function on phase space is equivalent to O being a weak Dirac observable with respect to the constraints in question. So the master constraint does capture information about the observables. Because of its significance this is known as the master equation.
+That the master constraint Poisson algebra is an honest Lie algebra opens the possibility of using a method, known as group averaging, in order to construct solutions of the infinite number of Hamiltonian constraints, a physical inner product thereon and Dirac observables via what is known as refined algebraic quantization, or RAQ.
+
+
+=== The quantum master constraint ===
+Define the quantum master constraint (regularisation issues aside) as
+M̂:=∫d3x(Hdet⁡(q(x))4)^†(x)(Hdet⁡(q(x))4)^(x).
+Obviously,
+(Hdet⁡(q(x))4)^(x)Ψ=0
+for all x implies M̂Ψ=0. Conversely, if M̂Ψ=0 then
+0=⟨Ψ,M̂Ψ⟩=∫d3x‖(Hdet⁡(q(x))4)^(x)Ψ‖2Eq4
+implies
+(Hdet⁡(q(x))4)^(x)Ψ=0.
+First compute the matrix elements of the would-be operator M̂, that is, the quadratic form QM. QM is a graph changing, diffeomorphism invariant quadratic form that cannot exist on the kinematic Hilbert space HKin, and must be defined on HDiff. Since the master constraint operator M̂ is densely defined on HDiff, then M̂ is a positive and symmetric operator in HDiff. Therefore, the quadratic form QM associated with M̂ is closable. The closure of QM is the quadratic form of a unique self-adjoint operator M‾̂, called the Friedrichs extension of M̂. We relabel M‾̂ as M̂ for simplicity.
+Note that the presence of an inner product, viz Eq 4, means there are no superfluous solutions i.e. there are no Ψ such that
+(Hdet⁡(q(x))4)^(x)Ψ≠0,
+but for which M̂Ψ=0.
+It is also possible to construct a quadratic form QME for what is called the extended master constraint (discussed below) on HKin which also involves the weighted integral of the square of the spatial diffeomorphism constraint (this is possible because QME is not graph changing).
+The spectrum of the master constraint may not contain zero due to normal or factor ordering effects which are finite but similar in nature to the infinite vacuum energies of background-dependent quantum field theories. In this case it turns out to be physically correct to replace M̂ with M̂′:=M̂−min⁡(spec(M̂))1̂ provided that the "normal ordering constant" vanishes in the classical limit, that is,
+limℏ→0min⁡(spec(M̂))=0,
+so that M̂′ is a valid quantisation of M.
+
+
+=== Testing the master constraint ===
+The constraints in their primitive form are rather singular, this was the reason for integrating them over test functions to obtain smeared constraints. However, it would appear that the equation for the master constraint, given above, is even more singular involving the product of two primitive constraints (although integrated over space). Squaring the constraint is dangerous as it could lead to worsened ultraviolet behaviour of the corresponding operator and hence the master constraint programme must be approached with care.
+In doing so the master constraint programme has been satisfactorily tested in a number of model systems with non-trivial constraint algebras, free and interacting field theories. The master constraint for LQG was established as a genuine positive self-adjoint operator and the physical Hilbert space of LQG was shown to be non-empty, a consistency test LQG must pass to be a viable theory of quantum general relativity.
+
+
+=== Applications of the master constraint ===
+The master constraint has been employed in attempts to approximate the physical inner product and define more rigorous path integrals.
+The Consistent Discretizations approach to LQG, is an application of the master constraint program to construct the physical Hilbert space of the canonical theory.
+
+
+=== Spin foam from the master constraint ===
+The master constraint is easily generalized to incorporate the other constraints. It is then referred to as the extended master constraint, denoted ME. We can define the extended master constraint which imposes both the Hamiltonian constraint and spatial diffeomorphism constraint as a single operator,
+ME=∫Σd3xH(x)2−qabVa(x)Vb(x)det⁡(q).
+Setting this single constraint to zero is equivalent to H(x)=0 and Va(x)=0 for all x in Σ. This constraint implements the spatial diffeomorphism and Hamiltonian constraint at the same time on the Kinematic Hilbert space. The physical inner product is then defined as
+⟨ϕ,ψ⟩Phys=limT→∞⟨ϕ,∫−TTdteitM̂Eψ⟩
+(as δ(MÊ)=limT→∞∫−TTdteitM̂E). A spin foam representation of this expression is obtained by splitting the t-parameter in discrete steps and writing
+eitM̂E=limn→∞[eitM̂E/n]n=limn→∞[1+itM̂E/n]n.
+The spin foam description then follows from the application of [1+itM̂E/n] on a spin network resulting in a linear combination of new spin networks whose graph and labels have been modified. Obviously an approximation is made by truncating the value of n to some finite integer. An advantage of the extended master constraint is that we are working at the kinematic level and so far it is only here we have access semiclassical coherent states. Moreover, one can find none graph changing versions of this master constraint operator, which are the only type of operators appropriate for these coherent states.
+
+
+=== Algebraic quantum gravity (AQG) ===
+The master constraint programme has evolved into a fully combinatorial treatment of gravity known as algebraic quantum gravity (AQG). The non-graph changing master constraint operator is adapted in the framework of algebraic quantum gravity. While AQG is inspired by LQG, it differs drastically from it because in AQG there is fundamentally no topology or differential structure – it is background independent in a more generalized sense and could possibly have something to say about topology change. In this new formulation of quantum gravity AQG semiclassical states always control the fluctuations of all present degrees of freedom. This makes the AQG semiclassical analysis superior over that of LQG, and progress has been made in establishing it has the correct semiclassical limit and providing contact with familiar low energy physics.
+
+
+== Physical applications of LQG ==
+
+
+=== Black hole entropy ===
+
+Black hole thermodynamics is the area of study that seeks to reconcile the laws of thermodynamics with the existence of black hole event horizons. The no hair conjecture of general relativity states that a black hole is characterized only by its mass, its charge, and its angular momentum; hence, it has no entropy. It appears, then, that one can violate the second law of thermodynamics by dropping an object with nonzero entropy into a black hole. Work by Stephen Hawking and Jacob Bekenstein showed that the second law of thermodynamics can be preserved by assigning to each black hole a black-hole entropy
+SBH=kBA4ℓP2,
+where A is the area of the hole's event horizon, kB is the Boltzmann constant, and ℓP=Gℏ/c3 is the Planck length. The fact that the black hole entropy is also the maximal entropy that can be obtained by the Bekenstein bound (wherein the Bekenstein bound becomes an equality) was the main observation that led to the holographic principle.
+An oversight in the application of the no-hair theorem is the assumption that the relevant degrees of freedom accounting for the entropy of the black hole must be classical in nature; what if they were purely quantum mechanical instead and had non-zero entropy? This is what is realized in the LQG derivation of black hole entropy, and can be seen as a consequence of its background-independence – the classical black hole spacetime comes about from the semiclassical limit of the quantum state of the gravitational field, but there are many quantum states that have the same semiclassical limit. Specifically, in LQG it is possible to associate a quantum geometrical interpretation to the microstates: These are the quantum geometries of the horizon which are consistent with the area, A, of the black hole and the topology of the horizon (i.e. spherical). LQG offers a geometric explanation of the finiteness of the entropy and of the proportionality of the area of the horizon. These calculations have been generalized to rotating black holes.
+
+It is possible to derive, from the covariant formulation of full quantum theory (Spinfoam) the correct relation between energy and area (1st law), the Unruh temperature and the distribution that yields Hawking entropy. The calculation makes use of the notion of dynamical horizon and is done for non-extremal black holes.
+A recent success of the theory in this direction is the computation of the entropy of all non singular black holes directly from theory and independent of Immirzi parameter. The result is the expected formula S=A/4, where S is the entropy and A the area of the black hole, derived by Bekenstein and Hawking on heuristic grounds. This is the only known derivation of this formula from a fundamental theory, for the case of generic non singular black holes. Older attempts at this calculation had difficulties. The problem was that although Loop quantum gravity predicted that the entropy of a black hole is proportional to the area of the event horizon, the result depended on a crucial free parameter in the theory, the above-mentioned Immirzi parameter. However, there is no known computation of the Immirzi parameter, so it was fixed by demanding agreement with Bekenstein and Hawking's calculation of the black hole entropy.
+
+
+=== Hawking radiation in loop quantum gravity ===
+
+A detailed study of the quantum geometry of a black hole horizon has been made using loop quantum gravity. Loop-quantization does not reproduce the result for black hole entropy originally discovered by Bekenstein and Hawking, unless one chooses the value of the Immirzi parameter to cancel out another constant that arises in the derivation. However, it led to the computation of higher-order corrections to the entropy and radiation of black holes.
+Based on the fluctuations of the horizon area, a quantum black hole exhibits deviations from the Hawking spectrum that would be observable were X-rays from Hawking radiation of evaporating primordial black holes to be observed. The quantum effects are centered at a set of discrete and unblended frequencies highly pronounced on top of Hawking radiation spectrum.
+
+
+=== Planck star ===
+
+In 2014 Carlo Rovelli and Francesca Vidotto proposed that there is a Planck star inside every black hole. Based on LQG, the theory states that as stars are collapsing into black holes, the energy density reaches the Planck energy density, causing a repulsive force that creates a star. Furthermore, the existence of such a star would resolve the black hole firewall and black hole information paradox.
+
+
+=== Loop quantum cosmology ===
+
+The popular and technical literature makes extensive references to the LQG-related topic of loop quantum cosmology. LQC was mainly developed by Martin Bojowald. It was popularized in Scientific American for predicting a Big Bounce prior to the Big Bang. Loop quantum cosmology (LQC) is a symmetry-reduced model of classical general relativity quantized using methods that mimic those of loop quantum gravity (LQG) that predicts a "quantum bridge" between contracting and expanding cosmological branches.
+Achievements of LQC have been the resolution of the big bang singularity, the prediction of a Big Bounce, and a natural mechanism for inflation.
+LQC models share features of LQG and so is a useful toy model. However, the results obtained are subject to the usual restriction that a truncated classical theory, then quantized, might not display the true behaviour of the full theory due to artificial suppression of degrees of freedom that might have large quantum fluctuations in the full theory. It has been argued that singularity avoidance in LQC are by mechanisms only available in these restrictive models and that singularity avoidance in the full theory can still be obtained but by a more subtle feature of LQG.
+
+
+=== Loop quantum gravity phenomenology ===
+Quantum gravity effects are difficult to measure because the Planck length is so small. However recently physicists, such as Jack Palmer, have started to consider the possibility of measuring quantum gravity effects mostly from astrophysical observations and gravitational wave detectors. The energy of those fluctuations at scales this small cause space-perturbations which are visible at higher scales.
+
+
+=== Background-independent scattering amplitudes ===
+
+Loop quantum gravity is formulated in a background-independent language. No spacetime is assumed a priori, but rather it is built up by the states of theory themselves – however scattering amplitudes are derived from n-point functions (Correlation function) and these, formulated in conventional quantum field theory, are functions of points of a background spacetime. The relation between the background-independent formalism and the conventional formalism of quantum field theory on a given spacetime is not obvious, and it is not obvious how to recover low-energy quantities from the full background-independent theory. One would like to derive the n-point functions of the theory from the background-independent formalism, in order to compare them with the standard perturbative expansion of quantum general relativity and therefore check that loop quantum gravity yields the correct low-energy limit.
+A strategy for addressing this problem has been suggested; by studying the boundary amplitude, namely a path integral over a finite spacetime region, seen as a function of the boundary value of the field. In conventional quantum field theory, this boundary amplitude is well–defined and codes the physical information of the theory; it does so in quantum gravity as well, but in a fully background–independent manner. A generally covariant definition of n-point functions can then be based on the idea that the distance between physical points – arguments of the n-point function is determined by the state of the gravitational field on the boundary of the spacetime region considered.
+Progress has been made in calculating background-independent scattering amplitudes this way with the use of spin foams. This is a way to extract physical information from the theory. Claims to have reproduced the correct behaviour for graviton scattering amplitudes and to have recovered classical gravity have been made. "We have calculated Newton's law starting from a world with no space and no time." – Carlo Rovelli.
+
+
+== Gravitons, string theory, supersymmetry, extra dimensions in LQG ==
+
+Some quantum theories of gravity posit a spin-2 quantum field that is quantized, giving rise to gravitons. In string theory, one generally starts with quantized excitations on top of a classically fixed background. This theory is thus described as background dependent. Particles like photons as well as changes in the spacetime geometry (gravitons) are both described as excitations on the string worldsheet. The background dependence of string theory can have physical consequences, such as determining the number of quark generations. In contrast, loop quantum gravity, like general relativity, is manifestly background independent, eliminating the background required in string theory. Loop quantum gravity, like string theory, also aims to overcome the nonrenormalizable divergences of quantum field theories.
+LQG does not introduce a background and excitations living on such a background, so LQG does not use gravitons as building blocks. Instead one expects that one may recover a kind of semiclassical limit or weak field limit where something like "gravitons" will show up again. In contrast, gravitons play a key role in string theory where they are among the first (massless) level of excitations of a superstring.
+
+[…]

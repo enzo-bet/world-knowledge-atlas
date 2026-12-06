@@ -1,0 +1,91 @@
+In mathematics, the uniform boundedness principle or Banach–Steinhaus theorem is one of the fundamental results in functional analysis. 
+Together with the Hahn–Banach theorem and the open mapping theorem, it is considered one of the cornerstones of the field. 
+In its basic form, it asserts that for a family of continuous linear operators (and thus bounded operators) whose domain is a Banach space, pointwise boundedness is equivalent to uniform boundedness in operator norm.
+The theorem was first published in 1927 by Stefan Banach and Hugo Steinhaus, but it was also proven independently by Hans Hahn.
+
+
+== Theorem ==
+
+The first inequality (that is, supT∈F‖T(x)‖<∞ for all x) states that the functionals in F are pointwise bounded while the second states that they are uniformly bounded. 
+The second supremum always equals
+supT∈F‖T‖B(X,Y)=sup‖x‖≤1T∈F‖T(x)‖Y=supT∈Fsup‖x‖≤1‖T(x)‖Y
+and if X is not the trivial vector space (or if the supremum is taken over [0,∞] rather than [−∞,∞]) then closed unit ball can be replaced with the unit sphere
+supT∈F‖T‖B(X,Y)=sup‖x‖=1T∈F,‖T(x)‖Y.
+The completeness of the Banach space X enables the following short proof, using the Baire category theorem.
+
+There are also simple proofs not using the Baire theorem (Sokal 2011).
+
+
+== Corollaries ==
+
+The above corollary does not claim that Tn converges to T in operator norm, that is, uniformly on bounded sets.  However, since {Tn} is bounded in operator norm, and the limit operator T is continuous, a standard "3ε" estimate shows that Tn converges to T uniformly on compact sets.
+
+Indeed, the elements of S define a pointwise bounded family of continuous linear forms on the Banach space X:=Y′, which is the continuous dual space of Y. 
+By the uniform boundedness principle, the norms of elements of S, as functionals on X, that is, norms in the second dual Y″, are bounded. 
+But for every s∈S, the norm in the second dual coincides with the norm in Y, by a consequence of the Hahn–Banach theorem.
+Let L(X,Y) denote the continuous operators from X to Y, endowed with the operator norm. 
+If the collection F is unbounded in L(X,Y), then the uniform boundedness principle implies:
+R={x∈X : supT∈F‖Tx‖Y=∞}≠∅.
+In fact, R is dense in X. The complement of R in X is the countable union of closed sets ⋃Xn.
+By the argument used in proving the theorem, each Xn is nowhere dense, i.e. the subset ⋃Xn is of first category. 
+Therefore R is the complement of a subset of first category in a  Baire space. By definition of a Baire space, such sets (called comeagre or residual sets) are dense. 
+Such reasoning leads to the principle of condensation of singularities, which can be formulated as follows:
+
+
+== Example: pointwise convergence of Fourier series ==
+Let 𝕋 be the circle, and let C(𝕋) be the Banach space of continuous functions on 𝕋, with the uniform norm. Using the uniform boundedness principle, one can show that there exists an element in C(𝕋) for which the Fourier series does not converge pointwise.
+For f∈C(𝕋), its Fourier series is defined by
+∑k∈ℤf̂(k)eikx=∑k∈ℤ12π(∫02πf(t)e−iktdt)eikx,
+and the N-th symmetric partial sum is
+SN(f)(x)=∑k=−NNf̂(k)eikx=12π∫02πf(t)DN(x−t)dt,
+where DN is the N-th Dirichlet kernel. Fix x∈𝕋 and consider the convergence of {SN(f)(x)}. 
+The functional φN,x:C(𝕋)→ℂ defined by
+φN,x(f)=SN(f)(x),f∈C(𝕋),
+is bounded. 
+The norm of φN,x, in the dual of C(𝕋), is the norm of the signed measure (2(2π)−1DN(x−t)dt, namely
+‖φN,x‖=12π∫02π|DN(x−t)|dt=12π∫02π|DN(s)|ds=‖DN‖L1(𝕋).
+It can be verified that
+12π∫02π|DN(t)|dt≥12π∫02π|sin⁡((N+12)t)|t/2dt→∞.
+So the collection (φN,x) is unbounded in C(𝕋)∗, the dual of C(𝕋). 
+Therefore, by the uniform boundedness principle, for any x∈𝕋, the set of continuous functions whose Fourier series diverges at x is dense in C(𝕋).
+More can be concluded by applying the principle of condensation of singularities. 
+Let (xm) be a dense sequence in 𝕋. 
+Define φN,xm in the similar way as above. The principle of condensation of singularities then says that the set of continuous functions whose Fourier series diverges at each xm  is dense in C(𝕋) (however, the Fourier series of a continuous function f converges to f(x) for almost every x∈𝕋, by Carleson's theorem).
+
+
+== Generalizations ==
+In a topological vector space (TVS) X, "bounded subset" refers specifically to the notion of a von Neumann bounded subset. If X happens to also be a normed or seminormed space, say with (semi)norm ‖⋅‖, then a subset B is (von Neumann) bounded if and only if it is norm bounded, which by definition means supb∈B‖b‖<∞.
+
+
+=== Barrelled spaces ===
+
+Attempts to find classes of locally convex topological vector spaces on which the uniform boundedness principle holds eventually led to barrelled spaces. 
+That is, the least restrictive setting for the uniform boundedness principle is a barrelled space, where the following generalized version of the theorem holds (Bourbaki 1987, Theorem III.2.1):
+
+
+=== Uniform boundedness in topological vector spaces ===
+
+A family ℬ of subsets of a topological vector space Y is said to be uniformly bounded in Y, if there exists some bounded subset D of Y such that 
+B⊆D for every B∈ℬ,
+which happens if and only if 
+⋃B∈ℬB 
+is a bounded subset of Y; 
+if Y is a normed space then this happens if and only if there exists some real M≥0 such that supB∈ℬb∈B‖b‖≤M. 
+In particular, if H is a family of maps from X to Y and if C⊆X then the family {h(C):h∈H} is uniformly bounded in Y if and only if there exists some bounded subset D of Y such that h(C)⊆D for all h∈H, which happens if and only if H(C):=⋃h∈Hh(C) is a bounded subset of Y.
+
+
+=== Generalizations involving nonmeager subsets ===
+Although the notion of a nonmeager set is used in the following version of the uniform bounded principle, the domain X is not assumed to be a Baire space.
+
+Every proper vector subspace of a TVS X has an empty interior in X. So in particular, every proper vector subspace that is closed is nowhere dense in X and thus of the first category (meager) in X (and the same is thus also true of all its subsets). 
+Consequently, any vector subspace of a TVS X that is of the second category (nonmeager) in X must be a dense subset of X (since otherwise its closure in X would a closed proper vector subspace of X and thus of the first category).
+
+
+=== Sequences of continuous linear maps ===
+The following theorem establishes conditions for the pointwise limit of a sequence of continuous linear maps to be itself continuous.
+
+If in addition the domain is a Banach space and the codomain is a normed space then ‖h‖≤lim infn→∞‖hn‖<∞.
+
+
+==== Complete metrizable domain ====
+Dieudonné (1970) proves a weaker form of this theorem with Fréchet spaces rather than the usual Banach spaces.

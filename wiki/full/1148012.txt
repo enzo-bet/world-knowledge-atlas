@@ -1,0 +1,49 @@
+In probability theory, the coupon collector's problem refers to mathematical analysis of "collect all coupons and win" contests. It asks the following question: if each box of a given product (e.g., breakfast cereals) contains a coupon, and there are n different types of coupons, what is the probability that more than t boxes need to be bought to collect all n coupons? An alternative statement is: given n coupons, how many coupons do you expect you need to draw with replacement before having drawn each coupon at least once? The mathematical analysis of the problem reveals that the expected number of trials needed grows as Θ(nlog⁡(n)). For example, when n = 50 it takes about 225 trials on average to collect all 50 coupons. Sometimes the problem is instead expressed in terms of an n-sided die.
+The subpower is defined a{b}=a!{ba}, where {ba} is a Stirling number of the second kind.
+
+
+== Solution ==
+
+
+=== Calculating the expectation ===
+Let time T be the number of draws needed to collect all n coupons, and let ti be the time to collect the i-th coupon after i − 1 coupons have been collected. Then T=t1+⋯+tn. Think of T and ti as random variables. Observe that the probability of collecting the i-th new coupon is pi=n−(i−1)n=n−i+1n. Therefore, ti has geometric distribution with expectation 1pi=nn−i+1. By the linearity of expectations we have:
+
+E⁡(T)=E⁡(t1+t2+⋯+tn)=E⁡(t1)+E⁡(t2)+⋯+E⁡(tn)=1p1+1p2+⋯+1pn=nn+nn−1+⋯+n1=n⋅(11+12+⋯+1n)=n⋅Hn.
+Here Hn is the n-th harmonic number. Using the asymptotics of the harmonic numbers, we obtain:
+
+E⁡(T)=n⋅Hn=nlog⁡n+γn+12+O(1/n),
+where γ≈0.5772156649 is the Euler–Mascheroni constant.
+Using the Markov inequality to bound the desired probability:
+
+P⁡(T≥cnHn)≤1c.
+The above can be modified slightly to handle the case when we've already collected some of the coupons. Let k be the number of coupons already collected, then:
+
+E⁡(Tk)=E⁡(tk+1+tk+2+⋯+tn)=n⋅(11+12+⋯+1n−k)=n⋅Hn−k
+And when k=0 then we get the original result.
+
+
+=== Calculating the variance ===
+Using the independence of random variables ti, we obtain:
+
+Var⁡(T)=Var⁡(t1+⋯+tn)=Var⁡(t1)+Var⁡(t2)+⋯+Var⁡(tn)=1−p1p12+1−p2p22+⋯+1−pnpn2=(n2n2+n2(n−1)2+⋯+n212)−(nn+nn−1+⋯+n1)=n2⋅(112+122+⋯+1n2)−n⋅(11+12+⋯+1n)<π26n2
+since π26=112+122+132+⋯ (see Basel problem).
+Bound the desired probability using the Chebyshev inequality:
+
+P⁡(|T−nHn|≥cn)≤π26c2.
+
+
+== Extensions and generalizations ==
+Pierre-Simon Laplace, but also Paul Erdős and Alfréd Rényi, proved the limit theorem for the distribution of T. This result is a further extension of previous bounds. A proof is found in.
+P⁡(T<nlog⁡n+cn)→e−e−c, as n→∞. which is a Gumbel distribution. A simple proof by martingales is in .
+.
+
+Donald J. Newman and Lawrence Shepp gave a generalization of the coupon collector's problem when m copies of each coupon need to be collected. Let Tm be the first time m copies of each coupon are collected. They showed that the expectation in this case satisfies:
+E⁡(Tm)=nlog⁡n+(m−1)nlog⁡log⁡n+O(n), as n→∞.
+Here m is fixed.  When m = 1 we get the earlier formula for the expectation.
+Common generalization, also due to Erdős and Rényi:
+P⁡(Tm<nlog⁡n+(m−1)nlog⁡log⁡n+cn)→e−e−c/(m−1)!, as n→∞.
+In the general case of a nonuniform probability distribution, according to Philippe Flajolet et al.
+E⁡(T)=∫0∞(1−∏i=1m(1−e−pit))dt.
+This is equal to
+E⁡(T)=∑q=0m−1(−1)m−1−q∑|J|=q11−PJ,
+where m denotes the number of coupons to be collected and PJ denotes the probability of getting any coupon in the set of coupons J.

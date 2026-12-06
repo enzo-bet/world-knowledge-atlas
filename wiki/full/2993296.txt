@@ -1,0 +1,23 @@
+In number theory, the Elliott–Halberstam conjecture is a conjecture about the distribution of prime numbers in arithmetic progressions. It has many applications in sieve theory. It is named for Peter D. T. A. Elliott and Heini Halberstam, who stated a specific version of the conjecture in 1968.
+One version of the conjecture is as follows. Let π(x), the prime-counting function, denote the number of primes less than or equal to x.  If q is a positive integer and a is coprime to q, we let π(x;q,a) denote the number of primes less than or equal to x which are equal to a modulo q.  Dirichlet's theorem on primes in arithmetic progressions then tells us
+that
+
+π(x;q,a)∼π(x)φ(q)  (x→∞)
+where φ is Euler's totient function.  If we then define the error function
+
+E(x;q)=maxgcd(a,q)=1|π(x;q,a)−π(x)φ(q)|
+where the max is taken over all a coprime to q, then the Elliott–Halberstam conjecture is the assertion that
+for every θ<1 and A>0 there exists a constant C>0 such that
+
+∑1≤q≤xθE(x;q)≤CxlogAx
+for all x>2.
+This conjecture was proven for all θ<1/2 by Enrico Bombieri and A. I. Vinogradov (the Bombieri–Vinogradov theorem, sometimes known simply as "Bombieri's theorem"); this result is already quite useful, being an averaged form of the generalized Riemann hypothesis. It is known that the conjecture fails at the endpoint θ=1. In 1986, Bombieri, Friedlander and Iwaniec generalized the Elliott-Halberstam conjecture, using Dirichlet convolution of arithmetic functions related to the von Mangoldt function.
+The Elliott–Halberstam conjecture has several consequences.  A striking one is the result announced by Dan Goldston, János Pintz, and Cem Yıldırım, which shows (assuming this conjecture) that there are infinitely many pairs of primes which differ by at most 16. In November 2013, James Maynard showed that subject to the Elliott–Halberstam conjecture, one can show the existence of infinitely many pairs of consecutive primes that differ by at most 12. In August 2014, Polymath group showed that subject to the generalized Elliott–Halberstam conjecture, one can show the existence of infinitely many pairs of consecutive primes that differ by at most 6. Without assuming any form of the conjecture, the lowest proven bound is 246.
+
+
+== Original conjecture ==
+The original Elliott-Halberstam conjecture is not clearly stated in their paper, but can be inferred there from (1) page 59 and the comment above the Theorem on page 62. It says that
+
+∑q≤xφ(q)max(h,q)=1(π(x,q,h)−li⁡xφ(q))2≪x2logAx
+provided X<x(log⁡x)−A−1,
+where li⁡x denotes the logarithmic integral and φ denotes Euler's totient function.

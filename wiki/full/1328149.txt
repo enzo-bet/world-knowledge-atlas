@@ -1,0 +1,158 @@
+In mathematics, the Gudermannian function relates a hyperbolic angle measure ψ to a circular angle measure ϕ called the gudermannian of ψ and denoted gd⁡ψ. The Gudermannian function reveals a close relationship between the circular functions and hyperbolic functions. It was introduced in the 1760s by Johann Heinrich Lambert, and later named for Christoph Gudermann who also described the relationship between circular and hyperbolic functions in 1830. The Gudermannian function and its inverse were used historically to construct tables of hyperbolic functions or to compute hyperbolic functions given only a table of circular functions. The gudermannian is sometimes called the hyperbolic amplitude as a limiting case of the Jacobi elliptic amplitude am⁡(ψ,m) when parameter m=1.
+The real Gudermannian function is typically defined for −∞<ψ<∞ to be the integral of the hyperbolic secant
+
+ϕ=gd⁡ψ≡∫0ψsech⁡tdt=arctan⁡(sinh⁡ψ).
+The real inverse Gudermannian function can be defined for −12π<ϕ<12π as the integral of the (circular) secant
+
+ψ=gd−1ϕ=∫0ϕsec⁡tdt=arsinh⁡(tan⁡ϕ).
+The hyperbolic angle measure ψ=gd−1ϕ is called the anti-gudermannian of ϕ or sometimes the lambertian of ϕ, denoted ψ=lam⁡ϕ. In the context of geodesy and navigation for latitude ϕ, kgd−1ϕ (scaled by arbitrary constant k) was historically called the meridional part of ϕ (French: latitude croissante). It is the vertical coordinate of the Mercator projection.
+The two angle measures ϕ and ψ are related by a common stereographic projection
+
+s=tan⁡12ϕ=tanh⁡12ψ,
+and this identity can serve as an alternative definition for gd and gd−1 valid throughout the complex plane:
+
+gd⁡ψ=2arctan(tanh⁡12ψ),gd−1ϕ=2artanh(tan⁡12ϕ).
+
+
+== Circular–hyperbolic identities ==
+We can evaluate the integral of the hyperbolic secant using the stereographic projection (hyperbolic half-tangent) as a change of variables:
+
+gd⁡ψ≡∫0ψ1cosh⁡tdt=∫0tanh⁡12ψ1−u21+u22du1−u2(u=tanh⁡12t)=2∫0tanh⁡12ψ11+u2du=2arctan(tanh⁡12ψ),tan⁡12gd⁡ψ=tanh⁡12ψ.
+Letting ϕ=gd⁡ψ and s=tan⁡12ϕ=tanh⁡12ψ we can derive a number of identities between hyperbolic functions of ψ and circular functions of ϕ.
+
+s=tan⁡12ϕ=tanh⁡12ψ,2s1+s2=sin⁡ϕ=tanh⁡ψ,1+s22s=csc⁡ϕ=coth⁡ψ,1−s21+s2=cos⁡ϕ=sech⁡ψ,1+s21−s2=sec⁡ϕ=cosh⁡ψ,2s1−s2=tan⁡ϕ=sinh⁡ψ,1−s22s=cot⁡ϕ=csch⁡ψ.
+These are commonly used as expressions for gd and gd−1 for real values of ψ and ϕ with |ϕ|<12π. For example, the numerically well-behaved formulas
+
+gd⁡ψ=arctan⁡(sinh⁡ψ),gd−1ϕ=arsinh⁡(tan⁡ϕ).
+(Note, for |ϕ|>12π and for complex arguments, care must be taken choosing branches of the inverse functions.)
+We can also express ψ and ϕ in terms of s:
+
+2arctan⁡s=ϕ=gd⁡ψ,2artanh⁡s=gd−1ϕ=ψ.
+If we expand tan⁡12 and tanh⁡12 in terms of the exponential, then we can see that s, exp⁡ϕi, and exp⁡ψ are all Möbius transformations of each-other (specifically, rotations of the Riemann sphere):
+
+s=i1−eϕi1+eϕi=eψ−1eψ+1,is−is+i=exp⁡ϕi=eψ−ieψ+i,1+s1−s=ii+eϕii−eϕi=exp⁡ψ.
+For real values of ψ and ϕ with |ϕ|<12π, these Möbius transformations can be written in terms of trigonometric functions in several ways,
+
+exp⁡ψ=sec⁡ϕ+tan⁡ϕ=tan⁡12(12π+ϕ)=1+tan⁡12ϕ1−tan⁡12ϕ=1+sin⁡ϕ1−sin⁡ϕ,exp⁡ϕi=sech⁡ψ+itanh⁡ψ=tanh⁡12(−12πi+ψ)=1+itanh⁡12ψ1−itanh⁡12ψ=1+isinh⁡ψ1−isinh⁡ψ.
+These give further expressions for gd and gd−1 for real arguments with |ϕ|<12π. For example,
+
+gd⁡ψ=2arctan⁡eψ−12π,gd−1ϕ=log⁡(sec⁡ϕ+tan⁡ϕ).
+
+
+== Complex values ==
+
+As a function of a complex variable, z↦w=gd⁡z conformally maps the infinite strip |Im⁡z|≤12π to the infinite strip |Re⁡w|≤12π, while w↦z=gd−1w conformally maps the infinite strip |Re⁡w|≤12π to the infinite strip |Im⁡z|≤12π.
+Analytically continued by reflections to the whole complex plane, z↦w=gd⁡z is a periodic function of period 2πi which sends any infinite strip of "height" 2πi onto the strip −π<Re⁡w≤π. Likewise, extended to the whole complex plane, w↦z=gd−1w is a periodic function of period 2π which sends any infinite strip of "width" 2π onto the strip −π<Im⁡z≤π. For all points in the complex plane, these functions can be correctly written as:
+
+gd⁡z=2arctan(tanh⁡12z),gd−1w=2artanh(tan⁡12w).
+For the gd and gd−1 functions to remain invertible with these extended domains, we might consider each to be a multivalued function (perhaps Gd and Gd−1, with gd and gd−1 the principal branch) or consider their domains and codomains as Riemann surfaces.
+If u+iv=gd⁡(x+iy), then the real and imaginary components u and v can be found by:
+
+tan⁡u=sinh⁡xcos⁡y,tanh⁡v=sin⁡ycosh⁡x.
+(In practical implementation, make sure to use the 2-argument arctangent, u=atan2⁡(sinh⁡x,cos⁡y).)
+Likewise, if x+iy=gd−1(u+iv), then components x and y can be found by:
+
+tanh⁡x=sin⁡ucosh⁡v,tan⁡y=sinh⁡vcos⁡u.
+Multiplying these together reveals the additional identity
+
+tanh⁡xtan⁡y=tan⁡utanh⁡v.
+
+
+=== Symmetries ===
+The two functions can be thought of as rotations or reflections of each-other, with a similar relationship as sinh⁡iz=isin⁡z between sine and hyperbolic sine:
+
+gd⁡iz=igd−1z,gd−1iz=igd⁡z.
+The functions are both odd and they commute with complex conjugation. That is, a reflection across the real or imaginary axis in the domain results in the same reflection in the codomain:
+
+gd⁡(−z)=−gd⁡z,gd⁡z¯=gd⁡z‾,gd⁡(−z¯)=−gd⁡z‾,gd−1(−z)=−gd−1z,gd−1z¯=gd−1z‾,gd−1(−z¯)=−gd−1z‾.
+The functions are periodic, with periods 2πi and 2π:
+
+gd⁡(z+2πi)=gd⁡z,gd−1(z+2π)=gd−1z.
+A translation in the domain of gd by ±πi results in a half-turn rotation and translation in the codomain by one of ±π, and vice versa for gd−1:
+
+gd⁡(±πi+z)={π−gd⁡zif   Re⁡z≥0,−π−gd⁡zif   Re⁡z<0,gd−1(±π+z)={πi−gd−1zif   Im⁡z≥0,−πi−gd−1zif   Im⁡z<0.
+A reflection in the domain of gd across either of the lines x±12πi results in a reflection in the codomain across one of the lines ±12π+yi, and vice versa for gd−1:
+
+gd⁡(±πi+z¯)={π−gd⁡z‾if   Re⁡z≥0,−π−gd⁡z‾if   Re⁡z<0,gd−1(±π−z¯)={πi+gd−1z‾if   Im⁡z≥0,−πi+gd−1z‾if   Im⁡z<0.
+This is related to the identity
+
+tanh⁡12(πi±z)=tan⁡12(π∓gd⁡z).
+
+
+=== Specific values ===
+A few specific values (where ∞ indicates the limit at one end of the infinite strip):
+
+gd⁡(0)=0,gd(±log(2+3))=±13π,gd⁡(πi)=π,gd(±13πi)=±log(2+3)i,gd⁡(±∞)=±12π,gd(±log(1+2))=±14π,gd(±12πi)=±∞i,gd(±14πi)=±log(1+2)i,gd(log(1+2)±12πi)=12π±log(1+2)i,gd(−log(1+2)±12πi)=−12π±log(1+2)i.
+
+
+== Derivatives ==
+As the Gudermannian and inverse Gudermannian functions can be defined as the antiderivatives of the hyperbolic secant and circular secant functions, respectively, their derivatives are those secant functions:
+
+ddzgd⁡z=sech⁡z,ddzgd−1z=sec⁡z.
+
+
+== Argument-addition identities ==
+By combining hyperbolic and circular argument-addition identities,
+
+tanh⁡(z+w)=tanh⁡z+tanh⁡w1+tanh⁡ztanh⁡w,tan⁡(z+w)=tan⁡z+tan⁡w1−tan⁡ztan⁡w,
+with the circular–hyperbolic identity,
+
+tan⁡12(gd⁡z)=tanh⁡12z,
+we have the Gudermannian argument-addition identities:
+
+gd⁡(z+w)=2arctan⁡tan⁡12(gd⁡z)+tan⁡12(gd⁡w)1+tan⁡12(gd⁡z)tan⁡12(gd⁡w),gd−1(z+w)=2artanh⁡tanh⁡12(gd−1z)+tanh⁡12(gd−1w)1−tanh⁡12(gd−1z)tanh⁡12(gd−1w).
+Further argument-addition identities can be written in terms of other circular functions, but they require greater care in choosing branches in inverse functions. Notably,
+
+gd⁡(z+w)=u+v,where tan⁡u=sinh⁡zcosh⁡w, tan⁡v=sinh⁡wcosh⁡z,gd−1(z+w)=u+v,where tanh⁡u=sin⁡zcos⁡w, tanh⁡v=sin⁡wcos⁡z,
+which can be used to derive the per-component computation for the complex Gudermannian and inverse Gudermannian.
+In the specific case z=w, double-argument identities are
+
+gd⁡(2z)=2arctan⁡(sin⁡(gd⁡z)),gd−1(2z)=2artanh⁡(sinh⁡(gd−1z)).
+
+
+== Taylor series ==
+The Taylor series near zero, valid for complex values z with |z|<12π, are
+
+gd⁡z=∑k=0∞Ek(k+1)!zk+1=z−16z3+124z5−615040z7+27772576z9−…,gd−1z=∑k=0∞|Ek|(k+1)!zk+1=z+16z3+124z5+615040z7+27772576z9+…,
+where the numbers Ek are the Euler secant numbers, 1, 0, −1, 0, 5, 0, −61, 0, 1385 ... (sequences A122045, A000364, and A028296 in the OEIS). These series were first computed by James Gregory in 1671.
+Because the Gudermannian and inverse Gudermannian functions are the integrals of the hyperbolic secant and secant functions, the numerators Ek and |Ek| are same as the numerators of the Taylor series for sech and sec, respectively, but shifted by one place.
+The reduced unsigned numerators are 1, 1, 1, 61, 277, ... and the reduced denominators are 1, 6, 24, 5040, 72576, ... (sequences A091912 and A136606 in the OEIS).
+
+
+== History ==
+
+The function and its inverse are related to the Mercator projection. The vertical coordinate in the Mercator projection is called isometric latitude, and is often denoted ψ. In terms of latitude ϕ on the sphere (expressed in radians) the isometric latitude can be written
+
+ψ=gd−1ϕ=∫0ϕsec⁡tdt.
+The inverse from the isometric latitude to spherical latitude is ϕ=gd⁡ψ. (Note: on an ellipsoid of revolution, the relation between geodetic latitude and isometric latitude is slightly more complicated.)
+Gerardus Mercator plotted his celebrated map in 1569, but the precise method of construction was not revealed. In 1599, Edward Wright described a method for constructing a Mercator projection numerically from trigonometric tables, but did not produce a closed formula. The closed formula was published in 1668 by James Gregory.
+
+The Gudermannian function per se was introduced by Johann Heinrich Lambert in the 1760s at the same time as the hyperbolic functions. He called it the "transcendent angle", and it went by various names until 1862 when Arthur Cayley suggested it be given its current name as a tribute to Christoph Gudermann's work in the 1830s on the theory of special functions.
+Gudermann had published articles in Crelle's Journal that were later collected in a book
+which expounded sinh and cosh to a wide audience (although represented by the symbols 𝔖𝔦𝔫 and ℭ𝔬𝔰).
+The notation gd was introduced by Cayley who starts by calling ϕ=gd⁡u the Jacobi elliptic amplitude am⁡u in the degenerate case where the elliptic modulus is m=1, so that 1−msin⁡2ϕ reduces to cos⁡ϕ. This is the inverse of the integral of the secant function. Using Cayley's notation,
+
+u=∫0dϕcos⁡ϕ=log⁡tan(14π+12ϕ).
+He then derives "the definition of the transcendent",
+
+gd⁡u=1ilog⁡tan(14π+12ui),
+observing that "although exhibited in an imaginary form, [it] is a real function of u".
+The Gudermannian and its inverse were used to make trigonometric tables of circular functions also function as tables of hyperbolic functions. Given a hyperbolic angle ψ, hyperbolic functions could be found by first looking up ϕ=gd⁡ψ in a Gudermannian table and then looking up the appropriate circular function of ϕ, or by directly locating ψ in an auxiliary gd−1 column of the trigonometric table.
+
+
+== Generalization ==
+The Gudermannian function can be thought of mapping points on one branch of a hyperbola to points on a semicircle. Points on one sheet of an n-dimensional hyperboloid of two sheets can be likewise mapped onto a n-dimensional hemisphere via stereographic projection. The hemisphere model of hyperbolic space uses such a map to represent hyperbolic space.
+
+
+== Applications ==
+
+By relating the circular and hyperbolic functions, the Gudermannian function can be used to express one type in terms of the other. It was used historically in constructing tables of hyperbolic functions, or, when provided as a dedicated table, could eliminate the need for separate tables of hyperbolic functions, each of which could be computed by doing a lookup in the Gudermannian table followed by another lookup in a table of circular functions. In some cases the hyperbolic angle corresponding to each circular angle was included as a column of a standard trigonometric table, allowing that single table to be used for both circular and hyperbolic functions.
+The angle of parallelism function in hyperbolic geometry is the complement of the gudermannian, 𝛱(ψ)=12π−gd⁡ψ.
+On a Mercator projection a line of constant latitude is parallel to the equator (on the projection) at a distance proportional to the anti-gudermannian of the latitude.
+The Gudermannian function (with a complex argument) may be used to define the transverse Mercator projection.
+The Gudermannian function appears in a non-periodic solution of the inverted pendulum.
+The Gudermannian function appears in a moving mirror solution of the dynamical Casimir effect.
+If an infinite number of infinitely long, equidistant, parallel, coplanar, straight wires are kept at equal potentials with alternating signs, the potential-flux distribution in a cross-sectional plane perpendicular to the wires is the complex Gudermannian function.
+The Gudermannian function is a sigmoid function, and as such is sometimes used as an activation function in machine learning.
+The (scaled and shifted) Gudermannian function is the cumulative distribution function of the hyperbolic secant distribution.
+A function based on the Gudermannian provides a good model for the shape of spiral galaxy arms.

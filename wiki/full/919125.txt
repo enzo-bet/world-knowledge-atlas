@@ -1,0 +1,57 @@
+In mathematics, the simplest form of the parallelogram law (also called the parallelogram identity) belongs to elementary geometry.  It states that the sum of the squares of the lengths of the four sides of a parallelogram equals the sum of the squares of the lengths of the two diagonals. We use these notations for the sides: AB, BC, CD, DA.  But since in Euclidean geometry a parallelogram necessarily has opposite sides equal, that is, AB = CD and BC = DA, the law can be stated as
+2AB2+2BC2=AC2+BD2
+If the parallelogram is a rectangle, the two diagonals are of equal lengths AC = BD, so
+2AB2+2BC2=2AC2
+and the statement reduces to the Pythagorean theorem. For the general quadrilateral (with four sides not necessarily equal) Euler's quadrilateral theorem states
+AB2+BC2+CD2+DA2=AC2+BD2+4x2,
+where x is the length of the line segment joining the midpoints of the diagonals.  It can be seen from the diagram that x=0 for a parallelogram, and so the general formula simplifies to the parallelogram law.
+
+
+== Proof ==
+
+In the parallelogram on the right, let AD = BC = a, AB = DC = b, ∠BAD=α. By using the law of cosines in triangle △BAD, we get:
+a2+b2−2abcos⁡(α)=BD2.
+In a parallelogram, adjacent angles are supplementary, therefore ∠ADC=180∘−α. Using the law of cosines in triangle △ADC, produces:
+a2+b2−2abcos⁡(180∘−α)=AC2.
+By applying the trigonometric identity cos⁡(180∘−x)=−cos⁡x to the former result proves:
+a2+b2+2abcos⁡(α)=AC2.
+Now the sum of squares BD2+AC2 can be expressed as:
+BD2+AC2=a2+b2−2abcos⁡(α)+a2+b2+2abcos⁡(α).
+Simplifying this expression, it becomes:
+BD2+AC2=2a2+2b2.
+
+
+== The parallelogram law in inner product spaces ==
+
+In a normed space, the statement of the parallelogram law is an equation relating norms:
+2‖x‖2+2‖y‖2=‖x+y‖2+‖x−y‖2 for all x,y.
+The parallelogram law is equivalent to the seemingly weaker statement:
+2‖x‖2+2‖y‖2≤‖x+y‖2+‖x−y‖2 for all x,y
+because the reverse inequality can be obtained from it by substituting 12(x+y) for x, and 12(x−y) for y, and then simplifying. With the same proof, the parallelogram law is also equivalent to:
+‖x+y‖2+‖x−y‖2≤2‖x‖2+2‖y‖2 for all x,y.
+In an inner product space, the norm is determined using the inner product:
+‖x‖2=⟨x,x⟩.
+As a consequence of this definition, in an inner product space the parallelogram law is an algebraic identity, readily established using the properties of the inner product:
+‖x+y‖2=⟨x+y,x+y⟩=⟨x,x⟩+⟨x,y⟩+⟨y,x⟩+⟨y,y⟩,
+‖x−y‖2=⟨x−y,x−y⟩=⟨x,x⟩−⟨x,y⟩−⟨y,x⟩+⟨y,y⟩.
+Adding these two expressions:
+‖x+y‖2+‖x−y‖2=2⟨x,x⟩+2⟨y,y⟩=2‖x‖2+2‖y‖2,
+as required.
+If x is orthogonal to y, meaning ⟨x, y⟩=0, and the above equation for the norm of a sum becomes:
+‖x+y‖2=⟨x,x⟩+⟨x,y⟩+⟨y,x⟩+⟨y,y⟩=‖x‖2+‖y‖2,
+which is Pythagoras' theorem.
+
+
+== Normed vector spaces satisfying the parallelogram law ==
+Most real and complex normed vector spaces do not have inner products, but all normed vector spaces have norms (by definition). For example, a commonly used norm for a vector x=(x1,x2,…,xn) in the real coordinate space ℝn is the p-norm:
+‖x‖p=(|x1|p+|x2|p+⋯+|xn|p)1/p.
+Given a norm, one can evaluate both sides of the parallelogram law above. A remarkable fact is that if the parallelogram law holds, then the norm must arise in the usual way from some inner product. In particular, it holds for the p-norm if and only if p=2, the so-called Euclidean norm or standard norm.
+For any norm satisfying the parallelogram law (which necessarily is an inner product norm), the inner product generating the norm is unique as a consequence of the polarization identity. In the real case, the polarization identity is given by any of the expressions:
+⟨x,y⟩=14(‖x+y‖2−‖x−y‖2)=12(‖x+y‖2−‖x‖2−‖y‖2)=12(‖x‖2+‖y‖2−‖x−y‖2).
+In the complex case it is given by:
+⟨x,y⟩=14(‖x+y‖2−‖x−y‖2)+14i(‖ix+y‖2−‖ix−y‖2).
+For example, using the p-norm with p=2 and real vectors x and y, the evaluation of the inner product proceeds as follows:
+⟨x,y⟩=14(‖x+y‖2−‖x−y‖2)=14(∑i|xi+yi|2−∑i|xi−yi|2)=14(4∑ixiyi)=x⋅y,
+which is the standard dot product of two vectors.
+Another necessary and sufficient condition for there to exist an inner product that induces the given norm ‖⋅‖ is for the norm to satisfy Ptolemy's inequality: For any three vectors ⁠x⁠, ⁠y⁠, and ⁠z⁠,
+‖x−y‖‖z‖ + ‖y−z‖‖x‖ ≥ ‖x−z‖‖y‖.

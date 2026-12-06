@@ -1,0 +1,20 @@
+The nuclear magneton (symbol μN) is a physical constant of magnetic moment, defined in SI units by:
+μN=eℏ2mp
+and in Gaussian CGS units by:
+μN=eℏ2mpc
+where:
+
+e is the elementary charge,
+ħ is the reduced Planck constant,
+mp is the proton rest mass, and
+c is the speed of light
+Its CODATA recommended value is: 
+
+In Gaussian CGS units, its value can be given in convenient units as
+
+The nuclear magneton is the natural unit for expressing magnetic dipole moments of heavy particles such as nucleons and atomic nuclei.
+Due to neutrons and protons having internal structure and not being Dirac particles, their magnetic moments differ from μN:
+
+μp = 2.793 μN
+μn = −1.913 μN
+The magnetic dipole moment of the electron, which is much larger as a consequence of much larger charge-to-mass ratio, is usually expressed in units of the Bohr magneton, which is calculated in the same fashion using the electron mass. The result is larger than μN by a factor equal to the proton-to-electron mass ratio, about 1836.

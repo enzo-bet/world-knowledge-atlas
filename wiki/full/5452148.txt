@@ -1,0 +1,24 @@
+In number theory, Firoozbakht's conjecture (or the Firoozbakht conjecture) is a conjecture about the distribution of prime numbers. It is named after the Iranian mathematician Farideh Firoozbakht, who stated it in 1982.
+The conjecture states that pnn (where pn is the n-th prime) is a strictly decreasing function of n; i.e.,
+
+pn+1n+1<pnn
+for all n≥1. Equivalently, pn+1<pn1+1/n. See OEIS: A182134, OEIS: A246782.
+By using a table of maximal gaps, Firoozbakht verified her conjecture up to 4.444×1012. Now with more extensive tables of maximal gaps, the conjecture has been verified for all primes below 264 ≈ 1.84 × 1019.
+If the conjecture were true, then the prime gap function gn=pn+1−pn would satisfy
+
+gn<(log⁡pn)2−log⁡pn
+for all n⩾5, and
+
+gn<(log⁡pn)2−log⁡pn−1
+for all n⩾10. See also OEIS: A111943. This is among the strongest upper bounds conjectured for prime gaps, even somewhat stronger than the Cramér and Shanks conjectures. It implies a strong form of Cramér's conjecture and is hence inconsistent with the heuristics of Granville and Pintz and of Maier, which suggest that
+
+gn>2−εeγ(log⁡pn)2≈1.1229(log⁡pn)2
+occurs infinitely often for any ε>0, where γ denotes the Euler–Mascheroni constant.
+Three related conjectures (see the comments of OEIS: A182514) are variants of Firoozbakht's.  Forgues notes that Firoozbakht's can be written
+
+(log⁡pn+1log⁡pn)n<(1+1n)n,
+where the right-hand side is the well-known expression which reaches Euler's number in the limit n→∞, suggesting the slightly weaker conjecture
+
+(log⁡pn+1log⁡pn)n<e.
+Nicholson and Farhadian give two stronger versions of Firoozbakht's conjecture, which can be summarized as:(pn+1pn)n⏟A<pnlog⁡nlog⁡pn⏟B<nlog⁡n⏟C<pn⏟D for all n⩾6, where A < B is Farhadian's conjecture, B < C is Nicholson's, C < D is Rosser's theorem, and A < D is Firoozbakht's conjecture.  All have been verified to 264.
+Applying the techniques to the known 85th maximal prime gap shows that Nicholson's (and thus Firoozbakht's) conjecture is true up to that value (1.014×1020 or 1.274×266), and any violation would require a gap greater than 2070.  Likewise, a violation of Farhadian's conjecture would require a gap greater than 2066.

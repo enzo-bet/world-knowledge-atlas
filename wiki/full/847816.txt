@@ -1,0 +1,248 @@
+In mathematics and physics, the Christoffel symbols are an array of numbers describing a metric connection.  The metric connection is a specialization of the affine connection to surfaces or other manifolds endowed with a metric, allowing distances to be measured on that surface.  In differential geometry, an affine connection can be defined without reference to a metric, and many additional concepts follow: parallel transport, covariant derivatives, geodesics, etc. also do not require the concept of a metric. However, when a metric is available, these concepts can be directly tied to the "shape" of the manifold itself; that shape is determined by how the tangent space is attached to the cotangent space by the metric tensor. Abstractly, one would say that the manifold has an associated (orthonormal) frame bundle, with each "frame" being a possible choice of a coordinate frame. An invariant metric implies that the structure group of the frame bundle is the orthogonal group O(p, q). As a result, such a manifold is necessarily a (pseudo-)Riemannian manifold. The Christoffel symbols provide a concrete representation of the connection of (pseudo-)Riemannian geometry in terms of coordinates on the manifold. Additional concepts, such as parallel transport, geodesics, etc. can then be expressed in terms of Christoffel symbols.
+In general, there are an infinite number of metric connections for a given metric tensor; however, there is a unique connection that is free of torsion, the Levi-Civita connection. It is common in physics and general relativity to work almost exclusively with the Levi-Civita connection, by working in coordinate frames (called holonomic coordinates) where the torsion vanishes. For example, in Euclidean spaces, the Christoffel symbols describe how the local coordinate bases change from point to point.
+At each point of the underlying n-dimensional manifold, for any local coordinate system around that point, the Christoffel symbols are denoted Γijk for i, j, k = 1, 2, ..., n. Each entry of this n × n × n array is a real number. Under linear coordinate transformations on the manifold, the Christoffel symbols transform like the components of a tensor, but under general coordinate transformations (diffeomorphisms) they do not.  Most of the algebraic properties of the Christoffel symbols follow from their relationship to the affine connection; only a few follow from the fact that the structure group is the orthogonal group O(m, n) (or the Lorentz group O(3, 1) for general relativity).
+Christoffel symbols are used for performing practical calculations. For example, the Riemann curvature tensor can be expressed entirely in terms of the Christoffel symbols and their first partial derivatives. In general relativity, the connection plays the role of the gravitational force field with the corresponding gravitational potential being the metric tensor. When the coordinate system and the metric tensor share some symmetry, many of the Γijk are zero.
+The Christoffel symbols are named for Elwin Bruno Christoffel (1829–1900).
+
+
+== Note ==
+The definitions given below are valid for both Riemannian manifolds and pseudo-Riemannian manifolds, such as those of general relativity, with careful distinction being made between upper and lower indices (contra-variant and co-variant indices). The formulas hold for either sign convention, unless otherwise noted.
+Einstein summation convention is used in this article, with vectors indicated by bold font. The connection coefficients of the Levi-Civita connection (or pseudo-Riemannian connection) expressed in a coordinate basis are called Christoffel symbols.
+
+
+== Preliminary definitions ==
+
+Given a manifold M, an atlas consists of a collection of charts φ:U→ℝn for each open cover U⊂M. Such charts allow the standard vector basis (e→1,⋯,e→n) on ℝn to be pulled back to a vector basis on the tangent space TM of M. This is done as follows. Given some arbitrary real function f:M→ℝ, the chart allows a gradient to be defined:
+
+∂if≡∂(f∘φ−1)∂xifor i=1,2,…,n
+This gradient is commonly called a pullback because it "pulls back" the gradient on ℝn to a gradient on M. The pullback is independent of the chart φ. In this way, the standard vector basis (e→1,⋯,e→n) on ℝn pulls back to a standard ("coordinate") vector basis (∂1,⋯,∂n) on TM. This is called the "coordinate basis", because it explicitly depends on the coordinates on ℝn. It is sometimes called the "local basis".
+This definition allows a common abuse of notation. The ∂i were defined to be in one-to-one correspondence with the basis vectors e→i on ℝn. The notation ∂i serves as a reminder that the basis vectors on the tangent space TM came from a gradient construction. Despite this, it is common to "forget" this construction, and just write (or rather, define) vectors ei on TM such that ei≡∂i. The full range of commonly used notation includes the use of arrows and boldface to denote vectors:
+
+∂i≡∂∂xi≡ei≡e→i≡𝐞i≡𝝏i
+where ≡ is used as a reminder that these are defined to be equivalent notation for the same concept. The choice of notation is according to style and taste, and varies from text to text.
+The coordinate basis provides a vector basis for vector fields on M. Commonly used notation for vector fields on M include 
+
+X=X→=Xi∂i=Xi∂∂xi
+The upper-case X, without the vector-arrow, is particularly popular for index-free notation, because it both minimizes clutter and reminds that results are independent of the chosen basis, and, in this case, independent of the atlas. 
+The same abuse of notation is used to push forward one-forms from ℝn to M. This is done by writing (φ1,…,φn)=(x1,…,xn) or x=φ or xi=φi. The one-form is then dxi=dφi. This is soldered to the basis vectors as dxi(∂j)=δji. Note the careful use of upper and lower indexes, to distinguish contravariant and covariant vectors.
+The pullback induces (defines) a metric tensor on M. Several styles of notation are commonly used:
+gij=𝐞i⋅𝐞j=⟨e→i,e→j⟩=eiaejbηab
+where both the centerdot and the angle-bracket ⟨,⟩ denote the scalar product. The last form uses the tensor ηab, which is understood to be the "flat-space" metric tensor. For Riemannian manifolds, it is the Kronecker delta ηab=δab. For pseudo-Riemannian manifolds, it is the diagonal matrix having signature (p,q). The notation eia serves as a reminder that pullback really is a linear transform, given as the gradient, above. The index letters a,b,c,⋯ live in ℝn while the index letters i,j,k,⋯ live in the tangent manifold.
+The matrix inverse gij of the metric tensor gij is given by
+gijgjk=δki
+This is used to define the dual basis:
+𝐞i=𝐞jgji,i=1,2,…,n
+Some texts write 𝐠i for 𝐞i, so that the metric tensor takes the particularly beguiling form gij=𝐠i⋅𝐠j. This is commonly done so that the symbol ei can be used unambiguously for the vierbein.
+
+
+== Definition in Euclidean space ==
+In Euclidean space, the general definition given below for the Christoffel symbols of the second kind can be proven to be equivalent to:
+Γkij=∂𝐞j∂xi⋅𝐞k=∂𝐞j∂xi⋅gkm𝐞m
+Christoffel symbols of the first kind can then be found via index lowering:
+Γkij=Γmijgmk=∂𝐞j∂xi⋅𝐞mgmk=∂𝐞j∂xi⋅𝐞k
+Rearranging, we see that (assuming the partial derivative belongs to the tangent space, which cannot occur on a non-Euclidean curved space):
+∂𝐞j∂xi=Γkij𝐞k=Γkij𝐞k
+In words, the arrays represented by the Christoffel symbols track how the basis changes from point to point. If the derivative does not lie on the tangent space, the right expression is the projection of the derivative over the tangent space (see covariant derivative below). Symbols of the second kind decompose the change with respect to the basis, while symbols of the first kind decompose it with respect to the dual basis. In this form, it is easy to see the symmetry of the lower or last two indices:
+Γkij=Γkji and Γkij=Γkji,
+from the definition of 𝐞i and the fact that partial derivatives commute (as long as the manifold and coordinate system are well behaved).
+The same numerical values for Christoffel symbols of the second kind also relate to derivatives of the dual basis, as seen in the expression:
+∂𝐞i∂xj=−Γijk𝐞k,
+which we can rearrange as:
+Γijk=−∂𝐞i∂xj⋅𝐞k.
+
+
+== General definition ==
+The Christoffel symbols come in two forms: the first kind, and the second kind. The definition of the second kind is more basic, and thus is presented first. 
+
+
+=== Christoffel symbols of the second kind (symmetric definition) ===
+The Christoffel symbols of the second kind are the connection coefficients—in a coordinate basis—of the Levi-Civita connection.
+In other words, the Christoffel symbols of the second kind Γkij (sometimes Γkij or {kij}) are defined as the unique coefficients such that
+∇iej=Γkijek,
+where ∇i is the Levi-Civita connection on M taken in the coordinate direction ei (i.e., ∇i ≡ ∇ei) and where ei=∂i is a local coordinate (holonomic) basis. Since this connection has zero torsion, and holonomic vector fields commute (i.e. [ei,ej]=[∂i,∂j]=0) we have
+∇iej=∇jei.
+Hence in this basis the connection coefficients are symmetric:
+Γkij=Γkji.
+For this reason, a torsion-free connection is often called symmetric.
+The Christoffel symbols can be derived from the vanishing of the covariant derivative of the metric tensor gik:
+0=∇lgik=∂gik∂xl−gmkΓmil−gimΓmkl=∂gik∂xl−2gm(kΓmi)l.
+As a shorthand notation, the nabla symbol and the partial derivative symbols are frequently dropped, and instead a semicolon and a comma are used to set off the index that is being used for the derivative.  Thus, the above is sometimes written as
+0=gik;l=gik,l−gmkΓmil−gimΓmkl.
+Using that the symbols are symmetric in the lower two indices, one can solve explicitly for the Christoffel symbols as a function of the metric tensor by permuting the indices and resumming:
+Γikl=12gim(∂gmk∂xl+∂gml∂xk−∂gkl∂xm)=12gim(gmk,l+gml,k−gkl,m),
+where (gjk) is the inverse of the matrix (gjk), defined as (using the Kronecker delta, and Einstein notation for summation) gjigik=δjk. Although the Christoffel symbols are written in the same notation as tensors with index notation, they do not transform like tensors under a change of coordinates.
+
+
+==== Contraction of indices ====
+Contracting the upper index with either of the lower indices (those being symmetric) leads to
+Γiki=∂∂xkln⁡|g|
+where g=det⁡gik is the determinant of the metric tensor. This identity can be used to evaluate the divergence of vectors and the covariant derivatives of tensor densities. Also 
+
+Γiki=Γiik=12(gmigmk,i+gmigmi,k−gimgki,m)=12gmigmi,k .
+
+
+=== Christoffel symbols of the first kind ===
+The Christoffel symbols of the first kind can be derived either from the Christoffel symbols of the second kind and the metric,
+Γcab=gcdΓdab,
+or from the metric alone,
+Γcab=12(∂gca∂xb+∂gcb∂xa−∂gab∂xc)=12(gca,b+gcb,a−gab,c)=12(∂bgca+∂agcb−∂cgab).
+As an alternative notation one also finds
+Γcab=[ab,c].
+It is worth noting that [ab, c] = [ba, c].
+
+
+=== Connection coefficients in a nonholonomic basis ===
+The Christoffel symbols are most typically defined in a coordinate basis, which is the convention followed here. In other words, the name Christoffel symbols is reserved only for coordinate (i.e., holonomic) frames. However, the connection coefficients can also be defined in an arbitrary (i.e., nonholonomic) basis of tangent vectors ui by
+∇𝐮j𝐮i=ωkij𝐮k.
+Explicitly, in terms of the metric tensor, this is
+ωikl=12gim(gmk,l+gml,k−gkl,m+cmkl+cmlk−cklm),
+where cklm = gmpcklp are the commutation coefficients of the basis; that is,
+[𝐮k,𝐮l]=cklm𝐮m
+where uk are the basis vectors and [ , ] is the Lie bracket. The standard unit vectors in spherical and cylindrical coordinates furnish an example of a basis with non-vanishing commutation coefficients. The difference between the connection in such a frame, and the Levi-Civita connection is known as the contorsion tensor.
+
+
+=== Ricci rotation coefficients (asymmetric definition) ===
+When we choose the basis Xi ≡ ui orthonormal: gab ≡ ηab = ⟨Xa, Xb⟩ then gmk,l ≡ ηmk,l = 0. This implies that
+ωikl=12ηim(cmkl+cmlk−cklm)
+and the connection coefficients become antisymmetric in the first two indices:
+ωabc=−ωbac,
+where
+ωabc=ηadωdbc.
+In this case, the connection coefficients ωabc are called the Ricci rotation coefficients.
+Equivalently, one can define Ricci rotation coefficients as follows:
+ωkij:=𝐮k⋅(∇j𝐮i),
+where ui is an orthonormal nonholonomic basis and uk = ηklul its co-basis.
+
+
+== Transformation law under change of variable ==
+Under a change of variable from (x1,…,xn) to (x¯1,…,x¯n), Christoffel symbols transform as
+Γ¯ikl=∂x¯i∂xm∂xn∂x¯k∂xp∂x¯lΓmnp+∂2xm∂x¯k∂x¯l∂x¯i∂xm
+where the overline denotes the Christoffel symbols in the x¯i coordinate system. The Christoffel symbol does not transform as a tensor, but rather as an object in the jet bundle. More precisely, the Christoffel symbols can be considered as functions on the jet bundle of the frame bundle of M, independent of any local coordinate system. Choosing a local coordinate system determines a local section of this bundle, which can then be used to pull back the Christoffel symbols to functions on M, though of course these functions then depend on the choice of local coordinate system.
+For each point, there exist coordinate systems in which the Christoffel symbols vanish at the point.  These are called (geodesic) normal coordinates, and are often used in Riemannian geometry.
+There are some interesting properties which can be derived directly from the transformation law.
+
+For linear transformation, the inhomogeneous part of the transformation (second term on the right-hand side) vanishes identically and then Γijk behaves like a tensor.
+If we have two fields of connections, say Γijk and Γ~ijk, then their difference Γijk−Γ~ijk is a tensor since the inhomogeneous terms cancel each other. The inhomogeneous terms depend only on how the coordinates are changed, but are independent of Christoffel symbol itself.
+If the Christoffel symbol is unsymmetric about its lower indices in one coordinate system i.e., Γijk≠Γikj, then they remain unsymmetric under any change of coordinates. A corollary to this property is that it is impossible to find a coordinate system in which all elements of Christoffel symbol are zero at a point, unless lower indices are symmetric. This property was pointed out by Albert Einstein and Erwin Schrödinger independently.
+
+
+== Relationship to parallel transport and derivation of Christoffel symbols in Riemannian space ==
+If a vector ξi is transported parallel on a curve parametrized by some parameter s on a Riemannian manifold, the rate of change of the components of the vector is given by
+dξids=−Γimjdxmdsξj.
+Now just by using the condition that the scalar product gikξiηk formed by two arbitrary vectors ξi and ηk is unchanged is enough to derive the Christoffel symbols. The condition is
+dds(gikξiηk)=0
+which by the product rule expands to
+∂gik∂xldxldsξiηk+gikdξidsηk+gikξidηkds=0.
+Applying the parallel transport rule for the two arbitrary vectors and relabelling dummy indices and collecting the coefficients of ξiηkdxl (arbitrary), we obtain
+∂gik∂xl=grkΓril+girΓrlk.
+This is same as the equation obtained by requiring the covariant derivative of the metric tensor to vanish in the General definition section. The derivation from here is simple. By cyclically permuting the indices ikl in above equation, we can obtain two more equations and then linearly combining these three equations, we can express Γijk in terms of the metric tensor.
+
+
+== Relationship to index-free notation ==
+Let X and Y be vector fields with components Xi and Yk. Then the kth component of the covariant derivative of Y with respect to X is given by
+(∇XY)k=Xi(∇iY)k=Xi(∂Yk∂xi+ΓkimYm).
+Here, the Einstein notation is used, so repeated indices indicate summation over indices and contraction with the metric tensor serves to raise and lower indices:
+g(X,Y)=XiYi=gikXiYk=gikXiYk.
+Keep in mind that gik ≠ gik and that gik = δ ik, the Kronecker delta. The convention is that the metric tensor is the one with the lower indices; the correct way to obtain gik from gik is to solve the linear equations gijgjk = δ ik.
+The statement that the connection is torsion-free, namely that
+∇XY−∇YX=[X,Y]
+is equivalent to the statement that—in a coordinate basis—the Christoffel symbol is symmetric in the lower two indices:
+Γijk=Γikj.
+The index-less transformation properties of a tensor are given by pullbacks for covariant indices, and pushforwards for contravariant indices. The article on covariant derivatives provides additional discussion of the correspondence between index-free notation and indexed notation.
+
+
+== Covariant derivatives of tensors ==
+The covariant derivative of a vector field with components Vm is
+∇lVm=∂Vm∂xl+ΓmklVk.
+By corollary, divergence of a vector can be obtained as
+∇iVi=1−g∂(−gVi)∂xi.
+The covariant derivative of a covector field ωm is
+∇lωm=∂ωm∂xl−Γkmlωk.
+The symmetry of the Christoffel symbol now implies
+∇i∇jφ=∇j∇iφ
+for any scalar field, but in general the covariant derivatives of higher order tensor fields do not commute (see curvature tensor).
+The covariant derivative of a type (2, 0) tensor field Aik is
+∇lAik=∂Aik∂xl+ΓimlAmk+ΓkmlAim,
+that is,
+Aik;l=Aik,l+AmkΓiml+AimΓkml.
+If the tensor field is mixed then its covariant derivative is
+Aik;l=Aik,l+AmkΓiml−AimΓmkl,
+and if the tensor field is of type (0, 2) then its covariant derivative is
+Aik;l=Aik,l−AmkΓmil−AimΓmkl.
+
+
+=== Contravariant derivatives of tensors ===
+To find the contravariant derivative of a vector field, we must first transform it into a covariant derivative using the metric tensor
+∇lVm=gil∇iVm=gil∂iVm+gilΓkimVk=∂lVm+gilΓkimVk
+
+
+== Applications ==
+
+
+=== In general relativity ===
+The Christoffel symbols find frequent use in Einstein's theory of general relativity, where spacetime is represented by a curved 4-dimensional Lorentz manifold with a Levi-Civita connection. The Einstein field equations—which determine the geometry of spacetime in the presence of matter—contain the Ricci tensor, and so calculating the Christoffel symbols is essential. Once the geometry is determined, the paths of particles and light beams are calculated by solving the geodesic equations in which the Christoffel symbols explicitly appear.
+
+
+=== In classical (non-relativistic) mechanics ===
+Let xi be the generalized coordinates and x˙i be the generalized velocities, then the kinetic energy for a unit mass is given by T=12gikx˙ix˙k, where gik is the metric tensor. If V(xi), the potential function, exists then the contravariant components of the generalized force per unit mass are Fi=∂V/∂xi. The metric (here in a purely spatial domain) can be obtained from the line element ds2=2Tdt2. Substituting the Lagrangian L=T−V into the Euler–Lagrange equation, we get
+gikx¨k+12(∂gik∂xl+∂gil∂xk−∂glk∂xi)x˙lx˙k=Fi.
+Now multiplying by gij, we get
+x¨j+Γjlkx˙lx˙k=Fj.
+When Cartesian coordinates can be adopted (as in inertial frames of reference), we have an Euclidean metrics, the Christoffel symbol vanishes, and the equation reduces to Newton's second law of motion. In curvilinear coordinates (forcedly in non-inertial frames, where the metrics is non-Euclidean and not flat), fictitious forces like the Centrifugal force and Coriolis force originate from the Christoffel symbols, so from the purely spatial curvilinear coordinates.
+
+
+=== In Earth surface coordinates ===
+Given a spherical coordinate system, which describes points on the Earth surface (approximated as an ideal sphere).
+x(R,θ,φ)=(Rcos⁡θcos⁡φRcos⁡θsin⁡φRsin⁡θ)
+For a point x, R is the distance to the Earth core (usually approximately the Earth radius). θ and φ are the latitude and longitude. Positive θ is the northern hemisphere. To simplify the derivatives, the angles are given in radians (where d sin(x)/dx = cos(x), the degree values introduce an additional factor of 360 / 2 pi).
+At any location, the tangent directions are eR (up), eθ (north) and eφ (east) - you can also use indices 1,2,3.
+eR=(cos⁡θcos⁡φcos⁡θsin⁡φsin⁡θ)eθ=R⋅(−sin⁡θcos⁡φ−sin⁡θsin⁡φcos⁡θ)eφ=Rcos⁡θ⋅(−sin⁡φcos⁡φ0)
+The related metric tensor has only diagonal elements (the squared vector lengths). This is an advantage of the coordinate system and not generally true.
+gRR=1gθθ=R2gφφ=R2cos2θgij=0elsegRR=1gθθ=1/R2gφφ=1/(R2cos2θ)gij=0else
+Now the necessary quantities can be calculated. Examples:
+eR=eRgRR=1⋅eR=(cos⁡θcos⁡φcos⁡θsin⁡φsin⁡θ)ΓRφφ=eR⋅∂∂φeφ=eR⋅(−Rcos⁡θcos⁡φ−Rcos⁡θsin⁡φ0)=−Rcos2θ
+The resulting Christoffel symbols of the second kind Γkji=ek⋅∂ej∂xi then are (organized by the "derivative" index i in a matrix):
+(ΓRRRΓRθRΓRφRΓθRRΓθθRΓθφRΓφRRΓφθRΓφφR)=(00001/R0001/R)(ΓRRθΓRθθΓRφθΓθRθΓθθθΓθφθΓφRθΓφθθΓφφθ)=(0−R01/R0000−tan⁡θ)(ΓRRφΓRθφΓRφφΓθRφΓθθφΓθφφΓφRφΓφθφΓφφφ)=(00−Rcos2θ00cos⁡θsin⁡θ1/R−tan⁡θ0)
+These values show how the tangent directions (columns: eR, eθ, eφ) change, seen from an outside perspective (e.g. from space), but given in the tangent directions of the actual location (rows: R, θ, φ).
+As an example, take the nonzero derivatives by θ in Γkj θ, which corresponds to a movement towards north (positive dθ):
+
+The new north direction eθ changes by -R dθ in the up (R) direction. So the north direction will rotate downwards towards the center of the Earth.
+Similarly, the up direction eR will be adjusted towards the north. The different lengths of eR and eθ lead to a factor of 1/R .
+Moving north, the east tangent vector eφ changes its length (-tan(θ) on the diagonal), it will shrink (-tan(θ) dθ < 0) on the northern hemisphere, and increase (-tan(θ) dθ > 0) on the southern hemisphere.
+These effects are maybe not apparent during the movement, because they are the adjustments that keep the measurements in the coordinates R, θ, φ. Nevertheless, it can affect distances, physics equations, etc. So if e.g. you need the exact change of a magnetic field pointing approximately "south", it can be necessary to also correct your measurement by the change of the north direction using the Christoffel symbols to get the "true" (tensor) value.
+The Christoffel symbols of the first kind Γlji=glkΓkji show the same change using metric-corrected coordinates, e.g. for derivative by φ:
+(ΓRRφΓRθφΓRφφΓθRφΓθθφΓθφφΓφRφΓφθφΓφφφ)=Rcos⁡θ(00−cos⁡θ00Rsin⁡θcos⁡θ−Rsin⁡θ0)
+Lagrangian approach at finding a solution
+In cylindrical coordinates, Cartesian and cylindrical polar coordinates exist as:
+{x=rcos⁡φy=rsin⁡φz=h and {r=x2+y2φ=arctan⁡(yx)h=z
+Cartesian points exist and Christoffel Symbols vanish as time passes, therefore, in cylindrical coordinates:
+Γrrr=Γφrr=∂2x∂r2∂r∂x+∂2y∂r2∂r∂y+∂2z∂r2∂r∂z=0
+Γrφr=Γφrr=∂2x∂r∂φ∂r∂x+∂2y∂r∂φ∂r∂y+∂2z∂r∂φ∂r∂z=−sin⁡φcos⁡φ+sin⁡φcos⁡φ=0
+Γφφr=∂2x∂φ2∂r∂x+∂2y∂φ2∂r∂y+∂2z∂φ2∂r∂z=−xr−yr=−r
+Γrrφ=Γφrφ=∂2x∂r2∂φ∂x+∂2y∂r2∂φ∂y+∂2z∂r2∂φ∂z=0
+Γrφφ=Γφrφ=∂2x∂r∂φ∂φ∂x+∂2y∂r∂φ∂φ∂y+∂2z∂r∂φ∂φ∂z=−yr2+cos⁡φxr2=1r
+Γφφφ=∂2x∂φ2∂φ∂x+∂2y∂φ2∂φ∂y+∂2z∂φ2∂φ∂z=−xr2−yr2=0
+Spherical coordinates (using Lagrangian 2x2x2)
+ds2=dθ2+sin2θdϕ2
+The Lagrangian can be evaluated as:
+L=θ˙2+sin2θϕ˙2
+Hence,
+{ϕ¨+2cos⁡θsin⁡θθ˙ϕ˙=0θ¨−sin⁡θcos⁡θϕ˙2=0d2xkdλ2+Γijkdxidλdxjdλ=0∂L∂θ¨=0  can be rearranged to {ϕ¨+2cos⁡θsin⁡θθ˙ϕ˙=0θ¨−sin⁡θcos⁡θϕ˙2=0
+By using the following geodesic equation:
+d2xkdλ2+Γijkdxidλdxjdλ=0  
+The following can be obtained:
+Γ221=−sin⁡θcos⁡θ(Γ122)=Γ212cos⁡θsin⁡θ
+
+
+== Lagrangian mechanics in geodesics (principles of least action in Christoffel symbols) ==
+Incorporating Lagrangian mechanics and using the Euler–Lagrange equation, Christoffel symbols can be substituted into the Lagrangian to account for the geometry of the manifold. Christoffel symbols being calculated from the metric tensor, the equations can be derived and expressed from the principle of least action. When applying the Euler–Lagrange equation to a system of equations, the Lagrangian will include terms involving the Christoffel symbols, allowing the equation to act for the curvature which can determine the correct equations of motion for objects moving along geodesics.
+
+
+=== Using the principle of least action from the Euler–Lagrange equation ===
+The Euler–Lagrange equation is applied to a functional related to the path of an object in a spherical coordinate system, 
+Given L∈C2(ℝ3) and  y∈C1[a,b] such that y(a)=C and ey(b)=d
+if
+{∫abL(y(x))dx∫abL(y′(x))dx∫abL(x)dx
+Reaches its minimum min≡y0∈C , where y0 is a solution that can be found by solving the differential equation:
+ddx(∂L∂y′(y(x),y′(x)))−∂L∂y(y(x),y′(x))=0
+The differential equation provides the mathematical conditions that must be satisfied for this optimal path.

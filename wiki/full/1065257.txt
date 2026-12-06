@@ -1,0 +1,97 @@
+In calculus, the squeeze theorem (also known as the sandwich theorem,  the two policemen and a drunk theorem among other names) is a theorem regarding the limit of a function that is bounded between two other functions.
+The squeeze theorem is used in calculus and mathematical analysis, typically to confirm the limit of a function via comparison with two other functions whose limits are known. It was first used geometrically by the mathematicians Archimedes and Eudoxus in an effort to compute π, and was formulated in modern terms by Carl Friedrich Gauss.
+
+
+== Statement ==
+The squeeze theorem is formally stated as follows.
+
+The functions g and h are said to be lower and upper bounds (respectively) of f.
+Here, a is not required to lie in the interior of I. Indeed, if a is an endpoint of I, then the above limits are left- or right-hand limits.
+A similar statement holds for infinite intervals: for example, if I = (0, ∞), then the conclusion holds, taking the limits as x → ∞.
+This theorem is also valid for sequences. Let (an), (cn) be two sequences converging to ℓ, and (bn) a sequence. If ∀n≥N,N∈ℕ we have an ≤ bn ≤  cn, then (bn) also converges to ℓ.
+
+
+=== Proof ===
+According to the above hypotheses we have, taking the limit inferior and superior:
+L=limx→ag(x)≤lim infx→af(x)≤lim supx→af(x)≤limx→ah(x)=L,
+so all the inequalities are indeed equalities, and the thesis immediately follows.
+A direct proof, using the (ε, δ)-definition of limit, would be to prove that for all real ε > 0 there exists a real δ > 0 such that for all x with |x−a|<δ, we have |f(x)−L|<ε. Symbolically,
+∀ε>0,∃δ>0:∀x,(|x−a|<δ ⇒|f(x)−L|<ε).
+As
+limx→ag(x)=L
+means that
+
+and 
+limx→ah(x)=L
+means that
+
+then we have
+g(x)≤f(x)≤h(x)
+g(x)−L≤f(x)−L≤h(x)−L
+We can choose δ:=min⁡{δ1,δ2}. Then, if |x−a|<δ, combining (1) and (2), we have
+−ε<g(x)−L≤f(x)−L≤h(x)−L <ε,
+−ε<f(x)−L<ε,
+which completes the proof. Q.E.D
+The proof for sequences is very similar, using the ε-definition of the limit of a sequence.
+
+
+== Examples ==
+
+
+=== First example ===
+
+The limit
+limx→0x2sin⁡(1x)
+cannot be determined through the limit law
+limx→a(f(x)⋅g(x))=limx→af(x)⋅limx→ag(x),
+because
+limx→0sin⁡(1x)
+does not exist.
+However, by the definition of the sine function,
+−1≤sin⁡(1x)≤1.
+It follows that
+−x2≤x2sin⁡(1x)≤x2
+Since limx→0−x2=limx→0x2=0, by the squeeze theorem, limx→0x2sin⁡(1x) must also be 0.
+
+
+=== Second example ===
+ 
+Probably the best-known examples of finding a limit by squeezing are the proofs of the equalities
+limx→0sin⁡xx=1,limx→01−cos⁡xx=0.
+The first limit follows by means of the squeeze theorem from the fact that
+cos⁡x≤sin⁡xx≤1
+for x close enough to 0. The correctness of which for positive x can be seen by simple geometric reasoning (see drawing) that can be extended to negative x as well. The second limit follows from the squeeze theorem and the fact that
+0≤1−cos⁡xx≤x
+for x close enough to 0. This can be derived by replacing sin x in the earlier fact by 1−cos2x and squaring the resulting inequality.
+These two limits are used in proofs of the fact that the derivative of the sine function is the cosine function.  That fact is relied on in other proofs of derivatives of trigonometric functions.
+
+
+=== Third example ===
+It is possible to show that
+ddθtan⁡θ=sec2θ
+by squeezing, as follows.
+
+In the illustration at right, the area of the smaller of the two shaded sectors of the circle is
+sec2θΔθ2,
+since the radius is sec θ and the arc on the unit circle has length Δθ.  Similarly, the area of the larger of the two shaded sectors is
+sec2(θ+Δθ)Δθ2.
+What is squeezed between them is the triangle whose base is the vertical segment whose endpoints are the two dots. The length of the base of the triangle is tan(θ + Δθ) − tan θ, and the height is 1. The area of the triangle is therefore
+tan⁡(θ+Δθ)−tan⁡θ2.
+From the inequalities
+sec2θΔθ2≤tan⁡(θ+Δθ)−tan⁡θ2≤sec2(θ+Δθ)Δθ2
+we deduce that
+sec2θ≤tan⁡(θ+Δθ)−tan⁡θΔθ≤sec2(θ+Δθ),
+provided Δθ > 0, and the inequalities are reversed if Δθ < 0.  Since the first and third expressions approach sec2θ as Δθ → 0, and the middle expression approaches ddθtan⁡θ, the desired result follows.
+
+
+=== Fourth example ===
+The squeeze theorem can still be used in multivariable calculus but the lower (and upper functions) must be below (and above) the target function not just along a path but around the entire neighborhood of the point of interest and it only works if the function really does have a limit there. It can, therefore, be used to prove that a function has a limit at a point, but it can never be used to prove that a function does not have a limit at a point.
+lim(x,y)→(0,0)x2yx2+y2
+cannot be found by taking any number of limits along paths that pass through the point, but since
+0≤x2x2+y2≤1−|y|≤y≤|y|⟹−|y|≤x2yx2+y2≤|y|lim(x,y)→(0,0)−|y|=0lim(x,y)→(0,0)   |y|=0⟹0≤lim(x,y)→(0,0)x2yx2+y2≤0 
+therefore, by the squeeze theorem,
+lim(x,y)→(0,0)x2yx2+y2=0.
+
+
+== Naming ==
+In some countries, for example Italy and Russia, the theorem is called 'Two policeman theorem', due to the fact that if a suspect is escorted by law enforcement officers from both sides, he has to go with them.

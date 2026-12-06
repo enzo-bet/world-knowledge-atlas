@@ -1,0 +1,45 @@
+In mathematics, particularly computational algebra, Berlekamp's algorithm is a well-known method for factoring polynomials over finite fields (also known as Galois fields).  The algorithm consists mainly of matrix reduction and polynomial GCD computations.  It was invented by Elwyn Berlekamp in 1967.  It was the dominant algorithm for solving the problem until the Cantor–Zassenhaus algorithm  of 1981.  It is currently implemented in many well-known computer algebra systems.
+
+
+== Overview ==
+Berlekamp's algorithm takes as input a square-free polynomial f(x) (i.e. one with no repeated factors) of degree n with coefficients in a finite field 𝔽q and gives as output a polynomial g(x) with coefficients in the same field such that g(x) divides f(x).  The algorithm may then be applied recursively to these and subsequent divisors, until we find the decomposition of f(x) into powers of irreducible polynomials (recalling that the ring of polynomials over a finite field is a unique factorization domain).
+All possible factors of f(x) are contained within the factor ring
+
+R=𝔽q[x]⟨f(x)⟩.
+The algorithm focuses on polynomials g(x)∈R which satisfy the congruence:
+
+g(x)q≡g(x)(modf(x)).
+These polynomials form a subalgebra of R (which can be considered as an n-dimensional vector space over 𝔽q), called the Berlekamp subalgebra.  The Berlekamp subalgebra is of interest because the polynomials g(x) it contains satisfy
+
+f(x)=∏s∈𝔽qgcd⁡(f(x),g(x)−s).
+In general, not every GCD in the above product will be a non-trivial factor of f(x), but some are, providing the factors we seek.
+Berlekamp's algorithm finds polynomials g(x) suitable for use with the above result by computing a basis for the Berlekamp subalgebra.  This is achieved via the observation that Berlekamp subalgebra is in fact the kernel of a certain n×n matrix over 𝔽q, which is derived from the so-called Berlekamp matrix of the polynomial, denoted 𝒬.  If 𝒬=[qi,j] then qi,j is the coefficient of the j-th power term in the reduction of xiq modulo f(x), i.e.:
+
+xiq≡qi,n−1xn−1+qi,n−2xn−2+…+qi,0(modf(x)).
+With a certain polynomial g(x)∈R, say:
+
+g(x)=gn−1xn−1+gn−2xn−2+…+g0,
+we may associate the row vector:
+
+g=(g0,g1,…,gn−1).
+It is relatively straightforward to see that the row vector g𝒬 corresponds, in the same way, to the reduction of g(x)q modulo f(x).  Consequently, a polynomial g(x)∈R is in the Berlekamp subalgebra if and only if g(𝒬−I)=0 (where I is the n×n identity matrix), i.e. if and only if it is in the null space of 𝒬−I.
+By computing the matrix 𝒬−I and reducing it to reduced row echelon form and then easily reading off a basis for the null space, we may find a basis for the Berlekamp subalgebra and hence construct polynomials g(x) in it.  We then need to successively compute GCDs of the form above until we find a non-trivial factor.  Since the ring of polynomials over a field is a Euclidean domain, we may compute these GCDs using the Euclidean algorithm.
+
+
+== Conceptual algebraic explanation ==
+With some abstract algebra, the idea behind Berlekamp's algorithm becomes conceptually clear. We represent a finite field 𝔽q, where q=pm for some prime p, as 𝔽p[y]/(g(y)). We can assume that f(x)∈𝔽q[x] is square free, by taking all possible pth roots and then computing the gcd with its derivative.
+Now, suppose that f(x)=f1(x)…fn(x) is the factorization into irreducibles. Then we have a ring isomorphism, σ:𝔽q[x]/(f(x))→∏i𝔽q[x]/(fi(x)), given by the Chinese remainder theorem. The crucial observation is that the Frobenius automorphism x→xp commutes with σ, so that if we denote Fixp(R)={f∈R:fp=f}, then σ restricts to an isomorphism Fixp(𝔽q[x]/(f(x)))→∏i=1nFixp(𝔽q[x]/(fi(x))). By finite field theory,  Fixp(𝔽q[x]/(fi(x))) is always the prime subfield of that field extension. Thus, Fixp(𝔽q[x]/(f(x))) has  p elements if and only if  f(x) is irreducible.
+Moreover, we can use the fact that the Frobenius automorphism is 𝔽p-linear to calculate the fixed set. That is, we note that Fixp(𝔽q[x]/(f(x))) is a 𝔽p-subspace, and an explicit basis for it can be calculated in the polynomial ring 𝔽p[x,y]/(f,g) by computing (xiyj)p and establishing the linear equations on the coefficients of x,y polynomials that are satisfied iff it is fixed by Frobenius. We note that at this point we have an efficiently computable irreducibility criterion, and the remaining analysis shows how to use this to find factors.
+The algorithm now breaks down into two cases:
+
+In the case of small  p we can construct any  g∈Fixp(𝔽q[x]/(f(x)))∖𝔽p, and then observe that for some a∈𝔽p there are i,j so that g−a=0modfi and g−a≠0modfj. Such a g−a has a nontrivial factor in common with f(x), which can be computed via the gcd. As p is small, we can cycle through all possible a.
+For the case of large primes, which are necessarily odd, one can exploit the fact that a random nonzero element of 𝔽p∗ is a square with probability 1/2, and that the map x→xp−12 maps the set of non-zero squares to 1, and the set of non-squares to −1. Thus, if we take a random element g∈Fixp(𝔽q[x]/f(x)), then with good probability gp−12−1 will have a non-trivial factor in common with f(x).
+For further details one can consult.
+
+
+== Applications ==
+One important application of Berlekamp's algorithm is in computing discrete logarithms over finite fields 𝔽pn, where p is prime and n≥2.  Computing discrete logarithms is an important problem in public key cryptography and error-control coding.  For a finite field, the fastest known method is the index calculus method, which involves the factorisation of field elements.  If we represent the field 𝔽pn in the usual way - that is, as polynomials over the base field 𝔽p, reduced modulo an irreducible polynomial of degree n - then this is simply polynomial factorisation, as provided by Berlekamp's algorithm.
+
+
+== Implementation in computer algebra systems ==
+Berlekamp's algorithm may be accessed in the PARI/GP package using the factormod command, and the WolframAlpha [1] website.

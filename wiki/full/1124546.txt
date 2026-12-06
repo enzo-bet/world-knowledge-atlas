@@ -1,0 +1,274 @@
+In mathematics, the Laguerre polynomials, named after Edmond Laguerre (1834–1886), are nontrivial solutions of Laguerre's differential equation:
+xy″+(1−x)y′+ny=0, y=L(x)
+which is a second-order linear differential equation. This equation has nonsingular solutions only if n is a non-negative integer.
+Sometimes the name Laguerre polynomials is used for solutions of
+xy″+(α+1−x)y′+ny=0 .
+where n is still a non-negative integer.
+Then they are also named generalized Laguerre polynomials, as will be done here (alternatively associated Laguerre polynomials or, rarely, Sonine polynomials, after  their inventor Nikolay Yakovlevich Sonin).
+More generally, a Laguerre function is a solution when n is not necessarily a non-negative integer.
+The Laguerre polynomials are also used for Gauss–Laguerre quadrature to numerically compute integrals of the form
+∫0∞f(x)e−xdx.
+These polynomials, usually denoted L0, L1, ..., are a polynomial sequence which may be defined by the Rodrigues formula,
+Ln(x)=exn!dndxn(e−xxn)=1n!(ddx−1)nxn,
+reducing to the closed form of a following section.
+They are orthogonal polynomials with respect to an inner product
+⟨f,g⟩=∫0∞f(x)g(x)e−xdx.
+The rook polynomials in combinatorics are more or less the same as Laguerre polynomials, up to elementary changes of variables. Further see the Tricomi–Carlitz polynomials.
+The Laguerre polynomials arise in quantum mechanics, in the radial part of the solution of the Schrödinger equation for a one-electron atom. They also describe the static Wigner functions of oscillator systems in quantum mechanics in phase space. They further enter in the quantum mechanics of the Morse potential and of the 3D isotropic harmonic oscillator.
+Physicists sometimes use a definition for the Laguerre polynomials that is larger by a factor of n! than the definition used here. (Likewise, some physicists may use somewhat different definitions of the so-called associated Laguerre polynomials.)
+
+
+== Recursive definition, closed form, and generating function ==
+One can also define the Laguerre polynomials recursively, defining the first two polynomials as
+L0(x)=1
+L1(x)=1−x
+and then using the following recurrence relation for any k ≥ 1:
+Lk+1(x)=(2k+1−x)Lk(x)−kLk−1(x)k+1.
+Furthermore,
+xL'n(x)=nLn(x)−nLn−1(x).
+In solution of some boundary value problems, the characteristic values can be useful:
+Lk(0)=1,Lk′′(0)=−k.
+The closed form is
+Ln(x)=∑k=0n(nk)(−1)kk!xk.
+The generating function for them likewise follows, 
+∑n=0∞tnLn(x)=11−te−tx/(1−t).The operator form is
+Ln(x)=1n!exdndxn(xne−x)
+Polynomials of negative index can be expressed using the ones with positive index:
+L−n(x)=exLn−1(−x).
+
+
+== Generalized Laguerre polynomials ==
+For arbitrary real α the polynomial solutions of the differential equation
+xy″+(α+1−x)y′+ny=0
+are called generalized Laguerre polynomials, or associated Laguerre polynomials.
+One can also define the generalized Laguerre polynomials recursively, defining the first two polynomials as
+L0(α)(x)=1
+L1(α)(x)=1+α−x
+and then using the following recurrence relation for any k ≥ 1:
+Lk+1(α)(x)=(2k+1+α−x)Lk(α)(x)−(k+α)Lk−1(α)(x)k+1.
+The simple Laguerre polynomials are the special case α = 0 of the generalized Laguerre polynomials:
+Ln(0)(x)=Ln(x).
+The Rodrigues formula for them is
+Ln(α)(x)=x−αexn!dndxn(e−xxn+α)=x−αn!(ddx−1)nxn+α.
+The generating function for them is
+∑n=0∞tnLn(α)(x)=1(1−t)α+1e−tx/(1−t).
+
+
+=== Properties ===
+Laguerre functions are defined by confluent hypergeometric functions and Kummer's transformation as Ln(α)(x):=(n+αn)M(−n,α+1,x). where (n+αn) is a generalized binomial coefficient. When n is an integer the function reduces to a polynomial of degree n.
+The closed form for these generalized Laguerre polynomials of degree n is Ln(α)(x)=∑i=0n(−1)i(n+αn−i)xii! derived by applying Leibniz's theorem for differentiation of a product to Rodrigues' formula.
+Laguerre polynomials have a differential operator representation, much like the closely related Hermite polynomials. Namely, let  D=ddx and consider the differential operator M=xD2+(α+1)D. Then exp⁡(−tM)xn=(−1)ntnn!Ln(α)(xt).
+The first few generalized Laguerre polynomials are:
+
+The coefficient of the leading term is (−1)n/n!;
+The constant term, which is the value at 0, is Ln(α)(0)=(n+αn)=Γ(n+α+1)n!Γ(α+1);
+The discriminant isDisc⁡(Ln(α))=∏j=1njj−2n+2(j+α)j−1
+
+
+=== As a contour integral ===
+Given the generating function specified above, the polynomials may be expressed in terms of a contour integral
+Ln(α)(x)=12πi∮Ce−xt/(1−t)(1−t)α+1tn+1dt,
+where the contour circles the origin once in a counterclockwise direction without enclosing the essential singularity at 1
+
+
+=== Recurrence relations ===
+The addition formula for Laguerre polynomials:
+Ln(α1+⋯+αr+r−1)(x1+⋯+xr)=∑m1+⋯+mr=nLm1(α1)(x1)⋯Lmr(αr)(xr).Laguerre polynomials satisfy the recurrence relations
+Ln(α)(x)=∑i=0nLn−i(α+i)(y)(y−x)ii!,
+in particular
+Ln(α+1)(x)=∑i=0nLi(α)(x)
+and
+Ln(α)(x)=∑i=0n(α−β+n−i−1n−i)Li(β)(x),
+or
+Ln(α)(x)=∑i=0n(α−β+nn−i)Li(β−i)(x);
+moreover
+Ln(α)(x)−∑j=0Δ−1(n+αn−j)(−1)jxjj!=(−1)ΔxΔ(Δ−1)!∑i=0n−Δ(n+αn−Δ−i)(n−i)(ni)Li(α+Δ)(x)=(−1)ΔxΔ(Δ−1)!∑i=0n−Δ(n+α−i−1n−Δ−i)(n−i)(ni)Li(n+α+Δ−i)(x)
+They can be used to derive the four 3-point-rules
+Ln(α)(x)=Ln(α+1)(x)−Ln−1(α+1)(x)=∑j=0k(kj)(−1)jLn−j(α+k)(x),nLn(α)(x)=(n+α)Ln−1(α)(x)−xLn−1(α+1)(x),or xkk!Ln(α)(x)=∑i=0k(−1)i(n+ii)(n+αk−i)Ln+i(α−k)(x),nLn(α+1)(x)=(n−x)Ln−1(α+1)(x)+(n+α)Ln−1(α)(x)xLn(α+1)(x)=(n+α)Ln−1(α)(x)−(n−x)Ln(α)(x);
+combined they give this additional, useful recurrence relationLn(α)(x)=(2+α−1−xn)Ln−1(α)(x)−(1+α−1n)Ln−2(α)(x)=α+1−xnLn−1(α+1)(x)−xnLn−2(α+2)(x)
+Since Ln(α)(x) is a monic polynomial of degree n in α,
+there is the partial fraction decomposition
+n!Ln(α)(x)(α+1)n=1−∑j=1n(−1)jjα+j(nj)Ln(−j)(x)=1−∑j=1nxjα+jLn−j(j)(x)(j−1)!=1−x∑i=1nLn−i(−α)(x)Li−1(α+1)(−x)α+i.
+The second equality follows by the following identity, valid for integer i and n and immediate from the expression of Ln(α)(x) in terms of Charlier polynomials:
+(−x)ii!Ln(i−n)(x)=(−x)nn!Li(n−i)(x).
+For the third equality apply the fourth and fifth identities of this section.
+
+
+=== Derivatives ===
+Differentiating the power series representation of a generalized Laguerre polynomial k times leads to
+dkdxkLn(α)(x)={(−1)kLn−k(α+k)(x)if k≤n,0otherwise.
+This points to a special case (α = 0) of the formula above: for integer α = k the generalized polynomial may be written
+Ln(k)(x)=(−1)kdkLn+k(x)dxk,
+the shift by k sometimes causing confusion with the usual parenthesis notation for a derivative.
+Moreover, the following equation holds:
+1k!dkdxkxαLn(α)(x)=(n+αk)xα−kLn(α−k)(x),
+which generalizes with Cauchy's formula to
+Ln(α′)(x)=(α′−α)(α′+nα′−α)∫0xtα(x−t)α′−α−1xα′Ln(α)(t)dt.
+The derivative with respect to the second variable α has the  form, 
+ddαLn(α)(x)=∑i=0n−1Li(α)(x)n−i.
+The generalized Laguerre polynomials obey the differential equation
+xLn(α)′′(x)+(α+1−x)Ln(α)′(x)+nLn(α)(x)=0,
+which may be compared with the equation obeyed by the kth derivative of the ordinary Laguerre polynomial,
+xLn[k]′′(x)+(k+1−x)Ln[k]′(x)+(n−k)Ln[k](x)=0,
+where Ln[k](x)≡dkLn(x)dxk for this equation only.
+In Sturm–Liouville form the differential equation is
+−(xα+1e−x⋅Ln(α)(x)′)′=n⋅xαe−x⋅Ln(α)(x),
+which shows that L(α)n is an eigenvector for the eigenvalue n.
+
+
+=== Orthogonality ===
+The generalized Laguerre polynomials are orthogonal over [0, ∞) with respect to the measure with weighting function xα e−x:
+∫0∞xαe−xLn(α)(x)Lm(α)(x)dx=Γ(n+α+1)n!δn,m,
+which follows from
+∫0∞xα′−1e−xLn(α)(x)dx=(α−α′+nn)Γ(α′).
+If Γ(x,α+1,1) denotes the gamma distribution then the orthogonality relation can be written as
+∫0∞Ln(α)(x)Lm(α)(x)Γ(x,α+1,1)dx=(n+αn)δn,m.
+The associated, symmetric kernel polynomial has the representations (Christoffel–Darboux formula)
+Kn(α)(x,y):=1Γ(α+1)∑i=0nLi(α)(x)Li(α)(y)(α+ii)=1Γ(α+1)Ln(α)(x)Ln+1(α)(y)−Ln+1(α)(x)Ln(α)(y)x−yn+1(n+αn)=1Γ(α+1)∑i=0nxii!Ln−i(α+i)(x)Ln−i(α+i+1)(y)(α+nn)(ni);
+recursively
+Kn(α)(x,y)=yα+1Kn−1(α+1)(x,y)+1Γ(α+1)Ln(α+1)(x)Ln(α)(y)(α+nn).
+Moreover, by the orthogonality and completeness relation for the generalized Laguerre polynomials, the kernel converges in the sense of distributions:
+yαe−yKn(α)(⋅,y)→δ(y−⋅),n→∞.
+Turán's inequalities can be derived here, which is
+Ln(α)(x)2−Ln−1(α)(x)Ln+1(α)(x)=∑k=0n−1(α+n−1n−k)n(nk)Lk(α−1)(x)2>0.
+The following integral is needed in the quantum mechanical treatment of the hydrogen atom,
+∫0∞xα+1e−x[Ln(α)(x)]2dx=(n+α)!n!(2n+α+1).
+
+
+=== Series expansions ===
+Let a function have the (formal) series expansion
+f(x)=∑i=0∞fi(α)Li(α)(x).
+Then
+fi(α)=∫0∞Li(α)(x)(i+αi)⋅xαe−xΓ(α+1)⋅f(x)dx.
+The series converges in the associated Hilbert space L2[0, ∞) if and only if
+‖f‖L22:=∫0∞xαe−xΓ(α+1)|f(x)|2dx=∑i=0∞(i+αi)|fi(α)|2<∞.
+
+
+==== Further examples of expansions ====
+Monomials are represented as
+xnn!=∑i=0n(−1)i(n+αn−i)Li(α)(x),
+while binomials have the parametrization
+(n+xn)=∑i=0nαii!Ln−i(x+i)(α).
+This leads directly to
+e−γx=∑i=0∞γi(1+γ)i+α+1Li(α)(x)convergent iff ℜ(γ)>−12
+for the exponential function. The incomplete gamma function has the representation
+Γ(α,x)=xαe−x∑i=0∞Li(α)(x)1+i(ℜ(α)>−1,x>0).
+
+
+=== Asymptotics ===
+
+
+==== In terms of elementary functions ====
+For any fixed positive integer M, fixed real number α, fixed and bounded interval [c,d]⊂(0,+∞), uniformly for x∈[c,d], at n→∞:Ln(α)(x)=n12α−14e12xπ12x12α+14(cos⁡θn(α)(x)(∑m=0M−1am(x)n12m+O(1n12M))+sin⁡θn(α)(x)(∑m=1M−1bm(x)n12m+O(1n12M)))where θn(α)(x):=2(nx)12−(12α+14)π.and a0,b1,a1,b2,… are functions depending on α,x but not n, and regular for x>0. The first few ones are:a0(x)=1a1(x)=0b1(x)=148x12(4x2−24(α+1)x+3−12α2)This is Perron's formula. There is also a generalization for x∈ℂ∖[0,∞). Fejér's formula is a special case of Perron's formula with M=1.
+
+
+==== In terms of Bessel functions ====
+The Mehler–Heine formula states:
+
+limn→∞n−αLn(α)(z24n)=(z2)−αJα(z),
+where Jα is a Bessel function of the first kind.
+See also:.
+
+
+==== In terms of Airy functions ====
+Let ν=4n+2α+2. Let Ai be the Airy function. Let α be arbitrary and real, ϵ and ω be positive and fixed.
+The Plancherel–Rotach asymptotics formulas:
+
+for x=νcos2φ and ϵ≤φ≤π2−ϵn−1/2, uniformly at n→∞:
+e−x/2Ln(α)(x)=(−1)n(πsin⁡φ)−1/2x−α/2−1/4nα/2−1/4{sin⁡[(n+α+12)(sin⁡2φ−2φ)+3π/4]+(nx)−1/2𝒪(1)}
+for x=νcosh2φ and ϵ≤φ≤ω, uniformly at n→∞:
+e−x/2Ln(α)(x)=12(−1)n(πsinh⁡φ)−1/2x−α/2−1/4nα/2−1/4exp⁡[(n+α+12)(2φ−sinh⁡2φ)]{1+𝒪(n−1)}
+for x=ν−2(2n/3)1/3t and t complex and bounded, uniformly at n→∞:
+e−x/2Ln(α)(x)=(−1)nπ−12−α−1/331/3n−1/3{πAi⁡(−3−1/3t)+𝒪(n−2/3)}
+See DLMF for higher-order terms.
+
+
+== Zeroes ==
+
+
+=== Notation ===
+jα,m is the m-th positive zero of the Bessel function Jα(x).
+am is the m-th zero of the Airy function Ai⁡(x), in descending order: 0>a1>a2>⋯.
+ν=4n+2α+2.
+If α>−1, then Ln(α) has n real roots. Thus in this section we assume α>−1 by default.
+x1<⋯<xn are the real roots of Ln(α).
+Note that ((−1)n−iLn−i(α))i=0n is a Sturm chain.
+
+
+=== Inequalities ===
+For α>−1, we have these bounds:
+
+x1<(α+1)(α+2)n+α+1
+x1<(α+1)(α+3)2n+α+1
+x1<(α+1)(α+2)(α+4)(2n+α+1)(α+1)2(α+2)+n(5α+11)(n+α+1)
+xn≤2n+α−1+2(n−2)(n+α−1) when n≥2
+xn>4n+α−162n
+xn>3n−4
+xn>2n+α−1
+xn>2n+α−2+n2−2n+αn+2
+(n+2)x1≥(n−1−n2+(n+2)(α+1))2−1(n+2)xn≤(n−1+n2+(n+2)(α+1))2−1
+x1>12ν−3−1+4(n−1)(n+α−1)xn<12ν−3+1+4(n−1)(n+α−1)
+For fixed k=1,…,n,νxk>jα,k2xk<jα,k2ν/2+(ν/2)2−jα,k2 if ν/2>jα,kxk<[ν1/2+2−1/3ν−1/6an−k+1]2 if |α|⩾1/4xk<ν+223akν13+2−23ak2ν−13For fixed k, we have limn→∞νxk=jα,k2, so the first inequality is sharp.
+See also.
+
+
+=== Electrostatics ===
+The zeroes satisfy the Stieltjes relations:∑1≤j≤n,i≠j1xi−xj=12(1−α+1xi)∑1≤j≤n1xj=nα+1∑1≤j≤n,i≠j1(xi−xj)2=−(α+1)(α+5)12xi2+2n+α+16xi−112∑1≤j≤n,i≠j1(xi−xj)3=−(α+1)(α+3)8xi3+2n+α+18xi2The first relation can be interpreted physically. Fix an electric particle at origin with charge +α+12, and produce a constant electric field of strength −12. Then, place n electric particles with charge +1. The first relation states that the zeroes of Ln(α) are the equilibrium positions of the particles.
+As the zeroes specify the polynomial up to scaling, this provides an alternative way to uniquely characterize the Laguerre polynomials.
+The zeroes also satisfy∑i=1n1x−xi=−∑k=0∞Sk+1xk,Sk:=∑i=1nxi−kwhich allows the following boundSm−1/m<x1<Sm/Sm+1,m=1,2,…
+
+
+=== Limit distribution ===
+Let Fn(t):=1n#{i:xi≤t} be the cumulative distribution function for the roots, then we have the limit lawlimn→∞Fn(4nt)=2π∫0t1−ssds∀t∈(0,1]which can be interpreted as the limit distribution of the Wishart ensemble spectrum.
+For fixed α>−1 and fixed k, as n→∞,xn+1−k=ν+22/3akν1/3+1524/3ak2ν−1/3+(1135−α2−12175ak3)ν−1+(161575ak+927875ak4)22/3ν−5/3−(151523031875ak5+1088121275ak2)21/3ν−7/3+𝒪(ν−3),
+For α∈(−1,0),x1=α+1n+n−12(α+1n)2−n2+3n−412(α+1n)3+7n3+6n2+23n−36144(α+1n)4−293n4+210n3+235n2+990n−17288640(α+1n)5+⋯
+
+
+== In quantum mechanics ==
+In quantum mechanics the Schrödinger equation for the hydrogen-like atom is exactly solvable by separation of variables in spherical coordinates. The radial part of the wave function is a (generalized) Laguerre polynomial.
+Vibronic transitions in the Franck-Condon approximation can also be described using Laguerre polynomials.
+
+
+== Multiplication theorems ==
+Erdélyi gives the following two multiplication theorems 
+tn+1+αe(1−t)zLn(α)(zt)=∑k=n∞(kn)(1−1t)k−nLk(α)(z),e(1−t)zLn(α)(zt)=∑k=0∞(1−t)kzkk!Ln(α+k)(z).
+
+
+== Relation to Hermite polynomials ==
+The generalized Laguerre polynomials are related to the Hermite polynomials:
+H2n(x)=(−1)n22nn!Ln(−1/2)(x2)H2n+1(x)=(−1)n22n+1n!xLn(1/2)(x2)
+where the Hn(x) are the Hermite polynomials based on the weighting function exp(−x2), the so-called "physicist's version."
+Because of this, the generalized Laguerre polynomials arise in the treatment of the quantum harmonic oscillator.
+Applying the addition formula,(−1)n22nn!Ln(r2−1)(z12+⋯+zr2)=∑m1+⋯+mr=n∏i=1rH2mi(zi).
+
+
+== Relation to hypergeometric functions ==
+The Laguerre polynomials may be defined in terms of hypergeometric functions, specifically the confluent hypergeometric functions, as
+Ln(α)(x)=(n+αn)M(−n,α+1,x)=(α+1)nn!1F1(−n,α+1,x)
+where (a)n is the Pochhammer symbol (which in this case represents the rising factorial).
+
+
+== Hardy–Hille formula ==
+The generalized Laguerre polynomials satisfy the Hardy–Hille formula
+∑n=0∞n!Γ(α+1)Γ(n+α+1)Ln(α)(x)Ln(α)(y)tn=1(1−t)α+1e−(x+y)t/(1−t)0F1(;α+1;xyt(1−t)2),
+where the series on the left converges for α>−1 and |t|<1. Using the identity
+0F1(;α+1;z)=Γ(α+1)z−α/2Iα(2z),
+(see generalized hypergeometric function), this can also be written as
+∑n=0∞n!Γ(1+α+n)Ln(α)(x)Ln(α)(y)tn=1(xyt)α/2(1−t)e−(x+y)t/(1−t)Iα(2xyt1−t).where Iα denotes the modified Bessel function of the first kind, defined asIα(z)=∑k=0∞1k!Γ(k+α+1)(z2)2k+αThis formula is a generalization of the Mehler kernel for Hermite polynomials, which can be recovered from it by setting the Hermite polynomials as a special case of the associated Laguerre polynomials.
+Substitute t↦−t/y and take the y→∞ limit, we obtain ∑n=0∞tnΓ(n+1+α)Ln(α)(x)=et(−xt)α/2Iα(2−xt).The formula is named after G. H. Hardy and Einar Hille.
+
+
+== Physics convention ==
+The generalized Laguerre polynomials are used to describe the quantum wavefunction for hydrogen atom orbitals. The convention used throughout this article expresses the generalized Laguerre polynomials as 
+Ln(α)(x)=Γ(α+n+1)Γ(α+1)n!1F1(−n;α+1;x),
+where 1F1(a;b;x) is the confluent hypergeometric function.
+In the physics literature, the generalized Laguerre polynomials are instead defined as
+L¯n(α)(x)=[Γ(α+n+1)]2Γ(α+1)n!1F1(−n;α+1;x).
+The physics version is related to the standard version by
+L¯n(α)(x)=(n+α)!Ln(α)(x).
+There is yet another, albeit less frequently used, convention in the physics literature 
+L~n(α)(x)=(−1)αL¯n−α(α).
+
+
+== Umbral calculus convention ==
+Generalized Laguerre polynomials are linked to umbral calculus by being Sheffer sequences for D/(D−I) when multiplied by n!. In umbral calculus convention, the default Laguerre polynomials are defined to beℒn(x)=n!Ln(−1)(x)=∑k=0nL(n,k)(−x)kwhere L(n,k)=(n−1k−1)n!k! are the signless Lah numbers. (ℒn(x))n∈ℕ is a sequence of polynomials of binomial type, i.e. they satisfyℒn(x+y)=∑k=0n(nk)ℒk(x)ℒn−k(y)

@@ -1,0 +1,53 @@
+In mathematics, Casey's theorem, also known as the generalized Ptolemy's theorem, is a theorem in Euclidean geometry named after the Irish mathematician John Casey. In Wasan, it is said to have been discovered roughly thirty years before Casey’s publication.
+
+
+== Formulation of the theorem ==
+
+Let O be a circle of radius R. Let O1,O2,O3,O4 be (in that order) four non-intersecting circles that lie inside O and tangent to it. Denote by tij the length of the exterior common bitangent of the circles Oi,Oj. Then:
+
+t12⋅t34+t14⋅t23=t13⋅t24.
+Note that in the degenerate case, where all four circles reduce to points, this is exactly Ptolemy's theorem.
+
+
+== Proof ==
+The following proof is attributable to Zacharias. Denote the radius of circle Oi by Ri and its tangency point with the circle O by Ki. We will use the notation O,Oi for the centers of the circles.
+Note that from Pythagorean theorem,
+
+tij2=OiOj‾2−(Ri−Rj)2.
+We will try to express this length in terms of the points Ki,Kj. By the law of cosines in triangle OiOOj,
+
+OiOj‾2=OOi‾2+OOj‾2−2OOi‾⋅OOj‾⋅cos⁡∠OiOOj
+Since the circles O,Oi tangent to each other:
+
+OOi‾=R−Ri,∠OiOOj=∠KiOKj
+Let C be a point on the circle O. According to the law of sines in triangle KiCKj:
+
+KiKj‾=2R⋅sin⁡∠KiCKj=2R⋅sin⁡∠KiOKj2
+Therefore,
+
+cos⁡∠KiOKj=1−2sin2∠KiOKj2=1−2⋅(KiKj‾2R)2=1−KiKj‾22R2
+and substituting these in the formula above:
+
+OiOj‾2=(R−Ri)2+(R−Rj)2−2(R−Ri)(R−Rj)(1−KiKj‾22R2)
+OiOj‾2=(R−Ri)2+(R−Rj)2−2(R−Ri)(R−Rj)+(R−Ri)(R−Rj)⋅KiKj‾2R2
+OiOj‾2=((R−Ri)−(R−Rj))2+(R−Ri)(R−Rj)⋅KiKj‾2R2
+And finally, the length we seek is
+
+tij=OiOj‾2−(Ri−Rj)2=R−Ri⋅R−Rj⋅KiKj‾R
+We can now evaluate the left hand side, with the help of the original Ptolemy's theorem applied to the inscribed quadrilateral K1K2K3K4:
+
+t12t34+t14t23=1R2⋅R−R1R−R2R−R3R−R4(K1K2‾⋅K3K4‾+K1K4‾⋅K2K3‾)=1R2⋅R−R1R−R2R−R3R−R4(K1K3‾⋅K2K4‾)=t13t24
+
+
+== Further generalizations ==
+It can be seen that the four circles need not lie inside the big circle. In fact, they may be tangent to it from the outside as well. In that case, the following change should be made:
+
+If Oi,Oj are both tangent from the same side of O (both in or both out), tij is the length of the exterior common tangent.
+
+If Oi,Oj are tangent from different sides of O (one in and one out), tij is the length of the interior common tangent.
+
+The converse of Casey's theorem is also true. That is, if equality holds, the circles are tangent to a common circle.
+
+
+== Applications ==
+Casey's theorem and its converse can be used to prove a variety of statements in Euclidean geometry. For example, the shortest known proof of Feuerbach's theorem uses the converse theorem.

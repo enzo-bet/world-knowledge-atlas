@@ -1,0 +1,151 @@
+In mathematics, the plastic ratio is a  geometrical proportion, given by the unique real solution of the equation x3 = x + 1. Its decimal expansion begins with 1.324717957244746...  (sequence A060006 in the OEIS). It is the smallest Pisot number.
+The adjective plastic does not refer to the artificial material, but to the formative and sculptural qualities of this ratio, as in plastic arts.
+
+
+== Definition ==
+
+Three quantities a > b > c > 0 are in the plastic ratio if bc=ab=b+ca
+This ratio is commonly denoted ⁠ρ⁠ (rho).
+Substituting b=ρc and a=ρb=ρ2c in the last fraction,
+ρ=c(ρ+1)ρ2c. It follows that the plastic ratio is the unique real solution of the cubic equation ρ3−ρ−1=0.
+Solving with Cardano's formula,
+w1,2=12(1±13233)ρ=w13+w23
+or, using the hyperbolic cosine,
+ρ=23cosh⁡(13arcosh⁡(332)).
+Dividing the defining trinomial ⁠x3−x−1⁠ by ⁠x−ρ⁠ one obtains ⁠x2+ρx+1/ρ⁠, and the conjugate elements of ⁠ρ⁠ are
+x1,2=(−ρ±i3ρ2−4)/2,
+with x1+x2=−ρ and x1x2=1/ρ.
+
+Writing z2=1+1/z, the fixed-point iteration zn+1→1+1zn results in the continued reciprocal square root
+ρ=1+11+11+1⋱
+The image shows the Julia set of the backward iteration zn−1→1zn2−1 on the complex plane.
+⁠ρ⁠ is the superstable fixed point of the Newton iteration ⁠x→(2x3+1)/(3x2−1)⁠. Its Julia set is found below.
+
+
+== Properties ==
+
+The plastic ratio ⁠ρ⁠ and golden ratio ⁠φ⁠ are the only morphic numbers: real numbers x > 1 for which there exist natural numbers m and n such that ⁠x+1=xm⁠ and ⁠x−1=x−n.⁠ Morphic numbers can serve as basis for a system of measure.
+Properties of ⁠ρ⁠ (m=3 and n=4) are related to those of ⁠φ⁠ (m=2 and n=1). For example, The plastic ratio satisfies the continued radical
+ρ=1+1+|1+⋯333,
+while the golden ratio satisfies the analogous
+φ=1+1+|1+⋯
+The plastic ratio can be expressed in terms of itself as the infinite geometric series
+ρ5=∑n=0∞ρ−nρ3=∑n=0∞ρ−2nρ2=∑n=0∞ρ−3nρ5ρ2+1=∑n=0∞ρ−4nρ=∑n=0∞ρ−5nρ5ρ+2=∑n=0∞ρ−6nρ32=∑n=0∞ρ−7n,
+
+in comparison to the series for the golden ratio
+φ2=∑n=0∞φ−nφ=∑n=0∞φ−2nφ22=∑n=0∞φ−3n.
+Additionally, ∑n=013ρ−n=4, while ∑n=02φ−n=2.
+For every integer ⁠n⁠ one has
+ρn=ρn−2+ρn−3=ρn−1+ρn−5=ρn−3+ρn−4+ρn−5
+from this an infinite number of further relations can be found.
+The algebraic solution of a reduced quintic equation can be written in terms of square roots, cube roots and the Bring radical. If y=x5+x then x=BR(y). Since ρ−5+ρ−1=1,ρ=1/BR(1).
+
+Continued fraction pattern of a few low powers
+ρ−1=[0;1,3,12,1,1,3,2,3,2,...]≈0.7549(2533)ρ0=[1]ρ1=[1;3,12,1,1,3,2,3,2,4,...]≈1.3247(4534)ρ2=[1;1,3,12,1,1,3,2,3,2,...]≈1.7549(5833)ρ3=[2;3,12,1,1,3,2,3,2,4,...]≈2.3247(7934)ρ4=[3;12,1,1,3,2,3,2,4,2,...]≈3.0796(4013)ρ5=[4;12,1,1,3,2,3,2,4,2,...]≈4.0796(5313)…ρ7=[7;6,3,1,1,4,1,1,2,1,1,...]≈7.1592(9313)…ρ9=[12;1,1,3,2,3,2,4,2,141,...]≈12.5635(887)
+The convergents of the continued fraction expansion of the plastic ratio are good rational approximations:
+43,4937,5340,10277,257194,359271,820619,28192128,64584875,2865121628,6376048131,…
+The plastic ratio is the smallest Pisot number. By definition of these numbers, the absolute value 1/ρ of the algebraic conjugates is smaller than 1, thus powers of ⁠ρ⁠ generate almost integers.
+For example: ρ29=3480.0002874... ⁠≈3480+1/3479⁠. After 29 rotation steps the phases of the inward spiraling conjugate pair – initially close to ⁠±45π/58⁠ – nearly align with the imaginary axis.
+The infinite radicals 
+ρ=(131+(131+(131+⋯))),1/ρ=(−121+(−121+(−121+⋯)))
+are analogous to
+ξ=(141+(141+(141+⋯))),1/ξ=(−131+(−131+(−131+⋯))),
+with Perron number ⁠ξ⁠ the positive real root of x4=x+1. The other real root is the negative reciprocal of the second Pisot number ⁠χ⁠.
+The three zeros of the cubic z3+z2−ρz−(ρ+1) lie on a circle with radius ⁠ρ⁠. Similarly, the zeros of z3+1ξz2−z−(1ξ+1) lie on a circle with radius ⁠ξ⁠. In both cases, the complex conjugate zeros have approximate argument ⁠±56π⁠.
+The minimal polynomial of the plastic ratio m(x)=x3−x−1 has discriminant Δ=−23. The Hilbert class field of imaginary quadratic field K=ℚ(Δ) can be formed by adjoining ⁠ρ⁠. With argument τ=(1+Δ)/2 a generator for the ring of integers of ⁠K⁠, one has the special value of Dedekind eta quotient 
+ρ=eπi/24η(τ)2η(2τ).
+Expressed in terms of the Weber-Ramanujan class invariant Gn 
+ρ=𝔣(Δ)2=G2324.
+Properties of the related Klein j-invariant ⁠j(τ)⁠ result in near identity eπ−Δ≈(2ρ)24−24. The difference is < 1/12659.
+The elliptic integral singular value  kr=λ∗(r) for ⁠r=23⁠ has closed form expression
+λ∗(23)=sin⁡(arcsin⁡((24ρ)−12)/2)
+(which is less than 1/3 the eccentricity of the orbit of Venus).
+
+
+== Van der Laan sequence ==
+
+Namesake of the sequence is the Dutch architect and Benedictine monk Dom Hans van der Laan (1904-1991), who based his system of spatial proportions on the first eight powers of the plastic ratio. He found that the terms 1, 3, 4 and 7 sufficed for constructing a basic set of rational approximations (types of size), which he promoted as a fundamental principle in architectural design.
+The Van der Laan and Padovan sequences differ only in their initial terms. The Van der Laan sequence is related to the Perrin numbers as the Fibonacci sequence is to the Lucas numbers. In combinatorics, the number of compositions of n into parts 2 and 3 is counted by the nth Van der Laan number.
+The sequence is defined by the third-order recurrence relation
+Vn=Vn−2+Vn−3 for n>2,
+with initial values
+V1=0,V0=V2=1.
+The first few terms are 1, 0, 1, 1, 1, 2, 2, 3, 4, 5, 7, 9, 12, 16, 21, 28, 37, 49, 65, 86,... (sequence A182097 in the OEIS).
+The limit ratio between consecutive terms is the plastic ratio:limn→∞Vn+1/Vn=ρ.
+An alternative relation for ⁠n>4⁠ is Vn=Vn−1+Vn−5.
+
+The generating function of the Van der Laan sequence is
+11−x2−x3=∑n=0∞Vnxn for x<1ρ
+Taking the sum of the first ⁠n⁠ terms gives 
+Vn+4−1=∑k=0n−1Vk.
+Expressing the terms as sums of binomial coefficients 
+Vn=∑k=⌊(n+2)/3⌋⌊n/2⌋(kn−2k)
+The sequence is extended to negative indices using Vn=Vn+3−Vn+1,
+obtaining (1), 0, 0, 1,−1, 1, 0,−1, 2,−2, 1, 1,−3, 4,−3, 0, 4,−7, 7,−3,... (sequence A176971 in the OEIS).
+Powers of the plastic ratio can be written with Van der Laan numbers as quadratic coefficients ρn=ρ2Vn−2+ρVn−1+Vn−3, which is proved by mathematical induction on ⁠n.⁠ This relation also holds for ⁠n<0.⁠ The order of the coefficients corresponds to the bottom row of matrix ⁠Q⁠ below.
+The characteristic equation of the recurrence is x3−x−1=0. If the three solutions are real root ⁠ρ⁠ and conjugate pair ⁠β⁠ and ⁠γ⁠, the Van der Laan numbers are given by the Binet formula
+Vn−1=aρn+bβn+cγn,
+with real ⁠a⁠ and conjugates ⁠b⁠ and ⁠c⁠ the roots of 23x3+x−1=0.
+Since |bβn+cγn|<ρ−n/2, the number ⁠Vn⁠ is the nearest integer to ⁠aρn+1⁠, with ⁠n>1⁠ and coefficient a=ρ2/(ρ3+ρ+2)= 0.3106288296404670777619027...
+Coefficients a=b=c=1 result in the Binet formula for the related sequence Pn=2Vn+Vn−3.
+The first few terms are 3, 0, 2, 3, 2, 5, 5, 7, 10, 12, 17, 22, 29, 39, 51, 68, 90, 119,... (sequence A001608 in the OEIS).
+This Perrin sequence has the Fermat property: if p is prime, Pp≡P1modp. The converse does not hold, but the small number of pseudoprimes n∣Pn makes the sequence special. The only 7 composite numbers below 108  to pass the test are n = 5212, 904631, 16532714, 24658561, 27422714, 27664033, 46672291.
+
+The Van der Laan numbers are obtained as integral powers n > 2 of a matrix with real eigenvalue ⁠ρ⁠ 
+Q=(011100010),
+Qn=(VnVn+1Vn−1Vn−1VnVn−2Vn−2Vn−1Vn−3)
+The trace of ⁠Qn⁠ gives the Perrin numbers.
+Alternatively, ⁠Q⁠ can be interpreted as incidence matrix for a D0L Lindenmayer system on the alphabet ⁠{a,b,c}⁠ with corresponding  substitution rule
+{a↦bb↦acc↦a
+and initiator ⁠w0=c⁠. The series of words ⁠wn⁠ produced by iterating the substitution have lengths l(wn)=Vn+2. The number of c, b and a's in each word is equal to successive Van der Laan numbers. Associated to this string rewriting process is a set composed of three overlapping self-similar tiles called the Rauzy fractal, that visualizes the combinatorial information contained in a multiple-generation letter sequence.
+The ratio between the number of digits in successive strings for the ternary version of the look-and-say sequence converges to ⁠ρ⁠.
+
+
+== Geometry ==
+
+
+=== Partitioning the square ===
+
+There are precisely three ways of partitioning a square into three similar rectangles:
+
+The trivial solution given by three congruent rectangles with aspect ratio 3:1.
+The solution in which two of the three rectangles are congruent and the third one has twice the side lengths of the other two, where the rectangles have aspect ratio 3:2.
+The solution in which the three rectangles are all of different sizes and where they have aspect ratio ρ2. The ratios of the linear sizes of the three rectangles are: ρ (large:medium); ρ2 (medium:small); and ρ3 (large:small). The internal, long edge of the largest rectangle (the square's fault line) divides two of the square's four edges into two segments each that stand to one another in the ratio ρ. The internal, coincident short edge of the medium rectangle and long edge of the small rectangle divides one of the square's other, two edges into two segments that stand to one another in the ratio ρ4.
+The fact that a rectangle of aspect ratio ρ2 can be used for dissections of a square into similar rectangles is equivalent to an algebraic property of the number ρ2 related to the Routh–Hurwitz theorem: all of its conjugates have positive real part.
+
+
+=== Cubic Lagrange interpolation ===
+
+The unique positive node ⁠t⁠ that optimizes cubic Lagrange interpolation on the interval [−1,1] is equal to 0.41779130... The square of ⁠t⁠ is the single real root of polynomial P(x)=25x3+17x2+2x−1 with discriminant ⁠D=−233.⁠ Expressed in terms of the plastic ratio, t=ρ/(ρ2+1), which is verified by insertion into ⁠P.⁠
+With optimal node set T={−1,−t,t,1}, the Lebesgue function ⁠λ3(x)⁠ evaluates to the minimal cubic Lebesgue constant Λ3(T)=1+t21−t2 at critical point xc=ρ2t.
+The constants are related through xc+t=ρ and can be expressed as infinite geometric series
+xc=∑n=0∞ρ−(8n+5)t=∑n=0∞ρ−(8n+9).
+Each term of the series corresponds to the diagonal length of a rectangle with edges in ratio ⁠ρ2,⁠ which results from the relation ρn=ρn−1+ρn−5, with ⁠n⁠ odd. The diagram shows the sequences of rectangles with common shrink rate ⁠ρ−4⁠ converge at a single point on the diagonal of a rho-squared rectangle with length ρ/=1+ρ−4.
+
+
+=== Plastic pentagon ===
+
+A spiral of equilateral triangles with edges in ratio ⁠ρ⁠ tiles a plastic pentagon with four angles of 120 and one of 60 degrees. The initial triangle is positioned at the left-hand side of a parallelogram with base to side ratio ⁠ρ⁠ and left base angle 60 degrees, so that two edges of the triangle are collinear with sides of the parallelogram. Scaling the parallelogram in ratio ⁠1ρ,⁠ accompanied with a clockwise rotation by 60 degrees, the horizontal base is mapped onto the third edge of the triangle. The centre of rotation is on the short (falling) diagonal, dividing it in ratio ⁠ρ3⁠, the expansion rate for a half-turn. Iteration of the process traces an infinite, closed sequence of equilateral triangles with pentagonal boundary.
+The logarithmic spiral through the vertices of all triangles has polar slope k=3πln⁡(ρ). For parallelogram base ⁠ρ⁠, the length of the short diagonal is ρ2−ρ+1 with angle arctan⁡(31−2ρ). The length of the discrete spiral is ρ5=∑n=0∞ρ−n; the pentagon has area 34ρ3=34∑n=0∞ρ−2n.
+In the vector image, the construction is repeated on each side of a ⁠ρ⁠ triangle. John Rutherford Boyd discovered a related figure, build on the sides of the ⁠ρ−4⁠ triangle.
+
+
+=== Plastic spiral ===
+
+A plastic spiral is a logarithmic spiral that gets wider by a factor of ⁠ρ⁠ for every quarter turn. It is described by the polar equation r(θ)=aexp⁡(kθ), with initial radius ⁠a⁠ and parameter k=2πln⁡(ρ). If drawn on a rectangle with sides in ratio ⁠ρ⁠, the spiral has its pole at the foot of altitude of a triangle on the diagonal and passes through vertices of rectangles with aspect ratio ⁠ρ2⁠ which are perpendicularly aligned and successively scaled by a factor ⁠ρ−1.⁠
+
+In 1838 Henry Moseley noticed that whorls of a shell of the chambered nautilus are in geometrical progression: "It will be found that the distance of any two of its whorls measured upon a radius vector is one-third that of the next two whorls measured upon the same radius vector ... The curve is therefore a logarithmic spiral." Moseley thus gave the expansion rate 34≈ρ−1/116 for a quarter turn.
+Considering the plastic ratio a three-dimensional equivalent of the ubiquitous golden ratio, it appears to be a natural candidate for measuring the shell.
+
+
+=== Polyhedra ===
+The plastic ratio is important in the study of the snub icosidodecadodecahedron.
+
+
+== History and names ==
+
+ρ was first studied by Axel Thue in 1912 and by G. H. Hardy in 1919. French high school student Gérard Cordonnier discovered the ratio for himself in 1924. In his correspon­dence with Hans van der Laan a few years later, he called it the radiant number (French: le nombre radiant). Van der Laan initially referred to it as the fundamental ratio (Dutch: de grondverhouding), using the plastic number (Dutch: het plastische getal) from the 1950s onward. In 1944 Carl Siegel showed that ρ is the smallest possible Pisot–Vijayaraghavan number and suggested naming it in honour of Thue.
+
+Unlike the names of the golden and silver ratios, the word plastic was not intended by Van der Laan to refer to a specific substance, but rather in its adjectival sense, meaning something that can be given a three-dimensional shape.
+Van der Laan studied limits of the human ability to both differentiate and relate spatial dimensions. Convinced that he had discovered a range of proportions that our perception regards as belonging to a unified order of size, he would promote its application in all his subsequent teachings and architectural designs.
+The plastic number is also sometimes called the silver number, a name given to it by Midhat J. Gazalé  and subsequently used by Martin Gardner, but that name is more commonly used for the silver ratio 1 + √2, one of the ratios from the family of metallic means first described by Vera W. de Spinadel. Gardner suggested referring to ρ2 as "high phi", and Donald Knuth created a special typographic mark for this name, a variant of the Greek letter phi ("φ") with its central circle raised, resembling the Georgian letter pari ("Ⴔ").

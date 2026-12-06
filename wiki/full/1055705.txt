@@ -1,0 +1,187 @@
+The traditional Mongolian script, also known as the Hudum Mongol bichig, was the first writing system created specifically for the Mongolian language, and was the most widespread until the introduction of Cyrillic in 1946. The script is a co-official script in Mongolia since 2025, alongside the Cyrillic script for the language. It is also the official written form being taught in schools for Mongolian ethnic students  in the Inner Mongolia Autonomous Region of the People's Republic of China. It is traditionally written in vertical lines from top to bottom, flowing in lines from left to right . Derived from the Old Uyghur alphabet, it is a true alphabet, with separate letters for consonants and vowels. It has been adapted for such languages as Oirat and Manchu. Alphabets based on this classical vertical script continue to be used in Mongolia and Inner Mongolia to write Mongolian, Xibe and, experimentally, Evenki.
+Computer operating systems have been slow to adopt support for the Mongolian script; almost all have incomplete support or other text rendering difficulties.
+
+
+== History ==
+
+The Mongolian vertical script developed as an adaptation of the Old Uyghur alphabet for the Mongolian language. Tata-tonga, a 13th-century Uyghur scribe captured by Genghis Khan, was responsible for bringing the Old Uyghur alphabet to the Mongolian Plateau and adapting it to the form of the Mongolian script.
+From the seventh and eighth to the fifteenth and sixteenth centuries, the Mongolian language separated into southern, eastern and western dialects. The principal documents from the period of the Middle Mongol language are: in the eastern dialect, the famous text The Secret History of the Mongols, monuments in the Square script, materials of the Chinese–Mongolian glossary of the fourteenth century and materials of the Mongolian language of the middle period in Chinese transcription, etc.; in the western dialect, materials of the Arab–Mongolian and Persian–Mongolian dictionaries, Mongolian texts in Arabic transcription, etc. The main features of the period are that the vowels ï and i had lost their phonemic significance, creating the i phoneme (in the Chakhar dialect, the Standard Mongolian in Inner Mongolia, these vowels are still distinct); inter-vocal consonants ɣ/g, b/w had disappeared and the preliminary process of the formation of Mongolian long vowels had begun; the initial h was preserved in many words; grammatical categories were partially absent, etc. The development over this period explains why the Mongolian script looks like a vertical Arabic script (in particular the presence of the dot system).
+Eventually, minor concessions were made to the differences between the Uyghur and Mongol languages: In the 17th and 18th centuries, smoother and more angular versions of the letter tsadi became associated with /dʒ/ and /tʃ/ respectively, and in the 19th century, the Manchu hooked yodh was adopted for initial /j/. Zain was dropped as it was redundant for /s/. Various schools of orthography, some using diacritics, were developed to avoid ambiguity.
+Words are written vertically from top to bottom, flowing in lines from left to right. The Old Uyghur script and its descendants, of which traditional Mongolian is one among Oirat Clear, Manchu, and Buryat are the only known vertical scripts written from left to right. This developed because the Uyghurs rotated their Sogdian-derived script, originally written right to left, 90 degrees counterclockwise to emulate Chinese writing, but without changing the relative orientation of the letters.
+The reed pen was the writing instrument of choice until the 18th century, when the brush took its place under Chinese influence. Pens were also historically made of wood, bamboo, bone, bronze, or iron. Ink used was black or cinnabar red, and written with on birch bark, paper, cloths made of silk or cotton, and wooden or silver plates.
+
+Mongols learned their script as a syllabary, dividing the syllables into twelve different classes, based on the final phonemes of the syllables, all of which ended in vowels.
+The script remained in continuous use by Mongolian speakers in Inner Mongolia in the People's Republic of China. In the Mongolian People's Republic, it was largely replaced by the Mongolian Cyrillic alphabet, although the vertical script remained in limited use. In March 2020, the Mongolian government announced plans to increase the use of the traditional Mongolian script and to use both Cyrillic and Mongolian script in official documents by 2025. Due to the particularity of the traditional Mongolian script, a large part (40%) of the Sinicized Mongols in China are unable to read or write this script, and in many cases the script is only used symbolically on plaques in many cities.
+
+
+== Names ==
+The script is known by a wide variety of names. As it was derived from the Old Uyghur alphabet, the Mongol script is known as the Uighur(-)Mongol script. From 1941 onwards, it became known as the Old Script, in contrast to the New Script, referring to Cyrillic. The Mongolian script is also known as the Hudum or 'not exact' script, in comparison with the Todo 'clear, exact' script, and also as 'vertical script'.
+
+
+== Overview ==
+The traditional or classical Mongolian alphabet, sometimes called Hudum 'traditional' in Oirat in contrast to the Clear script (Todo 'exact'), is the original form of the Mongolian script used to write the Mongolian language. It does not distinguish several vowels (o/u, ö/ü, final a/e) and consonants (syllable-initial t/d and k/g, sometimes ǰ/y) that were not required for Uyghur, which was the source of the Mongol (or Uyghur-Mongol) script. The result is somewhat comparable to the situation of English, which must represent ten or more vowels with only five letters and uses the digraph th for two distinct sounds. Ambiguity is sometimes prevented by context, as the requirements of vowel harmony and syllable sequence usually indicate the correct sound. Moreover, as there are few words with an exactly identical spelling, actual ambiguities are rare for a reader who knows the orthography.
+Letters have different forms depending on their position in a word: initial, medial, or final. In some cases, additional graphic variants are selected for visual harmony with the subsequent character.
+The rules for writing below apply specifically for the Mongolian language, unless stated otherwise.
+
+
+=== Vowel harmony ===
+Mongolian vowel harmony separates the vowels of words into three groups – two mutually exclusive and one neutral:
+
+The back, male, masculine, hard, or yang vowels a, o, and u.
+The front, female, feminine, soft, or yin vowels e, ö, and ü.
+The neutral vowel i, able to appear in all words.
+Any Mongolian word can contain the neutral vowel i, but only vowels from either of the other two groups. The vowel qualities of visually separated vowels and suffixes must likewise harmonize with those of the preceding word stem. Such suffixes are written with front or neutral vowels when preceded by a word stem containing only neutral vowels. Any of these rules might not apply for foreign words however.
+
+
+=== Separated final vowels ===
+A separated final form of vowels a or e (᠎ᠠ⟨?⟩ ‑a/‑e) is common, and can appear at the end of a word stem, or suffix. This form requires a final-shaped preceding letter, and a word-internal gap in between. This gap can be transliterated with a hyphen.
+
+The presence or lack of a separated a or e can also indicate differences in meaning between different words (compare ᠬᠠᠷ᠎ᠠ⟨?⟩ qar‑a 'black' with ᠬᠠᠷᠠ qara 'to look').
+It has the same shape as the traditional dative-locative suffix ‑a/‑e exemplified in the next section. This form of the suffix is, however, more commonly found in older texts, and is restricted in its Post-Classical use.
+
+
+=== Separated suffixes ===
+
+All case suffixes, as well as any plural suffixes consisting of one or two syllables, are likewise separated by a preceding and hyphen-transliterated gap. A maximum of two case suffixes can be added to a stem.
+Such single-letter vowel suffixes appear with the final-shaped forms of a/e, i, or u/ü, as in ᠭᠠᠵᠠᠷ ᠠ⟨?⟩ ɣaǰar‑a 'to the country' and ᠡᠳᠦᠷ ᠡ⟨?⟩ edür‑e 'on the day', or ᠤᠯᠤᠰ ᠢ⟨?⟩ ulus‑i 'the state' etc. Multi-letter suffixes most often start with an initial- (consonants), medial- (vowels), or variant-shaped form. Medial-shaped u in the two-letter suffix  ᠤᠨ⟨?⟩ ‑un/‑ün is exemplified in the adjacent newspaper logo.
+
+
+=== Consonant clusters ===
+Two medial consonants are the most that can come together in original Mongolian words. There are however, a few loanwords that can begin or end with two or more.
+
+
+=== Compound names ===
+In the modern language, proper names can usually join two words into graphic compounds (such as those of ᠬᠠᠰᠡᠷᠳᠡᠨᠢ Qas'erdeni 'Jasper-jewel' or ᠬᠥᠬᠡᠬᠣᠲᠠ Kökeqota – the city of Hohhot; as opposed to other compound words). This also allows components of different harmonic classes to be joined together, and vowels of an added suffix will harmonize with those of the latter part of the compound. Orthographic peculiarities are most often retained, as with the short and long teeth of an initial-shaped ⟨ᠥ‍→᠊ᠥ᠌‍⟩ ö in ᠮᠤᠤ‍‍ᠥ᠌‍‍ᠬᠢᠨ Muu'ökin 'Bad Girl' (protective name). Medial t and d, in contrast, are not affected in this way.
+
+
+=== Isolate citation forms ===
+Isolate citation forms for syllables containing o, u, ö, and ü may in dictionaries appear without a final tail as in ⟨ᠪᠣ⟩ bo/bu or ⟨ᠮᠣ᠋⟩ mo/mu, and with a vertical tail as in ⟨ᠪᠥ᠋⟩ bö/bü or ⟨ᠮᠥ᠋⟩ mö/mü (as well as in transcriptions of Chinese syllables).
+
+
+== Flaws ==
+In the traditional Mongolian script, certain letters—such as t and d, o and u—were frequently confused, and letter formation varied inconsistently at the beginning, middle, and end of words. The poor legibility between letters and the requirement to memorize each syllable's shape individually increased the learning burden of the script. Additionally, its structural characteristics led to wider line spacing, consuming more space and paper. For example, in Qing Dynasty texts like the Pentaglot Dictionary, the Manchu and Mongolian sections occupy a larger portion of the page.
+
+
+== Letters ==
+
+
+=== Sort orders ===
+Only in a late form can a definite order of signs be established for the alphabet, but can likely be traced back to an earlier Uyghur model.
+
+
+=== Native Mongolian ===
+
+
+=== Galik characters ===
+
+In 1587, the translator and scholar Ayuush Güüsh created the Galik alphabet (Али-гали Ali-gali), inspired by the third Dalai Lama, Sonam Gyatso. It primarily added extra characters for transcribing Tibetan and Sanskrit terms when translating religious texts, and later also from Chinese. Some of those characters are still in use today for writing foreign names (as listed below).
+In 1917, the politician and linguist Bayantömöriin Khaisan published the rime dictionary Mongolian-Han Bilingual Original Sounds of the Five Regions, a bilingual edition of the earlier Original Sounds of the Five Regions, to aid Mongolian speakers in learning Mandarin Chinese. To that end, he included transliterations of Mandarin using the Mongolian script, and repurposed three Galik letters to represent the Mandarin retroflex consonants. These letters remain in use in Inner Mongolia for the purpose of transcribing Chinese. Galik characters are also used for transcription of loanwords.
+
+
+== Punctuation and numerals ==
+
+
+=== Punctuation ===
+
+When written between words, punctuation marks use space on both sides of them. They can also appear at the very end of a line, regardless of where the preceding word ends. Red (cinnabar) ink is used in many manuscripts, to either symbolize emphasis or respect. Modern punctuation incorporates Western marks: parentheses; quotation, question, and exclamation marks; including precomposed ⁈ and ⁉.
+
+
+=== Numerals ===
+
+Mongolian numerals are either written from left to right, or from top to bottom. For typographical reasons, they are rotated 90° in modern books to fit on the line.
+
+
+== Components and writing styles ==
+
+
+=== Components ===
+Listed in the table below are letter components (graphemes) commonly used across the script. Some of these are used with several letters, and others to contrast between them. As their forms and usage may differ between writing styles, however, examples of these can be found under this section below.
+
+
+=== Writing styles ===
+As exemplified in this section, the shapes of glyphs may vary widely between different styles of writing and choice of medium with which to produce them. The development of written Mongolian can be divided into the three periods of pre-classical (beginning – 17th century), classical (16/17th century – 20th century), and modern (20th century onward):
+
+
+==== Rounded letterforms ====
+Rounded letterforms tend to be more prevalent with handwritten styles (compare printed and handwritten arban 'ten').
+
+
+==== Tail ====
+Final letterforms with a right-pointing tail (such as those of a, e, n, q, ɣ, m, l, s, š, and d) may have the notch preceding it in printed form, written in a span between two extremes: from as a more or less tapered point, to a fully rounded curve in handwriting.
+The long final tails of a, e, n, and d in the texts of pre-classical Mongolian can become elongated vertically to fill up the remainder of a line. Such tails are used consistently for these letters in the earliest 13th to 15th century Uyghur Mongolian style of texts.
+
+
+==== Yodh ====
+A hooked form of yodh was borrowed from the Manchu alphabet in the 19th century to distinguish initial y from ǰ. The handwritten form of final-shaped yodh (i, ǰ, y), can be greatly shortened in comparison with its initial and medial forms.
+
+
+==== Diacritics ====
+The definite status or function of diacritics was not established prior to classical Mongolian. As such, the dotted letters n, ɣ, and š, can be found sporadically dotted or altogether lacking them. Additionally, both q and ɣ could be (double-)dotted to identify them regardless of their sound values. Final dotted n is also found in modern Mongolian words. Any diacritical dots of ɣ and n can be offset downward from their respective letters (as in ᠭᠣᠣᠯ  ɣool and ᠭᠦᠨ ᠢ⟨?⟩  gün‑i).
+
+
+==== Bow ====
+When a bow-shaped consonant is followed by a vowel in Uyghur style text, said bow can be found to notably overlap it (see bi). A final b has, in its final pre-modern form, a bow-less final form as opposed to the common modern one:
+
+
+==== Gimel-heth and kaph ====
+As in kü, köke, ǰüg and separated a/e, two teeth can also make up the top-left part of a kaph (k/g) or aleph (a/e) in pre-classical texts. In back-vocalic words of Uyghur Mongolian, qi was used in place of ki, and can therefore be used to identify this stage of the written language. An example of this appears in the suffix  ‑taqi/‑daqi.
+
+
+==== Ligatures ====
+In pre-modern Mongolian, medial ml (‍ᠮᠯ‍) forms a ligature: .
+
+
+==== Short tail ====
+A pre-modern variant form for final s appears in the shape of a short final n ⟨‍ᠰ᠋⟩, derived from Old Uyghur zayin (𐽴). It tended to be replaced by the mouth-shaped form and is no longer used. An early example of it is found in the name of Gengis Khan on the Stele of Yisüngge: ᠴᠢᠩᠭᠢᠰ᠋ Činggis. A zayin-shaped final can also appear as part of final m and ɣ.
+
+
+==== Taw and lamedh ====
+Initial taw (t/d) can, akin to final mem (m), be found written quite explicitly loopy (as in nom 'book' and toli 'mirror'). The lamedh (t or d) may appear simply as an oval loop or looped shin, or as more angular, with an either closed or open counter (as in ‑daki/‑deki or ‑dur/‑dür). As in metü, a Uyghur style word-medial t can sometimes be written with the pre-consonantal form otherwise used for d. Taw was applied to both initial t and d from the outset of the script's adoption. This was done in imitation of Old Uyghur which, however, had lacked the phoneme d in this position.
+
+
+==== Tsade ====
+Following the late classical Mongolian orthography of the 17th and 18th centuries, a smooth and angular tsade (‍ᠵ‍ and ᠴ) has come to represent ǰ and č respectively. The tsade before this was used for both these phonemes, regardless of graphical variants, as no ǰ had existed in Old Uyghur:
+
+
+==== Resh ====
+As in sara and ‑dur/‑dür, a resh (of r, and sometimes of l) can appear as two teeth or crossed shins; adjacent, angled, attached to a shin and/or overlapping.
+
+
+== Example ==
+
+
+== Gallery ==
+
+
+== In computing ==
+Mongolian typewriters are known to exist.
+In Inner Mongolia, work on digitized Mongolian began in the 1980s on the DOS platform, and by 1993, six different character sets had emerged.
+Mongolian provides a unique challenge in that the script must be vertical while most applications are designed for horizontal text. In response to lack of mainstream support, programmers have developed bespoke Mongolian-first applications. On the Web, Mongolian text must be rotated into its correct orientation using the CSS declaration writing-mode: vertical-lr. 
+In 2025, the Ministry of Digital Development, Innovation, and Communication of Mongolia with Bolorsoft published a keyboard for Android, iOS, and MacOS.
+
+
+=== Unicode ===
+The Mongolian script was added to the Unicode standard in September 1999 with the release of version 3.0. It was developed by Inner Mongolian linguists with minimal input from Mongolia.
+However, the "phonetic model" embodied within was badly defined, leading to a profusion of alternative implementations, such as the Chinese "improved phonetic model" and the Mongolian "refined phonetic model". A competing "graphetic model" that concerns itself solely with visual outcomes instead of the phonetic identity of letters has also emerged. This has resulted in widespread inconsistency and incompatibility.
+One criticism of the phonetic model is that different codepoint sequences can easily produce homoglyphs. For instance, o and u are written identically in the Mongolian script; the graphetic model uses one unified codepoint instead of two homoglyphic codepoints. A 2016 corpus study found that for writing the word for "Mongolia", ⟨muŋgVS1ul⟩ was more common than ⟨moŋgol⟩, and that in total 11 different codepoint sequences were in use.
+Another issue is that the phonetic model has multiple layers of FVS (free variation selectors), MVS, ZWJ, NNBSP, and those variation selections conflict with each other, which create incorrect results. Furthermore, different vendors understood the definition of each FVS differently, and developed multiple applications in different standards.
+There is general consensus among experts and vendors on keeping the phonetic model. Unicode has committed to the phonetic model and argues that shifting to the graphetic model violates its stability policy.
+In 2024, Kushim Jiang published a full description of the behavior expected in the phonetic model as Unicode Technical Note (UTN) #57. It has been adopted by Unicode and the People's Republic of China, while Mongolia's position remains unclear (as of 2025).
+General adoption has been additionally hampered in Mongolia by lack of enforcement of traditional script usage and in China by a changed political climate after the 2020 language policy.
+
+
+==== Blocks ====
+
+The Unicode block for Mongolian is U+1800–U+18AF. It includes letters, digits and various punctuation marks for Hudum Mongolian, Todo Mongolian, Xibe (Manchu), Manchu proper, and Ali Gali, as well as extensions for transcribing Sanskrit and Tibetan.
+
+The Mongolian Supplement block (U+11660–U+1167F) was added to the Unicode Standard in June 2016 with the release of version 9.0:
+
+
+=== Keyboard layout ===
+The Windows Mongolian traditional script keyboard layout for personal computers is as follows:
+
+
+==== Unshifted layout ====
+
+
+==== Shifted layout ====

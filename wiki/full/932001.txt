@@ -1,0 +1,120 @@
+In orbital mechanics, Kepler's equation relates various geometric properties of the orbit of a body subject to a central force.
+It was derived by Johannes Kepler in 1609 in Chapter 60 of his Astronomia nova, and in book V of his Epitome of Copernican Astronomy (1621) Kepler proposed an iterative solution to the equation. This equation and its solution, however, first appeared in a 9th-century work by Habash al-Hasib al-Marwazi, which dealt with problems of parallax. The equation has played an important role in the history of both physics and mathematics, particularly classical celestial mechanics.
+
+
+== Equation ==
+
+Kepler's equation is
+
+where M is the mean anomaly, E is the eccentric anomaly, and e is the eccentricity.
+The 'eccentric anomaly' E is useful to compute the position of a point moving in a Keplerian orbit. As for instance, if the body passes the periastron at coordinates x=a(1−e), y=0, at time t=t0, then to find out the position of the body at any time, you first calculate the mean anomaly M from the time and the mean motion n by the formula M=n(t−t0), then solve the Kepler equation above to get E, then get the coordinates relative to the central gravitational body from:
+
+where a is the semi-major axis, b the semi-minor axis.
+Kepler's equation is a transcendental equation because sine is a transcendental function, and it cannot be solved for E algebraically. Numerical analysis and series expansions are generally required to evaluate E.
+
+
+== Alternate forms ==
+There are several forms of Kepler's equation. Each form is associated with a specific type of orbit. The standard Kepler equation is used for elliptic orbits (0≤e<1). The hyperbolic Kepler equation is used for hyperbolic trajectories (e>1). The radial Kepler equation is used for linear (radial) trajectories (e=1). Barker's equation is used for parabolic trajectories (for which e=1). With the parabolic orbit, unlike the elliptical or hyperbolic orbits, it is possible to solve Barker's equation and find a closed-form expression for the position as a function of time.
+When e=0, the orbit is circular. Increasing e causes the circle to become elliptical. When e=1, there are four possibilities:
+
+a parabolic trajectory,
+a trajectory that goes back and forth along a line segment from the centre of attraction to a point at some distance away,
+a trajectory going in or out along an infinite ray emanating from the centre of attraction, with its speed going to zero with distance
+or a trajectory along a ray, but with speed not going to zero with distance.
+A value of e slightly above 1 results in a hyperbolic orbit with a turning angle of just under 180 degrees. Further increases reduce the turning angle, and as e goes to infinity, the orbit becomes a straight line of infinite length.
+
+
+=== Hyperbolic Kepler equation ===
+The Hyperbolic Kepler equation is:
+
+where H is the hyperbolic eccentric anomaly.
+This equation is derived by redefining M to be the square root of −1 times the right-hand side of the elliptical equation:
+
+M=i(E−esin⁡E)
+(in which E is now imaginary) and then replacing E by iH.
+
+
+=== Radial Kepler equations ===
+The Radial Kepler equation for the case where the object does not have enough energy to escape is:
+
+where t is proportional to time and x is proportional to the distance from the centre of attraction along the ray and attains the value 1 at the maximum distance. This equation is derived by multiplying Kepler's equation by 1/2 and setting e to 1:
+
+t(x)=12[E−sin⁡E].
+and then making the substitution
+
+E=2sin−1(x).
+The radial equation for when the object has enough energy to escape is:
+
+When the energy is exactly the minimum amount needed to escape, then the time is simply proportional to the distance to the power 3/2.
+
+
+== Inverse problem ==
+Calculating M for a given value of E is straightforward. However, solving for E when M is given can be considerably more challenging. There is no closed-form solution. Solving for E is more or less equivalent to solving for the true anomaly, or the difference between the true anomaly and the mean anomaly, which is called the "Equation of the center".
+One can write an infinite series expression for the solution to Kepler's equation using Lagrange inversion, but the series does not converge for all combinations of e and M (see below).
+Confusion over the solvability of Kepler's equation has persisted in the literature for four centuries. Kepler himself expressed doubt at the possibility of finding a general solution:
+
+I am sufficiently satisfied that it [Kepler's equation] cannot be solved a priori, on account of the different nature of the arc and the sine.  But if I am mistaken, and any one shall point out the way to me, he will be in my eyes the great Apollonius.
+Fourier series expansion (with respect to M) using Bessel functions is 
+
+E=M+∑m=1∞2mJm(me)sin⁡(mM),e≤1,M∈[−π,π].
+With respect to e, it is a Kapteyn series.
+
+
+=== Inverse Kepler equation ===
+The inverse Kepler equation is the solution of Kepler's equation for all real values of e:
+
+E={∑n=1∞Mn3n!limθ→0+(dn−1dθn−1((θθ−sin⁡(θ)3)n)),e=1∑n=1∞Mnn!limθ→0+(dn−1dθn−1((θθ−esin⁡(θ))n)),e≠1
+Evaluating this yields:
+
+E={s+160s3+11400s5+125200s7+4317248000s9+12137207200000s11+15143912713500800000s13+⋯ with s=(6M)1/3,e=111−eM−e(1−e)4M33!+(9e2+e)(1−e)7M55!−(225e3+54e2+e)(1−e)10M77!+(11025e4+4131e3+243e2+e)(1−e)13M99!+⋯,e≠1
+These series can be reproduced in Mathematica with the InverseSeries operation.
+
+InverseSeries[Series[M - Sin[M], {M, 0, 10}]]
+InverseSeries[Series[M - e Sin[M], {M, 0, 10}]]
+These functions are simple Maclaurin series. Such Taylor series representations of transcendental functions are considered to be definitions of those functions. Therefore, this solution is a formal definition of the inverse Kepler equation. However, E is not an entire function of M at a given non-zero e. Indeed, the derivative
+
+dM/dE=1−ecos⁡E
+goes to zero at an infinite set of complex numbers when e<1, the nearest to zero being at E=±icosh−1(1/e), and at these two points
+
+M=E−esin⁡E=±i(cosh−1(1/e)−1−e2)
+(where inverse cosh is taken to be positive), and dE/dM goes to infinity at these values of M. This means that the radius of convergence of the Maclaurin series is cosh−1(1/e)−1−e2 and the series will not converge for values of M larger than this. The series can also be used for the hyperbolic case, in which case the radius of convergence is cos−1(1/e)−e2−1. The series for when e=1 converges when M<2π.
+While this solution is the simplest in a certain mathematical sense,, other solutions are preferable for most applications. Alternatively, Kepler's equation can be solved numerically.
+The solution for e≠1 was found by Karl Stumpff in 1968, but its significance wasn't recognized.
+One can also write a Maclaurin series in e. This series does not converge when e is larger than the Laplace limit (about 0.66), regardless of the value of M (unless M is a multiple of 2π), but it converges for all M if e is less than the Laplace limit. The coefficients in the series, other than the first (which is simply M), depend on M in a periodic way with period 2π.
+
+
+=== Inverse radial Kepler equation ===
+The inverse radial Kepler equation (e=1) for the case in which the object does not have enough energy to escape can similarly be written as:
+
+x(t)=∑n=1∞[limr→0+(t23nn!dn−1drn−1(rn(32(sin−1(r)−r−r2))−23n))]
+Evaluating this yields:
+
+x(t)=p−15p2−3175p3−237875p4−18943031875p5−329321896875p6−241809262077640625p7− ⋯ |p=(32t)2/3
+To obtain this result using Mathematica:
+
+InverseSeries[Series[ArcSin[Sqrt[t]] - Sqrt[(1 - t) t], {t, 0, 15}]]
+
+
+== Numerical approximation of inverse problem ==
+
+
+=== Newton's method ===
+For most applications, the inverse problem can be computed numerically by finding the root of the function:
+
+f(E)=E−esin⁡(E)−M(t)
+This can be done iteratively via Newton's method:
+
+En+1=En−f(En)f′(En)=En−En−esin⁡(En)−M(t)1−ecos⁡(En)
+Note that E and M are in units of radians in this computation.  This iteration is repeated until desired accuracy is obtained (e.g. when f(E) < desired accuracy). For most elliptical orbits an initial value of E0=M(t) is sufficient. For orbits with e>0.8, an initial value of E0=π can be used. Numerous works developed accurate (but also more complex) start guesses. If e is identically 1, then the derivative of f, which is in the denominator of Newton's method, can get close to zero, making derivative-based methods such as Newton-Raphson, secant, or regula falsi numerically unstable. In that case, the bisection method will provide guaranteed convergence, particularly since the solution can be bounded in a small initial interval. On modern computers, it is possible to achieve 4 or 5 digits of accuracy in 17 to 18 iterations. A similar approach can be used for the hyperbolic form of Kepler's equation. In the case of a parabolic trajectory, Barker's equation is used.
+
+
+=== Fixed-point iteration ===
+A related method starts by noting that E=M+esin⁡E. Repeatedly substituting the expression on the right for the E on the right yields a simple fixed-point iteration algorithm for evaluating E(e,M). This method is identical to Kepler's 1621 solution. In pseudocode:
+
+The number of iterations, n, depends on the value of e. The hyperbolic form similarly has H=sinh−1(H+Me).
+This method is related to the Newton's method solution above in that
+
+En+1=En−En−esin⁡(En)−M(t)1−ecos⁡(En)=En+(M+esin⁡En−En)(1+ecos⁡En)1−e2(cos⁡En)2
+To first order in the small quantities M−En and e,
+
+En+1≈M+esin⁡En.

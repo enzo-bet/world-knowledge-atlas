@@ -1,0 +1,169 @@
+In combinatorial mathematics, the Bell numbers count the possible partitions of a set. These numbers have been studied by mathematicians since the 19th century, and their roots go back to medieval Japan. In an example of Stigler's law of eponymy, they are named after Eric Temple Bell, who wrote about them in the 1930s.
+The Bell numbers are denoted Bn, where n is an integer greater than or equal to zero. Starting with B0=B1=1, the first few Bell numbers are
+
+1,1,2,5,15,52,203,877,4140,… (sequence A000110 in the OEIS).
+The Bell number Bn counts the different ways to partition a set that has exactly n elements, or equivalently, the equivalence relations on it. Bn also counts the different rhyme schemes for n-line poems.
+As well as appearing in counting problems, these numbers have a different interpretation, as moments of probability distributions. In particular, Bn is the n-th moment of a Poisson distribution with mean 1.
+
+
+== Counting ==
+
+
+=== Set partitions ===
+
+In general, Bn is the number of partitions of a set of size n. A partition of a set S is defined as a family of nonempty, pairwise disjoint subsets of S whose union is S. For example, B3=5 because the 3-element set {a,b,c} can be partitioned in 5 distinct ways:
+
+{{a},{b},{c}},
+{{a},{b,c}},
+{{b},{a,c}},
+{{c},{a,b}},
+{{a,b,c}}.
+As suggested by the set notation above, the ordering of subsets within the family is not considered; ordered partitions are counted by a different sequence of numbers, the ordered Bell numbers. B0 is 1 because there is exactly one partition of the empty set. This partition is itself the empty set; it can be interpreted as a family of subsets of the empty set, consisting of zero subsets. It is vacuously true that all of the subsets in this family are non-empty subsets of the empty set and that they are pairwise disjoint subsets of the empty set, because there are no subsets to have these unlikely properties.
+The partitions of a set correspond one-to-one with its equivalence relations. These are binary relations that are reflexive, symmetric, and transitive. The equivalence relation corresponding to a partition defines two elements as being equivalent when they belong to the same partition subset as each other. Conversely, every equivalence relation corresponds to a partition into equivalence classes. Therefore, the Bell numbers also count the equivalence relations.
+
+
+=== Factorizations ===
+If a number N is a squarefree positive integer, meaning that it is the product of some number n of distinct prime numbers, then Bn gives the number of different multiplicative partitions of N. These are factorizations of N into numbers greater than one, treating two factorizations as the same if they have the same factors in a different order. For instance, 30 is the product of the three primes 2, 3, and 5, and has B3 = 5 factorizations:
+
+30=2×15=3×10=5×6=2×3×5
+
+
+=== Rhyme schemes ===
+The Bell numbers also count the rhyme schemes of an n-line poem or stanza. A rhyme scheme describes which lines rhyme with each other, and so may be interpreted as a partition of the set of lines into rhyming subsets. Rhyme schemes are usually written as a sequence of Roman letters, one per line, with rhyming lines given the same letter as each other, and with the first lines in each rhyming set labeled in alphabetical order. Thus, the 15 possible four-line rhyme schemes are AAAA, AAAB, AABA, AABB, AABC, ABAA, ABAB, ABAC, ABBA, ABBB, ABBC, ABCA, ABCB, ABCC, and ABCD.
+
+
+=== Permutations ===
+The Bell numbers come up in a card shuffling problem mentioned in the addendum to Gardner 1978. If a deck of n cards is shuffled by repeatedly removing the top card and reinserting it anywhere in the deck (including its original position at the top of the deck), with exactly n repetitions of this operation, then there are nn different shuffles that can be performed. Of these, the number that return the deck to its original sorted order is exactly Bn. Thus, the probability that the deck is in its original order after shuffling it in this way is Bn/nn, which is significantly larger than the 1/n! probability that would describe a uniformly random permutation of the deck.
+Related to card shuffling are several other problems of counting special kinds of permutations that are also answered by the Bell numbers. For instance, the nth Bell number equals the number of permutations on n items in which no three values that are in sorted order have the last two of these three consecutive. In a notation for generalized permutation patterns where values that must be consecutive are written adjacent to each other, and values that can appear non-consecutively are separated by a dash, these permutations can be described as the permutations that avoid the pattern 1-23. The permutations that avoid the generalized patterns 12-3, 32-1, 3-21, 1-32, 3-12, 21-3, and 23-1 are also counted by the Bell numbers. The permutations in which every 321 pattern (without restriction on consecutive values) can be extended to a 3241 pattern are also counted by the Bell numbers. However, the Bell numbers grow too quickly to count the permutations that avoid a pattern that has not been generalized in this way: by the (now proven) Stanley–Wilf conjecture, the number of such permutations is singly exponential, and the Bell numbers have a higher asymptotic growth rate than that.
+
+
+== Triangle scheme for calculations ==
+
+The Bell numbers can easily be calculated by creating the so-called Bell triangle, also called Aitken's array or the Peirce triangle after Alexander Aitken and Charles Sanders Peirce.
+
+Start with the number one.  Put this on a row by itself. (x0,1=1)
+Start a new row with the rightmost element from the previous row as the leftmost number (xi,1←xi−1,r where r is the last element of (i − 1)-th row)
+Determine the numbers not on the left column by taking the sum of the number to the left and the number above the number to the left, that is, the number diagonally up and left of the number we are calculating (xi,j←xi,j−1+xi−1,j−1)
+Repeat step three until there is a new row with one more number than the previous row (do step 3 until j=r+1)
+The number on the left hand side of a given row is the Bell number for that row. (Bi←xi,1)
+Here are the first five rows of the triangle constructed by these rules:
+1122355710151520273752
+The Bell numbers appear on both the left and right sides of the triangle.
+
+
+== Properties ==
+
+
+=== Summation formulas ===
+The Bell numbers satisfy a recurrence relation involving binomial coefficients:
+
+Bn+1=∑k=0n(nk)Bk.
+It can be explained by observing that, from an arbitrary partition of n + 1 items, removing the set containing the first item leaves a partition of a smaller set of k items for some number k that may range from 0 to n. There are (nk) choices for the k items that remain after one set is removed, and Bk choices of how to partition them.
+A different summation formula represents  each Bell number as a sum of Stirling numbers of the second kind
+
+Bn=∑k=0n{nk}.
+The Stirling number {nk} is the number of ways to partition a set of cardinality n into exactly k nonempty subsets. Thus, in the equation relating the Bell numbers to the Stirling numbers, each partition counted on the left hand side of the equation is counted in exactly one of the terms of the sum on the right hand side, the one for which k is the number of sets in the partition.
+Therefore, using the latter formula one can compute Bell numbers non-recursively as	
+
+Bn=∑k=0n{nk}=∑k=0n1k!∑i=0k(−1)k−i(ki)in,
+using one of the explicit formula for the Stirling numbers of the second kind.
+Spivey 2008 has given a formula that combines both of these summations:
+
+Bn+m=∑k=0n∑j=0m{mj}(nk)jn−kBk.
+Applying Pascal's inversion formula to the recurrence relation, we obtain
+Bn=∑k=0n(nk)(−1)n−kBk+1,
+which can be generalized in this manner:
+∑j=0n(nj)Bk+j=∑i=0k(ki)(−1)k−iBn+i+1.
+Other finite sum formulas using Stirling numbers of the first kind include 
+∑j=0n(nj)ajbn−jBj=∑i=0k[ki](−1)k−i∑j=0n(nj)aj(b−ak)n−jBj+i,
+which simplifies down with k=1 to
+∑j=0n(nj)ajbn−jBj=∑j=0n(nj)aj(b−a)n−jBj+1
+and with a=1, b=k  to
+∑j=0n(nj)Bjkn−j=∑i=0k[ki]Bn+i(−1)k−i
+which can be seen as the inversion formula for Stirling numbers applied to Spivey’s formula.
+
+
+=== Generating function ===
+The exponential generating function of the Bell numbers is
+
+B(x)=∑n=0∞Bnn!xn=eex−1.
+In this formula, the summation in the middle is the general form used to define the exponential generating function for any sequence of numbers, and the formula on the right is the result of performing the summation in the specific case of the Bell numbers.
+One way to derive this result uses analytic combinatorics, a style of mathematical reasoning in which sets of mathematical objects are described by formulas explaining their construction from simpler objects, and then those formulas are manipulated to derive the combinatorial properties of the objects. In the language of analytic combinatorics, a set partition may be described as a set of nonempty urns into which elements labelled from 1 to n have been distributed, and the combinatorial class of all partitions (for all n) may be expressed by the notation
+
+SET(SET≥1(𝒵)).
+Here, 𝒵 is a combinatorial class with only a single member of size one, an element that can be placed into an urn. The inner SET≥1 operator describes a set or urn that contains one or more labelled elements, and the outer
+SET describes the overall partition as a set of these urns. The exponential generating function may then be read off from this notation by translating the SET operator into the exponential function and the nonemptiness constraint ≥1 into subtraction by one.
+An alternative method for deriving the same generating function uses the recurrence relation for the Bell numbers in terms of binomial coefficients to show that the exponential generating function satisfies the differential equation B′(x)=exB(x). The function itself can be found by solving this equation.
+
+
+=== Moments of probability distributions ===
+The Bell numbers satisfy Dobiński's formula
+
+Bn=1e∑k=0∞knk!.
+This formula can be derived by expanding the exponential generating function using the Taylor series for the exponential function, and then collecting terms with the same exponent.
+It allows Bn to be interpreted as the nth moment of a Poisson distribution with expected value 1.
+The nth Bell number is also the sum of the coefficients in the nth complete Bell polynomial, which expresses the nth moment of any probability distribution as a function of the first n cumulants.
+
+
+=== Modular arithmetic ===
+The Bell numbers obey Touchard's congruence: If p is any prime number then
+
+Bp+n≡Bn+Bn+1(modp)
+or, generalizing
+
+Bpm+n≡mBn+Bn+1(modp).
+Because of Touchard's congruence, the Bell numbers are periodic modulo p, for every prime number p; for instance, for p = 2, the Bell numbers repeat the pattern odd-odd-even with period three. The period of this repetition, for an arbitrary prime number p, must be a divisor of
+
+pp−1p−1
+and for all prime p≤101 and p=113,163,167, or 173 it is exactly this number (sequence A001039 in the OEIS).
+The period of the Bell numbers to modulo n are
+
+1, 3, 13, 12, 781, 39, 137257, 24, 39, 2343, 28531167061, 156, ... (sequence A054767 in the OEIS)
+
+
+=== Integral representation ===
+An application of Cauchy's integral formula to the exponential generating function yields the complex integral representation
+
+Bn=n!2πie∫γeezzn+1dz.
+Some asymptotic representations can then be derived by a standard application of the method of steepest descent.
+
+
+=== Log-concavity ===
+The Bell numbers form a logarithmically convex sequence. Dividing them by the factorials, Bn/n!, gives a logarithmically concave sequence.
+
+
+=== Growth rate ===
+Several asymptotic formulas for the Bell numbers are known.  In Berend & Tassa 2010 the following bounds were established:
+
+Bn<(0.792nln⁡(n+1))n for all positive integers n;
+moreover, if ε>0 then for all n>n0(ε),
+
+Bn<(e−0.6+εnln⁡(n+1))n
+where    n0(ε)=max⁡{e4,d−1(ε)}    and
+ d(x):=ln⁡ln⁡(x+1)−ln⁡ln⁡x+1+e−1ln⁡x.
+The Bell numbers can also be approximated using the Lambert W function, a function with the same growth rate as the logarithm, as
+
+Bn∼1n(nW(n))n+12exp⁡(nW(n)−n−1).
+Moser & Wyman 1955 established the expansion
+
+Bn+h=(n+h)!W(n)n+h×exp⁡(eW(n)−1)(2πB)1/2×(1+P0+hP1+h2P2eW(n)+Q0+hQ1+h2Q2+h3Q3+h4Q4e2W(n)+O(e−3W(n)))
+uniformly for h=O(ln⁡(n)) as n→∞, where B and each Pi and Qi are known expressions in W(n).
+The asymptotic expression
+
+ln⁡Bnn=ln⁡n−ln⁡ln⁡n−1+ln⁡ln⁡nln⁡n+1ln⁡n+12(ln⁡ln⁡nln⁡n)2+O(ln⁡ln⁡n(ln⁡n)2)as n→∞
+was established by de Bruijn 1981.
+
+
+== Bell primes ==
+Gardner 1978 raised the question of whether infinitely many Bell numbers are also prime numbers. These are called Bell primes. The first few Bell primes are:
+
+2, 5, 877, 27644437, 35742549198872617291353508656626642567, 359334085968622831041960188598043661065388726959079837 (sequence A051131 in the OEIS)
+corresponding to the indices 2, 3, 7, 13, 42 and 55 (sequence A051130 in the OEIS). The next Bell prime is B2841, which is approximately 9.30740105 × 106538.
+
+
+== History ==
+
+The Bell numbers are named after Eric Temple Bell, who wrote about them in 1938, following up a 1934 paper in which he studied the Bell polynomials. Bell did not claim to have discovered these numbers; in his 1938 paper, he wrote that the Bell numbers "have been frequently investigated" and "have been rediscovered many times". Bell cites several earlier publications on these numbers, beginning with Dobiński 1877 which gives Dobiński's formula for the Bell numbers. Bell called these numbers "exponential numbers"; the name "Bell numbers" and the notation Bn for these numbers was given to them by Becker & Riordan 1948.
+The first exhaustive enumeration of set partitions appears to have occurred in medieval Japan, where (inspired by the popularity of the book The Tale of Genji) a parlor game called genjikō sprang up, in which guests were given five packets of incense to smell and were asked to guess which ones were the same as each other and which were different. The 52 possible solutions, counted by the Bell number B5, were recorded by 52 different diagrams, which were printed above the chapter headings in some editions of The Tale of Genji.
+In Srinivasa Ramanujan's second notebook, he investigated both Bell polynomials and Bell numbers.
+Early references for the Bell triangle, which has the Bell numbers on both of its sides, include Peirce 1880 and Aitken 1933.

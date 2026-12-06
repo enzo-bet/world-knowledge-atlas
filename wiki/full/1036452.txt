@@ -1,0 +1,103 @@
+In mathematics, the method of undetermined coefficients is an approach to finding a particular solution to certain nonhomogeneous ordinary differential equations and recurrence relations. It is closely related to the annihilator method, but instead of using a particular kind of differential operator (the annihilator) in order to find the best possible form of the particular solution, an ansatz or 'guess' is made as to the appropriate form, which is then tested by differentiating the resulting equation. For complex equations, the annihilator method or variation of parameters is less time-consuming to perform.
+Undetermined coefficients is not as general a method as variation of parameters, since it only works for differential equations that follow certain forms.
+
+
+== Description of the method ==
+Consider a linear non-homogeneous ordinary differential equation of the form
+
+∑i=0nciy(i)+y(n+1)=g(x)
+where y(i) denotes the i-th derivative of y, and ci denotes a function of x.
+The method of undetermined coefficients provides a straightforward method of obtaining the solution to this ODE when two criteria are met:
+
+ci are constants.
+g(x) is a constant, a polynomial function, exponential function eαx, sine or cosine functions sin⁡βx or cos⁡βx, or finite sums and products of these functions (α, β constants).
+The method consists of finding the general homogeneous solution yc for the complementary linear homogeneous differential equation
+
+∑i=0nciy(i)+y(n+1)=0,
+and a particular integral yp of the linear non-homogeneous ordinary differential equation based on g(x). Then the general solution y to the linear non-homogeneous ordinary differential equation would be
+
+y=yc+yp.
+If g(x) consists of the sum of two functions h(x)+w(x) and we say that yp1 is the solution based on h(x) and yp2 the solution based on w(x). Then, using a superposition principle, we can say that the particular integral yp is
+
+yp=yp1+yp2.
+
+
+== Typical forms of the particular integral ==
+In order to find the particular integral, we need to 'guess' its form, with some coefficients left as variables to be solved for. This takes the form of the first derivative of the complementary function. Below is a table of some typical functions and the solution to guess for them.
+
+If a term in the above particular integral for y appears in the homogeneous solution, it is necessary to multiply by a sufficiently large power of x in order to make the solution independent. If the function of x is a sum of terms in the above table, the particular integral can be guessed using a sum of the corresponding terms for y.
+
+
+== Examples ==
+
+
+=== Example 1 ===
+Find a particular integral of the equation
+
+y″+y=tcos⁡t.
+The right side t cos t has the form
+
+Pneαtcos⁡βt
+with n = 2, α = 0, and β = 1.
+Since α + iβ = i is a simple root of the characteristic equation
+
+λ2+1=0
+we should try a particular integral of the form
+
+yp=t[F1(t)eαtcos⁡βt+G1(t)eαtsin⁡βt]=t[F1(t)cos⁡t+G1(t)sin⁡t]=t[(A0t+A1)cos⁡t+(B0t+B1)sin⁡t]=(A0t2+A1t)cos⁡t+(B0t2+B1t)sin⁡t.
+Substituting yp into the differential equation, we have the identity
+
+tcos⁡t=yp″+yp=[(A0t2+A1t)cos⁡t+(B0t2+B1t)sin⁡t]″+[(A0t2+A1t)cos⁡t+(B0t2+B1t)sin⁡t]=[2A0cos⁡t+2(2A0t+A1)(−sin⁡t)+(A0t2+A1t)(−cos⁡t)+2B0sin⁡t+2(2B0t+B1)cos⁡t+(B0t2+B1t)(−sin⁡t)]+[(A0t2+A1t)cos⁡t+(B0t2+B1t)sin⁡t]=[4B0t+(2A0+2B1)]cos⁡t+[−4A0t+(−2A1+2B0)]sin⁡t.
+Comparing both sides, we have
+
+{1=4B00=2A0+2B10=−4A00=−2A1+2B0
+which has the solution 
+
+A0=0,A1=B0=14,B1=0.
+We then have a particular integral
+
+yp=14tcos⁡t+14t2sin⁡t.
+
+
+=== Example 2 ===
+Consider the following linear nonhomogeneous differential equation:
+
+dydx=y+ex.
+This is like the first example above, except that the nonhomogeneous part (ex) is not linearly independent to the general solution of the homogeneous part (c1ex); as a result, we have to multiply our guess by a sufficiently large power of x to make it linearly independent.
+Here our guess becomes:
+
+yp=Axex.
+By substituting this function and its derivative into the differential equation, one can solve for A:
+
+ddx(Axex)=Axex+ex
+Axex+Aex=Axex+ex
+A=1.
+So, the general solution to this differential equation is:
+
+y=c1ex+xex.
+
+
+=== Example 3 ===
+Find the general solution of the equation:
+
+dydt=t2−y
+t2 is a polynomial of degree 2, so we look for a solution using the same form,
+
+yp=At2+Bt+C,
+Plugging this particular function into the original equation yields,
+
+2At+B=t2−(At2+Bt+C),
+2At+B=(1−A)t2−Bt−C,
+(A−1)t2+(2A+B)t+(B+C)=0.
+which gives:
+
+A−1=0,2A+B=0,B+C=0.
+Solving for constants we get:
+
+yp=t2−2t+2
+To solve for the general solution,
+
+y=yp+yc
+where yc is the homogeneous solution yc=c1e−t, therefore, the general solution is: 
+
+y=t2−2t+2+c1e−t

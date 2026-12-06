@@ -1,0 +1,15 @@
+Legendre's conjecture, proposed by Adrien-Marie Legendre, states that there is a prime number between n2 and (n+1)2 for every positive integer n.
+The conjecture is one of Landau's problems (1912) on prime numbers and is one of many open problems on the spacing of prime numbers.
+
+
+== Prime gaps ==
+If Legendre's conjecture is true, the gap between any prime p and the next largest prime would be O(p), as expressed in big O notation. It is one of a family of results and conjectures related to prime gaps, that is, to the spacing between prime numbers. Others include Bertrand's postulate, on the existence of a prime between n and 2n, Oppermann's conjecture on the existence of primes between n2, n(n+1), and (n+1)2, Andrica's conjecture and Brocard's conjecture on the existence of primes between squares of consecutive primes, and Cramér's conjecture that the gaps are always much smaller, of the order (log⁡p)2. If Cramér's conjecture is true, Legendre's conjecture would follow for all sufficiently large n.  Harald Cramér also proved that the Riemann hypothesis implies a weaker bound of O(plog⁡p) on the size of the largest prime gaps.
+
+By the prime number theorem, the expected number of primes between n2 and (n+1)2 is approximately n/ln⁡n, and it is additionally known that for almost all intervals of this form the actual number of primes (OEIS: A014085) is asymptotic to this expected number. Since this number is large for large n, this lends credence to Legendre's conjecture. It is known that the prime number theorem gives an accurate count of the primes within short intervals, either unconditionally or based on the Riemann hypothesis, but the lengths of the intervals for which this has been proven are longer than the intervals between consecutive squares, too long to prove Legendre's conjecture.
+
+
+== Partial results ==
+It follows from a result by Ingham that for all sufficiently large n, there is a prime between the consecutive cubes n3 and (n+1)3. Dudek proved that this holds for all n≥ee33.217≈1.01⋅10115809466034000.
+Dudek also proved that for m=4.971⋅109 and any positive integer n, there is a prime between nm and (n+1)m. Mattner lowered this to m=1438989, which was further reduced to m=155 by Cully-Hugill.
+Baker, Harman, and Pintz proved that there is a prime in the interval [x−x21/40,x] for all large x.
+A table of maximal prime gaps shows that the conjecture holds to at least n2=2⋅1019, meaning n=4.5⋅109.

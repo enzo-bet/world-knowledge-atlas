@@ -1,0 +1,31 @@
+Bassa Vah (Bassa: 𖫔𖫧𖫳𖫒𖫨𖫰𖫨𖫱 𖫣𖫧𖫱, romanized: ɓǎsɔ́ɔ̀ và), also known as simply Vah (𖫣𖫧𖫱), meaning 'throwing a sign' in Bassa, is an alphabetic script for writing the Bassa language of Liberia. As an old system nearing extinction in the 1900s, it was rediscovered among Bassa in Brazil and the West Indies, then revived in Liberia, by Thomas Flo Lewis. Type was cast for it, and an association for its promotion was formed in Liberia in 1959. It is not used today and has been classified as a failed script.
+
+
+== Letters ==
+Vah is written from left to right. It is a true alphabet, with 23 consonant letters, 7 vowels, and 5 tone diacritics.
+A full-stop/period is represented with 𖫵.
+
+The letter 𖫔 is pronounced as /ɓ/ <ɓ> when followed by an oral vowel, for example 𖫔𖫧𖫴 <ɓâ> (friend). However, it's pronounced as /m/ <m> when followed by a nasal vowel - 𖫔𖫨𖫰𖫐 mɔ̃ (to want, wish).
+The letter 𖫕 is pronounced as /dʲ/ <dy> when followed by an oral vowel, for example 𖫕𖫪𖫰 <dyú> (child). However, it's pronounced as /ɲ/ <ny> when followed by a nasal vowel - 𖫤𖫭𖫲𖫐𖫕𖫫𖫲𖫐 <hĩnyɛ̃> (four).
+The letter 𖫝 is pronounced as /ɡ͡b/ <gb> when followed by an oral vowel, for example 𖫝𖫧𖫳 <gbǎ> (to lock). However, it's pronounced as /ŋ͡m/ <gm> when followed by a nasal vowel - 𖫝𖫧𖫲𖫐 gmã (law).
+The letter 𖫞 is pronounced as /ɾ/ when written after 𖫗 /d/ or 𖫡 /t/ - 𖫡𖫩𖫳𖫞𖫩𖫳 /to˧ɾo˧/ (mountain), and is pronounced as /ɺ/ when written after any other consonants - 𖫓𖫪𖫰𖫞𖫪𖫰 /fu˦ɺu˦/ (to float). This letter is never immediately followed by a nasal vowel.
+The letter 𖫦 is rarely used. It represents the sound /ɾ/, which is an allophone of /ɗ/, and appears only after /t/ or /d/ in a syllable initial 'cluster'. But this is usually written with the letter 𖫞.
+
+Nasal vowels are written with the letter 𖫐 (n) after a corresponding vowel letter.
+
+
+=== Tones ===
+Vah uses five diacritical marks to denote tonality of its vowels. It distinguishes five tones: high, low, mid, mid-rising, and falling.
+
+The letters table shows the alphabetic order of the script. The tones above reflect the order they appear in the alphabet order as well. A vowel with tones are ordered before the subsequent vowel. For example, the vowel 𖫧 <a> is followed by 𖫧𖫰 𖫧𖫱 𖫧𖫲 𖫧𖫳 𖫧𖫴 and then the next vowel, 𖫨 <ɔ>, is ordered.
+
+
+=== Sample texts ===
+Article 1 of the Universal Declaration of Human Rights:
+𖫞𖫫𖫰 𖫐𖫭𖫱𖫐-𖫗𖫭𖫰𖫞𖫭𖫰 𖫑𖫫𖫱 𖫔𖫬𖫱𖫞𖫬𖫱𖫭𖫱𖫐-𖫕𖫭𖫰 𖫔𖫪𖫰𖫬𖫲, 𖫞𖫫𖫰𖫬𖫱 𖫕𖫨𖫲𖫐-𖫕𖫪𖫱 𖫒𖫫𖫰𖫭𖫰𖫐 𖫛𖫩𖫰𖫞𖫩𖫰𖫬𖫲 𖫔𖫬𖫰𖫭𖫱𖫐 𖫛𖫨𖫐𖫵 𖫑𖫫𖫰 𖫛𖫧𖫲 𖫔𖫫𖫰𖫞𖫫𖫰 𖫠𖫭𖫱𖫞𖫭𖫱𖫭𖫲-𖫥𖫩𖫲𖫭𖫱𖫐 𖫠𖫩𖫱𖫞𖫩𖫱-𖫕𖫪𖫱𖫧𖫱 𖫑𖫫𖫱 𖫞𖫬𖫲 𖫔𖫪𖫱𖫐𖫭𖫲𖫐 𖫛𖫨𖫰𖫐-𖫛𖫨𖫰𖫐 𖫒𖫨𖫱𖫫𖫱𖫭𖫱𖫐 𖫞𖫫𖫰 𖫕𖫨𖫲𖫪𖫰𖫐, 𖫑𖫫𖫰 𖫛𖫧𖫲 𖫔𖫫𖫰𖫞𖫫𖫰 𖫔𖫬𖫰 𖫛𖫧𖫲𖫧𖫱 𖫕𖫪𖫲𖫐-𖫞𖫬𖫱 𖫑𖫫𖫰 𖫝𖫩𖫲 𖫔𖫪𖫲𖫐𖫭𖫱𖫐 𖫔𖫩𖫰 𖫞𖫭𖫰𖫭𖫰 𖫑𖫧𖫱𖫵
+
+
+== Unicode ==
+
+Bassa Vah was added to the Unicode Standard in June 2014 with the release of version 7.0.
+The Unicode block for Bassa Vah is U+16AD0–U+16AFF:

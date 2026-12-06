@@ -1,0 +1,38 @@
+In mathematics, Dirichlet's test is a method of testing for the convergence of a series that is especially useful for proving conditional convergence. It is named after its author Peter Gustav Lejeune Dirichlet, and was published posthumously in the Journal de Mathématiques Pures et Appliquées in 1862.
+
+
+== Statement ==
+The test states that if (an) is a monotonic sequence of real numbers with limn→∞an=0 and (bn) is a sequence of real numbers or complex numbers with bounded partial sums, then the series
+
+∑n=1∞anbn
+converges.
+
+
+== Proof ==
+Let Sn=∑k=1nakbk and Bn=∑k=1nbk.
+From summation by parts, we have that Sn=anBn+∑k=1n−1Bk(ak−ak+1). Since the magnitudes of the partial sums Bn are bounded by some M and an→0 as n→∞, the first of these terms approaches zero: |anBn|≤|anM|→0 as n→∞.
+Furthermore, for each k, |Bk(ak−ak+1)|≤M|ak−ak+1|.
+Since (an) is monotone, it is either decreasing or increasing:
+
+If (an) is decreasing,
+∑k=1nM|ak−ak+1|=∑k=1nM(ak−ak+1)=M∑k=1n(ak−ak+1),
+which is a telescoping sum that equals M(a1−an+1) and therefore approaches Ma1 as n→∞.  Thus, ∑k=1∞M|ak−ak+1| converges.
+
+If (an) is increasing,
+∑k=1nM|ak−ak+1|=−∑k=1nM(ak−ak+1)=−M∑k=1n(ak−ak+1),
+which is again a telescoping sum that equals −M(a1−an+1) and therefore approaches −Ma1 as n→∞.  Thus, again, ∑k=1∞M|ak−ak+1| converges.
+
+So, the series ∑k=1∞Bk(ak−ak+1) converges by the direct comparison test to ∑k=1∞M|ak−ak+1|. Hence Sn converges.
+
+
+== Applications ==
+A particular case of Dirichlet's test is the more commonly used alternating series test for the case
+bn=(−1)n⟹|∑n=1Nbn|≤1.
+Another corollary is that ∑n=1∞ansin⁡n converges whenever (an) is a decreasing sequence that tends to zero. To see that
+∑n=1Nsin⁡n
+is bounded, we can use the summation formula
+∑n=1Nsin⁡n=∑n=1Nein−e−in2i=∑n=1N(ei)n−∑n=1N(e−i)n2i=sin⁡1+sin⁡N−sin⁡(N+1)2−2cos⁡1.
+
+
+== Improper integrals ==
+An analogous statement for convergence of improper integrals is proven using integration by parts. If the integral of a function f is uniformly bounded over all intervals, and g is a bounded non-negative monotonically decreasing function, then the integral of fg is a convergent improper integral.

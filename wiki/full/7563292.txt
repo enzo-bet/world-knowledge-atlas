@@ -1,0 +1,33 @@
+The Sorang Sompeng (Sora (Sorang Sompeng): 𑃐𑃦𑃝𑃗 𑃐𑃦𑃖𑃛𑃣𑃗) script is a modern (of early- to mid-20th century provenance) constructed writing system used to write Sora, a Munda language with approximately 300,000 speakers—the indigenous, Austroasiatic-speaking Sora people (alternatively named, and the word Sora alternatively spelled or romanized, Saura, Saora, Savara, and Sabara) of primarily coastal southern and eastern India. The script was created by the self-taught scholar and Sora activist Mangei Gomango in 1936 and is used primarily in religious contexts, akin to a liturgical language, in the rites of the Matar Banom (or Matharvanam) neo-animist religious movement of the Sora. To a far lesser, though still significant extent, Sorang Sompeng is learned, taught, read, and written for secular educational and literary purposes in Sora communities, primarily in the Indian states of Odisha and Andhra Pradesh.
+The Sora language is also written in the Latin, Odia, and Telugu scripts.
+
+
+== Origin ==
+Little is known about the history of Sorang Sompeng. Mahapatra (1978–1979) writes, "[...] some self-conscious tribal leaders, instead of choosing a side [with which] to merge themselves, endeavoured to maintain their identity by inventing a new script for themselves". Malia Gomango, an influential leader of the non-Christian Sora, led the movement for a separate script and "inspired his son-in-law, Mangei Gomango" to devise a proper script for Sora. Mangei, "an educated person...conversant in Oriya, Telugu and English" (and presumably familiar with the Christian Sora script) resigned from his job as a compounder at a pharmacy and "observed a kind of penance in the hills for several days. Finally, at midnight on June 18, 1936", he received the script "as a divine gift".
+
+
+== Letters ==
+
+The phonemic schwa /ə/ is represented by the absence of a vowel, e.g., /amən/ 'arrow' is written as 𑃢𑃖𑃙 < aamn >. /ɨ/ and /i/ are orthographically the same letter 𑃤 < i >.
+Sorang Sompeng distinguishes /e/ 𑃣 and /ɛ/ 𑃧 but not /o/ and /ɔ/.
+The "mae" letter, described by Mahapatra (1979) as an auxiliary letter, is used to mark retroflex consonants.
+
+
+== Numerals ==
+
+
+== Unicode ==
+The Sorang Sompeng script was added to the Unicode Standard in January 2012, with the release of version 6.1.
+
+
+=== Block ===
+
+The Unicode block for Sorang Sompeng script, called Sora Sompeng, is U+110D0–U+110FF:
+
+
+=== Fonts ===
+Microsoft Windows made a font called Nirmala UI, which supports Sora Sompeng.
+
+
+== Usage ==
+Sora remains primarily an oral language. A 2007 linguistic expedition that featured in the 2008 Ironbound documentary film The Linguists noticed "the use of and knowledge of Sorang Sompeng [...] appears to be quite limited". Other scripts have been used to render Sora, including Odia in Odisha, Telugu in Andhra, and a Latin-based orthography that mainly circulates among Christian Sora communities.

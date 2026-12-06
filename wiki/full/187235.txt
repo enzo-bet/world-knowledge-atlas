@@ -1,0 +1,374 @@
+In mathematics, the Riemann zeta function, or Euler–Riemann zeta function, denoted by the lowercase Greek letter ⁠ζ⁠ (zeta), is a function of a complex variable defined as ζ(s)=∑n=1∞1ns=11s+12s+13s+⋯ where the series converges, and its analytic continuation elsewhere.
+The Riemann zeta function plays a pivotal role in analytic number theory and has applications in physics, probability theory, and applied statistics.
+Leonhard Euler first introduced and studied the function over the reals in the first half of the eighteenth century. Bernhard Riemann's seminal 1859 article "On the Number of Primes Less Than a Given Magnitude" extended Euler's definition to a complex variable, proved its meromorphic continuation and functional equation, and established a relation between its zeros and the distribution of prime numbers.  The 1859 article also contained the Riemann hypothesis, a statement about the distribution of complex zeros of the Riemann zeta function that many mathematicians considered the most important unsolved problem in pure mathematics.
+The values of the Riemann zeta function at even positive integers were computed by Euler. The first of them, ⁠ζ(2)⁠, provides a solution to the Basel problem. In 1979, Roger Apéry proved the irrationality of ζ(3), and as a consequence, the number was named after him. The values at negative integer points, also found by Euler, are rational numbers and play an important role in the theory of modular forms. Many generalizations of the Riemann zeta function, such as Dirichlet series, Dirichlet L-functions and L-functions, are known.
+
+
+== Definition ==
+
+The Riemann zeta function ⁠ζ(s)⁠ is a function of a complex variable s = σ + it, where σ and t are real numbers. The notation s, σ, and t is used traditionally in the study of the zeta function, following Riemann. In this notation σ = Re(s) is the real part of s and t = Im(s) is the imaginary part.
+When the real part σ  > 1, the function can be written as a converging summation or as an integral:
+ζ(s)=∑n=1∞1ns=1Γ(s)∫0∞xs−1ex−1dx,
+where
+Γ(s)=∫0∞xs−1e−xdx
+is the gamma function. For ⁠σ≤1⁠, the zeta function can be defined by analytic continuation of this representation, using Riemann's functional equation for an explicit formula there. There are alternative representations of the zeta function that converge throughout its natural domain and do not require analytic continuation, such as via theta functions.
+Leonhard Euler considered the above series in 1740 for positive integer (and possibly rational) values of s. In 1837, Dirichlet studied the series for real values of s > 1.
+The above series is a prototypical Dirichlet series that converges absolutely to an analytic function for s such that σ > 1 and diverges for all other values of s. Riemann showed that the function defined by the series on the half-plane of convergence can be continued analytically to all complex values s ≠ 1. For s = 1, the series is the harmonic series which diverges to ⁠+∞⁠, and
+lims→1(s−1)ζ(s)=1.
+Thus the Riemann zeta function is a meromorphic function on the whole complex plane, which is holomorphic everywhere except for a simple pole at s = 1 with residue 1.
+
+
+== Euler's product formula ==
+In 1737, the connection between the zeta function and prime numbers was discovered by Euler, who proved the identity
+∑n=1∞1ns=∏p prime11−p−s,
+where, by definition, the left hand side is ζ(s) and the infinite product on the right hand side extends over all prime numbers p (such expressions are called Euler products):
+∏p prime11−p−s=11−2−s⋅11−3−s⋅11−5−s⋅11−7−s⋅11−11−s⋯11−p−s⋯
+Both sides of the Euler product formula converge for Re(s) > 1. The proof of Euler's identity uses only the formula for the geometric series and the fundamental theorem of arithmetic. Since the harmonic series, obtained when s = 1, diverges, Euler's formula, which becomes ∏pp/(p−1), implies that there are infinitely many primes. Since the logarithm of ⁠p/(p−1)⁠ is approximately ⁠1/p⁠, the formula can also be used to prove the stronger result that the sum of the reciprocals of the primes is infinite. On the other hand, combining that with the sieve of Eratosthenes shows that the density of the set of primes within the set of positive integers is zero.
+The Euler product formula can be used to calculate the asymptotic probability that s randomly selected integers within a bound are set-wise coprime. Intuitively, the probability that any single number is divisible by a prime (or any integer) p is 1/p. Hence the probability that s numbers are all divisible by this prime is 1/ps, and the probability that at least one of them is not is 1 − 1/ps. Now, for distinct primes, these divisibility events are mutually independent because the candidate divisors are coprime (a number is divisible by coprime divisors n and m if and only if it is divisible by nm, an event which occurs with probability 1/(nm)). Thus the asymptotic probability that s numbers are coprime is given by a product over all primes,
+∏p prime(1−1ps)=(∏p prime11−p−s)−1=1ζ(s).
+
+
+== Riemann's functional equation ==
+This zeta function satisfies the functional equationζ(s)=2sπs−1sin⁡(πs2)Γ(1−s)ζ(1−s),where ⁠Γ⁠ is the gamma function. This is an equality of meromorphic functions valid on the whole complex plane. The equation relates values of the Riemann zeta function at the points s and 1 − s, in particular relating even positive integers with odd negative integers. Owing to the zeros of the sine function, the functional equation implies that ζ(s) has a simple zero at each even negative integer s = −2n, known as the trivial zeros of ζ(s). When s is an even positive integer, the product sin⁡(πs2)Γ(1−s) on the right is non-zero because Γ(1 − s) has a simple pole, which cancels the simple zero of the sine factor. When s is 0, the zero of the sine factor is cancelled by the simple pole of ζ(1).
+
+The functional equation was established by Riemann in his 1859 paper "On the Number of Primes Less Than a Given Magnitude" and used to construct the analytic continuation in the first place.
+In the adelic formulation developed in Tate's thesis, the so-called Gamma factor
+π−s/2Γ(s/2) is interpreted as the local zeta factor at the Archimedean place.
+
+
+== Riemann's xi function ==
+
+Riemann also found a symmetric version of the functional equation by setting
+ξ(s)=s(s−1)2π−s2Γ(s2)ζ(s)=(s−1)π−s2Γ(s2+1)ζ(s)
+that satisfies:
+ξ(s)=ξ(1−s) .
+The xi function is an entire function whose zeros are exactly the non-trivial zeros of the Riemann zeta function.
+Returning to the functional equation's derivation in the previous section, we have
+ξ(s)=12+s(s−1)2∫1∞(x−s2−12+xs2−1)ψ(x)dx,
+where
+ψ(x)=∑n=1∞e−πn2x.
+Using integration by parts, 
+ξ(s)=12−[(sx1−s2+(1−s)xs2)ψ(x)]1∞+∫1∞(sx1−s2+(1−s)xs2)ψ′(x)dx
+ξ(s)=12+ψ(1)+∫1∞(sx1−s2+(1−s)xs2)ψ′(x)dx
+Using integration by parts again with a factorization of x3/2,
+ξ(s)=12+ψ(1)−2[x32ψ′(x)(xs−12+x−s2)]1∞+2∫1∞(xs−12+x−s2)ddx[x32ψ′(x)]dx
+ξ(s)=12+ψ(1)+4ψ′(1)+2∫1∞ddx[x32ψ′(x)](xs−12+x−s2)dx
+As 12+ψ(1)+4ψ′(1)=0,
+ξ(s)=2∫1∞ddx[x32ψ′(x)](xs−12+x−s2)dx
+Remove a factor of x−1/4 to make the exponents in the remainder opposites. 
+ξ(s)=2∫1∞ddx[x32ψ′(x)]x−14(xs−1/22+x1/2−s2)dx
+Using the hyperbolic functions, namely cos(x) = cosh(ix), and letting s = 1/2 + it gives
+ξ(s)=4∫1∞ddx[x32ψ′(x)]x−14cos⁡(t2log⁡x)dx
+and by separating the integral and using the power series for cos,
+ξ(s)=∑n=0∞a2nt2n
+which led Riemann to his famous hypothesis.
+
+
+== Zeros, the critical line, and the Riemann hypothesis ==
+
+The functional equation shows that the Riemann zeta function has zeros at −2, −4, .... These are called the trivial zeros. They are trivial in the sense that their existence is relatively easy to prove, for example, from sin(πs/2) being 0 in the functional equation. The non-trivial zeros have captured far more attention because their distribution not only is far less understood but, more importantly, their study yields important results concerning prime numbers and related objects in number theory. It is known that any non-trivial zero lies in the open strip {s ∈ ℂ | 0 < Re(s) < 1}, which is called the critical strip. The set {s ∈ ℂ | Re(s) = 1/2} is called the critical line. The Riemann hypothesis, considered one of the greatest problems in mathematics, asserts that all non-trivial zeros are on the critical line.
+In 2026, mathematician Levent Alpöge announced a formal proof of the Riemann hypothesis developed with the assistance of the artificial intelligence model Claude. The proof, formalized in the proof assistant software Lean, was accepted by the Lean and Mathlib communities. A natural language proof understandable by humans has yet to be published.
+
+For the Riemann zeta function on the critical line, see Z-function.
+
+
+=== Number of zeros in the critical strip ===
+Let N(T) be the number of zeros of ζ(s) in the critical strip 0 < Re(s) < 1, whose imaginary parts are in the interval 0 < Im(s) < T.
+Timothy Trudgian proved that, if T > e, then
+|N(T)−T2πlog⁡T2πe|≤0.112log⁡T+0.278log⁡log⁡T+3.385+0.2T.
+
+
+=== Hardy–Littlewood conjectures ===
+In 1914, G. H. Hardy proved that ζ(⁠1/2⁠ + it) has infinitely many real zeros.
+Hardy and J. E. Littlewood formulated two conjectures on the density and distance between the zeros of ζ(1/2 + it) on intervals of large positive real numbers. In the following, N(T) is the total number of real zeros and N0(T) the total number of zeros of odd order of the function ζ(1/2 + it) lying in the interval (0, T].
+
+These two conjectures opened up new directions in the investigation of the Riemann zeta function.
+
+
+=== Zero-free region ===
+The location of the Riemann zeta function's zeros is of great importance in number theory. The prime number theorem is equivalent to the fact that there are no zeros of the zeta function on the line Re(s) = 1. It is also known that zeros do not exist in certain regions slightly to the left of the line Re(s) = 1, known as zero-free regions. For instance, Korobov and Vinogradov independently showed via the Vinogradov's mean-value theorem that for sufficiently large |t|, ζ(σ + it) ≠ 0 for
+σ≥1−c(log⁡|t|)2/3+ε
+for any ε > 0 and a number c > 0 depending on ε. Asymptotically, this is the largest known zero-free region for the zeta function.
+Explicit zero-free regions are also known. Platt and Trudgian
+verified computationally that ζ(σ + it) ≠ 0 if σ ≠ 1/2 and |t| ≤ 3⋅1012. Mossinghoff, Trudgian and Yang proved that zeta has no zeros in the region
+σ≥1−15.558691log⁡|t|
+for |t| ≥ 2, which is the largest known zero-free region in the critical strip for 3⋅1012 < |t| < exp(64.1) ≈ 7⋅1027 (for previous results see).
+Yang showed that ζ(σ + it) ≠ 0 if
+σ≥1−log⁡log⁡|t|21.233log⁡|t| and |t|≥3
+which is the largest known zero-free region for exp(170.2) < |t| < exp(4.8⋅105).
+Bellotti proved (building on the work of Ford) the zero-free region
+σ≥1−153.989(log⁡|t|)2/3(log⁡log⁡|t|)1/3 and |t|≥3.
+This is the largest known zero-free region for fixed |t| ≥ exp(4.8⋅105). Bellotti also showed that for sufficiently large |t|, the following better result is known: ζ(σ + it) ≠ 0 for
+σ≥1−148.0718(log⁡|t|)2/3(log⁡log⁡|t|)1/3.
+In October 2026, a bulk release by OpenAI included a preprint claiming a proof that the Riemann zeta-function has no zeros in the half-plane ℜ(s)>7/8. OpenAI also published a formalized proof of the claim in Lean, but the proof has not been independently verified as of October 2026.
+With Alpöge's proof of the Riemann hypothesis, the Riemann zeta-function has no zeros in the half-plane ℜ(s)>1/2.
+
+
+=== Other results ===
+It is known that there are infinitely many zeros on the critical line. Littlewood showed that if the sequence (γn) contains the imaginary parts of all zeros in the upper half-plane in ascending order, then
+limn→∞(γn+1−γn)=0.
+The critical line theorem asserts that a positive proportion of the nontrivial zeros lies on the critical line. Alpöge's proof of the Riemann hypothesis implies that this proportion is 1.
+In the critical strip, the zero with smallest non-negative imaginary part is 1/2 + 14.13472514... i (OEIS: A058303). The fact that, for all complex s ≠ 1,
+ζ(s)=ζ(s‾)‾
+implies that the zeros of the Riemann zeta function are symmetric about the real axis. Combining this symmetry with the functional equation, furthermore, one sees that the non-trivial zeros are symmetric about the critical line Re(s) = 1/2.
+It is also known that no zeros lie on the line with real part 1.
+A large class of modified zeta functions exists that share the same non-trivial zeros as the Riemann zeta function, where modification means replacing the prime numbers in the Euler product by real numbers, which was shown in a result by Grosswald and Schnitzer.
+
+
+== Specific values ==
+
+For any positive even integer 2n,
+ζ(2n)=|B2n|(2π)2n2(2n)!,
+where B2n is the (2n)th Bernoulli number.
+The demonstration of the particular value
+ζ(2)=1+122+132+⋯=π26
+is known as the Basel problem. The reciprocal of this sum answers the question: 'What is the probability that two numbers selected from a uniform distribution from 1 to n are coprime as n → ∞?'
+For odd positive integers, no such simple expression is known, although these values are thought to be related to the algebraic K-theory of the integers; see Special values of L-functions.
+The value
+ζ(3)=1+123+133+⋯=1.202056903159594285399...
+is Apéry's constant.
+For nonpositive integers, the series does not converge, but via analytic continuation one can show that
+ζ(−n)=−Bn+1n+1
+for n ≥ 0 (using the convention that B1 = 1/2).
+In particular, ζ vanishes at the negative even integers because Bm = 0 for all odd m other than 1. These are the so-called "trivial zeros" of the zeta function.
+Another particular value is
+ζ(−1)=−112
+This gives a pretext for assigning a finite value to the divergent series 1 + 2 + 3 + 4 + ⋯, which has been used in certain contexts (Ramanujan summation) such as string theory.  Analogously,
+ζ(0)=−12
+can be viewed as assigning a finite result to the divergent series 1 + 1 + 1 + 1 + ⋯.
+The value
+ζ(12)=−1.46035450880958681288…
+is employed in calculating kinetic boundary layer problems of linear kinetic equations.
+Although
+ζ(1)=1+12+13+⋯
+diverges, its Cauchy principal value
+limε→0ζ(1+ε)+ζ(1−ε)2
+exists and is equal to the Euler–Mascheroni constant γ = 0.5772....
+Taking the limit s → +∞ through the real numbers, one obtains ζ(+∞) = 1. But at complex infinity on the Riemann sphere the zeta function has an essential singularity.
+
+
+== Various properties ==
+For sums involving the zeta function at integer and half-integer values, see rational zeta series.
+
+
+=== Reciprocal ===
+The reciprocal of the zeta function may be expressed as a Dirichlet series over the Möbius function μ(n):
+1ζ(s)=∑n=1∞μ(n)ns
+for every complex number s with real part greater than 1. There are a number of similar relations involving various well-known multiplicative functions; these are given in the article on the Dirichlet series.
+The Riemann hypothesis is equivalent to the claim that this expression is valid when the real part of s is greater than 1/2.
+
+
+=== Universality ===
+The critical strip of the Riemann zeta function has the remarkable property of universality. This zeta function universality states, roughly, that vertical translates of ζ(s) can uniformly approximate any nonvanishing holomorphic function on suitable compact subsets of the strip 1/2<Re⁡(s)<1.  Since holomorphic functions are very general, this property is quite remarkable. The first proof of universality was provided by Sergei Mikhailovitch Voronin in 1975. More recent work has included effective versions of Voronin's theorem and extending it to Dirichlet L-functions.
+
+
+=== Estimates of the maximum of the modulus of the zeta function ===
+Let the functions F(T; H) and G(s0; Δ) be defined by the equalities
+F(T;H)=max|t−T|≤H|ζ(12+it)|,G(s0;Δ)=max|s−s0|≤Δ|ζ(s)|.
+Here T is a sufficiently large positive number, 0 < H ≪ log log T, s0 = σ0 + iT, 1/2 ≤ σ0 ≤ 1, 0 < Δ < 1/3. Estimating the values F and G from below shows, how large (in modulus) values ζ(s) can take on short intervals of the critical line or in small neighborhoods of points lying in the critical strip 0 ≤ Re(s) ≤ 1.
+The case H ≫ log log T was studied by Kanakanahalli Ramachandra; the case Δ > c, where c is a sufficiently large constant, is trivial.
+Anatolii Karatsuba proved, in particular, that if the values H and Δ exceed certain sufficiently small constants, then the estimates
+F(T;H)≥T−c1,G(s0;Δ)≥T−c2,
+hold, where c1 and c2 are certain absolute constants.
+
+
+=== Argument of the Riemann zeta function ===
+The function
+S(t)=1πarg⁡ζ(12+it)
+is called the argument of the Riemann zeta function. Here arg ζ(1/2 + it) is the increment of an arbitrary continuous branch of arg ζ(s) along the broken line joining the points 2, 2 + it and 1/2 + it.
+There are some theorems on properties of the function S(t). Among those results are the mean value theorems for S(t) and its first integral
+S1(t)=∫0tS(u)du
+on intervals of the real line, and also the theorem claiming that every interval (T, T + H] for
+H≥T2782+ε
+contains at least
+Hln⁡T3e−cln⁡ln⁡T
+points where the function S(t) changes sign. Earlier similar results were obtained by Atle Selberg for the case
+H≥T12+ε.
+
+
+== Representations ==
+
+
+=== Dirichlet series ===
+An extension of the area of convergence can be obtained by rearranging the original series. The series
+ζ(s)=1s−1∑n=1∞(n(n+1)s−n−sns)
+converges for Re(s) > 0, while
+ζ(s)=1s−1∑n=1∞n(n+1)2(2n+3+s(n+1)s+2−2n−1−sns+2)
+converges even for Re(s) > −1. In this way, the area of convergence can be extended to Re(s) > −k for any negative integer −k.
+The recurrence connection is clearly visible from the expression valid for Re(s) > −2 enabling further expansion by integration by parts.
+ζ(s)=1+1s−1−s2![ζ(s+1)−1]−s(s+1)3![ζ(s+2)−1]−s(s+1)(s+2)3!∑n=1∞∫01t3dt(n+t)s+3.
+This recurrence leads to this other series development that uses the rising factorial and is valid for the entire complex plane 
+ζ(s)=ss−1−∑n=1∞(ζ(s+n)−1)s(s+1)⋯(s+n−1)(n+1)!.
+This can be used recursively to extend the Dirichlet series definition to all complex numbers.
+The Riemann zeta function also appears in a form similar to the Mellin transform in an integral over the Gauss–Kuzmin–Wirsing operator acting on xs−1; that context gives rise to a series expansion in terms of the falling factorial.
+
+
+=== Mellin-type integrals ===
+The Mellin transform of a function f(x) is defined as
+∫0∞f(x)xsdxx
+in the region where the integral is defined. There are various expressions for the zeta function as Mellin transform-like integrals. If the real part of s is greater than one, we have
+Γ(s)ζ(s)=∫0∞xs−1ex−1dx and Γ(s)ζ(s)=12s∫0∞xscosh⁡(x)−1dx,
+where Γ denotes the gamma function. By modifying the contour, Riemann showed that
+2sin⁡(πs)Γ(s)ζ(s)=i∮H(−x)s−1ex−1dx
+for all s (where H denotes the Hankel contour).
+We can also find expressions which relate to prime numbers and the prime number theorem. If π(x) is the prime-counting function, then
+ln⁡ζ(s)=s∫0∞π(x)x(xs−1)dx,
+for values with Re(s) > 1.
+A similar Mellin transform involves the Riemann function J(x), which counts prime powers pn with a weight of 1/n, so that
+J(x)=∑π(x1n)n.
+Now
+ln⁡ζ(s)=s∫0∞J(x)x−s−1dx.
+These expressions can be used to prove the prime number theorem by means of the inverse Mellin transform. Riemann's prime-counting function is easier to work with, and π(x) can be recovered from it by Möbius inversion.
+
+
+=== Theta functions ===
+The Riemann zeta function can be given by a Mellin transform
+2π−s2Γ(s2)ζ(s)=∫0∞(θ(it)−1)ts2−1dt,
+in terms of Jacobi's theta function
+θ(τ)=∑n=−∞∞eπin2τ.
+However, this integral only converges if the real part of s is greater than 1, but it can be regularized. This gives the following expression for the zeta function, which is well defined for all s except 0 and 1:
+π−s2Γ(s2)ζ(s)=1s−1−1s+12∫01(θ(it)−t−12)ts2−1dt+12∫1∞(θ(it)−1)ts2−1dt.
+
+
+=== Laurent series ===
+The Riemann zeta function is meromorphic with a single pole of order one at s = 1. It can therefore be expanded as a Laurent series about s = 1; the series development is then
+ζ(s)=1s−1+∑n=0∞γnn!(1−s)n.
+The constants γn here are called the Stieltjes constants and can be defined by the limit
+γn=limm→∞((∑k=1m(ln⁡k)nk)−(ln⁡m)n+1n+1).
+The constant term γ0 is the Euler–Mascheroni constant.
+
+
+=== Integral ===
+For all s ∈ ℂ, s ≠ 1, the integral relation (cf. Abel–Plana formula)
+ζ(s)=1s−1+12+2∫0∞sin⁡(sarctan⁡t)(1+t2)s/2(e2πt−1)  d⁡t
+holds true, which may be used for a numerical evaluation of the zeta function.
+
+
+=== Hadamard product ===
+On the basis of Weierstrass's factorization theorem, Hadamard gave the infinite product expansion
+ζ(s)=e(log⁡(2π)−1−γ2)s2(s−1)Γ(1+s2)∏ρ(1−sρ)esρ,
+where the product is over the non-trivial zeros ρ of ζ and the letter γ again denotes the Euler–Mascheroni constant. A simpler infinite product expansion is
+ζ(s)=πs2∏ρ(1−sρ)2(s−1)Γ(1+s2).
+This form clearly displays the simple pole at s = 1, the trivial zeros at −2, −4, ... due to the gamma function term in the denominator, and the non-trivial zeros at s = ρ. (To ensure convergence in the latter formula, the product should be taken over "matching pairs" of zeros, i.e. the factors for a pair of zeros of the form ρ and 1 − ρ should be combined.)
+
+
+=== Globally convergent series ===
+A globally convergent series for the zeta function, valid for all complex numbers s except s = 1 + ⁠2πi/ln 2⁠n for some integer n, was conjectured by Konrad Knopp in 1926  and proven by Helmut Hasse in 1930 (cf. Euler summation):
+ζ(s)=11−21−s∑n=0∞12n+1∑k=0n(nk)(−1)k(k+1)s.
+The series appeared in an appendix to Hasse's paper, and was published for the second time by Jonathan Sondow in 1994.
+Hasse also proved the globally converging series
+ζ(s)=1s−1∑n=0∞1n+1∑k=0n(nk)(−1)k(k+1)s−1
+in the same publication. Research by Iaroslav Blagouchine
+has found that a similar, equivalent series was published by Joseph Ser in 1926.
+In 1997 K. Maślanka gave another globally convergent (except s = 1) series for the Riemann zeta function:
+ζ(s)=1s−1∑k=0∞(∏i=1k(i−s2))Akk!=1s−1∑k=0∞(1−s2)kAkk!
+where real coefficients Ak are given by:
+Ak=∑j=0k(−1)j(kj)(2j+1)ζ(2j+2)=∑j=0k(kj)B2j+2π2j+2(2)j(12)j
+Here Bn are the Bernoulli numbers and (x)k denotes the Pochhammer symbol.
+Note that this representation of the zeta function is essentially an interpolation with nodes, where the nodes are points s = 2, 4, 6, ..., i.e. exactly those where the zeta values are precisely known, as Euler showed. A short proof of this representation of the zeta function follows from Carlson's theorem.
+The asymptotic behavior of the coefficients Ak is rather curious: for growing k values, we observe regular oscillations with a nearly exponentially decreasing amplitude and slowly decreasing frequency (roughly as k−2/3). Using the saddle point method, we can show that
+Ak∼4π3/23κexp⁡(−3κ2+π24κ)cos⁡(4π3−33κ2+3π24κ)
+where κ stands for:
+κ:=π2k3
+(see  for details).
+On the basis of this representation, in 2003 Luis Báez-Duarte provided a new criterion for the Riemann hypothesis. Namely, if we define the coefficients ck as
+ck:=∑j=0k(−1)j(kj)1ζ(2j+2)
+then the Riemann hypothesis is equivalent to
+ck=𝒪(k−3/4+ε)(∀ε>0)
+
+
+=== Rapidly convergent series ===
+Peter Borwein developed an algorithm that applies Chebyshev polynomials to the Dirichlet eta function to produce a very rapidly convergent series suitable for high precision numerical calculations.
+
+
+=== Series representation at positive integers via the primorial ===
+ζ(k)=2k2k−1+∑r=2∞(pr−1#)kJk(pr#)k=2,3,….
+Here pn# is the primorial sequence and Jk is Jordan's totient function.
+
+
+=== Series representation by the incomplete poly-Bernoulli numbers ===
+The function ζ can be represented, for Re(s) > 1, by the infinite series
+ζ(s)=∑n=0∞Bn,≥2(s)(Wk(−1))nn!,
+where k ∈ {−1, 0}, Wk is the kth branch of the Lambert W-function, and B(μ)n,≥2 is an incomplete poly-Bernoulli number.
+
+
+=== Mellin transform of the Engel map ===
+The function g(x) = x(1 + ⌊x−1⌋) − 1 is iterated to find the coefficients appearing in Engel expansions.
+The Mellin transform of the map g(x) is related to the Riemann zeta function by the formula
+∫01g(x)xs−1dx=∑n=1∞∫1n+11n(x(n+1)−1)xs−1dx=∑n=1∞n−s(s−1)+(n+1)−s−1(n2+2n+1)+n−s−1s−n1−s(s+1)s(n+1)=ζ(s+1)s+1−1s(s+1)
+
+
+=== Stochastic representations ===
+The Brownian motion and Riemann zeta function are connected through the moment-generating functions of stochastic processes derived from the Brownian motion.
+
+
+== Numerical algorithms ==
+A classical algorithm, in use prior to about 1930, proceeds by applying the Euler–Maclaurin formula to obtain, for  positive integers n and m,
+ζ(s)=∑j=1n−1j−s+12n−s+n1−ss−1+∑k=1mTk,n(s)+Em,n(s)
+where, letting B2k denote the indicated Bernoulli number,
+Tk,n(s)=B2k(2k)!n1−s−2k∏j=02k−2(s+j)
+and the error satisfies
+|Em,n(s)|<|s+2m+1σ+2m+1Tm+1,n(s)|,
+with σ = Re(s).
+A modern numerical algorithm is the Odlyzko–Schönhage algorithm.
+
+
+== Applications ==
+The zeta function occurs in applied statistics including Zipf's law, Zipf–Mandelbrot law, and Lotka's law.
+Zeta function regularization is used as one possible means of regularization of divergent series and divergent integrals in quantum field theory. In one notable example, the Riemann zeta function shows up explicitly in one method of calculating the Casimir effect. The zeta function is also useful for the analysis of dynamical systems.
+The Riemann zeta function and related special functions arise in the statistical mechanics of ideal quantum gases, obeying Fermi-Dirac and Bose-Einstein statistics.
+
+
+=== Musical tuning ===
+In the theory of musical tunings, the zeta function can be used to find equal divisions of the octave (EDOs) that closely approximate the intervals of the harmonic series. For increasing values of t∈ℝ, the value of
+|ζ(12+2πiln⁡(2)t)|
+peaks near integers that correspond to such EDOs. Examples include popular choices such as 12, 19, and 53.
+
+
+=== Infinite series ===
+The zeta function evaluated at equidistant positive integers appears in infinite series representations of a number of constants.
+
+∑n=2∞(ζ(n)−1)=1
+In fact the even and odd terms give the two sums
+
+∑n=1∞(ζ(2n)−1)=34
+and
+
+∑n=1∞(ζ(2n+1)−1)=14
+Parametrized versions of the above sums are given by
+
+∑n=1∞(ζ(2n)−1)t2n=t2t2−1+12(1−πtcot⁡(πt))
+and
+
+∑n=1∞(ζ(2n+1)−1)t2n=t2t2−1−12(ψ0(t)+ψ0(−t))−γ
+with |t| < 2 and where ψ and γ are the polygamma function and Euler's constant, respectively, as well as
+
+∑n=1∞ζ(2n)−1nt2n=log⁡(1−t2sinc⁡(πt))
+all of which are continuous at t=1. Other sums include
+
+∑n=2∞ζ(n)−1n=1−γ
+∑n=1∞ζ(2n)−1n=ln⁡2
+∑n=2∞ζ(n)−1n((32)n−1−1)=13ln⁡π
+∑n=1∞(ζ(4n)−1)=78−π4(e2π+1e2π−1)
+∑n=2∞ζ(n)−1nℑ((1+i)n−1−in)=π4
+where ℑ denotes the imaginary part of a complex number.
+Another interesting series that relates to the natural logarithm of the lemniscate constant is the following
+
+∑n=2∞[2(−1)nζ(n)4nn−(−1)nζ(n)2nn]=ln⁡(ϖ22)
+There are yet more formulas in the article Harmonic number.
+
+
+== Generalizations ==
+There are a number of related zeta functions that can be considered to be generalizations of the Riemann zeta function. These include the Hurwitz zeta function
+ζ(s,q)=∑k=0∞1(k+q)s
+(the convergent series representation was given by Helmut Hasse in 1930, cf. Hurwitz zeta function), which coincides with the Riemann zeta function when q = 1 (the lower limit of summation in the Hurwitz zeta function is 0, not 1), the Dirichlet L-functions and the Dedekind zeta function. For other related functions see the articles zeta function and L-function.
+The polylogarithm is given by
+Lis(z)=∑k=1∞zkks
+which coincides with the Riemann zeta function when z = 1.
+The Clausen function Cls(θ) can be chosen as the real or imaginary part of Lis(eiθ).
+The Lerch transcendent is given by
+Φ(z,s,q)=∑k=0∞zk(k+q)s
+which coincides with the Riemann zeta function when z = 1 and q = 1 (the lower limit of summation in the Lerch transcendent is 0, not 1).
+The multiple zeta functions are defined by
+ζ(s1,s2,…,sn)=∑k1>k2>⋯>kn>0k1−s1k2−s2⋯kn−sn.
+One can analytically continue these functions to the n-dimensional complex space. The special values taken by these functions at positive integer arguments are called multiple zeta values by number theorists and have been connected to many different branches in mathematics and physics.

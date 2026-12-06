@@ -1,0 +1,99 @@
+In aerodynamics, Betz's law indicates the maximum power that can be extracted from the wind, independent of the design of a wind turbine in open flow. It was published in 1919 by the German physicist Albert Betz. The law is derived from the principles of conservation of mass and momentum of the air stream flowing through an idealized "actuator disk" that extracts energy from the wind stream. According to Betz's law, no wind turbine of any mechanism can capture more than 16/27 (59.3%) of the kinetic energy in wind. The factor 16/27 (0.593) is known as Betz's coefficient or the Betz limit. Practical utility-scale wind turbines achieve at peak 75–80% of the Betz limit.
+The Betz limit is based on an open-disk actuator. If a diffuser is used to collect additional wind flow and direct it through the turbine, more energy can be extracted, but the limit still applies to the cross-section of the entire structure.
+
+
+== Concepts ==
+Betz's law applies to all Newtonian fluids, including wind. If all of the energy coming from wind movement through a turbine were extracted as useful energy, the wind speed afterward would drop to zero. If the wind stopped moving at the exit of the turbine, then no more fresh wind could get in; it would be blocked. In order to keep the wind moving through the turbine, there has to be some wind movement, however small, on the other side with some wind speed greater than zero. Betz's law shows that as air flows through a certain area, and as wind speed slows from losing energy to extraction from a turbine, the airflow must distribute to a wider area. As a result, geometry limits the maximum efficiency of any turbine.
+
+
+== Independent discoveries ==
+British scientist Frederick W. Lanchester derived the same maximum in 1915. The leader of the Russian aerodynamic school, Nikolay Zhukowsky, also published the same result for an ideal wind turbine in 1920, the same year as Betz. It is thus an example of Stigler's law, which posits that no scientific discovery is named after its actual discoverer.
+
+
+== Proof ==
+The Betz Limit is the maximum possible energy that can be extracted by an infinitely thin rotor from a fluid flowing at a certain speed.
+In order to calculate the maximum theoretical efficiency of a thin rotor (of, for example, a wind turbine), one imagines it to be replaced by a disc that removes energy from the fluid passing through it. At a certain distance behind this disc, the fluid that has passed through the disc has a reduced, but nonzero, velocity.
+
+
+=== Assumptions ===
+The disk is ideal, with no hub (so that if it were conceptualized as a rotor, it might have an infinite number of blades which have no drag). Any non-idealities are assumed to lower the efficiency.
+As an effectively 1-D model, the flow into and out of the disk is axial, and all velocities are transversely uniform. This is a control-volume analysis; the control volume must contain all incoming and outgoing flow in order to use the conservation equations.
+The flow is non-compressible. Density is constant, and there is no heat transfer.
+Uniform pressure is applied to the disk. (No radial dependence on pressure in this 1-D model.)
+
+
+=== Application of conservation of mass (continuity equation) ===
+Applying conservation of mass to the control volume, the mass flow rate (the mass of fluid flowing per unit time) is
+m˙=ρA1v1=ρSv=ρA2v2,
+where v1 is the speed of the fluid in the front of the rotor, v2 is the speed downstream of the rotor, v is the speed at the fluid power device, ρ is the fluid density, S is the area of the turbine, and A1 and A2 are the areas of the fluid before and after the turbine (the inlet and outlet of the control volume).
+The density times the area and speed must be equal in each of the three regions: before the turbine, while going through the turbine, and past the turbine.
+The force exerted on the wind by the rotor is the mass of air multiplied by its acceleration:
+F=ma=mdvdt=m˙Δv=ρSv(v1−v2).
+
+
+=== Power and work ===
+The incremental work done by the force may be written
+dE=Fdx,
+and the power (rate of work done) of the wind is
+P=dEdt=Fdxdt=Fv.
+Substituting the force F computed above into the power equation yields the power extracted from the wind,
+P=ρSv2(v1−v2).
+However, power can be computed another way, by using the kinetic energy. Applying the conservation of energy equation to the control volume yields
+P=ΔEΔt=12m˙(v12−v22).
+Substituting the mass flow rate from the continuity equation yields
+P=12ρSv(v12−v22).
+Both of these expressions for power are valid; one was derived by examining the incremental work, and the other by the conservation of energy. Equating these two expressions yields
+P=12ρSv(v12−v22)=ρSv2(v1−v2).
+The density can't be zero for any v and S, so
+12(v12−v22)=12(v1−v2)(v1+v2)=v(v1−v2),
+or
+v=12(v1+v2).
+The constant wind velocity across the rotor may be taken as the average of the upstream and downstream velocities. This is arguably the most counter-intuitive stage of the derivation of Betz's law. It is a direct consequence of the "axial flow" assumption, which disallows any radial mass flow in the actuator disk region. With no mass escape and a constant diameter in the actuator region, the air speed cannot change in the interaction region. Thus no energy can be extracted other than at the front and back of the interaction region, fixing the airspeed of the actuator disk to be the average. (Removing that restriction may allow higher performance than Betz law allows, but other radial effects must also be considered. This constant velocity effect is distinct from the radial kinetic energy loss that is also ignored.)
+
+
+== Betz's law and coefficient of performance ==
+
+Returning to the previous expression for power based on kinetic energy:
+P=12m˙(v12−v22)=12ρSv(v12−v22)=14ρS(v1+v2)(v12−v22)=14ρSv13(1+(v2v1)−(v2v1)2−(v2v1)3).
+
+By differentiating P with respect to v2v1 for a given fluid speed v1 and a given area S, one finds the maximum or minimum value for P. The result is that P reaches maximum value when v2v1=13.
+Substituting this value results in
+Pmax=1627⋅12ρSv13.
+The power obtainable from a cylinder of fluid with cross-sectional area S and velocity v1 is
+P=CP⋅12ρSv13.
+The reference power for the Betz efficiency calculation is the power in a moving fluid in a cylinder with cross-sectional area S and velocity v1:
+Pwind=12ρSv13.
+The power coefficient CP (= P/Pwind) is the dimensionless ratio of the extractable power P to the kinetic power Pwind available in the undisturbed stream.  It has a maximum value CP max = 16/27 = 0.593 (or 59.3%; however, coefficients of performance are usually expressed as a decimal, not a percentage). The resulting expression is:
+CP(v2v1)=12(1+(v2v1)−(v2v1)2−(v2v1)3)
+Modern large wind turbines achieve peak values for CP in the range of 0.45 to 0.50, about 75–85% of the theoretically possible maximum. In high wind speed, where the turbine is operating at its rated power, the turbine rotates (pitches) its blades to lower CP to protect itself from damage. The power in the wind increases by a factor of 8 from 12.5 to 25 m/s, so CP must fall accordingly, getting as low as 0.06 for winds of 25 m/s.
+
+
+== Understanding the Betz results ==
+The speed ratio v2v1=13 between outgoing and incoming wind implies that the outgoing air has only (13)2=19 the kinetic energy of the incoming air, and that 89 of the energy of the incoming air was extracted. This is a correct calculation, but it only considers the incoming air which eventually travels through the rotor.
+The last step in calculating the Betz efficiency Cp is to divide the calculated power extracted from the flow by a reference power. As its reference power, the Betz analysis uses the power of air upstream moving at V1 through the cross-sectional area S of the rotor. Since A1=23S at the Betz limit, the rotor extracts 89 of 23, or 1627, of the incoming kinetic energy.
+Because the cross-sectional area of wind flowing through the rotor changes, there must be some flow of air in the directions perpendicular to the axis of the rotor. Any kinetic energy associated with this radial flow has no effect on the calculation because the calculation considers only the initial and final states of the air in the system.
+
+
+== Upper bounds on wind turbines ==
+Although it is often touted (e.g.) as the definitive upper bound on energy extraction by any possible wind turbine, it is not. Despite the misleading title of his article, Betz (nor Lanchester) never made such an unconditional claim. Notably, a wind turbine operating at the Betz maximum efficiency has a non-zero wind velocity wake. Any actuator disk placed downstream of the first will extract added power and so the combined dual actuator complex exceeds Betz limit. The second actuator disk could be, but need not be, in the far field wind zone (parallel streamline) for this consideration to hold.
+The reason for this surprising exception to a law based solely on energy and flux conservation laws lurks in the seemingly modest assumption of transverse uniformity of the axial wind profile within the stream lines. For example, the aforementioned dual actuator wind turbine has, downstream, a transverse wind profile that has two distinct velocities and thus is not bound by the limits of the single actuator disk.
+Mathematically, the derivation for a single actuator disk implicitly embeds the assumption that the wind does not change velocity as it transits the "infinitely thin" actuator; in contrast, in the dual actuator hybrid, the wind does change velocity as it transits, invalidating the derivation's key step requiring constant velocity. A single infinitely thin actuator cannot change the velocity because it would otherwise not conserve flux, but in the hybrid pair, flux can be shed (outside the crossection) between the actuators allowing a different final outlet velocity than the inlet velocity.
+A universal upper bound for wind harvesters generalizing the Betz law formulation to variable axial velocity finds an upper bound of 2/3 of the subtended wind energy can be harvested.Physical multi-coaxial-rotor wind turbines have been analyzed. Although these do not exceeded Betz limit in practice, this may be attributable to the fact that rotors not only have losses but must also obey angular momentum and the blade element momentum theory which limits their efficiency below Betz limit..
+
+
+== Economic relevance ==
+
+Most real wind turbines are aerodynamically "thin" making them approximate the assumptions of Betz law.  To the extent that a typical wind turbine approximates the assumptions in Betz law, then Betz limit places an approximate upper bound on the annual energy that can be extracted at a site. Even if a hypothetical wind blew consistently for a full year, any wind turbine well approximated by the actuator disk model can extract no more than the Betz limit of the energy contained in that year's wind could be extracted.
+Essentially increasing system economic efficiency results from increased production per unit, measured per square meter of vane exposure. An increase in system efficiency is required to bring down the cost of electrical power production. Efficiency increases may be the result of engineering of the wind capture devices, such as the configuration and dynamics of wind turbines, that may increase the power generation from these systems within the Betz limit. System efficiency increases in power application, transmission or storage may also contribute to a lower cost of power per unit.
+
+
+== Points of interest ==
+The assumptions of the Betz derivation impose some physical restrictions on the nature of wind turbines it applies to (identical inlet/outlet velocity for example).  But beyond those assumptions, the Betz limit has no dependence on the internal mechanics of the wind extraction system, therefore S may take any form provided that the flow travels from the entrance to the control volume to the exit, and the control volume has uniform entry and exit velocities. Any extraneous effects can only decrease the performance of the system (usually a turbine) since this analysis was idealized to disregard friction. Any non-ideal effects would detract from the energy available in the incoming fluid, lowering the overall efficiency.
+Some manufacturers and inventors have made claims of exceeding the limit by using nozzles and other wind diversion devices, usually by misrepresenting the Betz limit and calculating only the rotor area and not the total input of air contributing to the wind energy extracted from the system.
+The Betz limit has no relevance when calculating turbine efficiency in a mobile application such as a wind-powered vehicle, as here the efficiency could theoretically approach 100% minus blade losses if the fluid flow through the turbine disc (or equivalent) were only retarded imperceptibly. As this would require an infinitely large structure, practical devices rarely achieve 90% or over. The amount of power extracted from the fluid flow at high turbine efficiencies is less than the Betz limit, which is not the same type of efficiency.
+
+
+== Modern development ==
+In 1934 H. Glauert derived the expression for turbine efficiency, when the angular component of velocity is taken into account, by applying an energy balance across the rotor plane. Due to the Glauert model, efficiency is below the Betz limit, and asymptotically approaches this limit when the tip speed ratio goes to infinity.
+In 2001, Gorban, Gorlov and Silantyev introduced an exactly solvable model (GGS), that considers non-uniform pressure distribution and curvilinear flow across the turbine plane (issues not included in the Betz approach). They utilized and modified the Kirchhoff model, which describes the turbulent wake behind the actuator as the "degenerated" flow and uses the Euler equation outside the degenerate area. The GGS model predicts that peak efficiency is achieved when the flow through the turbine is approximately 61% of the total flow which is very similar to the Betz result of 2⁄3 for a flow resulting in peak efficiency, but the GGS predicted that the peak efficiency itself is much smaller: 30.1%.
+In 2008, viscous computations based on computational fluid dynamics (CFD) were applied to wind turbine modeling and demonstrated satisfactory agreement with experiment. Computed optimal efficiency is, typically, between the Betz limit and the GGS solution.

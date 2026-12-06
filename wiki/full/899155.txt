@@ -1,0 +1,62 @@
+In thermodynamics, the Gibbs–Duhem equation describes the relationship between changes in chemical potential for components in a thermodynamic system:
+∑i=1INidμi=−SdT+Vdp
+where Ni is the number of moles of component i,dμi the infinitesimal increase in chemical potential for this component, S the entropy, T the absolute temperature, V volume and p the pressure. I is the number of different components in the system. This equation shows that in thermodynamics intensive properties are not independent but related, making it a mathematical statement of the state postulate. When pressure and temperature are variable, only I−1 of I components have independent values for chemical potential and Gibbs' phase rule follows.
+The Gibbs−Duhem equation applies to homogeneous thermodynamic systems. It does not apply to inhomogeneous systems such as small thermodynamic systems, systems subject to long-range forces like electricity and gravity, or to fluids in porous media.
+The equation is named after Josiah Willard Gibbs and Pierre Duhem.
+
+
+== Derivation ==
+The Gibbs–Duhem equation follows from assuming the system can be scaled in amount perfectly. Gibbs derived the relationship based on the thought experiment of varying the amount of substance starting from zero, keeping its nature and state the same.
+Mathematically, this means the internal energy U scales with its extensive variables as follows:
+U(λS,λV,λN1,λN2,…)=λU(S,V,N1,N2,…)
+where S,V,N1,N2,… are all of the extensive variables of system: entropy, volume, and particle numbers. The internal energy is thus a first-order homogenous function. Applying Euler's homogeneous function theorem, one finds the following relation:
+U=TS−pV+∑i=1IμiNi
+Taking the total differential, one finds
+dU=TdS+SdT−pdV−Vdp+∑i=1IμidNi+∑i=1INidμi
+From both sides one can subtract the fundamental thermodynamic relation,
+dU=TdS−pdV+∑i=1IμidNi
+yielding the Gibbs–Duhem equation
+0=SdT−Vdp+∑i=1INidμi.
+
+
+== Applications ==
+By normalizing the above equation by the extent of a system, such as the total number of moles, the Gibbs–Duhem equation provides a relationship between the intensive variables of the system. For a simple system with I different components, there will be I+1 independent parameters or "degrees of freedom". For example, if we know a gas cylinder filled with pure nitrogen is at room temperature (298 K) and 25 MPa, we can determine the fluid density (258 kg/m3), enthalpy (272 kJ/kg), entropy (5.07 kJ/kg⋅K) or any other intensive thermodynamic variable. If instead the cylinder contains a nitrogen/oxygen mixture, we require an additional piece of information, usually the ratio of oxygen-to-nitrogen.
+If multiple phases of matter are present, the chemical potentials across a phase boundary are equal. Combining expressions for the Gibbs–Duhem equation in each phase and assuming systematic equilibrium (i.e. that the temperature and pressure is constant throughout the system), we recover the Gibbs' phase rule.
+One particularly useful expression arises when considering binary solutions. At constant P (isobaric) and T (isothermal) it becomes:
+0=N1dμ1+N2dμ2
+or, normalizing by total number of moles in the system N1+N2, substituting in the definition of activity coefficient γ and using the identity x1+x2=1:
+0=x1dln⁡(γ1)+x2dln⁡(γ2)
+This equation is instrumental in the calculation of thermodynamically consistent and thus more accurate expressions for the vapor pressure of a binary mixture from limited experimental data. One can develop this further to the Duhem–Margules equation which relates to vapor pressures directly.
+
+
+== Ternary and multicomponent solutions and mixtures ==
+Lawrence Stamper Darken has shown that the Gibbs–Duhem equation can be applied to the determination of chemical potentials of components from a multicomponent system from experimental data regarding the chemical potential G2¯ of only one component (here component 2) at all compositions. He has deduced the following relation
+G2¯=G+(1−x2)(∂G∂x2)x1x3
+xi, amount (mole) fractions of components.
+Making some rearrangements and dividing by (1 – x2)2 gives:
+G(1−x2)2+11−x2(∂G∂x2)x1x3=G2¯(1−x2)2
+or
+(𝔡G1−x2𝔡x2)x1x3=G2¯(1−x2)2
+or 
+(∂G1−x2∂x2)x1x3=G2¯(1−x2)2 as formatting variant
+The derivative with respect to one mole fraction x2 is taken at constant ratios of amounts (and therefore of mole fractions) of the other components of the solution representable in a diagram like ternary plot.
+The last equality can be integrated from x2=1 to x2 gives:
+G−(1−x2)limx2→1G1−x2=(1−x2)∫1x2G2¯(1−x2)2dx2
+Applying l'Hôpital's rule gives:
+limx2→1G1−x2=limx2→1(∂G∂x2)x1x3.
+This becomes further:
+limx2→1G1−x2=−limx2→1G2¯−G1−x2.
+Express the mole fractions of component 1 and 3 as functions of component 2 mole fraction and binary mole ratios:
+x1=1−x21+x3x1
+x3=1−x21+x1x3
+and the sum of partial molar quantities
+G=∑i=13xiGi¯,
+gives 
+G=x1(G1¯)x2=1+x3(G3¯)x2=1+(1−x2)∫1x2G2¯(1−x2)2dx2
+(G1¯)x2=1 and (G3¯)x2=1 are constants which can be determined from the binary systems 1_2 and 2_3. These constants can be obtained from the previous equality by putting the complementary mole fraction x3 = 0 for x1 and vice versa.
+Thus 
+(G1¯)x2=1=−(∫10G2¯(1−x2)2dx2)x3=0
+and 
+(G3¯)x2=1=−(∫10G2¯(1−x2)2dx2)x1=0
+The final expression is given by substitution of these constants into the previous equation:
+G=(1−x2)(∫1x2G2¯(1−x2)2dx2)x1x3−x1(∫10G2¯(1−x2)2dx2)x3=0−x3(∫10G2¯(1−x2)2dx2)x1=0

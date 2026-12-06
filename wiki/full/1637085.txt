@@ -1,0 +1,93 @@
+In electrodynamics, Poynting's theorem is a statement of conservation of energy for electromagnetic fields that was developed by British physicist John Henry Poynting. It states that in a given volume, the stored energy changes at a rate given by the work done on the charges within the volume, minus the rate at which energy leaves the volume. It is only strictly true in media that is not dispersive, but can be extended for the dispersive case.
+The theorem is analogous to the work-energy theorem in classical mechanics, and mathematically similar to the continuity equation.
+
+
+== Definition ==
+Poynting's theorem states that the rate of energy transfer per unit volume from a region of space equals the rate of work done on the charge distribution in the region, plus the energy flux leaving that region.
+Mathematically:
+
+where:
+
+−∂u∂t is the rate of change of the energy density in the volume.
+∇ ⋅ S is the energy flow out of the volume, given by the divergence of the Poynting vector S.
+J ⋅ E is the power density of the field doing work on charges (J is the current density corresponding to the motion of charge, E is the electric field, and ⋅ is the dot product).
+
+
+=== Integral form ===
+Using the divergence theorem, Poynting's theorem can also be written in integral form:
+
+where
+
+S is the energy flow, given by the Poynting Vector
+u is the energy density
+∂V is the boundary of the volume. The shape of the volume is arbitrary but fixed.
+
+
+=== Continuity equation analog ===
+In an electrical engineering context the theorem is sometimes written with the energy density term u expanded as shown. This form resembles the continuity equation:
+
+∇⋅𝐒+ε0𝐄⋅∂𝐄∂t+𝐁μ0⋅∂𝐁∂t+𝐉⋅𝐄=0,
+where
+
+ε0 is the vacuum permittivity and μ0 is the vacuum permeability.
+ε0𝐄⋅∂𝐄∂t is the density of reactive power driving the build-up of electric field,
+𝐁μ0⋅∂𝐁∂t is the density of reactive power driving the build-up of magnetic field, and
+𝐉⋅𝐄 is the density of electric power dissipated by the Lorentz force acting on charge carriers.
+
+
+== Derivation ==
+The rate of work done by the electromagnetic field on the infinitesimal charge
+dq=ρd3x
+is given by the Lorentz Force Law as:
+dP=d𝐅⋅𝐯=(𝐄+𝐯×𝐁)dq⋅𝐯=𝐄⋅ρ𝐯d3x+0=𝐄⋅𝐉d3x (the dot product (𝐯×𝐁)⋅𝐯=0 because from the definition of cross product the cross product of v and B is perpendicular to v).
+Where ρ is the volume charge density and J = ρv is the current density at the point and time where v is the velocity of the charge dq.
+The rate of work done on the whole charges in the volume V will be the volume integral
+P=∫VdP=∫V𝐉⋅𝐄 d3x
+By Ampère's circuital law:
+𝐉=∇×𝐇−∂𝐃∂t
+(Note that the H and D forms of the magnetic and electric fields are used here.  The B and E forms could also be used in an equivalent derivation.)
+Substituting this into the expression for rate of work gives:
+∫V𝐉⋅𝐄 d3x=∫V[𝐄⋅(∇×𝐇)−𝐄⋅∂𝐃∂t] d3x
+Using the vector identity ∇⋅(𝐄×𝐇)= (∇×𝐄)⋅𝐇−𝐄⋅(∇×𝐇):
+∫V𝐉⋅𝐄 d3x=−∫V[∇⋅(𝐄×𝐇)−𝐇⋅(∇×𝐄)+𝐄⋅∂𝐃∂t] d3x
+By Faraday's Law:
+∇×𝐄=−∂𝐁∂t
+giving:
+∫V𝐉⋅𝐄 d3x=−∫V[∇⋅(𝐄×𝐇)+𝐄⋅∂𝐃∂t+𝐇⋅∂𝐁∂t] d3x
+Continuing the derivation requires the following assumptions:
+
+the charges are moving in a medium that is not dispersive.
+the total electromagnetic energy density, even for time-varying fields, is given by u=12(𝐄⋅𝐃+𝐁⋅𝐇)
+It can be shown that:
+∂∂t(𝐄⋅𝐃)=2𝐄⋅∂∂t𝐃 and ∂∂t(𝐇⋅𝐁)=2𝐇⋅∂∂t𝐁
+and so:
+∂u∂t=𝐄⋅∂𝐃∂t+𝐇⋅∂𝐁∂t
+Returning to the equation for rate of work,
+∫V𝐉⋅𝐄 d3x=−∫V[∂u∂t+∇⋅(𝐄×𝐇)] d3x
+Since the volume is arbitrary, this can be cast in differential form as:
+−∂u∂t=∇⋅𝐒+𝐉⋅𝐄
+where 𝐒=𝐄×𝐇 is the Poynting vector.
+
+
+== Poynting vector in macroscopic media ==
+In a macroscopic medium, electromagnetic effects are described by spatially averaged (macroscopic) fields. The Poynting vector in a macroscopic medium can be defined self-consistently with microscopic theory, in such a way that the spatially averaged microscopic Poynting vector is exactly predicted by a macroscopic formalism. This result is strictly valid in the limit of low-loss and allows for the unambiguous identification of the Poynting vector form in macroscopic electrodynamics.
+
+
+== Alternative forms ==
+It is possible to derive alternative versions of Poynting's theorem. Instead of the flux vector E × H as above, it is possible to follow the same style of derivation, but instead choose E × B, the Minkowski form D × B, or perhaps D × H. Each choice represents the response of the propagation medium in its own way: the E × B form above has the property that the response happens only due to electric currents, while the D × H form uses only (fictitious) magnetic monopole currents.  The other two forms (Abraham and Minkowski) use complementary combinations of electric and magnetic currents to represent the polarization and magnetization responses of the medium.
+
+
+== Modification ==
+The derivation of the statement is dependent on the assumption that the materials the equation models can be described by a set of susceptibility properties that are linear, isotropic, homogenous and independent of frequency. The assumption that the materials have no absorption must also be made. A modification to Poynting's theorem to account for variations includes a term for the rate of non-Ohmic absorption in a material, which can be calculated by a simplified approximation based on the Drude model.
+∂∂t𝒰+∇⋅𝐒+𝐄⋅𝐉free+ℛ⊣∫=0
+
+
+== Complex Poynting vector theorem ==
+This form of the theorem is useful in Antenna theory, where one has often to consider harmonic fields propagating in the space.
+In this case, using phasor notation, E(t)=Eejωt and H(t)=Hejωt.
+Then the following mathematical identity holds:
+
+12∫∂ΩE×H∗⋅d𝐚=jω2∫Ω(εEE∗−μHH∗)dv−12∫ΩEJ∗dv,
+where J is the current density.
+Note that in free space, ε and μ are real, thus,
+taking the real part of the above formula, it expresses the fact that the averaged radiated power flowing through ∂Ω is equal to the work on the charges.

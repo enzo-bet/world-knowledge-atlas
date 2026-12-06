@@ -1,0 +1,29 @@
+The alphabet of Naum Veqilharxhi was an alphabet devised in the 19th century to represent the Albanian language by scholar Naum Veqilharxhi, who alone made use of it in his educational works.
+
+
+== Name ==
+Known to Albanian scholars simply as "alphabet of Naum Veqilharxhi" (Albanian: alfabeti i (Naum) Veqilharxhit), it was mentioned in 1854 by Johann Georg von Hahn as a recently invented alphabet by a certain Büthakukje, confusing the author's name with his birthplace, Vithkuq, a village in Korçë County. The confusion was carried over by following Western scholars. Michael Everson, encoding the alphabet into Unicode, modernised the German misnomer as Vithkuqi, the modern spelling of the town, now official name of the script in ISO 15924.
+
+
+== History ==
+At the time, as the result of various factors, Albanian was still a language that was relatively rarely written in. Generally, the Catholics wrote in the Latin alphabet, the Orthodox in the Greek alphabet and the Muslims in the Perso-Arabic abjad. Naum Veqilharxhi was of the opinion that Albanian, as an independent language, should have its own writing system to avoid the imported scripts to carry foreign political and religious influences. Exile in Bucharest, he came into contact with the ideas of 19th century Balkan Enlightenment thinkers, and is known to have personally met Ivan Seliminski and Petar Beron, who in 1824 published the Fish Primer.
+He published in 1844 his first primer in the language, and in 1845 a second, longer primer, both lithographed in Bucharest by Georg Johann Venrich. His work was well-received in Korça, and was praised by George Bariț in 1845 in his newspaper Gazeta de Transilvania and by Ion Heliade Rădulescu in 1846 in his newspaper Curierul Românesc, and from these it gained the attention of Austrian philologists.
+In 1846, year in which he is believed to have been poisoned, Veqilharxhi wrote an open letter against his opponents saying:
+
+Those nations that remain ignorant resemble mere slaves, working every day for the pleasure of more civilized and more powerful nations. They will only be able to emerge from their shameful state of misery when they begin to cultivate their national language, but this cannot be achieved if not by distinctive national letters.
+In 1847 the alphabet was cut for typographic use in Vienna, by the Austrian philologists and punchcutter Alois Auer. The same type was also used by following compendiums of alphabets published in Vienna. It was the first typeface to be cut for an original Albanian script.
+The alphabet was also known to notable Italo-Albanians such as Girolamo de Rada, Demetrio Camarda and Vincenzo Dorsa.
+
+
+== Description ==
+
+The Vithkuqi script had a close correspondence between letters and phonemes, but did not distinguish between r /ɾ/ and rr /r/ both represented as ⟨𐖱⟩, due to the distinction being absent from the dialects of the region Veqilharxhi hailed from, and between ç /t͡ʃ/ and xh /d͡ʒ/, both represented as ⟨𐖛⟩, as those sounds are allegedly also often confused in the dialects of the area. Compare how these two affricates are also spelt with a single character in another otherwise very phonemic orthography, the Elbasan alphabet.
+The orthography made use of two digraphs, the sound gj /ɟ/ was represented by ⟨𐕺𐖦⟩, that is g followed by i with a semivocalic mark above, while zh /ʒ/ was represented by ⟨𐖴𐖼⟩, that is sh followed by z. The i with the semivocalic mark above was also used in the digraphs ⟨𐖧𐖦⟩, which like ⟨𐖧⟩ stood for /j/, but only whenever not followed by a vowel, and more rarely ⟨𐖰𐖦⟩, equivalent to ⟨𐖰⟩ /c/ with the same restriction.
+The script differentiated between ⟨𐖣⟩, which stood for /h/, and ⟨𐖤⟩ which, much like Greek ⟨χ⟩, stood for /ç/ before front vowels and /x/ elsewhere, which was found in Greek and Turkish loanwords as well as native words under specific phonetic conditions where the modern standard has the phoneme /h/. The sound /ɣ/, absent from the modern standard, was represented as ⟨𐖡̆⟩, that is the g with a breve-like diacritic above, but unlike other letter alterations, such as ⟨𐖻⟩ y, ⟨𐖰⟩ q, ⟨𐖴⟩ sh or ⟨𐖜⟩ d, he never listed it as a separate letter. The letter b /b/ ⟨𐖙⟩ has a cursive variant ⟨𐖘⟩. Alphabetical order follows the Greek one, with the exception that vowels were separated from consonants.
+For accurate images, see the scans at Wikisource.
+
+
+== Unicode ==
+
+Vithkuqi was added to the Unicode Standard in September 2021 with the release of version 14.0.
+The Unicode block for Vithkuqi is U+10570–U+105BF:

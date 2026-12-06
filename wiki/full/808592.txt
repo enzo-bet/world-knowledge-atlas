@@ -1,0 +1,66 @@
+The barometric formula is a formula used to model how the air pressure (or air density) changes with altitude.
+
+
+== Model equations ==
+
+The U.S. Standard Atmosphere gives two equations for computing pressure as a function of height, valid from sea level to 86 km altitude. The first equation is applicable to the atmospheric layers in which the temperature is assumed to vary with altitude at a non-zero temperature gradient of LM,b:
+
+r=g0′M0R∗LM,bP=Pb(TM,bTM,b+LM,b(H−Hb))r
+The second equation is applicable to the atmospheric layers in which the temperature is assumed not to vary with altitude (zero temperature gradient):
+
+P=Pbexp⁡(g0′M0(H−Hb)(R∗TM,b)−1)
+In both equations:
+
+Pb = reference pressure;
+TM,b = reference temperature (K);
+LM,b = temperature gradient (K/m), e.g. -6.5 K/km at sea level (this is the lapse rate with the opposite sign convention);
+H = geopotential height at which pressure is calculated (m);
+Hb = geopotential height of reference level b (meters, e.g., Hb = 11000 m);
+R∗ = universal gas constant, taken to be 8.31432×103 J/(kmol·K), although the actual constant's value in those units rounds to 8.31446;
+M0 = mean molar mass of air at sea level = 28.9644 kg/kmol as of 1976;
+g0′ = the gravitational acceleration in units of geopotential height = 9.80665 m/s2.
+Or converted to imperial units:
+
+Pb = reference pressure;
+TM,b = reference temperature (K);
+LM,b = temperature gradient (K/ft);
+H = height at which pressure is calculated (ft);
+Hb = height of reference level b (feet, e.g., Hb = 36089 ft);
+R∗ = universal gas constant, using feet, kelvins, and (SI) moles, taken to be roughly 8.9494596×104 lbm·ft2/(lbm-mol·K·s2) by correctly converting the (incorrectly) taken constant from metric to imperial;
+g0′ = gravitational acceleration = 32.17405 ft/s2;
+M = mean molar mass of Earth's air = 28.9644 lb/lb‑mol (both lbs are pound-mass, not pound-force).
+The value of subscript b ranges from 0 to 6 in accordance with each of seven successive layers of the atmosphere shown in the table below. In these equations, g0, M and R* are each single-valued constants, while P, L, T, and H are multivalued constants in accordance with the table below. The values used for M, g0, and R* are in accordance with the U.S. Standard Atmosphere, 1976, and the value for R* in particular does not agree with standard values for this constant. The reference value for Pb for b = 0 is the defined sea-level value, P0 = 101325 Pa, or 29.92126 inHg. Values of Pb of b = 1 through b = 6 are obtained from the application of the appropriate member of the pair equations 1 and 2 for the case when H = Hb+1.
+
+Density can be calculated from pressure and temperature using
+ρ=P⋅M0R∗⋅TM=P⋅MR∗⋅T,
+where
+
+M0 is the molecular weight at sea level;
+M is the mean molecular weight at the altitude of interest;
+T is the temperature at the altitude of interest;
+TM=T⋅M0/M is the molecular-scale temperature.
+The atmosphere is assumed to be fully mixed up to about 80 km, so M=M0 within the region of validity of the equations presented here.
+Alternatively, density equations can be derived in the same form as those for pressure, using reference densities instead of reference pressures.
+This model, with its simple linearly segmented temperature profile, does not closely agree with the physically observed atmosphere at altitudes below 20 km. From 51 km to 81 km it is closer to observed conditions.
+
+
+== Derivation ==
+The barometric formula can be derived using the ideal gas law:
+P=ρMR∗T
+Assuming that all pressure is hydrostatic:
+dP=−ρgdz
+and dividing this equation by P we get:
+dPP=−MgdzR∗T
+Integrating this expression from the surface to the altitude z we get:
+P=P0e−∫0zMgdz/R∗T
+Assuming linear temperature change T=T0−Lz and constant molar mass and gravitational acceleration, we get the first barometric formula:
+P=P0⋅[TT0]MgR∗L
+Instead, assuming constant temperature, integrating gives the second barometric formula:
+P=P0e−Mgz/R∗T
+In this formulation, R* is the gas constant, and the term R*T/Mg gives the scale height (approximately equal to 8.4 km for the troposphere).
+The derivation shown above uses a method that relies on classical mechanics. There are several alternative derivations, the most notable are the ones based on thermodynamic forces and statistical mechanics. 
+(For exact results, it should be remembered that atmospheres containing water do not behave as an ideal gas. See real gas or perfect gas or gas for further understanding.)
+
+
+== Barosphere ==
+The barosphere is the region of a planetary atmosphere where the barometric law applies. It ranges from the ground to the thermopause, also known as the baropause. Above this altitude is the exosphere, where the atmospheric velocity distribution is non-Maxwellian due to high velocity atoms and molecules being able to escape the atmosphere.

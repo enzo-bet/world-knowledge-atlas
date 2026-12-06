@@ -1,0 +1,101 @@
+In functional analysis, the open mapping theorem, also known as the Banach–Schauder theorem or the Banach theorem (named after Stefan Banach and Juliusz Schauder), is a fundamental result that states that if a bounded or continuous linear operator between Banach spaces is surjective then it is an open map.
+A special case is also called the bounded inverse theorem (also called inverse mapping theorem or Banach isomorphism theorem), which states that a bijective bounded linear operator T from one Banach space to another has bounded inverse T−1.
+
+
+== Statement and proof ==
+
+The proof here uses the Baire category theorem, and completeness of both E and F is essential to the theorem.  The statement of the theorem is no longer true if either space is assumed to be only a normed vector space; see § Counterexample.
+The proof is based on the following lemmas, which are also somewhat of independent interest. A linear map f:E→F between topological vector spaces is said to be nearly open if, for each neighborhood U of zero, the closure f(U)‾ contains a neighborhood of zero. The next lemma may be thought of as a weak version of the open mapping theorem.
+
+Proof: Shrinking U, we can assume U is an open ball centered at zero. We have f(E)=f(⋃n∈ℕnU)=⋃n∈ℕf(nU). Thus, some f(nU)‾ contains an interior point y; that is, for some radius r>0,
+
+BF(y,r)⊂f(nU)‾.
+Then for any v in F with ‖v‖<r, by linearity, convexity and (−1)U⊂U, 
+
+v=v−y+y∈f(−nU)‾+f(nU)‾⊂f(2nU)‾,
+which proves the lemma by dividing by 2n.◻ (The same proof works if E,F are pre-Fréchet spaces.)
+The completeness on the domain then allows to upgrade nearly open to open.
+
+Proof: Let y be in BF(0,δ) and cn>0 some sequence with ∑cn<∞ (and therefore limn→∞cn=0). We have: BF(0,δ)‾⊂f(BE(0,1))‾. Thus, for each z in F we have z∈BF(0,‖z‖F)‾⊂f(BE(0,δ−1‖z‖F))‾, so for each ϵ>0 we can find an x in E with ‖x‖E<δ−1‖z‖F and ‖z−f(x)‖F<ϵ. Thus, taking z=y, we find an x1 such that
+
+‖y−f(x1)‖F<c1,‖x1‖E<δ−1‖y‖F.
+Applying the same argument with z=y−f(x1), we then find an x2 such that
+
+‖y−f(x1)−f(x2)‖F<c2,‖x2‖E<δ−1c1
+where we observed ‖x2‖E<δ−1‖z‖F<δ−1c1. Then so on with ‖xn+1‖E<δ−1cn. Thus, we found a sequence xn such that x=∑1∞xn converges (the partial sums are a Cauchy sequence, as their difference ‖∑i+1jxn‖E≤∑i+1j‖xn‖E<δ−1∑ij−1cn<δ−1∑i∞cn can be made arbitrarily small, depending only on i) and ‖y−f(x)‖F=0, i.e. f(x)=y. Also, if c:=∑cn<∞, 
+
+‖x‖E≤∑1∞‖xn‖E≤δ−1‖y‖F+δ−1c.
+Since δ−1‖y‖F<1, by making c small enough, we can achieve ‖x‖E<1. ◻ (Again the same proof is valid if E,F are pre-Fréchet spaces.)
+Proof of the theorem: By Baire's category theorem, the first lemma applies. Then the conclusion of the theorem follows from the second lemma. ◻
+In general, a continuous bijection between topological spaces is not necessarily a homeomorphism. The open mapping theorem, when it applies, implies the bijectivity is enough:
+
+Even though the above bounded inverse theorem is a special case of the open mapping theorem, the open mapping theorem in turn follows from that. Indeed, a surjective continuous linear operator T:E→F factors as
+
+T:E→pE/ker⁡T→T0F.
+Here, T0 is continuous and bijective and thus is a homeomorphism by the bounded inverse theorem; in particular, it is an open mapping. As a quotient map for topological groups is open, T is open then.
+Because the open mapping theorem and the bounded inverse theorem are essentially the same result, they are often simply called Banach's theorem.
+
+
+=== Transpose formulation ===
+Here is a formulation of the open mapping theorem in terms of the transpose of an operator.
+
+Proof: The idea of 1. ⇒ 2. is to show: y∉T(BX)‾⇒‖y‖>δ, and that follows from the Hahn–Banach theorem. 2. ⇒ 3. is exactly the second lemma in § Statement and proof. Finally, 3. ⇒ 4. is trivial and 4. ⇒ 1. easily follows from the open mapping theorem. ◻
+Alternatively, 1. implies that T′ is injective and has closed image and then by the closed range theorem, that implies T has dense image and closed image, respectively; i.e., T is surjective. Hence, the above result is a variant of a special case of the closed range theorem.
+
+
+=== Quantitative formulation ===
+Terence Tao gives the following quantitative formulation of the theorem:
+
+The proof follows a cycle of implications 1⇒4⇒3⇒2⇒1. Here  2⇒1 is the usual open mapping theorem.
+1⇒4: For some r>0, we have B(0,2)⊂T(B(0,r)) where B means an open ball. Then f‖f‖=T(u‖f‖) for some u‖f‖ in B(0,r). That is, Tu=f with ‖u‖<r‖f‖.
+4⇒3: We can write f=∑0∞fj with fj in the dense subspace and the sum converging in norm. Then, since E is complete, u=∑0∞uj with ‖uj‖≤C‖fj‖ and Tuj=fj is a required solution.
+Finally, 3⇒2 is trivial. ◻
+
+
+== Counterexample ==
+The open mapping theorem may not hold for normed spaces that are not complete. A quickest way to see this is to note that the closed graph theorem, a consequence of the open mapping theorem, fails without completeness. But here is a more concrete counterexample. Consider the space X of sequences x:ℕ→ℝ with only finitely many non-zero terms equipped with the supremum norm. The map T:X→X defined by
+Tx=(x1,x22,x33,…)
+is bounded, linear and invertible, but T−1 is unbounded. This does not contradict the bounded inverse theorem since X is not complete, and thus is not a Banach space. To see that it's not complete, consider the sequence of sequences x(n)∈X given by
+x(n)=(1,12,…,1n,0,0,…)
+converges as n→∞ to the sequence x(∞) given by
+x(∞)=(1,12,…,1n,…),
+which has all its terms non-zero, and so does not lie in X.
+The completion of X is  the space c0 of all sequences that converge to zero, which is a (closed) subspace of the ℓp space ℓ∞(ℕ), which is the space of all bounded sequences. 
+However, in this case, the map T is not onto, and thus not a bijection. To see this, one need simply note that the sequence
+x=(1,12,13,…),
+is an element of c0, but is not in the range of T:c0→c0. The same reasoning applies to show T is also not onto in ℓ∞, for example x=(1,1,1,…) is not in the range of T.
+Even if the domain is complete (or the codomain is), the Open Mapping Theorem still requires both spaces to be complete. To see this, consider the identity map from the space Y of absolutely summable sequences (that is, those with finite 1-norm) with the 1-norm to the space Y with the supremum norm. Since this map is norm decreasing, it is bounded, but it is not open. To see that the domain must also be complete, let (Z,‖⋅‖) be a Banach space with a discontinuous linear functional f on it. Then (Z,‖⋅‖+|f(⋅)|) is a non-complete normed space, and the identity map from (Z,‖⋅‖+|f(⋅)|) to (Z,‖⋅‖) is a norm-decreasing (therefore bounded) map which is not open.
+
+
+== Consequences ==
+The open mapping theorem has several important consequences:
+
+If T:X→Y is a bijective continuous linear operator between the Banach spaces X and Y, then the inverse operator T−1:Y→X is continuous as well (this is called the bounded inverse theorem).
+If T:X→Y is a linear operator between the Banach spaces X and Y, and if for every sequence (xn) in X with xn→0 and Txn→y it follows that y=0, then T is continuous (the closed graph theorem).
+Given a bounded operator T:E→F between normed spaces, if the image of T is non-meager and if E is complete, then T is open and surjective and F is complete (to see this, use the two lemmas in the proof of the theorem).
+An exact sequence of Banach spaces (or more generally Fréchet spaces) is topologically exact.
+The closed range theorem, which says an operator (under some assumption) has closed image if and only if its transpose has closed image (see closed range theorem#Sketch of proof).
+The open mapping theorem does not imply that a continuous surjective linear operator admits a continuous linear section. What we have is:
+
+A surjective continuous linear operator between Banach spaces admits a continuous linear section if and only if the kernel is topologically complemented.
+In particular, the above applies to an operator between Hilbert spaces or an operator with finite-dimensional kernel (by the Hahn–Banach theorem). If one drops the requirement that a section be linear, a surjective continuous linear operator between Banach spaces admits a continuous section; this is the Bartle–Graves theorem.
+
+
+== Generalizations ==
+Local convexity of X or Y  is not essential to the proof, but completeness is: the theorem remains true in the case when X and Y are F-spaces.  Furthermore, the theorem can be combined with the Baire category theorem in the following manner:
+
+(The proof is essentially the same as the Banach or Fréchet cases; we modify the proof slightly to avoid the use of convexity,)
+Furthermore, in this latter case if N is the kernel of A, then there is a canonical factorization of A in the form
+X→X/N→αY
+where X/N is the quotient space (also an F-space) of X by the closed subspace N.
+The quotient mapping X→X/N is open, and the mapping α is an isomorphism of topological vector spaces.
+An important special case of this theorem can also be stated as
+
+On the other hand, a more general formulation, which implies the first, can be given:
+
+Nearly/Almost open linear maps
+A linear map A:X→Y between two topological vector spaces (TVSs) is called a nearly open map (or sometimes, an almost open map) if for every neighborhood U of the origin in the domain, the closure of its image cl⁡A(U) is a neighborhood of the origin in Y.  Many authors use a different definition of "nearly/almost open map" that requires that the closure of A(U) be a neighborhood of the origin in A(X) rather than in Y, but for surjective maps these definitions are equivalent.
+A bijective linear map is nearly open if and only if its inverse is continuous.
+Every surjective linear map from locally convex TVS onto a barrelled TVS is nearly open. The same is true of every surjective linear map from a TVS onto a Baire TVS.
+
+Webbed spaces are a class of topological vector spaces for which the open mapping theorem and the closed graph theorem hold.

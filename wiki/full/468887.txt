@@ -1,0 +1,55 @@
+In trigonometry, the law of tangents or tangent rule is a statement about the relationship between the tangents of two angles of a triangle and the lengths of the opposing sides.
+In Figure 1, a, b, and c are the lengths of the three sides of the triangle, and α, β, and γ are the angles opposite those three respective sides.  The law of tangents states that
+
+a−ba+b=tan⁡12(α−β)tan⁡12(α+β).
+The law of tangents, although not as commonly known as the law of sines or the law of cosines, is equivalent to the law of sines, and can be used in any case where two sides and the included angle, or two angles and a side, are known.
+
+
+== Proof ==
+To prove the law of tangents one can start with the law of sines:
+
+asin⁡α=bsin⁡β=d,
+where ⁠d⁠ is the diameter of the circumcircle, so that ⁠a=dsin⁡α⁠ and ⁠b=dsin⁡β⁠.
+It follows that
+
+a−ba+b=dsin⁡α−dsin⁡βdsin⁡α+dsin⁡β=sin⁡α−sin⁡βsin⁡α+sin⁡β.
+Using the trigonometric identity, the factor formula for sines specifically
+
+sin⁡α±sin⁡β=2sin⁡12(α±β)cos⁡12(α∓β),
+we get
+
+a−ba+b=2sin⁡12(α−β)cos⁡12(α+β)2sin⁡12(α+β)cos⁡12(α−β)=sin⁡12(α−β)cos⁡12(α−β)/sin⁡12(α+β)cos⁡12(α+β)=tan⁡12(α−β)tan⁡12(α+β).
+As an alternative to using the identity for the sum or difference of two sines, one may cite the trigonometric identity
+
+tan⁡12(α±β)=sin⁡α±sin⁡βcos⁡α+cos⁡β
+(see tangent half-angle formula).
+
+
+== Application ==
+The law of tangents can be used to compute the angles of a triangle in which two sides a and b and the enclosed angle γ are given. 
+From
+
+tan⁡12(α−β)=a−ba+btan⁡12(α+β)=a−ba+bcot⁡12γ
+compute the angle difference α − β = Δ; use that to calculate β = (180° − γ − Δ)/2 and then α = β + Δ.
+Once an angle opposite a known side is computed, the remaining side c can be computed using the law of sines.
+In the time before electronic calculators were available, this method
+was preferable to an application of  the law of cosines c = √a2 + b2 − 2ab cos γ, as this latter law necessitated an additional lookup in a logarithm table, in order to compute the square root.  In modern times the law of tangents may have better numerical properties than the law of cosines: If γ is small, and a and b are almost equal, then an application of the law of cosines leads to a subtraction of almost equal values, incurring catastrophic cancellation.
+
+
+== Spherical version ==
+On a sphere of unit radius, the sides of the triangle are arcs of great circles. Accordingly, their lengths can be expressed in radians or any other units of angular measure. Let A, B, C be the angles at the three vertices of the triangle and let  a, b, c be the respective lengths of the opposite sides. The spherical law of tangents says
+
+tan⁡12(A−B)tan⁡12(A+B)=tan⁡12(a−b)tan⁡12(a+b).
+
+
+== History ==
+The law of tangents was discovered by the Persian mathematician Abu al-Wafa in the 10th century.
+Ibn Muʿādh al-Jayyānī also described the law of tangents for planar triangles in the 11th century.
+The law of tangents for spherical triangles was described in the 13th century by Persian mathematician Nasir al-Din al-Tusi (1201–1274), who also presented the law of sines for plane triangles in his five-volume work Treatise on the Quadrilateral.
+
+
+== Cyclic quadrilateral ==
+A generalization of the law of tangents holds for a cyclic quadrilateral ◻ABCD. Denote the lengths of sides |AB|=a, |BC|=b, |CD|=c, and |DA|=d and angle measures ∠DAB=α, ∠ABC=β .Then:
+
+(a−c)(b−d)(a+c)(b+d)=tan⁡12(α−β)tan⁡12(α+β).
+This formula reduces to the law of tangents for a triangle when c=0.

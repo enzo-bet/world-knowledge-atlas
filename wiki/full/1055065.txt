@@ -1,0 +1,49 @@
+The Newtonian telescope, also called the Newtonian reflector or just a Newtonian, is a type of reflecting telescope invented by the English scientist Sir Isaac Newton, using a concave primary mirror and a flat diagonal secondary mirror. Newton's first reflecting telescope was completed in 1668 and is the earliest known functional reflecting telescope. The Newtonian telescope's simple design has made it very popular with amateur telescope makers.
+
+
+== Description ==
+
+A Newtonian telescope is composed of a primary mirror or objective, usually parabolic in shape, and a smaller flat secondary mirror. The primary mirror makes it possible to collect light from the pointed region of the sky, while the secondary mirror redirects the light out of the optical axis at a right angle so it can be viewed with an eyepiece.
+
+
+=== Advantages of the Newtonian design ===
+They are free of chromatic aberration found in refracting telescopes.
+Newtonian telescopes are usually less expensive for any given objective diameter (or aperture) than comparable quality telescopes of other types.
+Since there is only one surface that needs to be ground and polished into a complex shape, overall fabrication is much simpler than other telescope designs (Gregorians, cassegrains, and early refractors had two surfaces that need figuring. Later achromatic refractor objectives had four surfaces that have to be figured).
+A short focal ratio can be more easily obtained, leading to a wider field of view.
+The eyepiece is located at the top end of the telescope. Combined with short f-ratios this can allow for a much more compact mounting system, reducing cost and adding to portability.
+
+
+=== Disadvantages of the Newtonian design ===
+
+Newtonians, like other reflecting telescope designs using parabolic mirrors, suffer from coma, an off-axis aberration which causes imagery to flare inward and towards the optical axis (stars towards the edge of the field of view take on a comet-like shape). This flare is zero on-axis, and is linear with increasing field angle and inversely proportional to the square of the mirror focal ratio (the mirror focal length divided by the mirror diameter). The formula for third order tangential coma is 3θ / 16F², where θ is the angle off axis to the image in radians and F is the focal ratio. Newtonians with a focal ratio of f/6 or lower (f/5 for example) are considered to have increasingly serious coma for visual or photographic use. Low focal ratio primary mirrors can be combined with lenses that correct for coma to increase image sharpness over the field.
+Newtonians have a central obstruction due to the secondary mirror in the light path.  This obstruction and also the diffraction spikes caused by the support structure (called the "spider") of the secondary mirror reduce contrast. Visually, these effects can be reduced by using a two or three-legged curved spider. This reduces the diffraction sidelobe intensities by a factor of about four and helps to improve image contrast, with the potential penalty that circular spiders are more prone to wind-induced vibration.
+For portable Newtonians collimation can be a problem. The primary and secondary can get out of alignment from the shocks associated with transport and handling. This means the telescope may need to be re-aligned (collimated) every time it is set up. Other designs such as refractors and catadioptrics (specifically Maksutov cassegrains) have fixed collimation.
+The focal plane is at an asymmetrical point and at the top of the optical tube assembly. For visual observing, most notably on equatorial mounts, tube orientation can put the eyepiece in a very poor viewing position, and larger telescopes require ladders or support structures to access it. Some designs provide mechanisms for rotating the eyepiece mount or the entire tube assembly to a better position. For research telescopes, counterbalancing very heavy instruments mounted at this focus has to be taken into consideration.
+
+
+== Variations ==
+There are several variations on the Newtonian design that add a lens to the system creating a catadioptric telescope. This is done to correct spherical aberration  or reduce cost.
+
+
+=== Schmidt–Newtonian ===
+
+A Schmidt–Newtonian telescope combines the Newtonian optical design with a full-aperture Schmidt corrector plate in front of the primary mirror that not only corrects spherical aberration but can also support the secondary mirror. The resulting system has less coma and secondary mirror support induced diffraction effects.
+
+
+=== Maksutov–Newtonian ===
+
+Similar to a Schmidt–Newtonian, a Maksutov telescope's meniscus shaped corrector can be added to the Newtonian configuration, which gives it minimal aberration over a wide field of view, with one-fourth the coma of a similar standard Newtonian and one-half the coma of a Schmidt-Newtonian. Diffraction can also be minimized by using a high focal ratio with a proportionally small diagonal mirror mounted on the corrector.
+
+
+=== Jones–Bird ===
+A Jones–Bird Newtonian (sometimes called a Bird–Jones) uses a spherical primary mirror in place of a parabolic one, with spherical aberrations corrected by sub-aperture corrector lens usually mounted inside the focusser tube or in front of the secondary mirror. This design reduces the size and cost of the telescope with a shorter overall telescope tube length (with the corrector extending the focal length in a "telephoto" type layout)  combined with a less costly spherical mirror. Commercially produced versions of this design have been noted to be optically compromised, due to the difficulty of producing a correctly shaped sub-aperture corrector, and are targeted at the inexpensive end of the telescope market.
+
+
+== History ==
+
+Newton's idea for a reflecting telescope was not new. The astronomer Galileo Galilei and the mathematician Giovanni Francesco Sagredo had discussed using a mirror as the image forming objective soon after the invention of the refracting telescope, and others, such as Niccolò Zucchi, claimed to have experimented with the idea as far back as 1616. Newton may even have read James Gregory's 1663 book Optica Promota which described reflecting telescope designs using parabolic mirrors (a telescope Gregory had been trying unsuccessfully to build). However, Newton's telescope is considered the first reflecting telescope due to previous designs never being put into practice or ultimately ending in failure when attempted.
+Newton built his reflecting telescope because he suspected it could prove his theory that white light is composed of a spectrum of colours. Colour distortion (chromatic aberration) was the primary fault of refracting telescopes of Newton's day, and there were many theories as to what caused it. During the mid-1660s with his work on the theory of colour, Newton concluded this defect was caused by the lens of the refracting telescope behaving the same as prisms he was experimenting with, breaking white light into a rainbow of colours around bright astronomical objects. If this were true, then chromatic aberration could be eliminated by building a telescope which did not use a lens – a reflecting telescope.
+
+In late 1668 Isaac Newton built his first reflecting telescope. He chose an alloy (speculum metal) of tin and copper as the most suitable material for his objective  mirror. He later devised means for shaping and grinding the mirror and may have been the first to use a pitch lap to polish the optical surface. He chose a spherical shape for his mirror instead of a parabola to simplify construction; even though it would introduce spherical aberration, it would still correct chromatic aberration. He added to his reflector what is the hallmark of the design of a Newtonian telescope, a secondary diagonally mounted mirror near the primary mirror's focus to reflect the image at a 90° angle to an eyepiece mounted on the side of the telescope. This unique addition allowed the image to be viewed with minimal obstruction of the objective mirror. He also made the tube, mount, and fittings. Newton's first version had a primary mirror diameter of 1.3 inches (33 mm) and a focal ratio of f/5. He found that the telescope worked without colour distortion and that he could see the four Galilean moons of Jupiter and the crescent phase of the planet Venus with it. Newton's friend Isaac Barrow showed a second telescope to a small group from the Royal Society of London at the end of 1671. They were so impressed with it that they demonstrated it to Charles II in January 1672. Newton was admitted as a fellow of the society in the same year.
+Like Gregory before him, Newton found it hard to construct an effective reflector. It was difficult to grind the speculum metal to a regular curvature. The surface also tarnished rapidly; the consequent low reflectivity of the mirror and also its small size meant that the view through the telescope was very dim compared to contemporary refractors. Because of these difficulties in construction, the Newtonian reflecting telescope was  initially not widely adopted. In 1721 John Hadley showed a much-improved model to the Royal Society. Hadley had solved many of the problems of making a parabolic mirror. His Newtonian with a mirror diameter of 6 inches (150 mm) compared favourably with the large aerial refracting telescopes of the day.

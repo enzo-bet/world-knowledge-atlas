@@ -1,0 +1,55 @@
+Bosonic string theory is the original version of string theory, developed in the late 1960s. It is so called because it contains only bosons in the spectrum.
+In the 1980s, supersymmetry was proposed in the context of string theory, and a new version of string theory called superstring theory (supersymmetric string theory) became the real focus. Nevertheless, bosonic string theory remains a very useful model to understand many general features of perturbative string theory, and many theoretical difficulties of superstrings can actually already be found in the context of bosonic strings.
+
+
+== Problems ==
+Although bosonic string theory has many attractive features, it falls short as a viable physical model in two significant areas.
+First, it predicts only the existence of bosons whereas many physical particles are fermions.
+Second, it predicts the existence of a mode of the string with imaginary mass, implying that the theory has an instability to a process known as "tachyon condensation".
+In addition, bosonic string theory in a general spacetime dimension displays inconsistencies due to the conformal anomaly. But, as was first noticed by Claud Lovelace, in a spacetime of 26 dimensions (25 dimensions of space and one of time), the critical dimension for the theory, the anomaly cancels. This high dimensionality is not necessarily a problem for string theory, because it can be formulated in such a way that along the 22 excess dimensions spacetime is folded up to form a small torus or other compact manifold. This would leave only the familiar four dimensions of spacetime visible to low energy experiments. The existence of a critical dimension where the anomaly cancels is a general feature of all string theories.
+
+
+== Types of bosonic strings ==
+There are four possible bosonic string theories, depending on whether open strings are allowed and whether strings have a specified orientation. A theory of open strings must also include closed strings, because open strings can be thought of as having their endpoints fixed on a D25-brane that fills all of spacetime. A specific orientation of the string means that only interaction corresponding to an orientable worldsheet are allowed (e.g., two strings can only merge with equal orientation). A sketch of the spectra of the four possible theories is as follows:
+
+Note that all four theories have a negative energy tachyon (M2=−1α′) and a massless graviton.
+The rest of this article applies to the closed, oriented theory, corresponding to borderless, orientable worldsheets.
+
+
+== Mathematics ==
+
+
+=== Path integral perturbation theory ===
+Bosonic string theory can be said to be defined by the path integral quantization of the Polyakov action:
+
+I0[g,X]=T8π∫Md2ξggmn∂mxμ∂nxνGμν(x)
+xμ(ξ) is the field on the worldsheet describing the most embedding of the string in 25 +1 spacetime; in the Polyakov formulation, g is not to be understood as the induced metric from the embedding, but as an independent dynamical field. G is the metric on the target spacetime, which is usually taken to be the Minkowski metric in the perturbative theory. Under a Wick rotation, this is brought to a Euclidean metric Gμν=δμν. M is the worldsheet as a topological manifold parametrized by the ξ coordinates. T is the string tension and related to the Regge slope as T=12πα′.
+I0 has diffeomorphism and Weyl invariance. Weyl symmetry is broken upon quantization (Conformal anomaly) and therefore this action has to be supplemented with a counterterm, along with a hypothetical purely topological term, proportional to the Euler characteristic:
+
+I=I0+λχ(M)+μ02∫Md2ξg
+The explicit breaking of Weyl invariance by the counterterm can be cancelled away in the critical dimension 26.
+Physical quantities are then constructed from the (Euclidean) partition function and N-point function:
+
+Z=∑h=0∞∫𝒟gmn𝒟Xμ𝒩exp⁡(−I[g,X])
+⟨Vi1(k1μ)⋯Vip(kpμ)⟩=∑h=0∞∫𝒟gmn𝒟Xμ𝒩exp⁡(−I[g,X])Vi1(k1μ)⋯Vip(kpμ)
+
+The discrete sum is a sum over possible topologies, which for euclidean bosonic orientable closed strings are compact orientable Riemannian surfaces and are thus identified by a genus h. A normalization factor 𝒩 is introduced to compensate overcounting from symmetries. While the computation of the partition function corresponds to the cosmological constant, the N-point function, including p vertex operators, describes the scattering amplitude of strings.
+The symmetry group of the action actually reduces drastically the integration space to a finite dimensional manifold. The g path-integral in the partition function is a priori a sum over possible Riemannian structures; however, quotienting with respect to Weyl transformations allows us to only consider conformal structures, that is, equivalence classes of metrics under the identifications of metrics related by
+
+g′(ξ)=eσ(ξ)g(ξ)
+Since the world-sheet is two dimensional, there is a 1-1 correspondence between conformal structures and complex structures. One still has to quotient away diffeomorphisms. This leaves us with an integration over the space of all possible complex structures modulo diffeomorphisms, which is simply the moduli space of the given topological surface, and is in fact a finite-dimensional complex manifold. The fundamental problem of perturbative bosonic strings therefore becomes the parametrization of Moduli space, which is non-trivial for genus h≥4.
+
+
+==== h = 0 ====
+At tree-level, corresponding to genus 0, the cosmological constant vanishes: Z0=0.
+The four-point function for the scattering of four tachyons is the Shapiro-Virasoro amplitude:
+
+A4∝(2π)26δ26(k)Γ(−1−s/2)Γ(−1−t/2)Γ(−1−u/2)Γ(2+s/2)Γ(2+t/2)Γ(2+u/2)
+Where k is the total momentum and s, t, u are the Mandelstam variables.
+
+
+==== h = 1 ====
+Genus 1 is the torus, and corresponds to the one-loop level. The partition function amounts to:
+Z1=∫ℳ1d2τ8π2τ221(4π2τ2)12|η(τ)|−48
+τ is a complex number with positive imaginary part τ2; ℳ1, holomorphic to the moduli space of the torus, is any fundamental domain for the modular group PSL(2,ℤ) acting on the upper half-plane, for example {τ2>0,|τ|2>1,−12<τ1<12}. η(τ) is the Dedekind eta function. The integrand is of course invariant under the modular group: the measure d2ττ22 is simply the Poincaré metric which has PSL(2,R) as isometry group; the rest of the integrand is also invariant by virtue of τ2→|cτ+d|2τ2 and the fact that η(τ) is a modular form of weight 1/2.
+This integral diverges. This is due to the presence of the tachyon and is related to the instability of the perturbative vacuum.

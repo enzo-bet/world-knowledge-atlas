@@ -1,0 +1,193 @@
+In mathematics, the triangle inequality states that for any triangle in Euclidean space, the sum of the lengths of any two sides must be greater than or equal to the length of the third side. If a, b, and c are the lengths of the sides of a triangle then:
+c≤a+b.
+The same inequality holds when the sides of the triangle are relabeled, so also ⁠b≤a+c⁠ and ⁠a≤b+c⁠. When one side length is equal to the sum of the other two, ⁠c=a+b⁠, the triangle is degenerate, with zero area.
+The triangle inequality implies a related statement for Euclidean vectors, also called the triangle inequality; if u and v are vectors (directed magnitudes, usually drawn as arrows), then u, v, and their sum u + v can be pictured as sides that are assembled into a triangle, with each vector's norm as the length of the corresponding side. Therefore
+‖𝐮+𝐯‖≤‖𝐮‖+‖𝐯‖.
+The triangle inequality also holds in some contexts other than Euclidean space. For example, it holds for triangles on a sphere and in the hyperbolic plane. But it does not hold in some contexts, for example Minkowski spacetime.
+The triangle inequality is one of the defining properties of a distance function in a metric space; if X, Y, and Z are any three points, only a function d which satisfies the triangle inequality,
+d(X,Z)≤d(X,Y)+d(Y,Z),
+is considered to be a proper notion of distance. The analog of the triangle inequality for vectors is also a defining property of the norm in normed vector spaces.
+
+
+== Euclidean geometry ==
+
+The triangle inequality theorem appears in Euclid's Elements as Proposition 20 of Book I:
+
+Euclid proved it using the construction shown in the figure. Beginning with triangle ABC, the side AB is extended by the same length as BC to a new point D, forming an isosceles triangle CBD, which has two equal angles BDC and BCD, labeled ⁠α⁠. Angle ACD, labeled ⁠β⁠, contains angle BCD, so ⁠β>α⁠. Therefore side AD must be longer than side AC (by Proposition I.19, that an inequality between two angles of a triangle implies a corresponding inequality between their respective opposite sides). However: 
+AD‾=AB‾+BD‾=AB‾+BC‾, 
+so the sum of the lengths of sides AB and BC is larger than the length of AC.
+
+
+=== Mathematical expression of the constraint on the sides of a triangle ===
+For a non-degenerate triangle with side lengths a, b, c, the triangle inequality states that
+a+b>c,b+c>a,c+a>b.
+This set of three inequalities can be succinctly summarized as
+|a−b|<c<a+b.
+Or, equivalently, as
+max⁡(a,b,c)<12(a+b+c)
+where max(a, b, c) is the length of the longest side. That is, the longest side of a triangle is always shorter than the semiperimeter, ⁠s=12(a+b+c)⁠.
+Another equivalent statement is that the area of a triangle with sides a, b, c and semiperimeter s must be a real number greater than zero. Heron's formula for the area is
+area=s(s−a)(s−b)(s−c)4⋅area=(a+b+c)(−a+b+c)(a−b+c)(a+b−c).
+In terms of either area expression, the triangle inequality imposed on all sides is equivalent to the condition that the expression under the square root sign be real and greater than zero (so that the area expression is real and greater than zero).
+The triangle inequality provides upper bounds for ratios of side lengths; with sides labeled in ascending length order 0 < a ≤ b ≤ c:
+1<c+ab<3,1≤min⁡(cb,ba)<φ,
+where φ=12(1+5) is the golden ratio.
+
+
+=== Right triangle ===
+
+In the case of right triangles, the triangle inequality specializes to the statement that the hypotenuse is greater than either of the two sides and less than their sum.
+The second part of this theorem is already established above for any side of any triangle. The first part is established using the lower figure. In the figure, consider the right triangle ADC. An isosceles triangle ABC is constructed with equal sides AB = AC. From the triangle postulate, the angles in the right triangle ADC satisfy:
+α+γ=π/2 .
+Likewise, in the isosceles triangle ABC, the angles satisfy:
+2β+γ=π .
+Therefore,
+α=π/2−γ, while β=π/2−γ/2 ,
+and so, in particular,
+α<β .
+That means side AD, which is opposite to angle α, is shorter than side AB, which is opposite to the larger angle β. But AB = AC. Hence:
+AC‾>AD‾ .
+A similar construction shows AC > DC, establishing the theorem.
+An alternative proof (also based upon the triangle postulate) proceeds by considering three positions for point B: (i) as depicted (which is to be proved), or (ii) B coincident with D (which would mean the isosceles triangle had two right angles as base angles plus the vertex angle γ, which would violate the triangle postulate), or lastly, (iii) B interior to the right triangle between points A and D (in which case angle ABC is an exterior angle of a right triangle BDC and therefore larger than π/2, meaning the other base angle of the isosceles triangle also is greater than π/2 and their sum exceeds π in violation of the triangle postulate).
+This theorem establishing inequalities is sharpened by Pythagoras' theorem to the equality that the square of the length of the hypotenuse equals the sum of the squares of the other two sides.
+
+
+=== Generalization to any polygon ===
+The triangle inequality can be extended by mathematical induction to arbitrary polygonal paths. This gives the generalized polygon inequality, which asserts that the total length of such a path is no less than the length of the straight line between its endpoints. Consequently, the length of any polygon side is always less than the sum of the other polygon side lengths.
+
+
+==== Relationship with shortest paths ====
+
+This generalization can be used to prove that the shortest curve between two points in Euclidean geometry is a straight line.
+No polygonal path between two points is shorter than the line between them. This implies that no curve can have an arc length less than the distance between its endpoints. By definition, the arc length of a curve is the least upper bound of the lengths of all polygonal approximations of the curve. The result for polygonal paths shows that the straight line between the endpoints is the shortest of all the polygonal approximations. Because the arc length of the curve is greater than or equal to the length of every polygonal approximation, the curve itself cannot be shorter than the straight line path.
+
+
+=== Converse ===
+The converse of the triangle inequality theorem is also true: if three real numbers are such that each is less than the sum of the others, then there exists a triangle with these numbers as its side lengths and with positive area; and if one number equals the sum of the other two, there exists a degenerate triangle (that is, with zero area) with these numbers as its side lengths.
+In either case, if the side lengths are a, b, c we can attempt to place a triangle in the Euclidean plane as shown in the diagram. We need to prove that there exists a real number h consistent with the values a, b, and c, in which case this triangle exists.
+
+By the Pythagorean theorem we have b2 = h2 + d2 and a2 = h2 + (c − d)2 according to the figure at the right. Subtracting these yields a2 − b2 = c2 − 2cd. This equation allows us to express d in terms of the sides of the triangle:
+d=−a2+b2+c22c.
+For the height of the triangle we have that h2 = b2 − d2. By replacing d with the formula given above, we have
+h2=b2−(−a2+b2+c22c)2.
+For a real number h to satisfy this, h2 must be non-negative:
+0≤b2−(−a2+b2+c22c)20≤(b−−a2+b2+c22c)(b+−a2+b2+c22c)0≤(a2−(b−c)2)((b+c)2−a2)0≤(a+b−c)(a−b+c)(b+c+a)(b+c−a)0≤(a+b−c)(a+c−b)(b+c−a)
+which holds if the triangle inequality is satisfied for all sides. Therefore, there does exist a real number h consistent with the sides a,b,c, and the triangle exists. If each triangle inequality holds strictly, h>0 and the triangle is non-degenerate (has positive area); but if one of the inequalities holds with equality, so h=0, the triangle is degenerate.
+
+
+=== Generalization to higher dimensions ===
+
+The area of a triangular face of a tetrahedron is less than or equal to the sum of the areas of the other three triangular faces.  More generally, in Euclidean space the hypervolume of an (n − 1)-facet of an n-simplex is less than or equal to the sum of the hypervolumes of the other n facets.
+Much as the triangle inequality generalizes to a polygon inequality, the inequality for a simplex of any dimension generalizes to a polytope of any dimension: the hypervolume of any facet of a polytope is less than or equal to the sum of the hypervolumes of the remaining facets.
+In some cases the tetrahedral inequality is stronger than several applications of the triangle inequality.  For example, the triangle inequality appears to allow the possibility of four points A, B, C, and Z in Euclidean space such that distances
+
+AB = BC = CA = 26
+and
+
+AZ = BZ = CZ = 14.
+However, points with such distances cannot exist: the area of the 26–26–26 equilateral triangle ABC is 1693, which is larger than three times 393, the area of a 26–14–14 isosceles triangle (all by Heron's formula), and so the arrangement is forbidden by the tetrahedral inequality.
+
+
+== Spherical geometry ==
+In spherical geometry, a triangle is formed from three points and three great circle arcs, each connecting a pair of the points.  There are two great circle arcs that connect a pair of points; except when the vertices are exactly opposite on the sphere, one of those arcs will be the short way around the sphere and the other will be the long way around the sphere.  In this geometry, the triangle inequality tells us that the smaller length of the two arcs connecting a pair of points will have length less than or equal to the sum of the lengths of the arcs connecting the other pairs of points.
+That is, the triangle inequality gives c ≤ a + b whenever c is not more than 180° (π radians).  This can be written as sin(c/2) ≤ sin(a/2) + sin(b/2), without having to check whether c exceeds 180°.
+
+
+=== Triangle inequality for cosine similarity ===
+
+By applying the cosine function to the triangle inequality and reverse triangle inequality for arc lengths and employing the angle addition and subtraction formulas for cosines, it follows immediately that
+cos⁡(u,w)≥cos⁡(u,v)⋅cos⁡(v,w)−(1−cos⁡(u,v)2)⋅(1−cos⁡(v,w)2)
+and
+cos⁡(u,w)≤cos⁡(u,v)⋅cos⁡(v,w)+(1−cos⁡(u,v)2)⋅(1−cos⁡(v,w)2).
+With these formulas, one needs to compute a square root for each triple of vectors {u, v, w} that is examined rather than arccos(cos(u,v)) for each pair of vectors {u, v} examined, and could be a performance improvement when the number of triples examined is less than the number of pairs examined.
+
+
+== Normed vector space ==
+
+In a normed vector space V, one of the defining properties of the norm is the triangle inequality:
+‖𝐮+𝐯‖≤‖𝐮‖+‖𝐯‖∀𝐮,𝐯∈V
+That is, the norm of the sum of two vectors is at most as large as the sum of the norms of the two vectors.  This is also referred to as subadditivity. For any proposed function to behave as a norm, it must satisfy this requirement.
+
+
+=== Triangle equality ===
+If the normed space is Euclidean, or, more generally, strictly convex, then the triangle equality‖𝐮+𝐯‖=‖𝐮‖+‖𝐯‖  holds if and only if the triangle formed by u, v, and u + v is degenerate; that is, u and v are on the same ray, i.e., u = 0 or v = 0 or u = α v for some α > 0. 
+This property characterizes strictly convex normed spaces such as the ℓp spaces with 1 < p < ∞. However, there are normed spaces in which this is not true. For instance, consider the plane with the ℓ1 norm (the Manhattan distance) and denote u = (1, 0) and v = (0, 1). Then the triangle formed by u, v, and u + v, is non-degenerate but
+‖𝐮+𝐯‖=‖(1,1)‖=|1|+|1|=2=‖𝐮‖+‖𝐯‖.
+
+
+=== Example norms ===
+The absolute value is a norm for the real line; as required, the absolute value satisfies the triangle inequality for any real numbers u and v. 
+
+If u and v have the same sign or either of them is zero, then |u+v|=|u|+|v|.
+If u and v have opposite signs, then without loss of generality assume |u|≥|v|. Then |u+v|=|u|−|v|<|u|+|v|.
+Combining these cases:
+|u+v|≤|u|+|v|.
+The triangle inequality is useful in mathematical analysis for determining the best upper estimate on the size of the sum of two numbers, in terms of the sizes of the individual numbers. There is also a lower estimate, which can be found using the reverse triangle inequality which states that for any real numbers u and v, 
+|u−v|≥||u|−|v||.The modulus of a complex number is a generalization of the absolute value to the complex plane and is a norm for the complex numbers, regarded as a one-dimensional complex vector space or as a two-dimensional real vector space.  For a complex number z=x+iy, (x,y∈ℝ), it is defined by |z|=x2+y2.  For a complex number expressed in polar form, z=reiθ, with r≥0 and θ∈[0,2π), it is given by |z|=r.  For complex numbers u,v∈ℂ, the triangle inequality holds and is equivalent, by representing complex numbers geometrically using an Argand diagram, to the triangle inequality for vectors in the Euclidean plane.  
+To prove this algebraically, first observe that for any complex numbers u and v, there exists c∈ℂ such that |c|=1 and c(u+v)=|u+v|. (If u+v=reiθ is nonzero, let c=e−iθ.  If u+v=0, simply let c=1.)  From this, the following computation gives the triangle inequality:
+|u+v|=c(u+v)=Re(cu)+Re(cv)≤|cu|+|cv|=|u|+|v|.
+The second equality in the chain follows from the fact that c(u+v) is real and equal to its real part, while the inequality in the chain follows from the fact that for any complex number z=x+iy written in rectangular form, Re(z)=x≤x2+y2=|z| must hold.  Setting aside the trivial situation where u+v=0 holds, this proof can be visualized by representing complex numbers as Euclidean vectors in the Argand plane: the first equality in the chain corresponds to adding two vectors head-to-tail and rotating their vector sum to coincide with the positive real axis.  The rest of the computation can be visualized by considering the lengths of the rotated summand vectors and their projections onto the real axis.  
+The taxicab norm or 1-norm is one generalization absolute value to higher dimensions. To find the norm of a vector v=(v1,v2,…vn), just add the absolute value of each component separately, ‖v‖1=|v1|+|v2|+⋯+|vn|.
+The Euclidean norm or 2-norm defines the length of translation vectors in an n-dimensional Euclidean space in terms of a Cartesian coordinate system. For a vector v=(v1,v2,…vn), its length is defined using the n-dimensional Pythagorean theorem: 
+‖v‖2=|v1|2+|v2|2+⋯+|vn|2.
+The inner product is norm in any inner product space, a generalization of Euclidean vector spaces including infinite-dimensional examples. The triangle inequality follows from the Cauchy–Schwarz inequality as follows: Given vectors u and v, and denoting the inner product as ⟨u,v⟩:
+‖u+v‖2=⟨u+v,u+v⟩=‖u‖2+⟨u,v⟩+⟨v,u⟩+‖v‖2≤‖u‖2+2|⟨u,v⟩|+‖v‖2≤‖u‖2+2‖u‖‖v‖+‖v‖2(by Cauchy–Schwarz inequality)=(‖u‖+‖v‖)2
+The Cauchy–Schwarz inequality turns into an equality if and only if u and v are linearly dependent. The inequality ⟨u,v⟩+⟨v,u⟩≤2|⟨u,v⟩| turns into an equality for linearly dependent u and  v if and only if one of the vectors u or v is a nonnegative scalar of the other. Taking the square root of the final result gives the triangle inequality.
+The p-norm is a generalization of taxicab and Euclidean norms, using an arbitrary positive integer exponent, 
+‖v‖p=(|v1|p+|v2|p+⋯+|vn|p)1/p, 
+where the vi are the components of vector v.
+Except for the case p = 2, the p-norm is not an inner product norm, because it does not satisfy the parallelogram law. The triangle inequality for general values of p is called Minkowski's inequality. It takes the form:
+‖u+v‖p≤‖u‖p+‖v‖p .
+
+
+== Metric space ==
+In a metric space M with metric d, the triangle inequality is a requirement upon distance:
+d(A, C)≤d(A, B)+d(B, C) ,
+for all points A, B, and C in M. That is, the distance from A to C is at most as large as the sum of the distance from A to B and the distance from B to C.
+The triangle inequality is responsible for most of the interesting structure on a metric space, namely, convergence.  This is because the remaining requirements for a metric are rather simplistic in comparison.  For example, the fact that any convergent sequence in a metric space is a Cauchy sequence is a direct consequence of the triangle inequality, because if we choose any xn and xm such that 
+d(xn,x)<ε2,d(xm,x)<ε2,
+where ε > 0 is given and arbitrary (as in the definition of a limit in a metric space), then by the triangle inequality, 
+d(xn,xm)≤d(xn,x)+d(xm,x)<ε2+ε2=ε,
+so that the sequence {xn} is a Cauchy sequence, by definition.
+This version of the triangle inequality reduces to the one stated above in case of normed vector spaces where a metric is induced via 
+d(u,v):=‖u−v‖,
+with u − v being the vector pointing from point v to u.
+
+
+== Reverse triangle inequality ==
+The reverse triangle inequality is an equivalent alternative formulation of the triangle inequality that gives lower bounds instead of upper bounds. For plane geometry, the statement is:
+
+Any side of a triangle is greater than or equal to the difference between the other two sides.
+In the case of a normed vector space, the statement is:
+|‖u‖−‖v‖|≤‖u−v‖,
+or, for metric spaces:
+|d(A,C)−d(B,C)|≤d(A,B).
+This implies that the norm ‖⋅‖ as well as the distance-from-z function d(z, ·) are Lipschitz continuous with Lipschitz constant 1, and therefore are in particular uniformly continuous.
+The proof of the reverse triangle inequality from the usual one uses 
+‖v−u‖=‖−1(u−v)‖=|−1|⋅‖u−v‖=‖u−v‖ 
+to find:
+‖u‖=‖(u−v)+v‖≤‖u−v‖+‖v‖⇒‖u‖−‖v‖≤‖u−v‖,‖v‖=‖(v−u)+u‖≤‖v−u‖+‖u‖⇒‖u‖−‖v‖≥−‖u−v‖,
+Combining these two statements gives:
+−‖u−v‖≤‖u‖−‖v‖≤‖u−v‖⇒|‖u‖−‖v‖|≤‖u−v‖.
+In the converse, the proof of the triangle inequality from the reverse triangle inequality works in two cases:
+
+If ‖u+v‖−‖u‖≥0, then by the reverse triangle inequality,‖u+v‖−‖u‖=|‖u+v‖−‖u‖|≤‖(u+v)−u‖=‖v‖⇒‖u+v‖≤‖u‖+‖v‖
+And if ‖u+v‖−‖u‖<0, then trivially ‖u‖+‖v‖≥‖u‖>‖u+v‖ by the nonnegativity of the norm.
+Thus, in both cases, we find that 
+‖u‖+‖v‖≥‖u+v‖.
+For metric spaces, the proof of the reverse triangle inequality is found similarly by:
+d(A,B)+d(B,C)≥d(A,C)⇒d(A,B)≥d(A,C)−d(B,C)d(C,A)+d(A,B)≥d(C,B)⇒d(A,B)≥d(B,C)−d(A,C)
+Putting these equations together we find:
+d(A,B)≥|d(A,C)−d(B,C)|
+And in the converse, beginning from the reverse triangle inequality, we can again use two cases:
+
+If d(A,C)−d(B,C)≥0, then d(A,B)≥|d(A,C)−d(B,C)|=d(A,C)−d(B,C)⇒d(A,B)+d(B,C)≥d(A,C)
+And if d(A,C)−d(B,C)<0, then d(A,B)+d(B,C)≥d(B,C)>d(A,C) again by the nonnegativity of the metric.
+Thus, in both cases, we find that 
+d(A,B)+d(B,C)≥d(A,C).
+
+
+== Reversal in Minkowski space ==
+The Minkowski space metric ημν is not positive-definite, which means that ‖u‖2=ημνuμuν can have either sign or vanish, even if the vector u is non-zero. Moreover, if u and v are both timelike vectors lying in the future light cone, the triangle inequality is reversed:
+‖u+v‖≥‖u‖+‖v‖.
+A physical example of this inequality is the twin paradox in special relativity. The same reversed form of the inequality holds if both vectors lie in the past light cone, and if one or both are null vectors. The result holds in n+1 dimensions for any n≥1.  If the plane defined by u and v is space-like (and therefore a Euclidean subspace) then the usual triangle inequality holds.

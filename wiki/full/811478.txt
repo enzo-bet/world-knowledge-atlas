@@ -1,0 +1,138 @@
+In electrical engineering, statistical computing and bioinformatics, the Baum–Welch algorithm is a special case of the expectation–maximization algorithm used to find the unknown parameters of a hidden Markov model (HMM). It makes use of the forward-backward algorithm to compute the statistics for the expectation step. The Baum–Welch algorithm, the primary method for inference in hidden Markov models, is numerically unstable due to its recursive calculation of joint probabilities. As the number of variables grows, these joint probabilities become increasingly small, leading to the forward recursions rapidly approaching values below machine precision.
+
+
+== History ==
+The Baum–Welch algorithm was named after its inventors Leonard E. Baum and Lloyd R. Welch. The algorithm and the Hidden Markov models were first described in a series of articles by Baum and his peers at the IDA Center for Communications Research, Princeton in the late 1960s and early 1970s. One of the first major applications of HMMs was to the field of speech processing. In the 1980s, HMMs were emerging as a useful tool in the analysis of biological systems and information, and in particular genetic information. They have since become an important tool in the probabilistic modeling of genomic sequences.
+
+
+== Description ==
+A hidden Markov model describes the joint probability of a collection of "hidden" and observed discrete random variables.  It relies on the assumption that the i-th hidden variable given the (i − 1)-th hidden variable is independent of previous hidden variables, and the current observation variables depend only on the current hidden state.
+The Baum–Welch algorithm uses the well known EM algorithm to find the maximum likelihood estimate of the parameters of a hidden Markov model given a set of observed feature vectors.
+Let Xt be a discrete hidden random variable with N possible values (i.e. We assume there are N states in total). We assume the P(Xt∣Xt−1) is independent of time t, which leads to the definition of the time-independent stochastic transition matrix
+
+A={aij}=P(Xt=j∣Xt−1=i).
+The initial state distribution (i.e. when t=1) is given by
+
+πi=P(X1=i).
+The observation variables Yt can take one of K possible values. We also assume the observation given the "hidden" state is time independent. The probability of a certain observation yi at time t for state Xt=j is given by
+
+bj(yi)=P(Yt=yi∣Xt=j).
+Taking into account all the possible values of Yt and Xt, we obtain the N×K matrix B={bj(yi)} where bj belongs to all the possible states and yi belongs to all the observations.
+An observation sequence is given by Y=(Y1=y1,Y2=y2,…,YT=yT).
+Thus we can describe a hidden Markov chain by θ=(A,B,π). The Baum–Welch algorithm finds a local maximum for θ∗=argmaxθP(Y∣θ) (i.e. the HMM parameters θ that maximize the probability of the observation).
+
+
+=== Algorithm ===
+Set θ=(A,B,π) with random initial conditions. They can also be set using prior information about the parameters if it is available; this can speed up the algorithm and also steer it toward the desired local maximum.
+
+
+==== Forward procedure ====
+Let αi(t)=P(Y1=y1,…,Yt=yt,Xt=i∣θ), the probability of seeing the observations y1,y2,…,yt and being in state i at time t. This is found recursively:
+
+αi(1)=πibi(y1),
+αi(t+1)=bi(yt+1)∑j=1Nαj(t)aji.
+Since this series converges exponentially to zero, the algorithm will numerically underflow for longer sequences. However, this can be avoided in a slightly modified algorithm by scaling α in the forward and β in the backward procedure below.
+
+
+==== Backward procedure ====
+Let βi(t)=P(Yt+1=yt+1,…,YT=yT∣Xt=i,θ) that is the probability of the ending partial sequence yt+1,…,yT given starting state i at time t. We calculate βi(t) as,
+
+βi(T)=1,
+βi(t)=∑j=1Nβj(t+1)aijbj(yt+1).
+
+
+==== Update ====
+We can now calculate the temporary variables, according to Bayes' theorem:
+
+γi(t)=P(Xt=i∣Y,θ)=P(Xt=i,Y∣θ)P(Y∣θ)=αi(t)βi(t)∑j=1Nαj(t)βj(t),
+which is the probability of being in state i at time t given the observed sequence Y and the parameters θ
+
+ξij(t)=P(Xt=i,Xt+1=j∣Y,θ)=P(Xt=i,Xt+1=j,Y∣θ)P(Y∣θ)=αi(t)aijβj(t+1)bj(yt+1)∑k=1N∑w=1Nαk(t)akwβw(t+1)bw(yt+1),
+which is the probability of being in state i and j at times t and t+1 respectively given the observed sequence Y and parameters θ.
+The denominators of γi(t) and ξij(t) are the same; they represent the probability of making the observation Y given the parameters θ.
+The parameters of the  hidden Markov model θ can now be updated:
+
+πi∗=γi(1),
+which is the expected frequency spent in state i at time 1.
+
+aij∗=∑t=1T−1ξij(t)∑t=1T−1γi(t),
+which is the expected number of transitions from state i to state j compared to the expected total number of transitions starting in state i, including from state i to itself. The number of transitions starting in state i is equivalent to the number of times state i is observed in the sequence from t = 1 to t = T − 1.
+
+bi∗(vk)=∑t=1T1yt=vkγi(t)∑t=1Tγi(t),
+where
+
+1yt=vk={1if yt=vk,0otherwise
+is an indicator function, and bi∗(vk) is the expected number of times the output observations have been equal to vk while in state i over the expected total number of times in state i.
+These steps are now repeated iteratively until a desired level of convergence.
+Note: It is possible to over-fit a particular data set. That is, P(Y∣θfinal)>P(Y∣θtrue). The algorithm also does not guarantee a global maximum.
+
+
+==== Multiple sequences ====
+The algorithm described thus far assumes a single observed sequence Y=y1,…,yT. However, in many situations, there are several sequences observed: Y1,…,YR. In this case, the information from all of the observed sequences must be used in the update of the parameters A, π, and b. Assuming that you have computed γir(t) and ξijr(t) for each sequence y1,r,…,yNr,r, the parameters can now be updated:
+
+πi∗=∑r=1Rγir(1)R
+aij∗=∑r=1R∑t=1T−1ξijr(t)∑r=1R∑t=1T−1γir(t),
+bi∗(vk)=∑r=1R∑t=1T1ytr=vkγir(t)∑r=1R∑t=1Tγir(t),
+where
+
+1ytr=vk={1if yt,r=vk,0otherwise
+is an indicator function
+
+
+== Example ==
+Suppose we have a chicken from which we collect eggs at noon every day. Now whether or not the chicken has laid eggs for collection depends on some unknown factors that are hidden. We can however (for simplicity) assume that the chicken is always in one of two states that influence whether the chicken lays eggs, and that this state only depends on the state on the previous day. Now we don't know the state at the initial starting point, we don't know the transition probabilities between the two states and we don't know the probability that the chicken lays an egg given a particular state. To start we first guess the transition and emission matrices.
+
+We then take a set of observations (E = eggs, N = no eggs): N, N, N, N, N, E, E, N, N, N
+This gives us a set of observed transitions between days: NN, NN, NN, NN, NE, EE, EN, NN, NN
+The next step is to estimate a new transition matrix. For example, the probability of the sequence NN and the state being ⁠S1⁠ then ⁠S2⁠ is given by the following,
+P(S1)⋅P(N|S1)⋅P(S1→S2)⋅P(N|S2).
+
+Thus the new estimate for the ⁠S1⁠ to ⁠S2⁠ transition is now 0.222.4234=0.0908 (referred to as "Pseudo probabilities" in the following tables). We then calculate the ⁠S2⁠ to ⁠S1⁠, ⁠S2⁠ to ⁠S2⁠ and ⁠S1⁠ to ⁠S1⁠ transition probabilities and normalize each row of the transition matrix so that the probabilities of transitions from a given starting state sum to 1. This gives us the updated transition matrix:
+
+Next, we want to estimate a new emission matrix,
+
+The new estimate for the E coming from ⁠S1⁠ emission is now 0.23940.2730=0.8769.
+This allows us to calculate the emission matrix as described above in the algorithm, by adding up the probabilities for the respective observed sequences. We then repeat for if N came from ⁠S1⁠ and for if N and E came from ⁠S2⁠ and normalize.
+
+To estimate the initial probabilities we assume all sequences start with the hidden state ⁠S1⁠ and calculate the highest probability and then repeat for ⁠S2⁠. Again we then normalize to give an updated initial vector.
+Finally we repeat these steps until the resulting probabilities converge satisfactorily.
+
+
+== Applications ==
+
+
+=== Speech recognition ===
+Hidden Markov Models were first applied to speech recognition by James K. Baker in 1975. Continuous speech recognition occurs by the following steps, modeled by a HMM. Feature analysis is first undertaken on temporal and/or spectral features of the speech signal. This produces an observation vector. The feature is then compared to all sequences of the speech recognition units. These units could be phonemes, syllables, or whole-word units. A lexicon decoding system is applied to constrain the paths investigated, so only words in the system's lexicon (word dictionary) are investigated. Similar to the lexicon decoding, the system path is further constrained by the rules of grammar and syntax. Finally, semantic analysis is applied and the system outputs the recognized utterance. A limitation of many HMM applications to speech recognition is that the current state only depends on the state at the previous time-step, which is unrealistic for speech as dependencies are often several time-steps in duration. The Baum–Welch algorithm also has extensive applications in solving HMMs used in the field of speech synthesis.
+
+
+=== Cryptanalysis ===
+The Baum–Welch algorithm is often used to estimate the parameters of HMMs in deciphering hidden or noisy information and consequently is often used in cryptanalysis. In data security an observer would like to extract information from a data stream without knowing all the parameters of the transmission. This can involve reverse engineering a channel encoder. HMMs and as a consequence the Baum–Welch algorithm have also been used to identify spoken phrases in encrypted VoIP calls. In addition HMM cryptanalysis is an important tool for automated investigations of cache-timing data. It allows for the automatic discovery of critical algorithm state, for example key values.
+
+
+=== Applications in bioinformatics ===
+
+
+==== Finding genes ====
+
+
+===== Prokaryotic =====
+The GLIMMER (Gene Locator and Interpolated Markov ModelER) software was an early gene-finding program used for the identification of coding regions in prokaryotic DNA. GLIMMER uses Interpolated Markov Models (IMMs) to identify the coding regions and distinguish them from the noncoding DNA. The latest release (GLIMMER3) has been shown to have increased specificity and accuracy compared with its predecessors with regard to predicting translation initiation sites, demonstrating an average 99% accuracy in locating 3' locations compared to confirmed genes in prokaryotes.
+
+
+===== Eukaryotic =====
+The GENSCAN webserver is a gene locator capable of analyzing eukaryotic sequences up to one million base-pairs (1 Mbp) long. GENSCAN utilizes a general inhomogeneous, three periodic, fifth order Markov model of DNA coding regions. Additionally, this model accounts for differences in gene density and structure (such as intron lengths) that occur in different isochores. While most integrated gene-finding software (at the time of GENSCANs release) assumed input sequences contained exactly one gene, GENSCAN solves a general case where partial, complete, or multiple genes (or even no gene at all) is present. GENSCAN was shown to exactly predict exon location with 90% accuracy with 80% specificity compared to an annotated database.
+
+
+==== Copy-number variation detection ====
+Copy-number variations (CNVs) are an abundant form of genome structure variation in humans. A discrete-valued bivariate HMM (dbHMM) was used assigning chromosomal regions to seven distinct states: unaffected regions, deletions, duplications and four transition states.  Solving this model using Baum-Welch demonstrated the ability to predict the location of CNV breakpoint to approximately 300 bp from micro-array experiments. This magnitude of resolution enables more precise correlations between different CNVs and across populations than previously possible, allowing the study of CNV population frequencies. It also demonstrated a direct inheritance pattern for a particular CNV.
+
+
+== Implementations ==
+Accord.NET in C#
+ghmm C library with Python bindings that supports both discrete and continuous emissions.
+hmmlearn Python library that implements Baum-Welch on various discrete-time  HMMs
+Jajapy Python library that implements Baum-Welch on various kind of Markov Models ( HMM,  MC, MDP,  CTMC).
+HiddenMarkovModels.jl package for Julia.
+HMMFit function in the RHmm package for R.
+hmmtrain in MATLAB
+rustbio in Rust

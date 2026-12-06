@@ -1,0 +1,111 @@
+In mathematics, the coin problem (also referred to as the Frobenius coin problem or Frobenius problem, after the mathematician Ferdinand Frobenius) is a mathematical problem that asks for the largest monetary amount that cannot be obtained using only coins of specified denominations. For example, the largest amount that cannot be obtained using only coins of 3 and 5 units is 7 units. The solution to this problem for a given set of coin denominations is called the Frobenius number of the set. The Frobenius number exists as long as the set of coin denominations is setwise coprime.
+There is an explicit formula for the Frobenius number when there are only two different coin denominations, x and y, where the greatest common divisor of these two numbers is 1: xy−x−y. If the number of coin denominations is three or more, no explicit formula is known. However, for any fixed number of coin denominations, there is an algorithm for computing the Frobenius number in polynomial time (in the logarithms of the coin denominations forming an input). No known algorithm is polynomial time in the number of coin denominations, and the general problem, where the number of coin denominations may be as large as desired, is NP-hard.
+
+
+== Statement ==
+In mathematical terms, the problem can be stated:
+
+Given positive integers  a1,a2,…,ansuch that gcd(a1,a2,…,an)=1, find the largest integer that cannot be expressed as an integer conical combination of these numbers, i.e., as a sum: k1a1+k2a2+⋯+knan
+where k1,k2,…,kn are non-negative integers.
+This largest integer is called the Frobenius number of the set {a1,a2,…,an}, and is usually denoted by g(a1,a2,…,an)
+The existence of the Frobenius number depends on the condition that the greatest common divisor (GCD) is equal to 1. Indeed, the potential sums are multiples of the GCD in all cases. Hence, if it is not 1, then there are always arbitrarily large numbers that cannot be obtained as sums. For example, if you had two types of coins valued at 6 cents and 14 cents, the GCD would equal 2, and there would be no way to combine any number of such coins to produce a sum which was an odd number; additionally, even numbers 2, 4, 8, 10, 16 and 22 (less than m=24) could not be formed, either. On the other hand, whenever the GCD equals 1, the set of integers that cannot be expressed as a conical combination of {a1,a2,…,an} is bounded according to Schur's theorem, and therefore the Frobenius number exists.
+
+
+== Frobenius numbers for small n ==
+A closed-form solution exists for the coin problem only where n = 1 or 2. No closed-form solution is known for n > 2.
+
+
+=== n = 1 ===
+If n=1, then we must have a1=1 so that all natural numbers can be formed.
+
+
+=== n = 2 ===
+If n=2, the Frobenius number can be found from the formula g(a1,a2)=a1a2−a1−a2, which was discovered by James Joseph Sylvester in 1882.
+Sylvester also demonstrated for this case that there are a total of N(a1,a2)=(a1−1)(a2−1)/2 non-representable (positive) integers.
+Another form of the equation for g(a1,a2) is given by Skupień in this proposition: If a1,a2∈ℕ and gcd⁡(a1,a2)=1 then, for each n≥(a1−1)(a2−1), there is exactly one pair of nonnegative integers ρ and σ such that σ<a1 and n=ρa1+σa2.
+The formula is proved as follows. Suppose we wish to construct the number n≥(a1−1)(a2−1). Since gcd⁡(a1,a2)=1, all of the integers n−ja2 for j=0,1,…,a1−1 are mutually distinct modulo a1. Thus any integer m must be congruent modulo a1 to one of these residues; in particular, taking m=a1 there is a unique value of j=σ≥0 and a unique integer t,  such that a1=n−σa2+ta1. Rearranging, we have a nonnegative integer ρ=1−t so that n=ρa1+σa2.  Indeed, ρ≥0 because ρa1=n−σa2≥(a1−1)(a2−1)−(a1−1)a2=−a1+1>(−1)a1.
+To show that exactly half of the integers 0,1,…,ab−a−b are representable as non-negative integer linear combinations, one first shows that if the integer k∈[0,ab−a−b] is representable, then N−k is not representable, where N=ab−a−b.
+One then shows that the converse is true as well: if k is not representable, then N−k is representable. To show this, use the fact that gcd⁡(a,b)=1, which allows us to write k=xa+yb. Reducing and re-arranging the coefficients by adding multiples of ab as necessary, we can assume 0≤x<b (in fact, this x is the unique such x satisfying the equation and inequalities).
+Similarly we take u,v satisfying N−k=ua+vb  and 0≤u<b. Now we can add these equations to write N=(u+x)a+(y+v)b which, using N=ab−a−b yields ab−b(1+y+v)=a(x+u+1). The integer x+u+1 is positive, because x,u≥0. In fact, since the left-hand side of ab−b(1+y+v)=a(x+u+1) is divisible by b, and (a,b)=1, we must have that x+u+1 is divisible by b. Yet x,u≤b−1, so x+u+1≤2b−1, so that x+u+1=b. Substituting this into ab−b(1+y+v)=a(x+u+1) and subtracting ab from both sides yields b(1+y+v)=0. So 1+y+v=0. This implies that y+v=−1, which means that exactly one of y or v is negative. If y is negative, then v≥0, which means that N−k=ua+vb is representable; the case when v is negative entails that k is representable.
+Thus for any non-negative integer k∈[0,ab−a−b], we know that exactly one of k or (ab−a−b)−k is representable (and these are distinct, because ab−a−b must be odd as the integers a,b are relatively prime). This shows that half of the integers in the given range are representable; since there are (ab−a−b+1)=(a−1)(b−1) integers in the range [0,ab−a−b], this gives the desired result.
+
+
+=== n = 3 ===
+Formulae and fast algorithms are known for three numbers though the calculations can be very tedious if done by hand.
+Simpler lower and upper bounds for Frobenius numbers for n = 3 have also been determined. The asymptotic lower bound due to Davison
+
+f(a1,a2,a3)≡g(a1,a2,a3)+a1+a2+a3≥3a1a2a3
+is relatively sharp. (f here is the modified Frobenius number, which is the greatest integer not representable by positive integer linear combinations of a1,a2,a3.)
+The asymptotic average behaviour of f for three variables is also known as:
+
+f(a1,a2,a3)∼8πa1a2a3,
+
+
+== Wilf's conjecture ==
+In 1978, Wilf conjectured that given coprime integers a1<a2<...<ad, and their Frobenius number F, we have
+
+d≥F+1F+1−g,
+where g denotes the number of all non-representable positive integers. In 2015, an asymptotic version of this was proven by Moscariello and Sammartano.
+
+
+== Frobenius numbers for special sets ==
+
+
+=== Arithmetic sequences ===
+A simple formula exists for the Frobenius number of a set of integers in an arithmetic sequence. Given integers a, d, w with gcd(a, d) = 1:
+
+g(a,a+d,a+2d,…,a+wd)=(⌊a−2w⌋)a+d(a−1)
+The n=2 case above may be expressed as a special case of this formula.
+In the event that a>w2−3w+1, we can omit any subset of the elements a+2d,a+3d,...,a+(w−3)d,a+(w−2)d from our arithmetic sequence and the formula for the Frobenius number remains the same.
+
+
+=== Geometric sequences ===
+There also exists a closed form solution for the Frobenius number of a set in a geometric sequence. Given integers m, n, k with gcd(m, n) = 1:
+
+g(mk,mk−1n,mk−2n2,…,nk)=nk−1(mn−m−n)+m2(n−1)(mk−1−nk−1)m−n.
+A simpler formula that also displays symmetry between the variables is as follows. Given positive integers a,b,k, with gcd⁡(a,b)=1, let Ak(a,b)={ak,ak−1b,…,bk}. Then 
+g(Ak(a,b))=σk+1(a,b)−σk(a,b)−(ak+1+bk+1),
+where σk(a,b) denotes the sum of all integers in Ak(a,b).
+
+
+== Examples and applications ==
+
+
+=== McNugget numbers ===
+
+One special case of the coin problem is sometimes also referred to as the McNugget numbers. The McNuggets version of the coin problem was introduced by Henri Picciotto, who placed it as a puzzle in Games Magazine in 1987, and included it in his algebra textbook co-authored with Anita Wah. Picciotto thought of the application in the 1980s while dining with his son at McDonald's, working out the problem on a napkin. A McNugget number is the total number of McDonald's Chicken McNuggets in any number of boxes. In the United Kingdom, the original boxes (prior to the introduction of the Happy Meal–sized nugget boxes) were of 6, 9, and 20 nuggets.
+According to Schur's theorem, since 6, 9, and 20 are (setwise) relatively prime, any sufficiently large integer can be expressed as a (non-negative, integer) linear combination of these three.  Therefore, there exists a largest non–McNugget number, and all integers larger than it are McNugget numbers. Namely, every positive integer is a McNugget number, with the finite number of exceptions:
+
+1, 2, 3, 4, 5, 7, 8, 10, 11, 13, 14, 16, 17, 19, 22, 23, 25, 28, 31, 34, 37, and 43 (sequence A065003 in the OEIS).
+
+Thus the largest non–McNugget number is 43. The fact that any integer larger than 43 is a McNugget number can be seen by considering the following integer partitions
+
+44=6+6+6+6+20
+45=9+9+9+9+9
+46=6+20+20
+47=9+9+9+20
+48=6+6+9+9+9+9
+49=9+20+20
+Any larger integer can be obtained by adding some number of 6s to the appropriate partition above. A straightforward check demonstrates that 43 McNuggets can indeed not be purchased, as:
+
+boxes of 6 and 9 alone cannot form 43 as these can only create multiples of 3 (with the exception of 3 itself);
+including a single box of 20 does not help, as the required remainder (23) is also not a multiple of 3; and
+more than one box of 20, complemented with boxes of size 6 or larger, obviously cannot lead to a total of 43 McNuggets.
+Since the introduction of the 4-piece Happy Meal–sized nugget boxes, the largest non–McNugget number is 11. In countries where the 9-piece size is replaced with the 10-piece size, there is no largest non–McNugget number, as any odd number cannot be made.
+
+
+=== Other examples ===
+In rugby union, there are four types of scores: penalty goal (3 points), drop goal (3 points), try (5 points) and converted try (7 points). By combining these, any points total is possible except 1, 2, or 4. In rugby sevens, although all four types of scoring are permitted, attempts at penalty goals are rare, and drop goals are almost unknown. This means that team scores almost always consist of multiples of tries (5 points) and converted tries (7 points). The following scores (in addition to 1, 2, and 4) cannot be made from multiples of 5 and 7 and so are almost never seen in sevens: 3, 6, 8, 9, 11, 13, 16, 18 and 23. By way of example, none of these scores was recorded in any game in the 2014-15 Sevens World Series.
+Similarly, in American football, the only way for a team to score exactly one point is if a safety is awarded against the opposing team when they attempt to convert after a touchdown (which in this case has a value of 6). As 2 points are awarded for safeties from regular play, and 3 points are awarded for field goals, all scores other than 1–0, 1–1, 2–1, 3–1, 4–1, 5–1 and 7–1 are possible. This is directly related to the concept of Scorigami.
+
+
+=== Shellsort time complexity ===
+The Shellsort algorithm is a sorting algorithm whose time complexity is currently an open problem. The worst case complexity has an upper bound which can be given in terms of the Frobenius number of a given sequence of positive integers.
+
+
+=== Least live weight problem ===
+Petri nets are useful for modeling problems in distributed computing. For specific kinds of Petri nets, namely conservative weighted circuits, one would like to know what possible "states" or "markings" with a given weight are "live". The problem of determining the least live weight is equivalent to the Frobenius problem.
+
+
+=== Terms in expanded power of a polynomial ===
+When a univariate polynomial is raised to some power, one may treat the exponents of the polynomial as a set of integers. The expanded polynomial will contain powers of x greater than the Frobenius number for some exponent (when GCD=1), e.g., for (1+x6+x7)n the set is {6, 7} which has a Frobenius number of 29, so a term with x29 will never appear for any value of n but some value of n will give terms having any power of x greater than 29.  When the GCD of the exponents is not 1, then powers larger than some value will only appear if they are a multiple of the GCD, e.g. for (1+x9+x15)n, powers of 24, 27,... will appear for some value(s) of n but never values larger than 24 that are not multiples of 3 (nor the smaller values, 1-8, 10-14, 16, 17, 19-23).

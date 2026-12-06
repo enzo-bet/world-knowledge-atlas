@@ -1,0 +1,78 @@
+In geometry, a limaçon or limacon (French pronunciation: [limasɔ̃]), also known as a limaçon of Pascal or Pascal's Snail, is defined as a roulette curve formed by the path of a point fixed to a circle when that circle rolls around the outside of a circle of equal radius. It can also be defined as the roulette formed when a circle rolls around a circle with half its radius so that the smaller circle is inside the larger circle. Thus, they belong to the family of curves called centered trochoids; more specifically, they are epitrochoids. The cardioid is the special case in which the point generating the roulette lies on the rolling circle; the resulting curve has a cusp.
+Depending on the position of the point generating the curve, it may have inner and outer loops (giving the family its name),  it may be heart-shaped, or it may be oval.
+A limaçon is a bicircular rational plane algebraic curve of degree 4.
+
+
+== History ==
+The earliest formal research on limaçons is generally attributed to Étienne Pascal, father of Blaise Pascal. However, some insightful investigations regarding them had been undertaken earlier by the German Renaissance artist Albrecht Dürer. Dürer's Underweysung der Messung (Instruction in Measurement) contains specific geometric methods for producing limaçons. The curve was named by Gilles de Roberval when he used it as an example for finding tangent lines, deriving the word from the latin limax: snail.
+
+
+== Equations ==
+The equation (up to translation and rotation) of a limaçon in polar coordinates has the form
+r=b+acos⁡θ.
+This can be converted to Cartesian coordinates by multiplying by r (thus introducing a point at the origin which in some cases is spurious), and substituting r2=x2+y2 and rcos⁡θ=x to obtain
+
+(x2+y2−ax)2=b2(x2+y2).
+Applying the parametric form of the polar to Cartesian conversion, we also have
+
+x=(b+acos⁡θ)cos⁡θ=a2+bcos⁡θ+a2cos⁡2θ,
+y=(b+acos⁡θ)sin⁡θ=bsin⁡θ+a2sin⁡2θ;
+while setting
+
+z=x+iy=(b+acos⁡θ)(cos⁡θ+isin⁡θ)
+yields this parameterization as a curve in the complex plane:
+
+z=a2+beiθ+a2e2iθ.
+If we were to shift horizontally by −12a, i.e.,
+
+z=beit+a2e2it,
+we would, by changing the location of the origin, convert to the usual form of the equation of a centered trochoid. Note the change of independent variable at this point to make it clear that we are no longer using the default polar coordinate parameterization θ=arg⁡z.
+
+
+=== Special cases ===
+In the special case a=b, the polar equation is
+
+r=b(1+cos⁡θ)=2bcos2θ2
+or 
+
+r12=(2b)12cos⁡θ2,
+making it a member of the sinusoidal spiral family of curves. This curve is the cardioid.
+In the special case a=2b, the centered trochoid form of the equation becomes
+
+z=b(eit+e2it)=be3it2(eit2+e−it2)=2be3it2cos⁡t2,
+or, in polar coordinates,
+
+r=2bcos⁡θ3
+making it a member of the rose family of curves. This curve is a trisectrix, and is sometimes called the limaçon trisectrix.
+
+
+== Form ==
+When b>a, the limaçon is a simple closed curve. However, the origin satisfies the Cartesian equation given above, so the graph of this equation has an acnode or isolated point.
+When b>2a, the area bounded by the curve is convex, and when a<b<2a, the curve has an indentation bounded by two inflection points. At b=2a, the point (−a,0) is a point of 0 curvature.
+As b is decreased relative to a, the indentation becomes more pronounced until, at b=a, the curve becomes a cardioid, and the indentation becomes a cusp. For 0<b<a, the cusp expands to an inner loop, and the curve crosses itself at the origin. As b approaches 0, the loop fills up the outer curve and, in the limit, the limaçon becomes a circle traversed twice.
+
+
+== Measurement ==
+The area enclosed by the limaçon r=b+acos⁡θ is (b2+a22)π. When b<a this counts the area enclosed by the inner loop twice. In this case the curve crosses the origin at angles π±arccos⁡ba, the area enclosed by the inner loop is
+
+(b2+a22)arccos⁡ba−32ba2−b2,
+the area enclosed by the outer loop is 
+
+(b2+a22)(π−arccos⁡ba)+32ba2−b2,
+and the area between the loops is 
+
+(b2+a22)(π−2arccos⁡ba)+3ba2−b2.
+The circumference of the limaçon is given by a complete elliptic integral of the second kind:
+
+4(a+b)E(2aba+b).
+
+
+== Relation to other curves ==
+Let P be a point and C be a circle whose center is not P. Then the envelope of those circles whose center lies on C and that pass through P is a limaçon.
+
+A pedal of a circle is a limaçon. In fact, the pedal with respect to the origin of the circle with radius b and center (a,0) has polar equation r=b+acos⁡θ.
+The inverse with respect to the unit circle of r=b+acos⁡θ is
+r=1b+acos⁡θ
+which is the equation of a conic section with eccentricity ab and focus at the origin. Thus a limaçon can be defined as the inverse of a conic where the center of inversion is one of the foci. If the conic is a parabola then the inverse will be a cardioid, if the conic is a hyperbola then the corresponding limaçon will have an inner loop, and if the conic is an ellipse then the corresponding limaçon will have no loop.
+The conchoid of a circle with respect to a point on the circle is a limaçon.
+A particular special case of a Cartesian oval is a limaçon.

@@ -1,0 +1,334 @@
+In calculus, the Leibniz integral rule or the Leibniz rule for differentiation under the integral sign, named after Gottfried Wilhelm Leibniz, states that for an integral of the form∫a(x)b(x)f(x,t)dt,
+where −∞<a(x),b(x)<∞ and the integrands are functions dependent on x, the derivative of this integral is expressible as
+ddx(∫a(x)b(x)f(x,t)dt)=f(x,b(x))⋅ddxb(x)−f(x,a(x))⋅ddxa(x)+∫a(x)b(x)∂∂xf(x,t)dt
+where the partial derivative ∂∂x indicates that inside the integral, only the variation of f(x,t) with x is considered in taking the derivative.
+In the special case where the functions a(x) and b(x) are constants a(x)=a and b(x)=b with values that do not depend on x, this simplifies to:
+ddx(∫abf(x,t)dt)=∫ab∂∂xf(x,t)dt.
+If a(x)=a is constant and b(x)=x, which is another common situation (for example, in the proof of Cauchy's repeated integration formula), the Leibniz integral rule becomes:
+ddx(∫axf(x,t)dt)=f(x,x)+∫ax∂∂xf(x,t)dt,
+This important result may, under certain conditions, be used to interchange the integral and partial differential operators, and is particularly useful in the differentiation of integral transforms. An example of such is the moment generating function in  probability theory, a variation of the Laplace transform, which can be differentiated to generate the moments of a random variable. Whether Leibniz's integral rule applies is essentially a question about the interchange of limits.
+
+
+== General form: differentiation under the integral sign ==
+Intuitively, Leibniz's Integral rule says that if you have 
+a definite integral moving in time, the rate of change of the integral is the sum of the rate of change of the integrand and the difference in the fluxes at the boundaries of the integral.  Formally, 
+
+The right hand side may also be written using Lagrange's notation as:
+f(b(t),t)b′(t)−f(a(t),t)a′(t)+∫a(t)b(t)ft(x,t)dx.
+Stronger versions of the theorem only require that the partial derivative exist almost everywhere, and not that it be continuous. This formula is the general form of the Leibniz integral rule and can be derived using the fundamental theorem of calculus. The (first) fundamental theorem of calculus is just the particular case of the above formula where a(t)=a∈ℝ is constant, b(t)=t, and f(x,t)=f(x) does not depend on x.
+If both upper and lower limits are taken as constants, then the formula takes the shape of an operator equation:
+∂tℐx=ℐx∂t
+where ∂t is the partial derivative with respect to t and ℐx is the integral operator with respect to x over a fixed interval. That is, it is related to the symmetry of second derivatives, but involving integrals as well as derivatives. This case is also known as the Leibniz integral rule.
+The following three basic theorems on the interchange of limits are essentially equivalent:
+
+the interchange of a derivative and an integral (differentiation under the integral sign; i.e., Leibniz integral rule);
+the change of order of partial derivatives;
+the change of order of integration (integration under the integral sign; i.e., Fubini's theorem).
+
+
+== Three-dimensional, time-dependent case ==
+
+A Leibniz integral rule for a two dimensional surface moving in three dimensional space is
+ddt∬Σ(t)𝐅(𝐫,t)⋅d𝐀=∬Σ(t)(𝐅t(𝐫,t)+[∇⋅𝐅(𝐫,t)]𝐯)⋅d𝐀−∮∂Σ(t)[𝐯×𝐅(𝐫,t)]⋅d𝐬,
+where:
+
+F(r, t) is a vector field at the spatial position r at time t,
+Ft (r, t) is the partial time derivative of the vector field,
+Σ is a surface bounded by the closed curve ∂Σ,
+dA is a vector element of the surface Σ,
+ds is a vector element of the curve ∂Σ,
+v is the velocity of movement of the region Σ,
+∇⋅ is the vector divergence,
+× is the vector cross product,
+The double integrals are surface integrals over the surface Σ, and the line integral is over the bounding curve ∂Σ.
+
+
+== Higher dimensions ==
+The Leibniz integral rule can be extended to multidimensional integrals. In two and three dimensions, this rule is better known from the field of fluid dynamics as the Reynolds transport theorem:
+ddt∫D(t)F(𝐱,t)dV=∫D(t)∂∂tF(𝐱,t)dV+∫∂D(t)F(𝐱,t)𝐯b⋅d𝜮,
+where F(𝐱,t) is a scalar function, D(t) and ∂D(t) denote a time-varying connected region of R3 and its boundary, respectively, 𝐯b is the Eulerian velocity of the boundary (see Lagrangian and Eulerian coordinates) and dΣ = n dS is the unit normal component of the surface element.
+The general statement of the Leibniz integral rule requires concepts from differential geometry, specifically differential forms, exterior derivatives, wedge products and interior products. With those tools, the Leibniz integral rule in n dimensions is
+ddt∫Ω(t)ω=∫Ω(t)i𝐯(dxω)+∫∂Ω(t)i𝐯ω+∫Ω(t)ω˙,
+where Ω(t) is a time-varying domain of integration, ω is a p-form, 𝐯=∂𝐱∂t is the vector field of the velocity, i𝐯 denotes the interior product with 𝐯, dxω is the exterior derivative of ω with respect to the space variables only and ω˙ is the time derivative of ω.
+The above formula can be deduced directly from the fact that the Lie derivative interacts nicely with integration of differential forms
+ddt∫Ω(t)ω=∫Ω(t)ℒΨω,
+for the spacetime manifold M=ℝ×ℝ3, where the spacetime exterior derivative of ω is dω=dt∧ω˙+dxω and the surface Ω(t) has spacetime velocity field Ψ=∂∂t+𝐯.
+Since ω has only spatial components, the Lie derivative can be simplified using Cartan's magic formula, to
+ℒΨω=ℒ𝐯ω+ℒ∂∂tω=i𝐯dω+di𝐯ω+i∂∂tdω=i𝐯dxω+di𝐯ω+ω˙
+which, after integrating over Ω(t) and using generalized Stokes' theorem on the second term, reduces to the three desired terms.
+
+
+== Measure theory statement ==
+Let X be an open subset of 𝐑, and Ω be a measure space. Suppose f:X×Ω→𝐑 satisfies the following conditions:
+
+f(x,ω) is a Lebesgue-integrable function of ω for each x∈X.
+For almost all ω∈Ω , the partial derivative fx exists for all x∈X.
+There is an integrable function θ:Ω→𝐑 such that |fx(x,ω)|≤θ(ω) for all x∈X and almost every ω∈Ω.
+Then, for all x∈X,
+ddx∫Ωf(x,ω)dω=∫Ωfx(x,ω)dω.
+The proof relies on the dominated convergence theorem and the mean value theorem (details below).
+
+
+== Proofs ==
+
+
+=== Proof of basic form ===
+We first prove the case of constant limits of integration a and b.
+We use Fubini's theorem to change the order of integration. For every x and h, such that h > 0 and both x and x +h are within [x0,x1], we have:
+∫xx+h∫abfx(x,t)dtdx=∫ab∫xx+hfx(x,t)dxdt=∫ab(f(x+h,t)−f(x,t))dt=∫abf(x+h,t)dt−∫abf(x,t)dt
+Note that the integrals at hand are well defined since fx(x,t) is continuous at the closed rectangle [x0,x1]×[a,b] and thus also uniformly continuous there; thus its integrals by either dt or dx are continuous in the other variable and also integrable by it (essentially this is because for uniformly continuous functions, one may pass the limit through the integration sign, as elaborated below).
+Therefore:
+∫abf(x+h,t)dt−∫abf(x,t)dth=1h∫xx+h∫abfx(x,t)dtdx=F(x+h)−F(x)h
+Where we have defined:
+F(u):=∫x0u∫abfx(x,t)dtdx
+(we may replace x0 here by any other point between x0 and x)
+F is differentiable with derivative ∫abfx(x,t)dt, so we can take the limit where h approaches zero. For the left hand side this limit is:
+ddx∫abf(x,t)dt
+For the right hand side, we get:
+F′(x)=∫abfx(x,t)dt
+And we thus prove the desired result:
+ddx∫abf(x,t)dt=∫abfx(x,t)dt
+
+
+==== Another proof using the bounded convergence theorem ====
+If the integrals at hand are Lebesgue integrals, we may use the bounded convergence theorem (valid for these integrals, but not for Riemann integrals) in order to show that the limit can be passed through the integral sign.
+Note that this proof is weaker in the sense that it only shows that fx(x,t) is Lebesgue integrable, but not that it is Riemann integrable. In the former (stronger) proof, if f(x,t) is Riemann integrable, then so is fx(x,t) (and thus is obviously also Lebesgue integrable).
+Let
+
+By the definition of the derivative,
+
+Substitute equation (1) into equation (2). The difference of two integrals equals the integral of the difference, and 1/h is a constant, so
+u′(x)=limh→0∫abf(x+h,t)dt−∫abf(x,t)dth=limh→0∫ab(f(x+h,t)−f(x,t))dth=limh→0∫abf(x+h,t)−f(x,t)hdt.
+We now show that the limit can be passed through the integral sign.
+We claim that the passage of the limit under the integral sign is valid by the bounded convergence theorem (a corollary of the dominated convergence theorem).  For each δ > 0, consider the difference quotient
+fδ(x,t)=f(x+δ,t)−f(x,t)δ.
+For t fixed, the mean value theorem implies there exists z in the interval [x, x + δ] such that
+fδ(x,t)=fx(z,t).
+Continuity of fx(x, t) and compactness of the domain together imply that fx(x, t) is bounded.  The above application of the mean value theorem therefore gives a uniform (independent of t) bound on fδ(x,t).  The difference quotients converge pointwise to the partial derivative fx by the assumption that the partial derivative exists.
+The above argument shows that for every sequence {δn} → 0, the sequence {fδn(x,t)} is uniformly bounded and converges pointwise to fx.  The bounded convergence theorem states that if a sequence of functions on a set of finite measure is uniformly bounded and converges pointwise, then passage of the limit under the integral is valid.  In particular, the limit and integral may be exchanged for every sequence {δn} → 0.  Therefore, the limit as δ → 0 may be passed through the integral sign.
+If instead we only know that there is an integrable function θ:Ω→𝐑 such that |fx(x,ω)|≤θ(ω), then |fδ(x,t)|=|fx(z,t)|≤θ(ω) and the dominated convergence theorem allows us to move the limit inside of the integral.
+
+
+=== Variable limits form ===
+For a continuous real valued function g of one real variable, and real valued differentiable functions f1 and f2 of one real variable,
+ddx(∫f1(x)f2(x)g(t)dt)=g(f2(x))f2′(x)−g(f1(x))f1′(x).
+This follows from the chain rule and the First Fundamental Theorem of Calculus. Define
+G(x)=∫f1(x)f2(x)g(t)dt,
+and
+Γ(x)=∫0xg(t)dt.
+(The lower limit just has to be some number in the domain of g)
+Then, G(x) can be written as a composition: G(x)=(Γ∘f2)(x)−(Γ∘f1)(x). The Chain Rule then implies that
+G′(x)=Γ′(f2(x))f2′(x)−Γ′(f1(x))f1′(x).
+By the First Fundamental Theorem of Calculus, Γ′(x)=g(x). Therefore, substituting this result above, we get the desired equation:
+G′(x)=g(f2(x))f2′(x)−g(f1(x))f1′(x).
+Note: This form can be particularly useful if the expression to be differentiated is of the form:
+∫f1(x)f2(x)h(x)g(t)dt
+Because h(x) does not depend on the limits of integration, it may be moved out from under the integral sign, and the above form may be used with the Product rule, i.e.,
+ddx(∫f1(x)f2(x)h(x)g(t)dt)=ddx(h(x)∫f1(x)f2(x)g(t)dt)=h′(x)∫f1(x)f2(x)g(t)dt+h(x)ddx(∫f1(x)f2(x)g(t)dt)
+
+
+=== General form with variable limits ===
+Set
+φ(α)=∫abf(x,α)dx,
+where a and b are functions of α that exhibit increments Δa and Δb, respectively, when α is increased by Δα. Then,
+Δφ=φ(α+Δα)−φ(α)=∫a+Δab+Δbf(x,α+Δα)dx−∫abf(x,α)dx=∫a+Δaaf(x,α+Δα)dx+∫abf(x,α+Δα)dx+∫bb+Δbf(x,α+Δα)dx−∫abf(x,α)dx=−∫aa+Δaf(x,α+Δα)dx+∫ab[f(x,α+Δα)−f(x,α)]dx+∫bb+Δbf(x,α+Δα)dx.
+A form of the mean value theorem, ∫abf(x)dx=(b−a)f(ξ), where a < ξ < b, may be applied to the first and last integrals of the formula for Δφ above, resulting in
+Δφ=−Δaf(ξ1,α+Δα)+∫ab[f(x,α+Δα)−f(x,α)]dx+Δbf(ξ2,α+Δα).
+Divide by Δα and let Δα → 0.  Notice ξ1 → a and ξ2 → b.  We may pass the limit through the integral sign:
+limΔα→0∫abf(x,α+Δα)−f(x,α)Δαdx=∫ab∂∂αf(x,α)dx,
+again by the bounded convergence theorem.  This yields the general form of the Leibniz integral rule,
+dφdα=∫ab∂∂αf(x,α)dx+f(b,α)dbdα−f(a,α)dadα.
+
+
+=== Alternative proof of the general form with variable limits, using the chain rule ===
+The general form of Leibniz's Integral Rule with variable limits can be derived as a consequence of the basic form of Leibniz's Integral Rule, the multivariable chain rule, and the first fundamental theorem of calculus. Suppose f is defined in a rectangle in the x-t plane, for x∈[x1,x2] and t∈[t1,t2]. Also, assume f and the partial derivative ∂f∂x are both continuous functions on this rectangle. Suppose a,b are differentiable real valued functions defined on [x1,x2], with values in [t1,t2] (i.e. for every x∈[x1,x2],a(x),b(x)∈[t1,t2]). Now, set
+F(x,y)=∫t1yf(x,t)dt,for x∈[x1,x2] and y∈[t1,t2]
+and 
+G(x)=∫a(x)b(x)f(x,t)dt,for x∈[x1,x2]
+Then, by  properties of definite Integrals, we can write
+G(x)=∫t1b(x)f(x,t)dt−∫t1a(x)f(x,t)dt=F(x,b(x))−F(x,a(x))
+Since the functions F,a,b are all differentiable (see the remark at the end of the proof), by the multivariable chain rule, it follows that G is differentiable, and its derivative is given by the formula:
+G′(x)=(∂F∂x(x,b(x))+∂F∂b(x)(x,b(x))b′(x))−(∂F∂x(x,a(x))+∂F∂a(x)(x,a(x))a′(x))Now, note that for every x∈[x1,x2], and for every y∈[t1,t2], we have that ∂F∂x(x,y)=∫t1y∂f∂x(x,t)dt, because when taking the partial derivative with respect to x of F, we are keeping y fixed in the expression ∫t1yf(x,t)dt; thus the basic form of Leibniz's Integral Rule with constant limits of integration applies. Next, by the first fundamental theorem of calculus, we have that ∂F∂y(x,y)=f(x,y); because when taking the partial derivative with respect to y of F, the first variable x is fixed, so the fundamental theorem can indeed be applied.
+Substituting these results into the equation for G′(x) above gives:
+G′(x)=(∫t1b(x)∂f∂x(x,t)dt+f(x,b(x))b′(x))−(∫t1a(x)∂f∂x(x,t)dt+f(x,a(x))a′(x))=f(x,b(x))b′(x)−f(x,a(x))a′(x)+∫a(x)b(x)∂f∂x(x,t)dt,
+as desired.
+There is a technical point in the proof above which is worth noting: applying the Chain Rule to G requires that F already be differentiable. This is where we use our assumptions about f. As mentioned above, the partial derivatives of F are given by the formulas  ∂F∂x(x,y)=∫t1y∂f∂x(x,t)dt and ∂F∂y(x,y)=f(x,y). Since ∂f∂x is continuous, its integral is also a continuous function, and since f is also continuous, these two results show that both the partial derivatives of F are continuous. Since continuity of partial derivatives implies differentiability of the function, F is indeed differentiable.
+
+
+=== Three-dimensional, time-dependent form ===
+
+At time t the surface Σ in Figure 1 contains a set of points arranged about a centroid 𝐂(t).  The function 𝐅(𝐫,t) can be written as
+𝐅(𝐂(t)+𝐫−𝐂(t),t)=𝐅(𝐂(t)+𝐈,t),
+with 𝐈 independent of time. Variables are shifted to a new frame of reference attached to the moving surface, with origin at 𝐂(t). For a rigidly translating surface, the limits of integration are then independent of time, so:
+ddt(∬Σ(t)d𝐀𝐫⋅𝐅(𝐫,t))=∬Σd𝐀𝐈⋅ddt𝐅(𝐂(t)+𝐈,t),
+where the limits of integration confining the integral to the region Σ no longer are time dependent so differentiation passes through the integration to act on the integrand only:
+ddt𝐅(𝐂(t)+𝐈,t)=𝐅t(𝐂(t)+𝐈,t)+𝐯⋅𝜵𝐅(𝐂(t)+𝐈,t)=𝐅t(𝐫,t)+𝐯⋅∇𝐅(𝐫,t),
+with the velocity of motion of the surface defined by
+𝐯=ddt𝐂(t).
+This equation expresses the material derivative of the field, that is, the derivative with respect to a coordinate system attached to the moving surface. Having found the derivative, variables can be switched back to the original frame of reference. We notice that (see article on curl)
+∇×(𝐯×𝐅)=(∇⋅𝐅+𝐅⋅∇)𝐯−(∇⋅𝐯+𝐯⋅∇)𝐅,
+and that Stokes theorem equates the surface integral of the curl over Σ with a line integral over ∂Σ:
+ddt(∬Σ(t)𝐅(𝐫,t)⋅d𝐀)=∬Σ(t)(𝐅t(𝐫,t)+(𝐅⋅𝜵)𝐯+(∇⋅𝐅)𝐯−(∇⋅𝐯)𝐅)⋅d𝐀−∮∂Σ(t)(𝐯×𝐅)⋅d𝐬.
+The sign of the line integral is based on the right-hand rule for the choice of direction of line element ds. To establish this sign, for example, suppose the field F points in the positive z-direction, and the surface Σ is a portion of the xy-plane with perimeter ∂Σ. We adopt the normal to Σ to be in the positive z-direction. Positive traversal of ∂Σ is then counterclockwise (right-hand rule with thumb along z-axis). Then the integral on the left-hand side determines a positive flux of F through Σ. Suppose Σ translates in the positive x-direction at velocity v. An element of the boundary of Σ parallel to the y-axis, say ds, sweeps out an area vt × ds in time t. If we integrate around the boundary ∂Σ in a counterclockwise sense, vt × ds points in the negative z-direction on the left side of ∂Σ (where ds points downward), and in the positive z-direction on the right side of ∂Σ (where ds points upward), which makes sense because Σ is moving to the right, adding area on the right and losing it on the left. On that basis, the flux of F is increasing on the right of ∂Σ and decreasing on the left. However, the dot product v × F ⋅ ds = −F × v ⋅ ds = −F ⋅ v × ds. Consequently, the sign of the line integral is taken as negative.
+If v is a constant,
+ddt∬Σ(t)𝐅(𝐫,t)⋅d𝐀=∬Σ(t)(𝐅t(𝐫,t)+(∇⋅𝐅)𝐯)⋅d𝐀−∮∂Σ(t)(𝐯×𝐅)⋅d𝐬,
+which is the quoted result. This proof does not consider the possibility of the surface deforming as it moves.
+
+
+=== Alternative derivation ===
+Lemma. One has:
+∂∂b(∫abf(x)dx)=f(b),∂∂a(∫abf(x)dx)=−f(a).
+Proof. From the proof of the fundamental theorem of calculus,
+∂∂b(∫abf(x)dx)=limΔb→01Δb(∫ab+Δbf(x)dx−∫abf(x)dx)=limΔb→01Δb(∫abf(x)dx+∫bb+Δbf(x)dx−∫abf(x)dx)=limΔb→01Δb∫bb+Δbf(x)dx=limΔb→01Δb[f(b)Δb+O(Δb2)]=f(b),
+and
+∂∂a(∫abf(x)dx)=limΔa→01Δa[∫a+Δabf(x)dx−∫abf(x)dx]=limΔa→01Δa∫a+Δaaf(x)dx=limΔa→01Δa[−f(a)Δa+O(Δa2)]=−f(a).
+Suppose a and b are constant, and that f(x) involves a parameter α which is constant in the integration but may vary to form different integrals. Assume that f(x, α) is a continuous function of x and α in the compact set {(x, α) : α0 ≤ α ≤ α1 and a ≤ x ≤ b}, and that the partial derivative fα(x, α) exists and is continuous.  If one defines:
+φ(α)=∫abf(x,α)dx,
+then φ may be differentiated with respect to α by differentiating under the integral sign, i.e.,
+dφdα=∫ab∂∂αf(x,α)dx.
+By the Heine–Cantor theorem it is uniformly continuous in that set. In other words, for any ε > 0 there exists Δα such that for all values of x in [a, b],
+|f(x,α+Δα)−f(x,α)|<ε.
+On the other hand,
+Δφ=φ(α+Δα)−φ(α)=∫abf(x,α+Δα)dx−∫abf(x,α)dx=∫ab(f(x,α+Δα)−f(x,α))dx≤ε(b−a).
+Hence φ(α) is a continuous function.
+Similarly if ∂∂αf(x,α) exists and is continuous, then for all ε > 0 there exists Δα such that:
+∀x∈[a,b],|f(x,α+Δα)−f(x,α)Δα−∂f∂α|<ε.
+Therefore,
+ΔφΔα=∫abf(x,α+Δα)−f(x,α)Δαdx=∫ab∂f(x,α)∂αdx+R,
+where
+|R|<∫abεdx=ε(b−a).
+Now, ε → 0 as Δα → 0, so
+limΔα→0ΔφΔα=dφdα=∫ab∂∂αf(x,α)dx.
+This is the formula we set out to prove.
+Now, suppose
+∫abf(x,α)dx=φ(α),
+where a and b are functions of α which take increments Δa and Δb, respectively, when α is increased by Δα. Then,
+Δφ=φ(α+Δα)−φ(α)=∫a+Δab+Δbf(x,α+Δα)dx−∫abf(x,α)dx=∫a+Δaaf(x,α+Δα)dx+∫abf(x,α+Δα)dx+∫bb+Δbf(x,α+Δα)dx−∫abf(x,α)dx=−∫aa+Δaf(x,α+Δα)dx+∫ab[f(x,α+Δα)−f(x,α)]dx+∫bb+Δbf(x,α+Δα)dx.
+A form of the mean value theorem, ∫abf(x)dx=(b−a)f(ξ), where a < ξ < b, can be applied to the first and last integrals of the formula for Δφ above, resulting in
+Δφ=−Δaf(ξ1,α+Δα)+∫ab[f(x,α+Δα)−f(x,α)]dx+Δbf(ξ2,α+Δα).
+Dividing by Δα, letting Δα → 0, noticing ξ1 → a and ξ2 → b and using the above derivation for
+dφdα=∫ab∂∂αf(x,α)dx
+yields
+dφdα=∫ab∂∂αf(x,α)dx+f(b,α)∂b∂α−f(a,α)∂a∂α.
+This is the general form of the Leibniz integral rule.
+
+
+== Examples ==
+
+
+=== Example 1: Fixed limits ===
+Consider the function
+φ(α)=∫01αx2+α2dx.
+The function under the integral sign is not continuous at the point (x,α)=(0,0), and the function φ(α) has a discontinuity at α=0 because φ(α) approaches ±π/2 as α→0±.
+If we differentiate φ(α) with respect to α under the integral sign, we get
+ddαφ(α)=∫01∂∂α(αx2+α2)dx=∫01x2−α2(x2+α2)2dx=−xx2+α2|01=−11+α2,
+for α≠0.  This may be integrated (with respect to α) to find
+φ(α)={0,α=0,−arctan⁡(α)+π2,α≠0.
+
+
+=== Example 2: Variable limits ===
+An example with variable limits:
+ddx∫sin⁡xcos⁡xcosh⁡t2dt=cosh⁡(cos2x)ddx(cos⁡x)−cosh⁡(sin2x)ddx(sin⁡x)+∫sin⁡xcos⁡x∂∂x(cosh⁡t2)dt=cosh⁡(cos2x)(−sin⁡x)−cosh⁡(sin2x)(cos⁡x)+0=−cosh⁡(cos2x)sin⁡x−cosh⁡(sin2x)cos⁡x.
+
+
+== Applications ==
+
+
+=== Evaluating definite integrals ===
+The formula
+ddx(∫a(x)b(x)f(x,t)dt)=f(x,b(x))⋅ddxb(x)−f(x,a(x))⋅ddxa(x)+∫a(x)b(x)∂∂xf(x,t)dt
+can be of use when evaluating certain definite integrals. When used in this context, the Leibniz integral rule for differentiating under the integral sign is also known as Feynman's trick for integration.
+
+
+==== Example 3 ====
+Consider
+φ(α)=∫0πln⁡(1−2αcos⁡(x)+α2)dx,|α|≠1.      
+Its derivative, known as the Poisson integral, is given by 
+ddαφ(α)=∫0π−2cos⁡(x)+2α1−2αcos⁡(x)+α2dx=1α∫0π(1−1−α21−2αcos⁡(x)+α2)dx=πα−2α{arctan⁡(1+α1−αtan⁡(x2))}|0π.
+As x varies from 0 to π, we have
+{1+α1−αtan⁡(x2)≥0,|α|<1,1+α1−αtan⁡(x2)≤0,|α|>1.
+Hence,
+arctan⁡(1+α1−αtan⁡(x2))|0π={π2,|α|<1,−π2,|α|>1.
+Therefore,
+ddαφ(α)={0,|α|<1,2πα,|α|>1.
+Integrating both sides with respect to α, we get:
+φ(α)={C1,|α|<1,2πln⁡|α|+C2,|α|>1.
+C1=0 follows from evaluating φ(0):
+φ(0)=∫0πln⁡(1)dx=∫0π0dx=0.
+To determine C2 in the same manner, we should need to substitute in a value of α greater than 1 in φ(α). This is somewhat inconvenient. Instead, we substitute α=1β, where |β|<1. Then,
+φ(α)=∫0π(ln⁡(1−2βcos⁡(x)+β2)−2ln⁡|β|)dx=∫0πln⁡(1−2βcos⁡(x)+β2)dx−∫0π2ln⁡|β|dx=0−2πln⁡|β|=2πln⁡|α|.
+Therefore, C2=0
+The calculation of φ(α) is now complete:
+φ(α)={0,|α|<1,2πln⁡|α|,|α|>1.
+The foregoing discussion, of course, does not apply when α=±1, since the conditions for differentiability are not met.
+
+
+==== Example 4 ====
+I=∫0π/21(acos2x+bsin2x)2dx,a,b>0.
+First we calculate:
+J=∫0π/21acos2x+bsin2xdx=∫0π/21cos2xa+bsin2xcos2xdx=∫0π/2sec2xa+btan2xdx=1b∫0π/21(ab)2+tan2xd(tan⁡x)=1abarctan⁡(batan⁡x)|0π/2=π2ab.
+The limits of integration being independent of a, we have:
+∂J∂a=−∫0π/2cos2x(acos2x+bsin2x)2dx
+On the other hand:
+∂J∂a=∂∂a(π2ab)=−π4a3b.
+Equating these two relations then yields
+∫0π/2cos2x(acos2x+bsin2x)2dx=π4a3b.
+In a similar fashion, pursuing ∂J∂b yields
+∫0π/2sin2x(acos2x+bsin2x)2dx=π4ab3.
+Adding the two results then produces
+I=∫0π/21(acos2x+bsin2x)2dx=π4ab(1a+1b),
+which computes I as desired.
+This derivation may be generalized.  Note that if we define
+In=∫0π/21(acos2x+bsin2x)ndx,
+it can easily be shown that
+(1−n)In=∂In−1∂a+∂In−1∂b
+Given I1, this integral reduction formula can be used to compute all of the values of In for n>1. Integrals like I and J may also be handled using the Weierstrass substitution.
+
+
+==== Example 5 ====
+Here, we consider the integral
+I(α)=∫0π/2ln⁡(1+cos⁡αcos⁡x)cos⁡xdx,0<α<π.
+Differentiating under the integral with respect to α, we have
+ddαI(α)=∫0π/2∂∂α(ln⁡(1+cos⁡αcos⁡x)cos⁡x)dx=−∫0π/2sin⁡α1+cos⁡αcos⁡xdx=−∫0π/2sin⁡α(cos2x2+sin2x2)+cos⁡α(cos2x2−sin2x2)dx=−sin⁡α1−cos⁡α∫0π/21cos2x211+cos⁡α1−cos⁡α+tan2x2dx=−2sin⁡α1−cos⁡α∫0π/212sec2x22cos2α22sin2α2+tan2x2dx=−2(2sin⁡α2cos⁡α2)2sin2α2∫0π/21cot2α2+tan2x2d(tan⁡x2)=−2cot⁡α2∫0π/21cot2α2+tan2x2d(tan⁡x2)=−2arctan⁡(tan⁡α2tan⁡x2)|0π/2=−α.
+Therefore:
+I(α)=C−α22.
+But I(π2)=0 by definition so C=π28 and
+I(α)=π28−α22.
+
+
+==== Example 6 ====
+Here, we consider the integral
+∫02πecos⁡θcos⁡(sin⁡θ)dθ.
+We introduce a new variable φ and rewrite the integral as
+f(φ)=∫02πeφcos⁡θcos⁡(φsin⁡θ)dθ.
+When φ = 1 this equals the original integral.  However, this more general integral may be differentiated with respect to φ:
+dfdφ=∫02π∂∂φ[eφcos⁡θcos⁡(φsin⁡θ)]dθ=∫02πeφcos⁡θ[cos⁡θcos⁡(φsin⁡θ)−sin⁡θsin⁡(φsin⁡θ)]dθ.
+Now, fix φ, and consider the vector field on ℝ2 defined by 𝐅(x,y)=(F1(x,y),F2(x,y)):=(eφxsin⁡(φy),eφxcos⁡(φy)). Further, choose the positive oriented parameterization of the unit circle S1 given by 𝐫:[0,2π)→ℝ2, 𝐫(θ):=(cos⁡θ,sin⁡θ), so that 𝐫′(t)=(−sin⁡θ,cos⁡θ). Then the final integral above is precisely
+∫02πeφcos⁡θ[cos⁡θcos⁡(φsin⁡θ)−sin⁡θsin⁡(φsin⁡θ)]dθ=∫02π[eφcos⁡θsin⁡(φsin⁡θ)eφcos⁡θcos⁡(φsin⁡θ)]⋅[−sin⁡θ−cos⁡θ]dθ=∫02π𝐅(𝐫(θ))⋅𝐫′(θ)dθ=∮S1𝐅(𝐫)⋅d𝐫=∮S1F1dx+F2dy,
+the line integral of 𝐅 over S1. By Green's Theorem, this equals the double integral
+∬D∂F2∂x−∂F1∂ydA,
+where D is the closed unit disc. Its integrand is identically 0, so df/dφ is likewise identically zero. This implies that f(φ) is constant.  The constant may be determined by evaluating f at φ=0:
+f(0)=∫02π1dθ=2π.
+Therefore, the original integral also equals 2π.
+
+
+==== Other problems to solve ====
+There are innumerable other integrals that can be solved using the technique of differentiation under the integral sign. For example, in each of the following cases, the original integral may be replaced by a similar integral having a new parameter α:
+∫0∞sin⁡xxdx→∫0∞e−αxsin⁡xxdx,∫0π/2xtan⁡xdx→∫0π/2tan−1(αtan⁡x)tan⁡xdx,∫0∞ln⁡(1+x2)1+x2dx→∫0∞ln⁡(1+α2x2)1+x2dx∫01x−1ln⁡xdx→∫01xα−1ln⁡xdx.
+The first integral, the Dirichlet integral, is absolutely convergent for positive α but only conditionally convergent when α=0. Therefore, differentiation under the integral sign is easy to justify when α>0, but proving that the resulting formula remains valid when α=0 requires some careful work.
+
+
+=== Infinite series ===
+The measure-theoretic version of differentiation under the integral sign also applies to summation (finite or infinite) by interpreting summation as counting measure.  An example of an application is the fact that power series are differentiable in their radius of convergence.
+
+
+=== Euler–Lagrange equations ===
+The Leibniz integral rule is used in the derivation of the Euler–Lagrange equation in variational calculus.
+
+
+== In popular culture ==
+Differentiation under the integral sign is mentioned in the late physicist Richard Feynman's best-selling memoir Surely You're Joking, Mr. Feynman! in the chapter "A Different Box of Tools".  He describes learning it, while in high school, from an old text, Advanced Calculus (1926), by Frederick S. Woods (who was a professor of mathematics in the Massachusetts Institute of Technology).  The technique was not often taught when Feynman later received his formal education in calculus, but using this technique, Feynman was able to solve otherwise difficult integration problems upon his arrival at graduate school at Princeton University:
+
+One thing I never did learn was contour integration. I had learned to do integrals by various methods shown in a book that my high school physics teacher Mr. Bader had given me. One day he told me to stay after class. "Feynman," he said, "you talk too much and you make too much noise. I know why. You're bored. So I'm going to give you a book. You go up there in the back, in the corner, and study this book, and when you know everything that's in this book, you can talk again." So every physics class, I paid no attention to what was going on with Pascal's Law, or whatever they were doing. I was up in the back with this book: "Advanced Calculus", by Woods. Bader knew I had studied "Calculus for the Practical Man" a little bit, so he gave me the real works—it was for a junior or senior course in college. It had Fourier series, Bessel functions, determinants, elliptic functions—all kinds of wonderful stuff that I didn't know anything about. That book also showed how to differentiate parameters under the integral sign—it's a certain operation. It turns out that's not taught very much in the universities; they don't emphasize it. But I caught on how to use that method, and I used that one damn tool again and again. So because I was self-taught using that book, I had peculiar methods of doing integrals. The result was, when guys at MIT or Princeton had trouble doing a certain integral, it was because they couldn't do it with the standard methods they had learned in school. If it was contour integration, they would have found it; if it was a simple series expansion, they would have found it. Then I come along and try differentiating under the integral sign, and often it worked. So I got a great reputation for doing integrals, only because my box of tools was different from everybody else's, and they had tried all their tools on it before giving the problem to me.
+
+In season 8, episode 2 of The Big Bang Theory Sheldon asks Howard "Do you know how to integrate x-squared times e to the minus x without looking it up?" and Howard responds with "I'd use Feynman's trick, differentiate under the integral sign."

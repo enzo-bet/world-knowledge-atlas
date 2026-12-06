@@ -1,0 +1,166 @@
+In mathematics, divided differences is an algorithm, historically used for computing tables of logarithms and trigonometric functions. Charles Babbage's difference engine, an early mechanical calculator, was designed to use this algorithm in its operation.
+Divided differences is a recursive division process. Given a sequence of data points (x0,y0),…,(xn,yn), the method calculates the coefficients of the interpolation polynomial of these points in the Newton form.
+It is sometimes denoted by a delta with a bar: △| or ◿◺.
+
+
+== Definition ==
+Given n + 1 data points
+(x0,y0),…,(xn,yn)
+where the xk are assumed to be pairwise distinct, the forward divided differences are defined as:
+[yk]:=yk,k∈{0,…,n}[yk,…,yj]:=[yk+1,…,yj]−[yk,…,yj−1]xj−xk,k∈{0,…,n−1}, j∈{k+1,…,n}.
+To make the recursive process of computation clearer, the divided differences can be put in tabular form, where the columns correspond to the value of j above, and each entry in the table is computed from the difference of the entries to its immediate lower left and to its immediate upper left, divided by a difference of corresponding x-values:
+x0y0=[y0][y0,y1]x1y1=[y1][y0,y1,y2][y1,y2][y0,y1,y2,y3]x2y2=[y2][y1,y2,y3][y2,y3]x3y3=[y3]
+
+
+=== Notation ===
+Note that the divided difference [yk,…,yk+j] depends on the values xk,…,xk+j and yk,…,yk+j, but the notation hides the dependency on the x-values. If the data points are given by a function f,
+(x0,y0),…,(xn,yn)=(x0,f(x0)),…,(xn,f(xn))
+one sometimes writes the divided difference in the notation
+f[xk,…,xk+j] =def [f(xk),…,f(xk+j)]=[yk,…,yk+j].Other notations for the divided difference of the function ƒ on the nodes x0, ..., xn are:
+f[xk,…,xk+j]=[x0,…,xn]f=[x0,…,xn;f]=D[x0,…,xn]f.
+
+
+== Example ==
+Divided differences for k=0 and the first few values of j:
+[y0]=y0[y0,y1]=y1−y0x1−x0[y0,y1,y2]=[y1,y2]−[y0,y1]x2−x0=y2−y1x2−x1−y1−y0x1−x0x2−x0=y2−y1(x2−x1)(x2−x0)−y1−y0(x1−x0)(x2−x0)[y0,y1,y2,y3]=[y1,y2,y3]−[y0,y1,y2]x3−x0 
+Thus, the table corresponding to these terms up to two columns has the following form:
+x0y0y1−y0x1−x0x1y1y2−y1x2−x1−y1−y0x1−x0x2−x0y2−y1x2−x1x2y2⋮⋮⋮⋮⋮xnyn
+
+
+== Properties ==
+Linearity (f+g)[x0,…,xn]=f[x0,…,xn]+g[x0,…,xn](λ⋅f)[x0,…,xn]=λ⋅f[x0,…,xn]
+Leibniz rule (f⋅g)[x0,…,xn]=f[x0]⋅g[x0,…,xn]+f[x0,x1]⋅g[x1,…,xn]+⋯+f[x0,…,xn]⋅g[xn]=∑r=0nf[x0,…,xr]⋅g[xr,…,xn]
+Divided differences are symmetric: If σ:{0,…,n}→{0,…,n} is a permutation then f[x0,…,xn]=f[xσ(0),…,xσ(n)]
+Polynomial interpolation in the Newton form: if P is a polynomial function of degree ≤n, and p[x0,…,xn] is the divided difference, then Pn−1(x)=p[x0]+p[x0,x1](x−x0)+p[x0,x1,x2](x−x0)(x−x1)+⋯+p[x0,…,xn](x−x0)(x−x1)⋯(x−xn−1)
+If p is a polynomial function of degree <n, then p[x0,…,xn]=0.
+Mean value theorem for divided differences: if f is n times differentiable, then f[x0,…,xn]=f(n)(ξ)n! for a number ξ in the open interval determined by the smallest and largest of the xk's.
+
+
+== Matrix form ==
+The divided difference scheme can be put into an upper triangular matrix:
+Tf(x0,…,xn)=(f[x0]f[x0,x1]f[x0,x1,x2]…f[x0,…,xn]0f[x1]f[x1,x2]…f[x1,…,xn]00f[x2]…f[x2,…,xn]⋮⋮⋱⋮000…f[xn]).
+Then it holds
+
+Tf+g(x)=Tf(x)+Tg(x)
+Tλf(x)=λTf(x) if λ is a scalar
+Tf⋅g(x)=Tf(x)⋅Tg(x)  This follows from the Leibniz rule. It means that multiplication of such matrices is commutative. Summarised, the matrices of divided difference schemes with respect to the same set of nodes x form a commutative ring.
+Since Tf(x) is a triangular matrix, its eigenvalues are obviously f(x0),…,f(xn).
+Let δξ be a Kronecker delta-like function, that is δξ(t)={1:t=ξ,0:else. Obviously f⋅δξ=f(ξ)⋅δξ, thus δξ is an eigenfunction of the pointwise function multiplication. That is Tδxi(x) is somehow an "eigenmatrix" of Tf(x): Tf(x)⋅Tδxi(x)=f(xi)⋅Tδxi(x). However, all columns of Tδxi(x) are multiples of each other, the matrix rank of Tδxi(x) is 1. So you can compose the matrix of all eigenvectors of Tf(x) from the i-th column of each Tδxi(x). Denote the matrix of eigenvectors with U(x). Example U(x0,x1,x2,x3)=(11(x1−x0)1(x2−x0)(x2−x1)1(x3−x0)(x3−x1)(x3−x2)011(x2−x1)1(x3−x1)(x3−x2)0011(x3−x2)0001) The diagonalization of Tf(x) can be written as U(x)⋅diag⁡(f(x0),…,f(xn))=Tf(x)⋅U(x).
+
+
+=== Polynomials and power series ===
+The matrix 
+J=(x0100⋯00x110⋯000x210⋮⋮⋱⋱0000⋱10000xn)
+contains the divided difference scheme for the identity function with respect to the nodes x0,…,xn, thus Jm contains the divided differences for the power function with exponent m.
+Consequently, you can obtain the divided differences for a polynomial function p by applying p to the matrix J: If
+p(ξ)=a0+a1⋅ξ+⋯+am⋅ξm
+and
+p(J)=a0+a1⋅J+⋯+am⋅Jm
+then
+Tp(x)=p(J).
+This is known as Opitz' formula.
+Now consider increasing the degree of p to infinity, i.e. turn the Taylor polynomial into a Taylor series.
+Let f be a function which corresponds to a power series.
+You can compute the divided difference scheme for f by applying the corresponding matrix series to J:
+If
+f(ξ)=∑k=0∞akξk
+and
+f(J)=∑k=0∞akJk
+then
+Tf(x)=f(J).
+
+
+== Alternative characterizations ==
+
+
+=== Expanded form ===
+f[x0]=f(x0)f[x0,x1]=f(x0)(x0−x1)+f(x1)(x1−x0)f[x0,x1,x2]=f(x0)(x0−x1)⋅(x0−x2)+f(x1)(x1−x0)⋅(x1−x2)+f(x2)(x2−x0)⋅(x2−x1)f[x0,x1,x2,x3]=f(x0)(x0−x1)⋅(x0−x2)⋅(x0−x3)+f(x1)(x1−x0)⋅(x1−x2)⋅(x1−x3)+f(x2)(x2−x0)⋅(x2−x1)⋅(x2−x3)+f(x3)(x3−x0)⋅(x3−x1)⋅(x3−x2)f[x0,…,xn]=∑j=0nf(xj)∏k∈{0,…,n}∖{j}(xj−xk)
+With the help of the polynomial function ω(ξ)=(ξ−x0)⋯(ξ−xn) this can be written as
+f[x0,…,xn]=∑j=0nf(xj)ω′(xj).
+
+
+=== Peano form ===
+If x0<x1<⋯<xn and n≥1, the divided differences can be expressed as
+f[x0,…,xn]=1(n−1)!∫x0xnf(n)(t)Bn−1(t)dt
+where f(n) is the n-th derivative of the function f and Bn−1 is a certain B-spline of degree n−1 for the data points x0,…,xn, given by the formula
+Bn−1(t)=∑k=0n(max⁡(0,xk−t))n−1ω′(xk)
+This is a consequence of the Peano kernel theorem; it is called the Peano form of the divided differences and Bn−1 is the Peano kernel for the divided differences, all named after Giuseppe Peano.
+
+
+=== Hermite–Genocchi formula ===
+When ⁠f⁠ is ⁠n⁠ times continuously differentiable on a convex domain containing the nodes ⁠x0,…,xn⁠, including the confluent case of repeated nodes in arbitrary order (see § Generalization), the divided difference can be expressed as an integral over a ⁠n⁠-simplex ⁠Δn⁠:
+f[x0,…,xn]=∫Δnf(n)(∑k=0ntkxk)dt0⋯dtn,
+where
+Δn={(t0,…,tn)∈ℝn∣ti≥0,∑k=0ntk=1}
+is the ⁠n⁠-simplex.
+
+
+=== Cauchy's integral formula ===
+
+When ⁠f⁠ is analytic on a simply connected domain ⁠Ω⊂ℂ⁠ containing the nodes ⁠x0,…,xn⁠, including the confluent case of repeated nodes in arbitrary order (see § Generalization), the divided difference admits a contour integral representation via Cauchy's integral formula:
+f[x0,…,xn]=12πi∮Γf(z)∏k=0n(z−xk)dz,
+where ⁠Γ⁠ is a positively oriented, simple closed contour in ⁠Ω⁠ enclosing all the nodes ⁠x0,…,xn⁠.
+
+
+=== Forward and backward differences ===
+
+When the data points are equidistantly distributed we get the special case called forward differences. They are easier to calculate than the more general divided differences.
+Given n+1 data points
+(x0,y0),…,(xn,yn)
+with
+xk=x0+kh,  for  k=0,…,n and fixed h>0
+the forward differences are defined as:
+Δ(0)yk:=yk,k=0,…,nΔ(j)yk:=Δ(j−1)yk+1−Δ(j−1)yk,k=0,…,n−j, j=1,…,n.
+
+whereas the backward differences are defined as:
+∇(0)yk:=yk,k=0,…,n∇(j)yk:=∇(j−1)yk−∇(j−1)yk−1,k=0,…,n−j, j=1,…,n.
+
+Thus the forward difference table is written as:
+y0Δy0y1Δ2y0Δy1Δ3y0y2Δ2y1Δy2y3
+
+whereas the backwards difference table is written as:
+y0∇y1y1∇2y2∇y2∇3y3y2∇2y3∇y3y3
+The relationship between divided differences and forward differences is
+[yj,yj+1,…,yj+k]=1k!hkΔ(k)yj,whereas for backward differences:[yj,yj−1,…,yj−k]=1k!hk∇(k)yj.
+
+
+=== Explicit formula ===
+When the data points are equispaced we can also derive an explicit formula for [yj,…,yj+k]. For any fixed k≤n and j such that j+k≤n,
+[yj,…,yj+k]=(−1)j+kk!hk∑i=jj+k(−1)iyi(ki−j).
+Proof. We prove this by induction on k:
+Base case: Let k=0 and j=0…n. Then by definition [yj]=yj, and 
+(−1)j0!h0∑i=jj(−1)iyi(0i−j)=(−1)2jyj=yj.
+Induction step: Assume the above formula holds until k and consider j such that j+k+1≤n. By the recursive definition we have
+[yj,…,yj+k+1]=1h(k+1)([yj+1,…,yj+k+1]−[yj,…,yj+k]).
+We can use our inductive hypothesis on both members of the left side, and obtain
+1h(k+1)((−1)j+k+1k!hk∑i=j+1j+k+1(−1)iyi(ki−j)−(−1)j+kk!hk∑i=jj+k(−1)iyi(ki−j)).
+This can be rearranged as
+(−1)j+k+1(k+1)!hk+1∑i=jj+k+1(−1)iyi((ki−j)+(ki−j−1))
+where (ks)=0 when  s<k. We obtain our thesis for k+1 by substituting the identity
+(ki−j)+(ki−j−1)=(k+1i−j).
+
+
+== Generalization ==
+When some of the nodes ⁠x0,…,xn⁠ coincide, the recursive definition of standard divided differences involves division by zero and can no longer be applied directly. In this confluent case, divided differences incorporate higher-order derivatives of the function ⁠f⁠. The resulting values are known as confluent divided differences or generalized divided differences. Conceptually, node confluence bridges discrete divided differences and continuous calculus, replacing finite differences with exact higher-order derivatives as nodes coalesce.
+Let ⁠x0,…,xn⁠ consist of nodes with arbitrary repetitions and order. Suppose there are ⁠m⁠ distinct values ⁠z1,…,zm⁠ among the nodes, with corresponding multiplicities ⁠μ1,…,μm≥1⁠ such that ⁠∑i=1mμi=n+1⁠. Let ⁠f⁠ be a function that is ⁠μi−1⁠ times differentiable at ⁠zi⁠ for ⁠i=1,…,m⁠.
+Confluent divided differences can be defined as the limit:
+f[x0,…,xn]=limξ0→x0,…,ξn→xnf[ξ0,…,ξn]
+where ⁠ξ0,…,ξn⁠ are pairwise distinct nodes converging to ⁠x0,…,xn⁠, provided the limit exists.
+In practice, any confluent divided difference with arbitrarily ordered repeated nodes can be computed by first permuting the node sequence so that identical nodes are adjacent, and then constructing the divided difference table with an additional higher-order derivative substitution rule.
+Divided differences remain symmetric in ⁠x0,…,xn⁠ in the confluent case, satisfying:
+f[x0,…,xn]=f[xσ(0),…,xσ(n)]
+where ⁠σ⁠ is a permutation that reorders ⁠x0,…,xn⁠.
+Consider the case where ⁠σ⁠ reorders ⁠x0,…,xn⁠ such that identical nodes become contiguous:
+(xσ(0),…,xσ(n))=(z1,…,z1⏟μ1 times,z2,…,z2⏟μ2 times,…,zm,…,zm⏟μm times).
+In this case, the divided difference table is constructed using the standard recursive formula whenever the outer nodes are distinct. When evaluating divided differences on ⁠i+1⁠ identical nodes ⁠zj⁠, the calculation reduces to and coincides with a scaled higher-order derivative of ⁠f⁠:
+f[zj,…,zj⏟i+1 times]=f(i)(zj)i!.
+All other entries in the divided difference table are then computed using the standard recursive rule.
+
+
+=== Generalized case example ===
+To evaluate a confluent divided difference with non-adjacent repeated nodes, such as ⁠f[z1,z2,z1]⁠, the node sequence is first permuted to group identical nodes contiguously:
+f[z1,z2,z1]=f[z1,z1,z2].
+The evaluation then proceeds by constructing the divided difference table:
+x0=z1f(x0)f′(z1)1!x1=z1f(x1)f(x2)−f(x1)x2−x1−f′(z1)1!x2−x0f(x2)−f(x1)x2−x1x2=z2f(x2)
+Extracting and simplifying the rightmost entry from the resulting divided difference table yields:
+f[z1,z2,z1]=f(z2)−f(z1)(z2−z1)2−f′(z1)z2−z1.

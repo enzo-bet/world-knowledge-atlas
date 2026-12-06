@@ -1,0 +1,30 @@
+In computer graphics, a digital differential analyzer (DDA) is hardware or software used for interpolation of variables over an interval between start and end point. DDAs are used for rasterization of lines, triangles and polygons. They can be extended to non linear functions, such as perspective correct texture mapping, quadratic curves, and traversing voxels.
+In its simplest implementation for linear cases such as lines, the DDA algorithm interpolates values in interval  by computing for each xi the equations xi =  xi−1 + 1, yi =  yi−1 + m, where m is the slope of the line.  This slope can be expressed in DDA as follows:
+
+m=yend−ystartxend−xstart
+In fact any two consecutive points lying on this line segment should satisfy the equation.
+
+
+== Performance ==
+The DDA method can be implemented using floating-point or integer arithmetic. The native floating-point implementation requires one addition and one rounding operation per interpolated value (e.g. coordinate x, y, depth, color component etc.) and output result. This process is only efficient when an FPU with fast add and rounding operation will be available.
+The fixed-point integer operation requires two additions per output cycle, and in case of fractional part overflow, one additional increment and subtraction. The probability of fractional part overflows is proportional to the ratio m of the interpolated start/end values.
+DDAs are well suited for hardware implementation and can be pipelined for maximized throughput.
+
+
+== Algorithm ==
+A linear DDA starts by calculating the smaller of dy or dx for a unit increment of the other. A line is then sampled at unit intervals in one coordinate and corresponding integer values nearest the line path are determined for the other coordinate.
+Considering a line with positive slope, if the slope is less than or equal to 1, we sample at unit x intervals (dx=1) and compute successive y values as
+
+yk+1=yk+m
+xk+1=xk+1
+Subscript k takes integer values starting from 0, for the 1st point and increases by 1 until endpoint is reached.
+y value is rounded off to nearest integer to correspond to a screen pixel.
+For lines with slope greater than 1, we reverse the role of x and y i.e. we sample at dy=1 and calculate consecutive x values as
+
+xk+1=xk+1m
+yk+1=yk+1
+Similar calculations are carried out to determine pixel positions along a line with negative slope. Thus, if the absolute value of the slope is less than 1, we set dx=1 if xstart<xend i.e. the starting extreme point is at the left.
+
+
+== Program ==
+DDA algorithm program in C++:

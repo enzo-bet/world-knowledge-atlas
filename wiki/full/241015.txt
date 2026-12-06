@@ -1,0 +1,103 @@
+The Jacobi symbol is a generalization of the Legendre symbol. Introduced by Jacobi in 1837, it is of theoretical interest in modular arithmetic and other branches of number theory, but its main use is in computational number theory, especially primality testing and integer factorization; these in turn are important in cryptography.
+
+
+== Definition ==
+For any integer a and any positive odd integer n, the Jacobi symbol (⁠a/n⁠) is defined as the product of the Legendre symbols corresponding to the prime factors of n:
+(an):=(ap1)α1(ap2)α2⋯(apk)αk,
+where
+n=p1α1p2α2⋯pkαk
+is the prime factorization of n.
+The Legendre symbol (⁠a/p⁠) is defined for all integers a and all odd primes p by
+(ap):={0if a≡0(modp),1if a≢0(modp) and for some integer x:a≡x2(modp),−1if a≢0(modp) and there is no such x.
+Following the normal convention for the empty product, (⁠a/1⁠) = 1.
+When the lower argument is an odd prime, the Jacobi symbol is equal to the Legendre symbol.
+
+
+== Table of values ==
+The following is a table of values of Jacobi symbol (⁠a/n⁠) with n ≤ 59, a ≤ 30, n odd.
+
+
+== Properties ==
+The following facts, even the reciprocity laws, are straightforward deductions from the definition of the Jacobi symbol and the corresponding properties of the Legendre symbol.
+The Jacobi symbol is defined only when the upper argument ("numerator") is an integer and the lower argument ("denominator") is a positive odd integer.
+
+If n is (an odd) prime, then the Jacobi symbol (⁠a/n⁠) is equal to (and written the same as) the corresponding Legendre symbol.
+If a ≡ b  (mod n), then (an)=(bn)=(a±k⋅nn).
+(an)={0if gcd⁡(a,n)≠1,±1if gcd⁡(a,n)=1.
+
+If either the top or bottom argument is fixed, the Jacobi symbol is a completely multiplicative function in the remaining argument:
+
+(abn)=(an)(bn), so (a2n)=(an)2=+1 or 0.
+(amn)=(am)(an), so (an2)=(an)2=+1 or 0.
+
+The law of quadratic reciprocity: if m and n are odd positive coprime integers, then
+
+(mn)(nm)=(−1)m−12⋅n−12={+1if n≡1 or m≡1(mod4),−1if n≡m≡3(mod4). 
+
+and its supplements
+
+(1n)=(n1)=+1.
+(−1n)=(−1)n−12={+1if n≡1(mod4),−1if n≡3(mod4).
+(2n)=(−1)n2−18={+1if n≡1,7(mod8),−1if n≡3,5(mod8).
+
+Combining properties 4 and 9 gives:
+
+(2an)=(2n)(an)={−(an)if n≡1,7(mod8),−(an)if n≡3,5(mod8).
+
+Combining properties 2, 6 and 10 gives:
+
+If n ≡ m  (mod 4a), then (an)=(am)=(an+4k|a|).
+(an+2|a|)=(an)(−1)a(a−1)2={−(an)if a≡0,1(mod4),−(an)if a≡2,3(mod4).
+
+Like the Legendre symbol:
+
+If (⁠a/n⁠) = −1 then a is a quadratic nonresidue modulo n.
+If a is a quadratic residue modulo n and gcd(a,n) = 1, then (⁠a/n⁠) = +1.
+But, unlike the Legendre symbol:
+
+If (⁠a/n⁠) = +1 then a may or may not be a quadratic residue modulo n.
+If a is a quadratic nonresidue modulo n, then (⁠a/n⁠) may be −1 or +1.
+This is because for a to be a quadratic residue modulo n, it has to be a quadratic residue modulo every prime factor of n. However, the Jacobi symbol equals +1 if, for example, a is a non-residue modulo exactly two of the prime factors of n. 
+Although the Jacobi symbol cannot be uniformly interpreted in terms of squares and non-squares, it can be uniformly interpreted as the sign of a permutation by Zolotarev's lemma.
+The Jacobi symbol (⁠a/n⁠) is a Dirichlet character to the modulus n.
+
+
+== Calculating the Jacobi symbol ==
+The above formulas lead to an efficient O(log a log b) algorithm for calculating the Jacobi symbol, analogous to the Euclidean algorithm for finding the gcd of two numbers. (This should not be surprising in light of rule 2.)
+
+Reduce the "numerator" modulo the "denominator" using rule 2.
+Extract any even "numerator" using rule 10.
+If the "numerator" is 1, rules 3 and 4 give a result of 1. If the "numerator" and "denominator" are not coprime, rule 3 gives a result of 0.
+Otherwise, the "numerator" and "denominator" are now odd positive coprime integers, so we can flip the symbol using rule 6, then return to step 1.
+In addition to the codes below, Riesel has it in Pascal. The below implementations can be straightforwardly translated to any language with integer operations.
+
+
+=== Implementation in Lua ===
+
+(Lua uses a 64-bit signed integer type.)
+
+
+=== Implementation in C/C++ ===
+
+(The signed int type is only necessary on the return value; all other values may be instead unsigned integers.)
+
+
+== Primality testing ==
+
+
+=== Euler's criterion ===
+There is another way the Jacobi and Legendre symbols differ. If the Euler's criterion formula is used modulo a composite number, the result may or may not be the value of the Jacobi symbol, and in fact may not even be −1 or 1. For example,
+(1945)=1 and 1945−12≡1(mod45).(821)=−1 but 821−12≡1(mod21).(521)=1 but 521−12≡16(mod21).
+So if it is unknown whether a number n is prime or composite, we can pick a random number a, calculate the Jacobi symbol (⁠a/n⁠) and compare it with Euler's formula; if they differ modulo n, then n is composite; if they have the same residue modulo n for many different values of a, then n is "probably prime".
+This is the basis for the probabilistic Solovay–Strassen primality test and refinements such as the Miller-Rabin and Baillie–PSW primality tests.
+
+
+=== Lucas-Lehmer test ===
+As an indirect use, it is possible to use it as an error detection routine during the execution of the Lucas–Lehmer primality test which, even on modern computer hardware, can take weeks to complete when processing Mersenne numbers over 2136,279,841−1 (the largest known Mersenne prime as of October 2024). In nominal cases, the Jacobi symbol:
+(si−2Mp)=−1i≠0
+This also holds for the final residue sp−2 and hence can be used as a verification of probable validity. However, if an error occurs in the hardware, there is a 50% chance that the result will become 0 or 1 instead, and won't change with subsequent terms of s (unless another error occurs and changes it back to −1).
+
+
+=== Lucas and quadratic Frobenius tests ===
+The first step in the Lucas and quadratic Frobenius probable prime tests is finding a quadratic non-residue D modulo n by testing different candidates until (⁠D/n⁠) = −1.  (This is to construct a quadratic extension ring ℤ/nℤ[D] which will be the Galois field 𝔽n2 if n is prime.)
+As D is normally a small integer, properties 11 and 12 above are useful, as they allow an immediate reduction from the multiple-precision size of n to the single-word size of D, after which a single-word Jacobi symbol computation can be used.

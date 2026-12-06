@@ -1,0 +1,35 @@
+In mathematics, the Cauchy condensation test, named after Augustin-Louis Cauchy, is a standard convergence test for infinite series. For a non-increasing sequence f(n) of non-negative real numbers, the series ∑n=1∞f(n) converges if and only if the "condensed" series ∑n=0∞2nf(2n) converges. Moreover, if they converge, the sum of the condensed series is no more than twice as large as the sum of the original.
+
+
+== Estimate ==
+The Cauchy condensation test follows from the stronger estimate,
+∑n=1∞f(n)≤∑n=0∞2nf(2n)≤ 2∑n=1∞f(n),
+which should be understood as an inequality of extended real numbers. The essential thrust of a proof follows, patterned after Oresme's proof of the divergence of the harmonic series.
+To see the first inequality, the terms of the original series are rebracketed into runs whose lengths are powers of two, and then each run is bounded above by replacing each term by the largest term in that run. That term is always the first one, since by assumption the terms are non-increasing.
+∑n=1∞f(n)=f(1)+f(2)+f(3)+f(4)+f(5)+f(6)+f(7)+⋯=f(1)+(f(2)+f(3))+(f(4)+f(5)+f(6)+f(7))+⋯≤f(1)+(f(2)+f(2))+(f(4)+f(4)+f(4)+f(4))+⋯=f(1)+2f(2)+4f(4)+⋯=∑n=0∞2nf(2n)
+To see the second inequality, these two series are again rebracketed into runs of power of two length, but "offset" as shown below, so that the run of 2∑n=1∞f(n) which begins with f(2n) lines up with the end of the run of ∑n=0∞2nf(2n) which ends with f(2n), so that the former stays always "ahead" of the latter.
+∑n=0∞2nf(2n)=f(1)+(f(2)+f(2))+(f(4)+f(4)+f(4)+f(4))+⋯=(f(1)+f(2))+(f(2)+f(4)+f(4)+f(4))+⋯≤(f(1)+f(1))+(f(2)+f(2))+(f(3)+f(3))+⋯=2∑n=1∞f(n)
+
+
+== Analogy with Integral Comparison ==
+The condensation transformation f(n)→2nf(2n) recalls the integral variable substitution x→ex yielding f(x)dx→exf(ex)dx.
+The integral test for convergence gives us, in the case of monotone f, that ∑n=1∞f(n) converges if and only if ∫1∞f(x)dx converges. The substitution x=2u yields the integral log⁡2 ∫0∞2uf(2u)du. If we also have that the function u↦2uf(2u) is monotone, the integral test applies and gives the convergence of the condensed series∑n=0∞2nf(2n).
+
+
+== Examples ==
+The test can be useful for series where n appears as in a denominator in f. For the most basic example of this sort, the harmonic series ∑n=1∞1/n is transformed into the series ∑1, which clearly diverges.
+For a more complex example, take
+f(n):=n−a(log⁡n)−b(log⁡log⁡n)−c.
+Here the series definitely converges for a > 1, and diverges for a < 1. When a = 1, the condensation transformation gives the Bertrand series
+∑n−b(log⁡n)−c.
+The logarithms "shift to the left". So when a = 1, we have convergence for b > 1, divergence for b < 1. When b = 1 the value of c enters.
+This result readily generalizes: the condensation test, applied repeatedly, can be used to show that for k=1,2,3,…, the generalized Bertrand series ∑n≥N1n⋅log⁡n⋅log⁡log⁡n⋯log∘(k−1)n⋅(log∘kn)α(N=⌊exp∘k(0)⌋+1) converges for α>1 and diverges for 0<α≤1.  Here f∘m denotes the mth iterate of a function f, so that f∘m(x):={f(f∘(m−1)(x)),m=1,2,3,…;x,m=0.
+The lower limit of the sum, N, was chosen so that all terms of the series are positive.  Notably, these series provide examples of infinite sums that converge or diverge arbitrarily slowly.  For instance, in the case of k=2 and α=1, the partial sum exceeds 10 only after 1010100(a googolplex) terms; yet the series diverges nevertheless.
+
+
+== Schlömilch's generalization ==
+A generalization of the condensation test was given by Oskar Schlömilch. Let u(n) be a strictly increasing sequence of positive integers such that the ratio of successive differences is bounded: there is a positive real number N, for which
+Δu(n)Δu(n−1) = u(n+1)−u(n)u(n)−u(n−1) < N  for all n.
+Then, provided that f(n) meets the same preconditions as in Cauchy's convergence test, the convergence of the series ∑n=1∞f(n) is equivalent to the convergence of
+∑n=0∞Δu(n)f(u(n)) = ∑n=0∞(u(n+1)−u(n))f(u(n)).
+Taking u(n)=2n so that Δu(n)=u(n+1)−u(n)=2n, the Cauchy condensation test emerges as a special case.

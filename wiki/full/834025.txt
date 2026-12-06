@@ -1,0 +1,64 @@
+In mathematics, the Cauchy integral theorem (also known as the Cauchy–Goursat theorem) in complex analysis, named after Augustin-Louis Cauchy (and Édouard Goursat), is an important statement about line integrals for holomorphic functions in the complex plane. Essentially, it says that if f(z) is holomorphic in a simply connected domain ⁠Ω⁠, then for any simple closed contour C in ⁠Ω⁠, that contour integral is zero. 
+∫Cf(z)dz=0.
+
+
+== Statement ==
+
+
+=== Fundamental theorem for complex line integrals ===
+If ⁠f(z)⁠ is a holomorphic function on an open region ⁠U⁠, and γ is a curve in ⁠U⁠ from z0 to z1 then,
+∫γf′(z)dz=f(z1)−f(z0).
+Also, when ⁠f(z)⁠ has a single-valued antiderivative in an open region ⁠U⁠, then the path integral ⁠∫γf(z)dz⁠ is path independent for all paths in ⁠U⁠.
+
+
+==== Formulation on simply connected regions ====
+Let U⊆ℂ be a simply connected open set, and let f:U→ℂ be a holomorphic function. Let γ:[a,b]→U be a smooth closed curve. Then:
+∫γf(z)dz=0.
+(The condition that U be simply connected means that U has no "holes", or in other words, that the fundamental group of U is trivial.)
+
+
+==== General formulation ====
+Let U⊆ℂ be an open set, and let f:U→ℂ be a holomorphic function. Let γ:[a,b]→U be a smooth closed curve. If γ is homotopic to a constant curve, then:
+∫γf(z)dz=0, where ⁠z∈U⁠.
+(Recall that a curve is homotopic to a constant curve if there exists a smooth homotopy (within U) from the curve to the constant curve. Intuitively, this means that one can shrink the curve into a point without exiting the space.) The first version is a special case of this because on a simply connected set, every closed curve is homotopic to a constant curve.
+
+
+==== Main example ====
+In both cases, it is important to remember that the curve γ does not surround any "holes" in the domain, or else the theorem does not apply. A famous example is the following curve: 
+γ(t)=eitt∈[0,2π],
+which traces out the unit circle. Here the following integral:
+∫γ1zdz=2πi≠0,
+is nonzero. The Cauchy integral theorem does not apply here since f(z)=1/z is not defined at ⁠z=0⁠. Intuitively, γ surrounds a "hole" in the domain of ⁠f⁠, so γ cannot be shrunk to a point without exiting the space. Thus, the theorem does not apply.
+
+
+== Discussion ==
+As Édouard Goursat showed, Cauchy's integral theorem can be proven assuming only that the complex derivative f′(z) exists everywhere in ⁠U⁠. This is significant because one can then prove Cauchy's integral formula for these functions, and from that deduce these functions are infinitely differentiable.
+The condition that U be simply connected means that U has no "holes" or, in homotopy terms, that the fundamental group of U is trivial; for instance, every open disk ⁠Uz0={z:|z−z0|<r}⁠, for ⁠z0∈ℂ⁠, qualifies. The condition is crucial; consider
+γ(t)=eitt∈[0,2π]
+which traces out the unit circle, and then the path integral
+∮γ1zdz=∫02π1eit(ieitdt)=∫02πidt=2πi
+is nonzero; the Cauchy integral theorem does not apply here since f(z)=1/z is not defined (and is certainly not holomorphic) at ⁠z=0⁠.
+One important consequence of the theorem is that path integrals of holomorphic functions on simply connected domains can be computed in a manner familiar from the fundamental theorem of calculus: let U be a simply connected open subset of ⁠ℂ⁠, let f:U→ℂ be a holomorphic function, and let γ be a piecewise continuously differentiable path in U with start point a and end point ⁠b⁠. If F is a complex antiderivative of ⁠f⁠, then
+∫γf(z)dz=F(b)−F(a).
+The Cauchy integral theorem is valid with a weaker hypothesis than given above, e.g. given ⁠U⁠, a simply connected open subset of ⁠ℂ⁠, we can weaken the assumptions to f being holomorphic on U and continuous on U‾ and γ a rectifiable simple loop in ⁠U‾⁠.
+The Cauchy integral theorem leads to Cauchy's integral formula and the residue theorem.
+
+
+== Proof ==
+If one assumes that the partial derivatives of a holomorphic function are continuous, the Cauchy integral theorem can be proven as a direct consequence of Green's theorem and the fact that the real and imaginary parts of f=u+iv must satisfy the Cauchy–Riemann equations in the region bounded by ⁠γ⁠, and moreover in the open neighborhood U of this region. Cauchy provided this proof, but it was later proven by Goursat without requiring techniques from vector calculus, or the continuity of partial derivatives.
+We can break the integrand ⁠f⁠, as well as the differential dz into their real and imaginary components:
+f=u+iv
+dz=dx+idy
+In this case we have
+∮γf(z)dz=∮γ(u+iv)(dx+idy)=∮γ(udx−vdy)+i∮γ(vdx+udy)
+By Green's theorem, we may then replace the integrals around the closed contour γ with an area integral throughout the domain D that is enclosed by γ as follows:
+∮γ(udx−vdy)=∬D(−∂v∂x−∂u∂y)dxdy
+∮γ(vdx+udy)=∬D(∂u∂x−∂v∂y)dxdy
+But as the real and imaginary parts of a function holomorphic in the domain ⁠D⁠, u and v must satisfy the Cauchy–Riemann equations there:
+∂u∂x=∂v∂y
+∂u∂y=−∂v∂x
+We therefore find that both integrands (and hence their integrals) are zero:
+∬D(−∂v∂x−∂u∂y)dxdy=∬D(∂u∂y−∂u∂y)dxdy=0
+∬D(∂u∂x−∂v∂y)dxdy=∬D(∂u∂x−∂u∂x)dxdy=0
+This gives the desired result
+∮γf(z)dz=0.

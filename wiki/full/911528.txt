@@ -1,0 +1,51 @@
+In mathematics, the Lindelöf hypothesis is a statement that was originally conjectured by Finnish mathematician Ernst Leonard Lindelöf about the rate of growth of the Riemann zeta function on the critical line. The statement is implied by the Riemann hypothesis. It asserts that for any ε > 0,
+ζ(12+it)=O(tε)
+as t tends to infinity, where the expression on the right side is in big O notation. Since ε can be replaced by a smaller value, it is also equivalent to the statement that for any positive ε,
+ζ(12+it)=o(tε).
+
+
+== The μ function ==
+If σ is real, then μ(σ) is defined to be the infimum of all real numbers a such that ζ(σ + iT ) = O(T a). It is trivial to check that μ(σ) = 0 for σ > 1, and the functional equation of the zeta function implies that μ(σ) = μ(1 − σ) − σ + 1/2. The Phragmén–Lindelöf theorem implies that μ is a convex function. The Lindelöf hypothesis states μ(1/2) = 0, which together with the above properties of μ implies that μ(σ) is 0 for σ ≥ 1/2 and 1/2 − σ for σ ≤ 1/2.
+Lindelöf's convexity result together with μ(1) = 0 and μ(0) = 1/2 implies that 0 ≤ μ(1/2) ≤ 1/4. The upper bound of 1/4 was lowered by Hardy and Littlewood to 1/6 by applying Weyl's method of estimating exponential sums to the approximate functional equation. It was subsequently lowered to slightly less than 1/6 by several authors, as in the following table.
+
+
+== Connection to the Riemann hypothesis ==
+In the early 20th century, Backlund showed that the Lindelöf hypothesis is equivalent to the following statement about the zeros of the zeta function: for every ε > 0, the number of zeros with real part at least 1/2 + ε and imaginary part between T and T + 1 is o(log(T)) as T tends to infinity. The Riemann hypothesis implies that there are no zeros at all in this region and so implies the Lindelöf hypothesis.
+
+
+== Means of powers (or moments) of the zeta function ==
+The Lindelöf hypothesis is equivalent to the statement that
+1T∫0T|ζ(1/2+it)|2kdt=O(Tε)
+for all positive integers k and all positive real numbers ε. Prior to the proof of the Riemann hypothesis, this has been proved only for k = 1 or 2.
+There is a much more precise conjecture about the asymptotic behavior of the integral: it is believed that
+∫0T|ζ(1/2+it)|2kdt=T∑j=0k2ck,jlog⁡(T)k2−j+o(T)
+for some constants ck, j. This has been proved by Littlewood for k = 1 and by Heath-Brown for k = 2 
+(extending a result of Ingham who found the leading term).
+Conrey and Ghosh suggested the value 
+429!∏p((1−p−1)4(1+4p−1+p−2)) 
+for the leading coefficient when k is 3, and Keating and Snaith used random matrix theory to suggest some conjectures for the values of the coefficients for higher k. The leading coefficients are conjectured to be the product of an elementary factor, a certain product over primes, and the number of n × n Young tableaux given by the sequence
+
+1, 1, 2, 42, 24024, 701149020, ... (sequence A039622 in the OEIS).
+
+
+== Other consequences ==
+Denoting by pn the n-th prime number, let gn=pn+1−pn. A result by Albert Ingham shows that the Lindelöf hypothesis implies that, for any ε > 0,
+gn≪pn1/2+ε
+if n is sufficiently large.
+A prime gap conjecture stronger than Ingham's result is Cramér's conjecture, which asserts that 
+gn=O((log⁡pn)2).
+
+
+=== The density hypothesis ===
+
+The density hypothesis says that N(σ,T)≤N2(1−σ)+ϵ, where N(σ,T) denote the number of zeros ρ of ζ(s)with ℜ(s)≥σ and |ℑ(s)|≤T, and it would follow from the Lindelöf hypothesis.
+More generally let N(σ,T)≤NA(σ)(1−σ)+ϵ then it is known that this bound roughly correspond to asymptotics for primes in short intervals of length x1−1/A(σ).
+Ingham showed that AI(σ)=32−σ in 1940, Huxley that AH(σ)=33σ−1 in 1971,  and Guth and Maynard that AGM(σ)=155σ+3 in 2024 (preprint) and these coincide on 
+σI,GM=7/10<σH,GM=8/10<σI,H=3/4.
+Therefore the latest work of Guth and Maynard gives the closest known value to σ=1/2 (as expected from the Riemann hypothesis) and improves the bound to N(σ,T)≤N3013(1−σ)+ϵ or equivalently the asymptotics to x17/30.
+In theory, improvements to Baker, Harman, and Pintz estimates for the Legendre conjecture and better Siegel-zero-free regions could also be expected, among others.
+
+
+== L-functions ==
+The Riemann zeta function belongs to a more general family of functions called L-functions.
+In 2010, new methods to obtain sub-convexity estimates for L-functions in the PGL(2) case were given by Joseph Bernstein and Andre Reznikov and in the GL(1) and GL(2) case by Akshay Venkatesh and Philippe Michel and in 2021 for the GL(n) case by Paul Nelson.

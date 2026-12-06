@@ -1,0 +1,16 @@
+According to van der Waals, the theorem of corresponding states (or principle/law of corresponding states) indicates that all fluids, when compared at the same reduced temperature and reduced pressure, have approximately the same compressibility factor and all deviate from ideal gas behavior to about the same degree.
+Material constants that vary for each type of material are eliminated, in a recast reduced form of a constitutive equation. The reduced variables are defined in terms of critical variables.
+The principle originated with the work of Johannes Diderik van der Waals in about 1873 when he used the critical temperature and critical pressure to derive a universal property of all fluids that follow the van der Waals equation of state. It predicts a value of 3/8=0.375 that is found to be an overestimate when compared to real gases.  
+Edward A. Guggenheim used the phrase "Principle of Corresponding States" in an oft-cited paper to describe the phenomenon where different systems have very similar behaviors when near a critical point. 
+There are many examples of non-ideal gas models which satisfy this theorem, such as the van der Waals model, the Dieterici model, and so on, that can be found on the page on real gases. 
+
+
+== Compressibility factor at the critical point ==
+The compressibility factor at the critical point, which is defined as Zc=PcvcμRTc, where the subscript c indicates physical quantities measured at the critical point, is predicted to be a constant independent of substance by many equations of state.
+The table below for a selection of gases uses the following conventions:
+
+Tc: critical temperature [K]
+Pc: critical pressure [Pa]
+vc: critical specific volume [m3⋅kg−1]
+R: gas constant (8.314 J⋅K−1⋅mol−1)
+μ: Molar mass [kg⋅mol−1]

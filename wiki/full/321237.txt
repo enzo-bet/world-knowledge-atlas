@@ -1,0 +1,114 @@
+In vector calculus, Green's theorem relates a line integral around a simple closed curve C to a double integral over the plane region D (surface in ℝ2) bounded by C. It is the two-dimensional special case of Stokes' theorem (surface in ℝ3). In one dimension, it is equivalent to the fundamental theorem of calculus. In two dimensions, it is equivalent to the divergence theorem.
+It is named after mathematical physicist George Green.
+
+
+== Theorem ==
+Let C be a positively oriented, piecewise smooth, simple closed curve in a plane, and let D be the region bounded by C. If L and M are functions of (x, y) defined on an open region containing D and have continuous partial derivatives there, then
+∮C(Ldx+Mdy)=∬D(∂M∂x−∂L∂y)dA
+where the path of integration along C is counterclockwise.
+
+
+== Application ==
+Green's theorem in the plane relates line integrals around a simple closed curve to double integrals over the regions it encloses. It has two equivalent forms: the circulation form, which says the tangential line integral of a vector field 𝐅=(P,Q) around a positively oriented simple closed curve C equals the double integral of the scalar curl ∂Q∂x−∂P∂y over the region D bounded by C; and the flux (divergence) form, which says that the normal line integral of 𝐅 around C equals the double integral of the divergence ∇⋅𝐅 over D. In applications, the circulation form is used for two-dimensional circulation and rotational flow calculations, while the flux form measures the net outflow across a closed boundary. Green's theorem also yields practical boundary-integral formulas for the area and centroid of a plane region.
+
+
+== Proof when D is a simple region ==
+
+The following is a proof of half of the theorem for the simplified area D, a type I region where C1 and C3 are curves connected by vertical lines (possibly of zero length). A similar proof exists for the other half of the theorem when D is a type II region where C2 and C4 are curves connected by horizontal lines (again, possibly of zero length). Putting these two parts together, the theorem is thus proven for regions of type III (defined as regions which are both type I and type II). The general case can then be deduced from this special case by decomposing D into a set of type III regions.
+If it can be shown that
+
+and
+
+are true, then Green's theorem follows immediately for the region D. We can prove (1) easily for regions of type I, and (2) for regions of type II. Green's theorem then follows for regions of type III.
+Assume region D is a type I region and can thus be characterized, as pictured on the right, by
+D={(x,y)∣a≤x≤b,g1(x)≤y≤g2(x)}
+where g1 and g2 are continuous functions on [a,b]. Compute the double integral in (1):
+
+Now compute the line integral in (1). C can be rewritten as the union of four curves: C1,C2,C3,C4.
+With C1, use the parametric equations: x=x,y=g1(x),a≤x≤b. Then
+∫C1L(x,y)dx=∫abL(x,g1(x))dx.
+With C3, use the parametric equations: x=x,y=g2(x),a≤x≤b. Then
+∫C3L(x,y)dx=∫baL(x,y)dx=−∫abL(x,g2(x))dx.
+The integral over C3 is negated because it goes in the negative direction from b to a, as C is oriented positively (anticlockwise). On C2 and C4, x remains constant, meaning
+∫C4L(x,y)dx=∫C2L(x,y)dx=0.
+Therefore,
+
+Combining (3) with (4), we get (1) for regions of type I. A similar treatment using the same endpoints yields (2) for regions of type II. Putting the two together, we get the result for regions of type III.
+
+
+== Proof for rectifiable Jordan curves ==
+We are going to prove the following
+
+We need the following lemmas whose proofs can be found in:
+
+Now we are in position to prove the theorem:
+Proof of Theorem. Let ε be an arbitrary positive real number. By continuity of A, B and compactness of R‾, given ε>0, there exists 0<δ<1 such that whenever two points of R‾ are less than 22δ apart, their images under A,B are less than ε apart. For this δ, consider the decomposition given by the previous Lemma. We have
+∫ΓAdx+Bdy=∑i=1k∫ΓiAdx+Bdy+∑i=k+1s∫ΓiAdx+Bdy.
+Put φ:=D1B−D2A.
+For each i∈{1,…,k}, the curve Γi is a positively oriented square, for which Green's formula holds. Hence
+∑i=1k∫ΓiAdx+Bdy=∑i=1k∫Riφ=∫⋃i=1kRiφ.
+Every point of a border region is at a distance no greater than 22δ from Γ. Thus, if K is the union of all border regions, then K⊂ΔΓ(22δ); hence c(K)≤c‾ΔΓ(22δ)≤42δ+8πδ2, by Lemma 2. Notice that
+∫Rφ−∫⋃i=1kRiφ=∫Kφ.
+This yields
+|∑i=1k∫ΓiAdx+Bdy−∫Rφ|≤Mδ(1+π2δ) for some M>0.
+We may as well choose δ so that the RHS of the last inequality is <ε.
+The remark in the beginning of this proof implies that the oscillations of A and B on every border region is at most ε. We have
+|∑i=k+1s∫ΓiAdx+Bdy|≤12ε∑i=k+1sΛi.
+By Lemma 1(iii),
+∑i=k+1sΛi≤Λ+(4δ)4(Λδ+1)≤17Λ+16.
+Combining these, we finally get
+|∫ΓAdx+Bdy−∫Rφ|<Cε,
+for some C>0. Since this is true for every ε>0, we are done.
+
+
+== Validity under different hypotheses ==
+The hypothesis of the last theorem are not the only ones under which Green's formula is true. Another common set of conditions is the following:
+The functions A,B:R‾→ℝ are still assumed to be continuous. However, we now require them to be Fréchet-differentiable at every point of R. This implies the existence of all directional derivatives, in particular DeiA=:DiA,DeiB=:DiB,i=1,2, where, as usual, (e1,e2) is the canonical ordered basis of ℝ2. In addition, we require the function D1B−D2A to be Riemann-integrable over R.
+As a corollary of this, we get the Cauchy Integral Theorem for rectifiable Jordan curves:
+
+
+== Multiply-connected regions ==
+Theorem. Let Γ0,Γ1,…,Γn be positively oriented rectifiable Jordan curves in ℝ2 satisfying
+Γi⊂R0,if 1≤i≤nΓi⊂ℝ2∖R‾j,if 1≤i,j≤n and i≠j,
+where Ri is the inner region of Γi. Let
+D=R0∖(R‾1∪R‾2∪⋯∪R‾n).
+Suppose p:D‾→ℝ and q:D‾→ℝ are continuous functions whose restriction to D is Fréchet-differentiable. If the function
+(x,y)⟼∂q∂e1(x,y)−∂p∂e2(x,y)
+is Riemann-integrable over D, then
+∫Γ0p(x,y)dx+q(x,y)dy−∑i=1n∫Γip(x,y)dx+q(x,y)dy=∫D{∂q∂e1(x,y)−∂p∂e2(x,y)}d(x,y).
+
+
+== Relationship to Stokes' theorem ==
+Green's theorem is a special case of the Kelvin–Stokes theorem, when applied to a region in the xy-plane.
+We can augment the two-dimensional field into a three-dimensional field with a z component that is always 0. Write F for the vector-valued function 𝐅=(L,M,0). Start with the left side of Green's theorem:
+∮C(Ldx+Mdy)=∮C(L,M,0)⋅(dx,dy,dz)=∮C𝐅⋅d𝐫.
+The Kelvin–Stokes theorem:
+∮C𝐅⋅d𝐫=∬S∇×𝐅⋅𝐧̂dS.
+The surface S is just the region in the plane D, with the unit normal 𝐧̂ defined (by convention) to have a positive z component in order to match the "positive orientation" definitions for both theorems.
+The expression inside the integral becomes
+∇×𝐅⋅𝐧̂=[(∂0∂y−∂M∂z)𝐢+(∂L∂z−∂0∂x)𝐣+(∂M∂x−∂L∂y)𝐤]⋅𝐤=(∂M∂x−∂L∂y).
+Thus we get the right side of Green's theorem
+∬S∇×𝐅⋅𝐧̂dS=∬D(∂M∂x−∂L∂y)dA.
+Green's theorem is also a straightforward result of the general Stokes' theorem using differential forms and exterior derivatives:
+∮CLdx+Mdy=∮∂Dω=∫Ddω=∫D∂L∂ydy∧dx+∂M∂xdx∧dy=∬D(∂M∂x−∂L∂y)dxdy.
+
+
+== Relationship to the divergence theorem ==
+Considering only two-dimensional vector fields, Green's theorem is equivalent to the two-dimensional version of the divergence theorem:
+∬D(∇⋅𝐅)dA=∮C𝐅⋅𝐧̂ds,
+where ∇⋅𝐅 is the divergence on the two-dimensional vector field 𝐅, and 𝐧̂ is the outward-pointing unit normal vector on the boundary.
+To see this, consider the unit normal 𝐧̂ in the right side of the equation. Since in Green's theorem d𝐫=(dx,dy) is a vector pointing tangential along the curve, and the curve C is the positively oriented (i.e. anticlockwise) curve along the boundary, an outward normal would be a vector which points 90° to the right of this; one choice would be (dy,−dx). The length of this vector is dx2+dy2=ds. So (dy,−dx)=𝐧̂ds.
+Start with the left side of Green's theorem:
+∮C(Ldx+Mdy)=∮C(M,−L)⋅(dy,−dx)=∮C(M,−L)⋅𝐧̂ds.
+Applying the two-dimensional divergence theorem with 𝐅=(M,−L), we get the right side of Green's theorem:
+∮C(M,−L)⋅𝐧̂ds=∬D(∇⋅(M,−L))dA=∬D(∂M∂x−∂L∂y)dA.
+
+
+== Area calculation ==
+Green's theorem can be used to compute area by line integral. The area of a planar region D is given byA=∬DdA.
+Choose L and M such that ∂M∂x−∂L∂y=1. The area is given byA=∮C(Ldx+Mdy).
+Possible formulas for the area of D includeA=∮Cxdy=−∮Cydx=12∮C(−ydx+xdy).
+
+
+== History ==
+William Thomson (Lord Kelvin) named this theorem after George Green, who stated a similar result in an 1828 paper titled An Essay on the Application of Mathematical Analysis to the Theories of Electricity and Magnetism, which was almost forgotten until Thomson rediscovered it in 1845. In 1846, Augustin-Louis Cauchy published a paper stating Green's theorem as the penultimate sentence. A proof of the theorem was finally provided in 1851 by Bernhard Riemann in his doctoral dissertation.

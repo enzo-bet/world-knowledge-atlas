@@ -1,0 +1,60 @@
+In Euclidean geometry, the right triangle altitude theorem or geometric mean theorem is a relation between the altitude on the hypotenuse in a right triangle and the two line segments it creates on the hypotenuse. It states that the geometric mean of those two segments equals the altitude.
+
+
+== Theorem and its converse ==
+
+If h denotes the altitude in a right triangle and p and q the segments on the hypotenuse then the theorem can be stated as:
+h=pq
+or in term of areas:
+h2=pq.
+The converse statement is true as well. Any triangle, in which the altitude equals the geometric mean of the two line segments created by it, is a right triangle.
+The theorem can also be thought of as a special case of the intersecting chords theorem for a circle, since the converse of Thales' theorem ensures that the hypotenuse of the right angled triangle is the diameter of its circumcircle.
+
+
+== Applications ==
+
+The formulation in terms of areas yields a method to square a rectangle with ruler and compass, that is to construct a square of equal area to a given rectangle. For such a rectangle with sides p and q we denote its top left vertex with D (see § Proof based on similarity, below, for a graphic of the construction). Now we extend the segment q to its left by p (using arc AE centered on D) and draw a half circle with endpoints A and B with the new segment p + q as its diameter. Then we erect a perpendicular line to the diameter in D that intersects the half circle in C. Due to Thales' theorem C and the diameter form a right triangle with the line segment DC as its altitude, hence DC is the side of a square with the area of the rectangle. The method also allows for the construction of square roots (see constructible number), since starting with a rectangle that has a width of 1 the constructed square will have a side length that equals the square root of the rectangle's length.
+Another application of this theorem provides a geometrical proof of the AM–GM inequality in the case of two numbers, since the half-circle's radius is the arithmetic mean of p and q. This radius can be drawn parallel to the geometric mean constructed as above, which shows that geometric mean is always smaller or equal to the radius, and yields the inequality.
+
+
+== History ==
+The theorem is usually attributed to Euclid (ca. 360–280 BC), who stated it as a corollary to proposition 8 in book VI of his Elements. In proposition 14 of book II Euclid gives a method for squaring a rectangle, which essentially matches the method given here. Euclid however provides a different slightly more complicated proof for the correctness of the construction rather than relying on the geometric mean theorem.
+
+
+== Proofs ==
+
+
+=== Proof based on similarity ===
+
+
+==== Proof of theorem ====
+The triangles △ADC , △BCD  are similar, since:
+
+consider triangles △ABC, △ACD ; here we have ∠ACB=∠ADC=90∘,∠BAC=∠CAD; therefore by the AA postulate △ABC∼△ACD.
+further, consider triangles △ABC, △BCD ; here we have ∠ACB=∠BDC=90∘,∠ABC=∠CBD; therefore by the AA postulate △ABC∼△BCD.
+Therefore, both triangles △ACD, △BCD are similar to △ABC and themselves, i.e. △ACD∼△ABC∼△BCD.
+Because of the similarity we get the following equality of ratios and its algebraic rearrangement yields the theorem:
+hp=qh⟺h2=pq⟺h=pq(h,p,q>0)
+
+
+==== Proof of converse ====
+For the converse we have a triangle △ABC in which h2 = pq holds and need to show that the angle at C is a right angle. Now because of h2 = pq we also have hp=qh. Together with ∠ADC=∠CDB the triangles △ADC, △BDC have an angle of equal size and have corresponding pairs of legs with the same ratio. This means the triangles are similar, which yields:
+∠ACB=∠ACD+∠DCB=∠ACD+(90∘−∠DBC)=∠ACD+(90∘−∠ACD)=90∘
+
+
+=== Proof based on the Pythagorean theorem ===
+
+In the setting of the geometric mean theorem there are three right triangles △ABC, △ADC and △DBC in which the Pythagorean theorem yields:
+h2=a2−q2h2=b2−p2c2=a2+b2
+Adding the first 2 two equations and then using the third then leads to:
+2h2=a2+b2−p2−q2=c2−p2−q2=(p+q)2−p2−q2=2pq∴ h2=pq,
+which finally yields the formula of the geometric mean theorem.
+
+
+=== Proof based on dissection and rearrangement ===
+
+Dissecting the right triangle along its altitude h yields two similar triangles, which can be augmented and arranged in two alternative ways into a larger right triangle with perpendicular sides of lengths p + h and q + h. One such arrangement requires a square of area h2 to complete it, the other a rectangle of area pq. Since both arrangements yield the same triangle, the areas of the square and the rectangle must be identical.
+
+
+=== Proof based on shear mappings ===
+A square constructed on the altitude can be transformed into a rectangle of equal area with sides p and q with the help of three shear mappings (shear mappings preserve the area):

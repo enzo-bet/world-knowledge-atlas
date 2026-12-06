@@ -1,0 +1,178 @@
+In fluid dynamics, the Hagen–Poiseuille equation, also known as the Hagen–Poiseuille law, Poiseuille law or Poiseuille equation, is a physical law that gives the pressure drop in an incompressible and Newtonian fluid in laminar flow flowing through a long cylindrical pipe of constant cross section. 
+It can be successfully applied to air flow in the airways of the lungs, or the flow through a drinking straw or through a hypodermic needle. It was experimentally derived independently by Jean Léonard Marie Poiseuille in 1838 and Gotthilf Heinrich Ludwig Hagen, and published by Hagen in 1839 and then by Poiseuille in 1840–41 and 1846. The theoretical justification of the Poiseuille law was given by George Stokes in 1845.
+The assumptions of the equation are that the fluid is incompressible and Newtonian; the flow is laminar through a pipe of constant circular cross-section that is substantially longer than its diameter; and there is no acceleration of fluid in the pipe. For velocities and pipe diameters above a threshold, actual fluid flow is not laminar but turbulent, leading to larger pressure drops than calculated by the Hagen–Poiseuille equation.
+Poiseuille's equation describes the pressure drop due to the viscosity of the fluid; other types of pressure drops may still occur in a fluid (see a demonstration here). For example, the pressure needed to drive a viscous fluid up against gravity would contain both that as needed in Poiseuille's law plus that as needed in Bernoulli's equation, such that any point in the flow would have a pressure greater than zero (otherwise no flow would happen).
+Another example is when blood flows into a narrower constriction, its speed will be greater than in a larger diameter (due to continuity of volumetric flow rate), and its pressure will be lower than in a larger diameter (due to Bernoulli's equation). However, the viscosity of blood will cause additional pressure drop along the direction of flow, which is proportional to length traveled (as per Poiseuille's law). Both effects contribute to the actual pressure drop.
+
+
+== Equation ==
+In standard fluid-kinetics notation:
+
+Δp=8μLQπR4=8πμLQA2,
+where
+
+Δp is the pressure difference between the two ends,
+L is the length of pipe,
+μ is the dynamic viscosity,
+Q is the volumetric flow rate,
+R is the pipe radius,
+A is the cross-sectional area of pipe.
+The equation does not hold close to the pipe entrance.
+The equation fails in the limit of low viscosity, wide and/or short pipe. Low viscosity or a wide pipe may result in turbulent flow, making it necessary to use more complex models, such as the Darcy–Weisbach equation. The ratio of length to radius of a pipe should be greater than 1/48 of the Reynolds number for the Hagen–Poiseuille law to be valid. If the pipe is too short, the Hagen–Poiseuille equation may result in unphysically high flow rates; the flow is bounded by Bernoulli's principle, under less restrictive conditions, by
+
+Δp=12ρv‾max2=12ρ(QmaxπR2)2⇒Qmax=πR22Δpρ,
+because it is impossible to have negative (absolute) pressure (not to be confused with gauge pressure) in an incompressible flow.
+
+
+== Relation to the Darcy–Weisbach equation ==
+
+Normally, Hagen–Poiseuille flow implies not just the relation for the pressure drop, above, but also the full solution for the laminar flow profile, which is parabolic. However, the result for the pressure drop can be extended to turbulent flow by inferring an effective turbulent viscosity in the case of turbulent flow, even though the flow profile in turbulent flow is strictly speaking not actually parabolic. In both cases, laminar or turbulent, the pressure drop is related to the stress at the wall, which determines the so-called friction factor. The wall stress can be determined phenomenologically by the Darcy–Weisbach equation in the field of hydraulics, given a relationship for the friction factor in terms of the Reynolds number. In the case of laminar flow, for a circular cross section:
+
+Λ=64Re,Re=ρvdμ,
+where Re is the Reynolds number, ρ is the fluid density, and v is the mean flow velocity, which is half the maximal flow velocity in the case of laminar flow. It proves more useful to define the Reynolds number in terms of the mean flow velocity because this quantity remains well defined even in the case of turbulent flow, whereas the maximal flow velocity may not be, or in any case, it may be difficult to infer. In this form the law approximates the Darcy friction factor, the energy (head) loss factor, friction loss factor or Darcy (friction) factor Λ in the laminar flow at very low velocities in cylindrical tube. The theoretical derivation of a slightly different form of the law was made independently by Wiedman in 1856 and Neumann and E. Hagenbach in 1858 (1859, 1860). Hagenbach was the first who called this law Poiseuille's law.
+The law is also very important in hemorheology and hemodynamics, both fields of physiology.
+Poiseuille's law was later in 1891 extended to turbulent flow by L. R. Wilberforce, based on Hagenbach's work.
+
+
+== Derivation ==
+The Hagen–Poiseuille equation can be derived from the Navier–Stokes equations. The laminar flow through a pipe of uniform (circular) cross-section is known as Hagen–Poiseuille flow. The equations governing the Hagen–Poiseuille flow can be derived directly from the Navier–Stokes momentum equations in 3D cylindrical coordinates (r,θ,x) by making the following set of assumptions:
+
+The flow is steady ( ⁠∂.../∂t⁠ = 0 ).
+The radial and azimuthal components of the fluid velocity are zero ( ur = uθ = 0 ).
+The flow is axisymmetric ( ⁠∂.../∂θ⁠ = 0 ).
+The flow is fully developed ( ⁠∂ux/∂x⁠ = 0 ). Here however, this can be proved via mass conservation, and the above assumptions.
+Then the angular equation in the momentum equations and the continuity equation are identically satisfied. The radial momentum equation reduces to ⁠∂p/∂r⁠ = 0, i.e., the pressure p is a function of the axial coordinate x only. For brevity, use u instead of ux. The axial momentum equation reduces to
+
+1r∂∂r(r∂u∂r)=1μdpdx
+where μ is the dynamic viscosity of the fluid. In the above equation, the left-hand side is only a function of r and the right-hand side term is only a function of x, implying that both terms must be the same constant. Evaluating this constant is straightforward. If we take the length of the pipe to be L and denote the pressure difference between the two ends of the pipe by Δp (high pressure minus low pressure), then the constant is simply
+
+−dpdx=ΔpL=G
+defined such that G is positive. The solution is 
+
+u=−Gr24μ+c1ln⁡r+c2
+Since u needs to be finite at r = 0, c1 = 0. The no slip boundary condition at the pipe wall requires that u = 0 at r = R (radius of the pipe), which yields c2 = ⁠GR2/4μ⁠. Thus we have finally the following parabolic velocity profile:
+
+u=G4μ(R2−r2).
+The maximum velocity occurs at the pipe centerline (r = 0), umax = ⁠GR2/4μ⁠. The average velocity can be obtained by integrating over the pipe cross section,
+
+uavg=1πR2∫0R2πrudr=12umax.
+The easily measurable quantity in experiments is the volumetric flow rate Q = πR2 uavg. Rearrangement of this gives the Hagen–Poiseuille equation
+
+Δp=8μQLπR4.
+
+
+=== Startup of Poiseuille flow in a pipe ===
+When a constant pressure gradient G = −⁠dp/dx⁠ is applied between two ends of a long pipe, the flow will not immediately obtain Poiseuille profile, rather it develops through time and reaches the Poiseuille profile at steady state. The Navier–Stokes equations reduce to
+
+∂u∂t=Gρ+ν(∂2u∂r2+1r∂u∂r)
+with initial and boundary conditions,
+
+u(r,0)=0,u(R,t)=0.
+The velocity distribution is given by
+
+u(r,t)=G4μ(R2−r2)−2GR2μ∑n=1∞1λn3J0(λnr/R)J1(λn)e−λn2νt/R2,J0(λn)=0
+where J0(⁠λnr/R⁠) is the Bessel function of the first kind of order zero and λn are the positive roots of this function and J1(λn) is the Bessel function of the first kind of order one. As t → ∞, Poiseuille solution is recovered.
+
+
+== Poiseuille flow in an annular section ==
+
+If R1 is the inner cylinder radii and R2 is the outer cylinder radii, with constant applied pressure gradient between the two ends G = −⁠dp/dx⁠, the velocity distribution and the volume flux through the annular pipe are
+
+u(r)=G4μ(R12−r2)+G4μ(R22−R12)ln⁡(r/R1)ln⁡(R2/R1),Q=Gπ8μ[R24−R14−(R22−R12)2ln⁡(R2/R1)].
+When R2 = R and R1 tends to zero, the original problem is recovered.
+
+
+== Poiseuille flow in a pipe with an oscillating pressure gradient ==
+Flow through pipes with an oscillating pressure gradient finds applications in blood flow through large arteries. The imposed pressure gradient is given by
+
+∂p∂x=−G−αcos⁡ωt−βsin⁡ωt
+where G, α and β are constants and ω is the frequency. The velocity field is given by
+
+u(r,t)=G4μ(R2−r2)+[αF2+β(F1−1)]cos⁡ωtρω+[βF2−α(F1−1)]sin⁡ωtρω
+where
+
+F1(kr)=ber(kr)ber(kR)+bei(kr)bei(kR)ber2(kR)+bei2(kR),F2(kr)=ber(kr)bei(kR)−bei(kr)ber(kR)ber2(kR)+bei2(kR),
+where ber and bei are the Kelvin functions and k2 = ⁠ρω/μ⁠.
+
+
+== Plane Poiseuille flow ==
+
+Plane Poiseuille flow is flow created between two infinitely long parallel plates, separated by a distance h with a constant pressure gradient G = −⁠dp/dx⁠ is applied in the direction of flow. The flow is essentially unidirectional because of infinite length. The Navier–Stokes equations reduce to
+
+d2udy2=−Gμ
+with no-slip condition on both walls
+
+u(0)=0,u(h)=0
+Therefore, the velocity distribution and the volume flow rate per unit length are
+
+u(y)=G2μy(h−y),Q=Gh312μ.
+
+
+== Poiseuille flow through some non-circular cross-sections ==
+Joseph Boussinesq derived the velocity profile and volume flow rate in 1868 for rectangular channel and tubes of equilateral triangular cross-section and for elliptical cross-section. Joseph Proudman derived the same for isosceles triangles in 1914. Let G = −⁠dp/dx⁠ be the constant pressure gradient acting in direction parallel to the motion.
+The velocity and the volume flow rate in a rectangular channel of height 0 ≤ y ≤ h and width 0 ≤ z ≤ l are
+
+u(y,z)=G2μy(h−y)−4Gh2μπ3∑n=1∞1(2n−1)3sinh⁡(βnz)+sinh⁡[βn(l−z)]sinh⁡(βnl)sin⁡(βny),βn=(2n−1)πh,Q=Gh3l12μ−16Gh4π5μ∑n=1∞1(2n−1)5cosh⁡(βnl)−1sinh⁡(βnl).
+The velocity and the volume flow rate of tube with equilateral triangular cross-section of side length ⁠2h/√3⁠ are
+
+u(y,z)=−G4μh(y−h)(y2−3z2),Q=Gh4603μ.
+The velocity and the volume flow rate in the right-angled isosceles triangle y = π, y ± z = 0 are
+
+u(y,z)=G2μ(y+z)(π−y)−Gπμ∑n=1∞1βn3sinh⁡(2πβn){sinh⁡[βn(2π−y+z)]sin⁡[βn(y+z)]−sinh⁡[βn(y+z)]sin⁡[βn(y−z)]},βn=n+12,Q=Gπ412μ−G2πμ∑n=1∞1βn5[coth⁡(2πβn)+csc⁡(2πβn)].
+The velocity distribution for tubes of elliptical cross-section with semiaxes a and b is
+
+u(y,z)=G2μ(1a2+1b2)(1−y2a2−z2b2),Q=πGa3b34μ(a2+b2).
+Here, when a = b, Poiseuille flow for circular pipe is recovered and when a → ∞, plane Poiseuille flow is recovered. More explicit solutions with cross-sections such as snail-shaped sections, sections having the shape of a notch circle following a semicircle, annular sections between homofocal ellipses, annular sections between non-concentric circles are also available, as reviewed by Ratip Berker.
+
+
+== Poiseuille flow through arbitrary cross-section ==
+The flow through arbitrary cross-section u(y,z) satisfies the condition that u = 0 on the walls. The governing equation reduces to
+
+∂2u∂y2+∂2u∂z2=−Gμ.
+If we introduce a new dependent variable as
+
+U=u+G4μ(y2+z2),
+then it is easy to see that the problem reduces to that integrating a Laplace equation
+
+∂2U∂y2+∂2U∂z2=0
+satisfying the condition
+
+U=G4μ(y2+z2)
+on the wall.
+
+
+== Poiseuille's equation for an ideal isothermal gas ==
+For a compressible fluid in a tube the volumetric flow rate Q(x) and the axial velocity are not constant along the tube; but the mass flow rate is constant along the tube length. The volumetric flow rate is usually expressed at the outlet pressure. As fluid is compressed or expanded, work is done and the fluid is heated or cooled. This means that the flow rate depends on the heat transfer to and from the fluid. For an ideal gas in the isothermal case, where the temperature of the fluid is permitted to equilibrate with its surroundings, an approximate relation for the pressure drop can be derived. Using ideal gas equation of state for constant temperature process (i.e., p/ρ is constant) and the conservation of mass flow rate (i.e., m˙=ρQ is constant), the relation Qp = Q1p1 = Q2p2 can be obtained. Over a short section of the pipe, the gas flowing through the pipe can be assumed to be incompressible so that Poiseuille law can be used locally,
+
+−dpdx=8μQπR4=8μQ2p2πpR4⇒−pdpdx=8μQ2p2πR4.
+Here we assumed the local pressure gradient is not too great to have any compressibility effects. Though locally we ignored the effects of pressure variation due to density variation, over long distances these effects are taken into account. Since μ is independent of pressure, the above equation can be integrated over the length L to give
+
+p12−p22=16μLQ2p2πR4.
+Hence the volumetric flow rate at the pipe outlet is given by
+
+Q2=πR416μL(p12−p22p2)=πR4(p1−p2)8μL(p1+p2)2p2.
+This equation can be seen as Poiseuille's law with an extra correction factor ⁠p1 + p2/2p2⁠ expressing the average pressure relative to the outlet pressure.
+
+
+== Electrical circuits analogy ==
+
+Electricity was originally understood to be a kind of fluid. This hydraulic analogy is still conceptually useful for understanding circuits. This analogy is also used to study the frequency response of fluid-mechanical networks using circuit tools, in which case the fluid network is termed a hydraulic circuit. Poiseuille's law corresponds to Ohm's law for electrical circuits, V = IR. Since the net force acting on the fluid is equal to ΔF = SΔp, where S = πr2, i.e. ΔF = πr2 ΔP, then from Poiseuille's law, it follows that
+
+ΔF=8μLQr2.
+For electrical circuits, let n be the concentration of free charged particles (in m−3) and let q* be the charge of each particle (in coulombs). (For electrons, q* = e = 1.6×10−19 C.) Then nQ is the number of particles in the volume Q, and nQq* is their total charge. This is the charge that flows through the cross section per unit time, i.e. the current I. Therefore, I = nQq*. Consequently, Q = ⁠I/nq*⁠, and
+
+ΔF=8μLInr2q∗.
+But ΔF = Eq, where q is the total charge in the volume of the tube. The volume of the tube is equal to πr2L, so the number of charged particles in this volume is equal to nπr2L, and their total charge is q = nπr2 Lq*. Since the voltage V = EL, it follows then
+
+V=8μLIn2πr4(q∗)2.
+This is exactly Ohm's law, where the resistance R = ⁠V/I⁠ is described by the formula
+
+R=8μLn2πr4(q∗)2.
+It follows that the resistance R is proportional to the length L of the resistor, which is true. However, it also follows that the resistance R is inversely proportional to the fourth power of the radius r, i.e. the resistance R is inversely proportional to the second power of the cross section area S = πr2 of the resistor, which is different from the electrical formula. The electrical relation for the resistance is
+
+R=ρLS,
+where ρ is the resistivity; i.e. the resistance R is inversely proportional to the cross section area S of the resistor. The reason why Poiseuille's law leads to a different formula for the resistance R is the difference between the fluid flow and the electric current. Electron gas is inviscid, so its velocity does not depend on the distance to the walls of the conductor. The resistance is due to the interaction between the flowing electrons and the atoms of the conductor. Therefore, Poiseuille's law and the hydraulic analogy are useful only within certain limits when applied to electricity. Both Ohm's law and Poiseuille's law illustrate transport phenomena.
+
+
+== Medical applications – intravenous access and fluid delivery ==
+The Hagen–Poiseuille equation is useful in determining the vascular resistance and hence flow rate of intravenous (IV) fluids that may be achieved using various sizes of peripheral and central cannulas. The equation states that flow rate is proportional to the radius to the fourth power, meaning that a small increase in the internal diameter of the cannula yields a significant increase in flow rate of IV fluids. The radius of IV cannulas is typically measured in "gauge", which is inversely proportional to the radius. Peripheral IV cannulas are typically available as (from large to small) 14G, 16G, 18G, 20G, 22G, 26G. As an example, assuming cannula lengths are equal, the flow of a 14G cannula is 1.73 times that of a 16G cannula, and 4.16 times that of a 20G cannula. It also states that flow is inversely proportional to length, meaning that longer lines have lower flow rates. This is important to remember as in an emergency, many clinicians favor shorter, larger catheters compared to longer, narrower catheters. While of less clinical importance, an increased change in pressure (∆p) — such as by pressurizing the bag of fluid, squeezing the bag, or hanging the bag higher (relative to the level of the cannula) — can be used to speed up flow rate. It is also useful to understand that viscous fluids will flow slower (e.g. in blood transfusion). Delivery of fluids such as antibiotics or analgesics by means of an elastomeric pump can also be understood in terms of a Poiseuille-flow model.

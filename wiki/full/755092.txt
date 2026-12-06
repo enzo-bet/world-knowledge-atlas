@@ -1,0 +1,81 @@
+In mathematical analysis, the Minkowski inequality establishes that the Lp spaces satisfy the triangle inequality in the definition of normed vector spaces. The inequality is named after the German mathematician Hermann Minkowski.
+Let S be a measure space, let 1≤p≤∞ and let f and g be elements of Lp(S). Then f+g is in Lp(S), and we have the triangle inequality
+‖f+g‖p≤‖f‖p+‖g‖p
+with equality for 1<p<∞ if and only if f and g are positively linearly dependent; that is, f=λg for some λ≥0 or g=0. Here, the norm is given by:
+‖f‖p=(∫|f|pdμ)1p
+if p<∞, or in the case p=∞ by the essential supremum
+‖f‖∞=ess supx∈S|f(x)|.
+The Minkowski inequality is the triangle inequality in Lp(S). In fact, it is a special case of the more general fact
+‖f‖p=sup‖g‖q=1∫|fg|dμ,1p+1q=1
+where it is easy to see that the right-hand side satisfies the triangular inequality.
+Like Hölder's inequality, the Minkowski inequality can be specialized to sequences and vectors by using the counting measure:
+(∑k=1n|xk+yk|p)1/p≤(∑k=1n|xk|p)1/p+(∑k=1n|yk|p)1/p
+for all real (or complex) numbers x1,…,xn,y1,…,yn and where n is the cardinality of S (the number of elements in S).
+In probabilistic terms, given the probability space (Ω,ℱ,ℙ), and 𝔼 denote the expectation operator for every real- or complex-valued random variables X and Y on Ω, Minkowski's inequality reads
+
+(𝔼[|X+Y|p])1p⩽(𝔼[|X|p])1p+(𝔼[|Y|p])1p.
+
+
+== Proof ==
+
+
+=== Proof by Hölder's inequality ===
+First, we prove that f+g has finite p-norm if f and g both do, which follows by
+|f+g|p≤2p−1(|f|p+|g|p).
+Indeed, here we use the fact that h(x)=|x|p is convex over ℝ+ (for p>1) and so, by the definition of convexity,
+|12f+12g|p≤|12|f|+12|g||p≤12|f|p+12|g|p.
+This means that
+|f+g|p≤12|2f|p+12|2g|p=2p−1|f|p+2p−1|g|p.
+Now, we can legitimately talk about ‖f+g‖p. If it is zero, then Minkowski's inequality holds. We now assume that ‖f+g‖p is not zero. Using the triangle inequality and then Hölder's inequality, we find that
+‖f+g‖pp=∫|f+g|pdμ=∫|f+g|⋅|f+g|p−1dμ≤∫(|f|+|g|)|f+g|p−1dμ=∫|f||f+g|p−1dμ+∫|g||f+g|p−1dμ≤((∫|f|pdμ)1p+(∫|g|pdμ)1p)(∫|f+g|(p−1)(pp−1)dμ)1−1p Hölder's inequality=(‖f‖p+‖g‖p)‖f+g‖pp‖f+g‖p
+We obtain Minkowski's inequality by multiplying both sides by
+‖f+g‖p‖f+g‖pp.
+
+
+=== Proof by a direct convexity argument ===
+Given t∈(0,1), one has, by convexity (Jensen's inequality), for every x∈S
+
+|f(x)+g(x)|p=|(1−t)f(x)1−t+tg(x)t|p≤(1−t)|f(x)1−t|p+t|g(x)t|p=|f(x)|p(1−t)p−1+|g(x)|ptp−1.
+By integration this leads to 
+
+∫S|f+g|pdμ≤1(1−t)p−1∫S|f|pdμ+1tp−1∫S|g|pdμ.
+One takes then 
+
+t=‖g‖p‖f‖p+‖g‖p
+to reach the conclusion.
+
+
+== Minkowski's integral inequality ==
+Suppose that (S1,μ1) and (S2,μ2) are two 𝜎-finite measure spaces and F:S1×S2→ℝ is measurable.  Then Minkowski's integral inequality is:
+[∫S2|∫S1F(x,y)μ1(dx)|pμ2(dy)]1p ≤ ∫S1(∫S2|F(x,y)|pμ2(dy))1pμ1(dx),p∈[1,∞)
+with obvious modifications in the case p=∞.  If p>1, and both sides are finite, then equality holds only if |F(x,y)|=φ(x)ψ(y) a.e. for some non-negative measurable functions φ and ψ.
+If μ1 is the counting measure on a two-point set S1={1,2}, then Minkowski's integral inequality gives the usual Minkowski inequality as a special case: for putting fi(y)=F(i,y) for i=1,2, the integral inequality gives
+‖f1+f2‖p=(∫S2|∫S1F(x,y)μ1(dx)|pμ2(dy))1p≤∫S1(∫S2|F(x,y)|pμ2(dy))1pμ1(dx)=‖f1‖p+‖f2‖p.
+If the measurable function F:S1×S2→ℝ is non-negative then for all 1≤p≤q≤∞,
+‖‖F(⋅,s2)‖Lp(S1,μ1)‖Lq(S2,μ2) ≤ ‖‖F(s1,⋅)‖Lq(S2,μ2)‖Lp(S1,μ1) .
+This notation has been generalized to
+‖f‖p,q=(∫ℝm[∫ℝn|f(x,y)|qdy]pqdx)1p
+for f:ℝm+n→E, with ℒp,q(ℝm+n,E)={f∈Eℝm+n:‖f‖p,q<∞}.  Using this notation, manipulation of the exponents reveals that, if p<q, then ‖f‖q,p≤‖f‖p,q.
+
+
+== Reverse inequality ==
+When p<1 the reverse inequality holds:
+‖f+g‖p≥‖f‖p+‖g‖p.
+We further need the restriction that both 
+f and g
+are non-negative, as we can see from the example f=−1,g=1 and p=1 
+
+‖f+g‖1=0<2=‖f‖1+‖g‖1.
+The reverse inequality follows from the same argument as the standard Minkowski, but uses that Hölder's inequality is also reversed in this range.
+Using the Reverse Minkowski, we may prove that power means with p≤1, such as the harmonic mean and the geometric mean are concave.
+
+
+== Generalizations to other functions ==
+The Minkowski inequality can be generalized to other functions ϕ(x) beyond the power function
+xp. The generalized inequality has the form
+ϕ−1(∑i=1nϕ(xi+yi))≤ϕ−1(∑i=1nϕ(xi))+ϕ−1(∑i=1nϕ(yi)).
+Various sufficient conditions on ϕ have been found by Mulholland and others. For example, for x≥0 one set of sufficient conditions from Mulholland is 
+
+ϕ(x) is continuous and strictly increasing with ϕ(0)=0.
+ϕ(x) is a convex function of x.
+log⁡ϕ(x) is a convex function of log⁡(x).

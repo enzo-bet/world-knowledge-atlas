@@ -1,0 +1,67 @@
+In mathematics, Young's inequality for products is a mathematical inequality about the product of two numbers. The inequality is named after William Henry Young and should not be confused with Young's convolution inequality.
+Young's inequality for products can be used to prove Hölder's inequality. It is also widely used to estimate the norm of nonlinear terms in PDE theory, since it allows one to estimate a product of two terms by a sum of the same terms raised to a power and scaled.
+
+
+== Standard version for conjugate Hölder exponents ==
+The standard form of the inequality is the following, which can be used to prove Hölder's inequality.
+
+A second proof is via Jensen's inequality:
+
+Yet another proof is to first prove it with b=1 and then apply the resulting inequality to a/bq. The proof below illustrates also why Hölder conjugate exponent is the only possible parameter that makes Young's inequality hold for all non-negative values. The details follow:
+
+Young's inequality may equivalently be written as
+aαbβ≤αa+βb,0≤α,β≤1, α+β=1.
+Where this is just the concavity of the logarithm function.
+Equality holds if and only if a=b or {α,β}={0,1}. This also follows from the weighted AM-GM inequality.
+
+
+=== Generalizations ===
+
+
+== Elementary case ==
+An elementary case of Young's inequality is the inequality with exponent 2,
+ab≤a22+b22,
+which also gives rise to the so-called Young's inequality with ε (valid for every ε>0), sometimes called the Peter–Paul inequality. This name refers to the fact that tighter control of the second term is achieved at the cost of losing some control of the first term – one must "rob Peter to pay Paul"
+ab ≤ a22ε+εb22.
+Proof: Young's inequality with exponent 2 is the special case p=q=2. However, it has a more elementary proof.
+Start by observing that the square of every real number is zero or positive.  Therefore, for every pair of real numbers a and b we can write:
+0≤(a−b)2 
+Work out the square of the right hand side:
+0≤a2−2ab+b2 
+Add 2ab to both sides:
+2ab≤a2+b2
+Divide both sides by 2 and we have Young's inequality with exponent 2:
+ab≤a22+b22
+Young's inequality with ε follows by substituting a′ and b′ as below into Young's inequality with exponent 2: 
+a′=a/ε,b′=εb.
+Young's inequality with ε is an instance of the arithmetic mean–geometric mean inequality with two numbers.
+
+
+== Matricial generalization ==
+T. Ando proved a generalization of Young's inequality for complex matrices ordered 
+by Loewner ordering. It states that for any pair A,B of complex matrices of order n there exists a unitary matrix U such that
+U∗|AB∗|U⪯1p|A|p+1q|B|q,
+where ∗ denotes the conjugate transpose of the matrix and |A|=A∗A.
+
+
+== Standard version for increasing functions ==
+For the standard version of the inequality,
+let f denote a real-valued, continuous and strictly increasing function on [0,c] with c>0 and f(0)=0. Let f−1 denote the inverse function of f. Then, for all a∈[0,c] and b∈[0,f(c)],
+ab ≤ ∫0af(x)dx+∫0bf−1(x)dx
+with equality if and only if b=f(a).
+With f(x)=xp−1 and f−1(y)=yq−1, this reduces to standard version for conjugate Hölder exponents.
+For details and generalizations we refer to the paper of Mitroi & Niculescu.
+
+
+== Generalization using Fenchel–Legendre transforms ==
+By denoting the convex conjugate of a real function f by g, we obtain
+ab ≤ f(a)+g(b).
+This follows immediately from the definition of the convex conjugate. For a convex function f this also follows from the Legendre transformation.
+More generally, if f is defined on a real vector space X and its convex conjugate is denoted by f⋆ (and is defined on the dual space X⋆), then
+⟨u,v⟩≤f⋆(u)+f(v).
+where ⟨⋅,⋅⟩:X⋆×X→ℝ is the dual pairing.
+
+
+=== Examples ===
+The convex conjugate of f(a)=ap/p is g(b)=bq/q with q such that 1p+1q=1, and thus Young's inequality for conjugate Hölder exponents mentioned above is a special case.
+The  Legendre transform of f(a)=ea−1 is g(b)=1−b+bln⁡b, hence ab≤ea−b+bln⁡b  for all non-negative a and b. This estimate is useful in large deviations theory under exponential moment conditions, because bln⁡b appears in the definition of relative entropy, which is the rate function in Sanov's theorem.

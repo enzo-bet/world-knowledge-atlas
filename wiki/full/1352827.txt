@@ -1,0 +1,68 @@
+The margin of error is a statistic expressing the amount of random sampling error in the results of a survey. The larger the margin of error, the less confidence one should have that a poll result would reflect the result of a simultaneous census of the entire population. The margin of error will be positive whenever a population is incompletely sampled and the outcome measure has positive variance, which is to say, whenever the measure varies.
+The term margin of error is often used in non-survey contexts to indicate observational error in reporting measured quantities.
+
+
+== Concept ==
+Consider a simple yes/no poll P as a sample of n respondents drawn from a population N (with n≪N) reporting the percentage p of yes responses. We would like to know how close p is to the true result of a survey of the entire population N without having to conduct one. Hypothetically, if we were to conduct a poll P over subsequent samples of n respondents (newly drawn from N), we would expect those subsequent results p1,p2,… to be normally distributed about p‾, the true but unknown percentage of the population. The margin of error describes the distance within which a specified percentage of these results is expected to vary from p‾.
+Going by the Central limit theorem, the margin of error helps to explain how the distribution of sample means (or percentage of yes, in this case) will approximate a normal distribution as sample size increases. If this applies, it would speak about the sampling being unbiased, but not about the inherent distribution of the data.
+According to the 68-95-99.7 rule, we would expect that 95% of the results p1,p2,… will fall within approximately two standard deviations (±2σP) on either side of the true mean p‾. This interval is called the confidence interval, and the radius (half the interval) is called the margin of error, corresponding to a 95% confidence level.
+Generally, at a confidence level 1−2α, a sample size n of a population having expected standard deviation σ has a margin of error
+MOE1−2α=z1−α×σ2n,
+where z1−α denotes the lower quantile (commonly referred to as a z-score) and σ2n is the standard error. For example, using a confidence level of 95%, we would have α = 0.025 and z1−α=z0.975 ≈ 2. Therefore, MOE0.95≈2×σ2n. If no explicit confidence level is given, then the most commonly used confidence level is 95%.
+
+
+== Standard deviation and standard error ==
+We would expect the average of normally distributed values p1,p2,… to have a standard deviation which somehow varies with n. The smaller n, the wider the margin. This is called the standard error σp‾.
+For the single result from our survey, we assume that p=p‾, and that all subsequent results p1,p2,… together would have a variance σP2=P(1−P):
+Standard error=σp‾≈σP2n≈p(1−p)n.
+Note that p(1−p) corresponds to the variance of a Bernoulli distribution.
+
+
+== Maximum margin of error at different confidence levels ==
+
+For a confidence level 1−2α, there is a corresponding confidence interval about the mean μ±z1−ασ, that is, the interval [μ−z1−ασ,μ+z1−ασ] within which values of P should fall with probability 1−2α. Precise values of z1−α are given by the quantile function of the normal distribution (which the 68–95–99.7 rule approximates).
+Note that zγ is undefined for |γ|≥1, that is, z1.00 is undefined, as is z1.10.
+
+Since max⁡σP2=max⁡P(1−P)=0.25 at p=0.5, we can arbitrarily set p=p‾=0.5, calculate σP, σp‾, and zγσp‾ to obtain the maximum margin of error for P at a given confidence level γ and sample size n, even before having actual results.  With p=0.5,n=1013
+
+MOE95(0.5)=z0.95σp‾≈z0.95σP2n=1.96.25n=0.98/n=±3.1%
+MOE99(0.5)=z0.99σp‾≈z0.99σP2n=2.58.25n=1.29/n=±4.1%
+Also, usefully, for any reported MOE95,
+MOE99=z0.99z0.95MOE95≈1.3×MOE95.
+
+
+== Specific margins of error ==
+If a poll has multiple percentage results (for example, a poll measuring a single multiple-choice preference), the result closest to 50% will have the highest margin of error. Typically, it is this number that is reported as the margin of error for the entire poll. Imagine poll P reports pa,pb,pc as 71%,27%,2%,n=1013
+
+MOE95(Pa)=z0.95σpa‾≈1.96pa(1−pa)n=0.89/n=±2.8% (as in the figure above)
+MOE95(Pb)=z0.95σpb‾≈1.96pb(1−pb)n=0.87/n=±2.7%
+MOE95(Pc)=z0.95σpc‾≈1.96pc(1−pc)n=0.27/n=±0.8%
+As a given percentage approaches the extremes of 0% or 100%, its margin of error approaches ±0%.
+
+
+== Comparing percentages ==
+Imagine multiple-choice poll P reports pa,pb,pc as 46%,42%,12%,n=1013. As described above, the margin of error reported for the poll would typically be MOE95(Pa), as pa is closest to 50%. The popular notion of statistical tie or statistical dead heat, however, concerns itself not with the accuracy of the individual results, but with that of the ranking of the results. Which is in first?
+If, hypothetically, we were to conduct a poll P over subsequent samples of n respondents (newly drawn from N), and report the result pw=pa−pb, we could use the standard error of difference to understand how pw1,pw2,pw3,… is expected to fall about pw‾. For this, we need to apply the sum of variances to obtain a new variance, σPw2,
+σPw2=σPa−Pb2=σPa2+σPb2−2σPa,Pb=pa(1−pa)+pb(1−pb)+2papb
+where σPa,Pb=−PaPb is the covariance of Pa and Pb.
+Thus (after simplifying),
+
+Standard error of difference=σw‾≈σPw2n=pa+pb−(pa−pb)2n=0.029,Pw=Pa−Pb
+MOE95(Pa)=z0.95σpa‾≈±3.1%
+MOE95(Pw)=z0.95σw‾≈±5.8%
+Note that this assumes that Pc is close to constant, that is, respondents choosing either A or B would almost never choose C (making Pa and Pb close to perfectly negatively correlated). With three or more choices in closer contention, choosing a correct formula for σPw2 becomes more complicated.
+
+
+== Effect of finite population size ==
+The formulae above for the margin of error assume that there is an infinitely large population and thus do not depend on the size of population N, but only on the sample size n. According to sampling theory, this assumption is reasonable when the sampling fraction is small. The margin of error for a particular sampling method is essentially the same regardless of whether the population of interest is the size of a school, city, state, or country, as long as the sampling fraction is small.
+In cases where the sampling fraction is larger (in practice, greater than 5%), analysts might adjust the margin of error using a finite population correction to account for the added precision gained by sampling a much larger percentage of the population. FPC can be calculated using the formula
+FPC=N−nN−1
+...and so, if poll P were conducted over 24% of, say, an electorate of 300,000 voters,
+
+MOE95(0.5)=z0.95σp‾≈0.9872,000=±0.4%
+MOE95FPC(0.5)=z0.95σp‾N−nN−1≈0.9872,000300,000−72,000300,000−1=±0.3%
+Intuitively, for appropriately large N,
+
+limn→0N−nN−1≈1
+limn→NN−nN−1=0
+In the former case, n is so small as to require no correction. In the latter case, the poll effectively becomes a census and sampling error becomes moot.

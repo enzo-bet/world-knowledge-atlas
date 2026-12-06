@@ -1,0 +1,148 @@
+The question of whether the Navier–Stokes equations always have smooth solutions in three-dimensional Euclidean space, given some initial conditions and possibly an external force, has been a longstanding unsolved problem in mathematics since the early 20th century. The equations are a system of partial differential equations that describe the motion of a fluid in space. Although computational solutions to the Navier–Stokes equations are used in a large number of practical applications, there is no complete analytical understanding of the solutions. In particular, solutions of the Navier–Stokes equations often include turbulence, which remains one of the greatest unsolved problems in physics, despite its immense importance in science and engineering. 
+In 2000, the Clay Mathematics Institute named four instances of the Navier–Stokes existence and smoothness problem - two dealing with the Navier–Stokes equation with no external force, and the other two dealing with the Navier–Stokes equation with a smooth external force - as one of seven Millennium Prize Problems because of the Navier–Stokes equations' critical importance to multiple fields. The institute offered a Millennium Prize to the first person providing a solution for one of the four specific statements of the problem as given by Charles Fefferman.
+On 8 September 2026, artificial intelligence company OpenAI claimed to have found a solution to the Navier–Stokes equations with a smooth external force that develops a singularity in finite time in three-dimensional Euclidean space, along with a formalization in the Lean proof assistant, using a swarm of around 10,000 AI agents running an internal frontier model. Its solution resembles a spinning top that tightens to a singularity with diverging velocities. This announcement was accompanied by a priority dispute with Levent Alpöge (employed at rival AI company Anthropic) and Tristan Buckmaster, who had derived a set of closely related results on the Euler equations used in the work. The method used to generate the solution to the Navier–Stokes equation built upon a method developed by Diego Córdoba and Luis Martínez Zoroa in 2023 to find blowup phenomena in related fluid equations. OpenAI stated in its announcement that it would not claim the $1 million Clay Millennium Prize for the solution it posted.
+The Navier–Stokes existence and smoothness problem with a real-analytic external force or no external force remains unsolved. On 20 November 2026, mathematicians Levent Alpöge and Tristan Buckmaster published a proof of the formation of a blow-up without intervention of an external force; the correctness of the proof has not been confirmed yet.
+
+
+== Navier–Stokes equations ==
+
+In mathematics, the Navier–Stokes equations, named after Claude-Louis Navier and George Gabriel Stokes, are a system of nonlinear partial differential equations for abstract vector fields of any size. In physics and engineering, they are a system of equations that model the motion of liquids or non-rarefied gases (in which the mean free path is short enough so that it can be thought of as a continuum mean instead of a collection of particles) using continuum mechanics. The equations are a statement of Newton's second law, with the forces modeled according to those in a viscous Newtonian fluid—as the sum of contributions by pressure, viscous stress and an external body force. Since the setting of the problem proposed by the Clay Mathematics Institute is in three dimensions, for an incompressible and homogeneous fluid, only that case is considered below.
+Let 𝐯(𝒙,t) be a 3-dimensional vector field, the velocity of the fluid, and let p(𝒙,t) be the pressure of the fluid. The Navier–Stokes equations are:
+
+∂𝐯∂t+(𝐯⋅∇)𝐯=−1ρ∇p+νΔ𝐯+𝐟(𝒙,t)
+where ν>0 is the kinematic viscosity, 𝐟(𝒙,t) is the external specific force (which may be understood as the component of local acceleration of the fluid that is due to an external force), ∇ is the gradient operator and Δ is the Laplacian operator, which is also denoted by ∇⋅∇ or ∇2. Note that this is a vector equation, i.e. it has three scalar equations. Writing down the coordinates of the velocity and the external force
+
+𝐯(𝒙,t)=(v1(𝒙,t),v2(𝒙,t),v3(𝒙,t)),𝐟(𝒙,t)=(f1(𝒙,t),f2(𝒙,t),f3(𝒙,t))
+then for each i=1,2,3 there is the corresponding scalar Navier–Stokes equation:
+
+∂vi∂t+∑j=13∂vi∂xjvj=−1ρ∂p∂xi+ν∑j=13∂2vi∂xj2+fi(𝒙,t).
+The unknowns are the velocity 𝐯(𝒙,t) and the pressure p(𝒙,t). Since in three dimensions, there are three equations and four unknowns (three scalar velocities and the pressure), then a supplementary equation is needed. This extra equation is the continuity equation for incompressible fluids that describes the conservation of mass of the fluid:
+
+∇⋅𝐯=0.
+Due to this last property, the solutions for the Navier–Stokes equations are searched in the set of solenoidal ("divergence-free") functions. For this flow of a homogeneous medium, density and viscosity are constants.
+Since only its gradient appears, the pressure p can be eliminated by taking the curl of both sides of the Navier–Stokes equations. In this case the Navier–Stokes equations reduce to the vorticity-transport equations.
+The Navier–Stokes equations are nonlinear, because of the convective term (𝐯⋅∇)𝐯.
+
+
+== Statement of the problems ==
+There are two different settings for the Navier–Stokes existence and smoothness problem. The original problem is in Euclidean space ℝ3, which needs extra conditions on the growth behavior of the initial condition and the solutions. In order to rule out the problems at infinity, the Navier–Stokes equations can be set in a periodic framework, which implies that they are no longer working on Euclidean space ℝ3 but in the 3-dimensional torus 𝕋3=ℝ3/ℤ3. Each setting will be treated separately. 
+
+
+=== In Euclidean space ===
+For the case of the Navier–Stokes existence and smoothness problem on Euclidean space ℝ3, the initial condition 𝐯0(x) is assumed to be a smooth and divergence-free function (see smooth function) such that, for every multi-index α (see multi-index notation) and any K>0, there exists a constant c=c(α,K)>0 such that
+
+|∂α𝐯𝟎(x)|≤c(1+|x|)K for all x∈ℝ3.
+Depending upon the version of the Navier–Stokes existence and smoothness problem, the external force 𝐟(x,t) is assumed to be a smooth function, a real analytic function, or equal to zero, and satisfies a very analogous inequality (now the multi-index includes time derivatives as well):
+
+|∂α𝐟(x,t)|≤c(1+|x|+t)K for all (x,t)∈ℝ3×[0,∞).
+For physically reasonable conditions, the type of solutions expected are smooth functions that do not grow large as |x|→∞. More precisely, the following assumptions are made:
+
+𝐯(x,t)∈C∞(ℝ3×[0,∞)),p(x,t)∈C∞(ℝ3×[0,∞))
+There exists a constant E∈(0,∞) such that ∫ℝ3|𝐯(x,t)|2dx<E for all t≥0.
+Condition 1 implies that the functions are smooth and globally defined (i.e. infinitely differentiable) and condition 2 means that the kinetic energy of the solution is globally bounded.
+Existence and smoothness of the Navier–Stokes solutions in ℝ3
+The statement is that for any initial condition 𝐯0(x) satisfying the smoothness, divergence-free, and decay conditions above, with the external force 𝐟(x,t)=0, there exist smooth, globally defined solutions to the Navier–Stokes equations. These consist of a velocity field 𝐯(x,t) and a pressure p(x,t) satisfying conditions 1 and 2 above.
+Breakdown of the Navier–Stokes solutions in ℝ3
+There exists an initial condition 𝐯0(x) and an external force 𝐟(x,t) with certain characteristics, such as smoothness, analyticity, or zero, on ℝ3 such that there exists no solutions 𝐯(x,t) and p(x,t) satisfying conditions 1 and 2 above.
+
+
+=== On the torus ===
+For the case of Navier–Stokes existence and smoothness problem on the torus 𝕋3, the functions sought now are periodic in the space variables of period 1. More precisely, let ei be the unitary vector in the i- direction:
+
+e1=(1,0,0),e2=(0,1,0),e3=(0,0,1)
+Then 𝐯(x,t) is periodic in the space variables if for any i=1,2,3, then:
+
+𝐯(x+ei,t)=𝐯(x,t) for all (x,t)∈ℝ3×[0,∞).
+Notice that this is considering the coordinates mod 1. This allows working not on the whole space ℝ3 but on the quotient space ℝ3/ℤ3, which turns out to be the 3-dimensional torus:
+
+𝕋3={(θ1,θ2,θ3):0≤θi<1,i=1,2,3}.
+Now the hypotheses can be stated properly. The initial condition 𝐯0(x) is assumed to be a smooth and divergence-free function, and depending upon the version of the Navier–Stokes existence and smoothness problem, the external force 𝐟(x,t) is assumed to be a smooth function, a real analytic function, or equal to zero. The type of solutions that are physically relevant are those who satisfy these conditions: 
+Just as in the previous case, condition 3 implies that the functions are smooth and globally defined and condition 4 means that the kinetic energy of the solution is globally bounded.
+Existence and smoothness of the Navier–Stokes solutions in 𝕋3
+For any smooth, divergence-free, spatially periodic initial velocity field 𝐯0(x), with the external force 𝐟(x,t)=0, there exist smooth, globally defined solutions to the Navier–Stokes equations on 𝕋3. These consist of a velocity field 𝐯(x,t) and a pressure p(x,t) satisfying the periodicity and smoothness requirements above.
+Breakdown of the Navier–Stokes solutions in 𝕋3
+There exists an initial condition 𝐯0(x) and an external force 𝐟(x,t) with certain characteristics, such as smoothness, analyticity, or zero, on 𝕋3 such that there exists no solutions 𝐯(x,t) and p(x,t) satisfying conditions 3 and 4 above.
+
+
+== Millennium Prize problem ==
+
+The Millennium Prize problems were chosen by the Clay Mathematics Institute as the most important unsolved problems in mathematics. One of them concerns the Navier–Stokes equations and requires the prizewinner to have proven one of four statements. The first statement (A), which is known as the "smoothness" problem, states that there should always exist smooth and globally defined solutions to the Navier–Stokes equations in three-dimensional space. The second statement (C), known as the "breakdown" problem, states that there should be at least one set of initial conditions and external forces for which there are no smooth solutions to the Navier–Stokes equations. The other two statements (B) and (D) are the equivalent statements of (A) and (C) respectively on the torus. 
+There are four different statements for the Millennium Prize's Navier–Stokes existence and smoothness problem, two dealing with proving that smooth solutions always exist in the Navier–Stokes equations, and two dealing with finding a breakdown in the Navier–Stokes equations. There are different requirements for proving smooth solutions always exist for the Navier–Stokes equations and proving breakdown of the Navier–Stokes equations: A proof that smooth solutions always exist for the Navier–Stokes equations, given in statements (A) and (B), requires zero external force, but proving breakdown of the Navier–Stokes equations, given in statements (C) and (D), does allow for a smooth external force. Thus, statements (A) is not the negation of statement (C), and likewise statement (B) is not the negation of statement (D). Instead, we only have the following implications: ¬(A)⟹(C), ¬(C)⟹(A), ¬(B)⟹(D), ¬(D)⟹(B), and none of the reverse implications. Solving the Millennium Prize's Navier–Stokes existence and smoothness problem only requires solving one of statements (A), (B), (C), (D), which means that the Millennium Prize's Navier–Stokes existence and smoothness problem may be considered solved while one or more of the four statements (A), (B), (C), (D) may still remain unsolved.
+In addition, there are other versions of the Navier–Stokes existence and smoothness problem not mentioned in the Millennium Prize, such as the Navier–Stokes existence and smoothness problem with a real analytic external force.
+
+
+== Results ==
+In 1934, Jean Leray proved that there are smooth and globally defined solutions to the Navier–Stokes equations under the assumption that the initial velocity 𝐯0(x) is sufficiently small. He also proved the existence of so-called weak solutions to the Navier–Stokes equations, which may not satisfy the equations pointwise but do satisfy them in mean value.
+In the 1960s, the finite difference method was proven to be convergent for the Navier–Stokes equations and the equations were numerically solved. It was also proven that there are smooth and globally defined solutions to the Navier–Stokes equations in two dimensions.
+It is known that for a given an initial velocity 𝐯0(x) there is a maximum time, T (the "blowup time"), for which the Navier–Stokes equations on ℝ3×(0,T) have smooth solutions 𝐯(x,t) and p(x,t). Either statements (A) or (B) are true, or T is finite for some 𝐯0(x).
+
+
+=== 2016 result by Terence Tao ===
+In 2016, Terence Tao published a paper titled "Finite time blowup for an averaged three-dimensional Navier–Stokes equation", in which he formalizes the idea of a "supercriticality barrier" for the global regularity problem for the true Navier–Stokes equations, and said that his method of proof hints at a possible route to establishing blowup for the true equations.
+Tao proved that for ν>0, through rescaling of time normed to ν=1 without loss of generality, and 𝐟=𝟎, the existence of a smooth divergence-free (df) velocity 𝐯 with given initial velocity 𝐯(−,0), which solves the Navier–Stokes equations, is equivalent to the existence of a "mild" solution 𝐯:[0,∞)→Hdf10(ℝ3). Let Ω⊂ℝ3 be an open subset, then Hk(Ω):=Wk,2(Ω)⊂L2(Ω) is the Sobolev space of square-integrable functions, for which up to k partial differentiations are also square-integrable. Through the restriction of the L2-scalar product:
+
+⟨−,−⟩:Hk(Ω)×Hk(Ω)→ℝ,⟨u,v⟩:=∫Ωu(𝐱)⋅v(𝐱)d𝐱
+it becomes a Hilbert space. There is a canonical inclusion Cc∞(Ω)⊂Wk,p(Ω) of smooth functions with compact support. Tao hence weakened the search for solutions with compact support to the larger space of the inclusion Cc,df∞(ℝ3)⊂Hdf10(ℝ3). Let:
+
+B:Hdf10(ℝ3)×Hdf10(ℝ3)→L2(ℝ3)⊂Hdf10(ℝ3)∗,(u,v)↦−12L((u⋅∇)v+(v⋅∇)u)
+be the Euler bilinear form with ⟨B(u,u),u⟩=0 for all u∈Hdf10(ℝ3). L is the Leray projection onto divergence-free vector fields, which in coordinates is given by Lui=ui−Δ−1∂i∂juj (using the Einstein summation convention) with the inverted Laplace operator Δ−1 being defined using the Fourier transform, hence Lui^(ξ)=ui^(ξ)−ξ−2ξiξju^j. With the normalized pressure p:=−Δ−1∂i∂j(uiuj), one has B(u,u)=−(u⋅∇)u−∇p and the pressure is removed from the Navier–Stokes equations:
+
+∂u∂t=Δu+B(u,u).
+Tao now considered this equation with an averaged Euler bilinear form B~:Hdf10(ℝ3)×Hdf10(ℝ3)→Hdf10(ℝ3)∗ with weaker properties, leading to fulfilling more inequalities, and still ⟨B~(u,u),u⟩=0 for all u∈Hdf10(ℝ3). In this case there is indeed an initial velocity 𝐯(−,0), for which no "mild" solution 𝐯:[0,∞)→Hdf10(ℝ3) exists.2016
+This shows that a successful method to solve Navier–Stokes existence and smoothness must either rely on a finer structure than the simplifications above or on a property of the Euler bilinear form B, which its averaged variant B~ does not have.
+
+
+=== September 2026 blowup result for Navier-Stokes with smooth forcing ===
+
+On 8 September 2026, OpenAI stated that it had solved the Navier–Stokes Millennium Prize problem using an internal frontier large language model, demonstrating that there were initial conditions leading to finite time blowup. The company released a paper as well as a Lean formalization. On 6 October 2026, a paper published on arXiv found the Lean proof did not represent a semantically faithful version of the natural language proof.
+OpenAI stated its research on Millennium Prize problems had begun on 1 September, following later-disproved rumors that rival AI company Anthropic had solved two Millennium Prize problems. OpenAI researchers used a model they had begun training on 28 August, as a swarm of around 10,000 AI agents, partially orchestrated by the OpenAI Codex tool. The agents initially evaluated all six unsolved Millennium Prize problems before being redirected to focus solely on Navier–Stokes after showing promising results. The swarm produced ~4.9 million messages and ~300 billion output tokens, with ~2.7 million messages and ~130 billion output tokens on Navier–Stokes specifically. The claimed solution was reached on 5 September after 88 hours of work. The effort cost millions of dollars in computation and electricity costs.
+
+
+==== Dispute with Alpöge and Buckmaster ====
+
+Shortly before the announcement, Tristan Buckmaster (a New York University professor) and Levent Alpöge (a researcher at Anthropic) had reported advances in Euler equations, a related field. A priority dispute started immediately. Buckmaster said that OpenAI adopted their research methods to solve the problem and attempted to exclude Alpöge from a joint publication proposal. OpenAI denied this and stated that its model had independently solved the Euler problem with different methods.
+Also on 8 September 2026, OpenAI researcher Sébastien Bubeck wrote that OpenAI had begun work on Navier–Stokes partially following vague tweets by Alpöge, and that he had attempted to coordinate the publication of "concurrent discoveries" with Alpöge.
+Buckmaster suggested that his work, which made extensive use of Codex, could have become training data for the internal model that OpenAI began training on 28 August and used for the solution. OpenAI acknowledged but downplayed this, announcing:
+
+While unlikely, we cannot rule out that de-identified data derived from their usage of our products helped improve our models⁠. However, our proofs differ significantly and even the precise results proved are different in the Euler case (forced vs unforced).On 10 September, OpenAI announced that "Following an investigation, we have confirmed that Buckmaster’s Codex prompts over the two months preceding this announcement and paper … could not have influenced the system in any way, including through training."
+
+
+==== Construction outline ====
+The following is a rough outline of the construction given in the OpenAI paper. It does not give a direct expression for its solution, but rather constructs it implicitly. As of September 18, 2026, the proof of statement (C) has not yet been independently verified. The construction is a smooth solution, which resembles a spinning top that gets increasingly thinner as well as shorter and creates a velocity singularity for t=1 in a neighborhood around the origin, meaning:
+
+limt→1−‖𝐯‖L∞(ℝ3)=limt→1−max⁡{|𝐯(t,𝐱)||𝐱∈ℝ3}=∞.
+Nonetheless, for t=1 it is still required to fulfill ‖𝐯‖L2(ℝ3)<∞ for finite kinetic energy. The basic description uses cylindrical coordinates (r,θ,z) with the solution being independent of the azimuthal angle θ. Let ℓr be the characteristic radius and ℓz be the characteristic height, then ℓr∼τ1/2 and ℓz∼τ1/2−h with the time τ=1−t to the singularity and a parameter 0<h<1/100, with ∼ meaning that the expressions can be estimated against each other with just constants. The spinning top gets thinner more rapidly than shorter with ℓr/ℓz∼τh. Let |ur(0)|, |uθ(0)| and |uz(0)| be the average velocities, then |uθ(0)|,|uz(0)|∼τ−1/2−h and |ur(0)|∈𝒪(τ−1/2) with Landau notation. For the characteristic volume V, the characteristic velocity square |u|2 and the total kinetic energy T, one has:
+
+V∼ℓr2ℓz∼τ3/2−h;
+|u|2=|ur(0)|2+|uθ(0)|2+|uz(0)|2∼τ−1−2h;
+T∼|u|2V∼τ1/2−3h.
+For t→1−, hence τ→0+, the velocities diverge, although the kinetic energy T does not, with T→0+. The further description then transforms the time t and the cylinder coordinates (r,z) implicitly onto new coordinates η∈(−1,+1) and X,q>0, the velocities (ur(0),uθ(0),uz(0)) onto new functions (V0,E,U) and the pressure p onto a new function Π by:
+
+A:=12+h,D:=12−h;
+τ=q(1−η2),z=qDη,X=r22q;
+rur(0)=V0,ruθ(0)=q−AE,ruz(0)=q−AU,p=q−2AΠ.
+These notations are then used throughout the paper, in particular its central theorem 4.6. Translating additional conditions is not straightforward due to implicit coordinate definitions, although some already fit together. For example, the incompressibility becomes ∇⋅u(0)=∂r(rur(0))+∂z(ruz(0))=0, in which V0 and q−AU can be directly substituted. The derivations are also not given in detail, only the results for incompressibility and regularity on the axis as well as radial pressure balance and vanishing at infinity:
+
+V0(0,η)=0;
+Π(X,η)=∫X∞E(x,η)2xdx.
+The construction uses ν=1 without loss of generality, like the 2016 result by Terence Tao, and expresses the forcefield-free Navier–Stokes equations as ℛ(u,p)=0 using the residual:
+
+ℛ(u,p):=∂u∂t+(u⋅∇)u−Δu+∇p.
+It is now required to show that the residual can be extended smoothly through the singular time t=1, although the velocities, which appear in the former three terms, diverge on their own. The proof uses the usual strategy established for partial differential equations to show this by inequalities for the partial derivatives (with respect to both space and time).
+For the construction, the not-yet-determined force field 𝐟 then allows a reverse approach: Instead of finding a solution of the Navier–Stokes equations with diverging velocities, one can use smooth functions u and p on ℝ3×[0,1) and set 𝐟=ℛ(u,p) on ℝ3×[0,1) to make them into solutions automatically. Special functions u and p are constructed, which both have compact support in a compact subset 𝒦⊂ℝ3. For every multi-index α∈ℕ3 and every natural number j∈ℕ, one then has that ∂xα∂tjf for t→1− converges uniformly on ℝ3 and there exist smooth functions Fj∈Cc∞(ℝ3,ℝ) with compact support in 𝒦 and:
+
+limt→1−∂xα∂tjf(t,x)=∂xαFj(x);
+∂xαFj(0)=0.
+This can be used to smoothly extend 𝐟 onto ℝ3×[0,∞) with compact support in 𝒦×[0,2].
+
+
+==== Inability to be extended to the unforced case ====
+On September 17, 2026, Peter Constantin, Mihaela Ignatova, and Vlad Vicol released a preprint claiming that OpenAI's method does not extend to the Navier–Stokes existence and smoothness problem with a real analytic external force instead of merely a smooth external force. This implies that OpenAI's method does not extend to statements (A) and (B) of the Millennium Prize's Navier–Stokes existence and smoothness problem with a zero external force, since a zero external force is real analytic.
+
+
+=== November 2026 blowup results for unforced Navier-Stokes ===
+On November 20, 2026, Alpöge and Buckmaster published a proof of the formation of a blow-up without intervention of an external force.
+
+
+== In popular culture ==
+The Navier–Stokes problem features in The Mathematician's Shiva (2014), a book telling the fictional story of Rachela Karnokovitch, a prestigious mathematician who takes the proof to her grave in protest of academia. The movie Gifted (2017) referenced the Millennium Prize problems, including the Navier–Stokes problem.

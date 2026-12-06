@@ -1,0 +1,103 @@
+The Kelvin equation describes the change in vapour pressure due to a curved liquid–vapor interface, such as the surface of a droplet. The vapor pressure at a convex surface is higher than that at a flat surface. The Kelvin equation is dependent upon thermodynamic principles and does not allude to special properties of materials. It is also used for determination of pore size distribution of a porous medium using adsorption porosimetry.  The equation is named in honor of William Thomson, also known as Lord Kelvin.
+
+
+== Formulation ==
+The original form of the Kelvin equation, published in 1871, is: 
+p(r1,r2)=P−γρvapor(ρliquid−ρvapor)(1r1+1r2),
+where:
+
+p(r) = vapor pressure at a curved interface of radius r
+P = vapor pressure at flat interface (r=∞) = peq
+γ = surface tension
+ρvapor = density of vapor
+ρliquid = density of liquid
+r1 , r2 = radii of curvature along the principal sections of the curved interface.
+This may be written in the following form, known as the Ostwald–Freundlich equation:
+ln⁡ppsat=2γVmrRT,
+where p is the actual vapour pressure,
+psat is the saturated vapour pressure when the surface is flat,
+γ is the liquid/vapor surface tension, Vm is the molar volume of the liquid, R is the universal gas constant, r is the radius of the droplet, and T is temperature.
+Equilibrium vapor pressure depends on droplet size.
+
+If the curvature is convex, r is positive, then  p>psat
+If the curvature is concave, r is negative, then p<psat
+As r increases, p decreases towards psat, and the droplets grow into bulk liquid.
+If the vapour is cooled, then T decreases, but so does psat. This means p/psat increases as the liquid is cooled. γ and Vm may be treated as approximately fixed, which means that the critical radius r must also decrease.
+The further a vapour is supercooled, the smaller the critical radius becomes. Ultimately it can become as small as a few molecules, and the liquid undergoes homogeneous nucleation and growth.
+
+The change in vapor pressure can be attributed to changes in the Laplace pressure. When the Laplace pressure rises in a droplet, the droplet tends to evaporate more easily.
+When applying the Kelvin equation, two cases must be distinguished: A drop of liquid in its own vapor will result in a convex liquid surface, and a bubble of vapor in a liquid will result in a concave liquid surface.
+
+
+== History ==
+The form of the Kelvin equation here is not the form in which it appeared in Lord Kelvin's article of 1871.  The derivation of the form that appears in this article from Kelvin's original equation was presented by Robert von Helmholtz (son of German physicist Hermann von Helmholtz) in his dissertation of 1885. In 2020, researchers found that the equation was accurate down to the 1nm scale.
+
+
+== Derivation using the Gibbs free energy ==
+The formal definition of the Gibbs free energy for a parcel of volume V, pressure P and temperature T is given by:
+
+G=U+pV−TS,
+where U is the internal energy and S is the entropy. The differential form of the Gibbs free energy can be given as
+
+dG=−SdT+VdP+∑i=1kμidni,
+where μ is the chemical potential and n is the number of moles. Suppose we have a substance x which contains no impurities. Let's consider the formation of a single drop of x with radius r containing nx molecules from its pure vapor. The change in the Gibbs free energy due to this process is
+
+ΔG=Gd−Gv,
+where Gd and Gv are the Gibbs energies of the drop and vapor respectively. Suppose we have Ni molecules in the vapor phase initially. After the formation of the drop, this number decreases to Nf, where
+
+Nf=Ni−nx.
+Let gv and gl represent the Gibbs free energy of a molecule in the vapor and liquid phase respectively. The change in the Gibbs free energy is then:
+
+ΔG=Nfgv+nxgl+4πr2σ−Nigv,
+where 4πr2σ is the Gibbs free energy associated with an interface with radius of curvature r and surface tension σ. The equation can be rearranged to give
+
+ΔG=(Ni−nx)gv+nxgl+4πr2σ−Nigv=nx(gl−gv)+4πr2σ.
+Let vl and vv be the volume occupied by one molecule in the liquid phase and vapor phase respectively. If the drop is considered to be spherical, then
+
+nxvl=43πr3.
+The number of molecules in the drop is then given by
+
+nx=4πr33vl.
+The change in Gibbs energy is then
+
+ΔG=4πr33vl(gl−gv)+4πr2σ.
+The differential form of the Gibbs free energy of one molecule at constant temperature and constant number of molecules can be given by:
+
+dg=(vl−vv)dP.
+If we assume that vv≫vl then
+
+dg≃−vvdP.
+The vapor phase is also assumed to behave like an ideal gas, so
+
+vv=kTP,
+where k is the Boltzmann constant. Thus, the change in the Gibbs free energy for one molecule is
+
+Δg=−kT∫PsatPdPP,
+where Psat is the saturated vapor pressure of x over a flat surface and P is the actual vapor pressure over the liquid. Solving the integral, we have
+
+Δg=gl−gv=−kTln⁡(PPsat).
+The change in the Gibbs free energy following the formation of the drop is then
+
+ΔG=−43πr3kTvlln⁡(PPsat)+4πr2σ.
+The derivative of this equation with respect to r is
+
+∂(ΔG)∂r=−4πr2kTvlln⁡(PPsat)+8πrσ.
+The maximum value occurs when the derivative equals zero. The radius corresponding to this value is:
+
+r=2vlσkTln⁡(PPsat).
+Rearranging this equation gives the Ostwald–Freundlich form of the Kelvin equation:
+
+ln⁡(PPsat)=2vlσrkT.
+
+
+== Apparent paradox ==
+An equation similar to that of Kelvin can be derived for the solubility of small particles or droplets in a liquid, by means of the connection between vapour pressure and solubility, thus the Kelvin equation also applies to solids, to slightly soluble liquids, and their solutions if the partial pressure  p is replaced by the solubility of the solid (c) (or a second liquid) at the given radius, r, and psat by the solubility at a plane surface (csat). Hence small particles (like small droplets) are more soluble than larger ones.  The equation would then be given by:
+
+ln⁡ccsat=2γVmrRT.
+These results led to the problem of how new phases can ever arise from old ones. For example, if a container filled with water vapour at slightly below the saturation pressure is suddenly cooled, perhaps by adiabatic expansion, as in a cloud chamber, the vapour may become supersaturated with respect to liquid water. It is then in a metastable state, and we may expect condensation to take place. A reasonable molecular model of condensation would seem to be that two or three molecules of water vapour come together to form a tiny droplet, and that this nucleus of condensation then grows by accretion, as additional vapour molecules happen to hit it. The Kelvin equation, however, indicates that a tiny droplet like this nucleus, being only a few ångströms in diameter, would have a vapour pressure many times that of the bulk liquid. As far as tiny nuclei are concerned, the vapour would not be supersaturated at all. Such nuclei should immediately re-evaporate, and the emergence of a new phase at the equilibrium pressure, or even moderately above it should be impossible. Hence, the over-saturation must be several times higher than the normal saturation value for spontaneous nucleation to occur.
+There are two ways of resolving this paradox. In the first place, we know the statistical basis of the second law of thermodynamics. In any system at equilibrium, there are always fluctuations around the equilibrium condition, and if the system contains few molecules, these fluctuations may be relatively large. There is always a chance that an appropriate fluctuation may lead to the formation of a nucleus of a new phase, even though the tiny nucleus could be called thermodynamically unstable. The chance of a fluctuation is e−ΔS/k, where ΔS is the deviation of the entropy from the equilibrium value.
+It is unlikely, however, that new phases often arise by this fluctuation mechanism and the resultant spontaneous nucleation. Calculations show that the chance,  e−ΔS/k, is usually too small. It is more likely that tiny dust particles act as nuclei in supersaturated vapours or solutions. In the cloud chamber, it is the clusters of ions caused by a passing high-energy particle that acts as nucleation centers. Actually, vapours seem to be much less finicky than solutions about the sort of nuclei required. This is because a liquid will condense on almost any surface, but crystallization requires the presence of crystal faces of the proper kind.
+For a sessile drop residing on a solid surface, the Kelvin equation is modified near the contact line, due to intermolecular interactions between the liquid drop and the solid surface.  This extended Kelvin equation is given by
+
+ln⁡ccsat=VmRT(2γr+Π).
+where Π is the disjoining pressure that accounts for the intermolecular interactions between the sessile drop and the solid and (2γ/r) is the Laplace pressure, accounting for the curvature-induced pressure inside the liquid drop. When the interactions are attractive in nature, the disjoining pressure, Π is negative. Near the contact line, the disjoining pressure dominates over the Laplace pressure, implying that the solubility, c is less than csat. This implies that a new phase can spontaneously grow on a solid surface, even under saturation conditions.

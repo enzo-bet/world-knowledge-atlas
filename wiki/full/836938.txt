@@ -1,0 +1,108 @@
+In nuclear physics and particle physics, isospin ( I ) is a quantum number related to the up- and down quark content of the particle. 
+Isospin is also known as isobaric spin or isotopic spin.
+Isospin symmetry is a subset of the flavour symmetry seen more broadly in the interactions of baryons and mesons.
+The name of the concept contains the term spin because its quantum mechanical description is mathematically similar to that of angular momentum (in particular, in the way it couples; for example, a proton–neutron pair can be coupled either in a state of total isospin 1 or in one of 0). But unlike angular momentum, it is a dimensionless quantity and is not actually any type of spin.
+Before the concept of quarks was introduced, particles that are affected equally by the strong force but had different charges (e.g. protons and neutrons) were considered different states of the same particle, but having isospin values related to the number of charge states. A close examination of isospin symmetry ultimately led directly to the discovery and understanding of quarks and to the development of Yang–Mills theory. Isospin symmetry remains an important concept in particle physics.
+
+
+== Isospin invariance ==
+To a good approximation the proton and neutron have the same mass: they can be interpreted as two states of the same particle. These states have different values for an internal isospin coordinate. The mathematical properties of this coordinate are completely analogous to intrinsic spin angular momentum. The component of the operator, T̂3, for this coordinate has eigenvalues +⁠1/2⁠ and −⁠1/2⁠; it is related to the charge operator, Q̂:
+Q̂=e(T̂3+12)
+which has eigenvalues e for the proton and zero for the neutron. For a system of n nucleons, the charge operator depends upon the mass number A:
+Q̂=e(T̂3+12A)
+ Isobars, nuclei with the same mass number like 40K and 40Ar, only differ in the value of the T̂3 eigenvalue. For this reason isospin is also called "isobaric spin".
+The internal structure of these nucleons is governed by the strong interaction, but the Hamiltonian of the strong interaction is isospin invariant. As a consequence the nuclear forces are charge independent. Properties like the stability of deuterium can be predicted based on isospin analysis. However,
+this invariance is not exact and the quark model gives more precise results.
+
+
+== Relation to hypercharge ==
+The charge operator can be expressed in terms of the projection of isospin T3 and hypercharge, Y:
+Q=12Y+T3,    T3=T,T−1,...,−T.
+This is known as the Gell-Mann–Nishijima formula. The hypercharge is the center of splitting for the isospin multiplet:
+12Y=12(Qmin+Qmax).
+This relation has an analog in the weak interaction where T is the weak isospin.
+
+
+== Quark content and isospin ==
+In the modern formulation, isospin (I) is defined as a vector quantity in which up and down quarks have a value of I = ⁠1/2⁠, with the 3rd-component (I3) being +⁠1/2⁠ for up quarks, and −⁠1/2⁠ for down quarks, while all other quarks have I = 0. Therefore, for hadrons in general, where nu and nd are the numbers of up and down quarks respectively,
+
+I3=12(nu−nd).
+In any combination of quarks, the 3rd component of the isospin vector (I3) could either be aligned between a pair of quarks, or face the opposite direction, giving different possible values for total isospin for any combination of quark flavours. Hadrons with the same quark content but different total isospin can be distinguished experimentally, verifying that flavour is actually a vector quantity, not a scalar (up vs down simply being a projection in the quantum mechanical z axis of flavour space).
+For example, a strange quark can be combined with an up and a down quark to form a baryon, but there are two different ways the isospin values can combine –  either adding (due to being flavour-aligned) or cancelling out (due to being in opposite flavour directions). The isospin-1 state (the Σ0) and the isospin-0 state (the Λ0) have different experimentally detected masses and half-lives.
+
+
+=== Isospin and symmetry ===
+
+Isospin is regarded as a symmetry of the strong interaction under the action of the Lie group SU(2), the two states being the up flavour and down flavour. In quantum mechanics, when a Hamiltonian has a symmetry, that symmetry manifests itself through a set of states that have the same energy (the states are described as being degenerate). In simple terms, the energy operator for the strong interaction gives the same result when an up quark and an otherwise identical down quark are swapped around.
+Like the case for regular spin, the isospin operator I is vector-valued: it has three components Ix, Iy, Iz, which are coordinates in the same 3-dimensional vector space where the 3 representation acts. Note that this vector space has nothing to do with the physical space, except similar mathematical formalism. Isospin is described by two quantum numbers: I –  the total isospin, and I3 –  an eigenvalue of the Iz projection for which flavor states are eigenstates. In other words, each I3 state specifies certain flavor state of a multiplet. The third coordinate (z), to which the "3" subscript refers, is chosen due to notational conventions that relate bases in 2 and 3 representation spaces. Namely, for the spin-⁠1/2⁠ case, components of I are equal to Pauli matrices divided by 2, and so Iz = ⁠1/2⁠ τ3, where
+
+τ3=(100−1).
+While the forms of these matrices are isomorphic to those of spin, these Pauli matrices only act within the Hilbert space of isospin, not that of spin, and therefore is common to denote them with τ rather than σ to avoid confusion.
+Although isospin symmetry is actually very slightly broken, SU(3) symmetry is more badly broken, due to the much higher mass of the strange quark compared to the up and down. The discovery of charm, bottomness and topness could lead to further expansions up to SU(6) flavour symmetry, which would hold if all six quarks were identical. However, the very much larger masses of the charm, bottom, and top quarks means that SU(6) flavour symmetry is very badly broken in nature (at least at low energies), and assuming this symmetry leads to qualitatively and quantitatively incorrect predictions. In modern applications, such as lattice QCD, isospin symmetry is often treated as exact for the three light quarks (uds), while the three heavy quarks (cbt) must be treated separately.
+
+
+=== Hadron nomenclature ===
+
+Hadron nomenclature is based on isospin.
+
+Particles of total isospin ⁠3/2⁠ are named Delta baryons and can be made by a combination of any three up or down quarks (but only up or down quarks).
+Particles of total isospin 1 can be made from two up quarks, two down quarks, or one of each:
+certain mesons –  further differentiated by total spin into pions (total spin 0) and rho mesons (total spin 1)
+with an additional quark of higher flavour –  Sigma baryons
+Particles of total isospin ⁠1/2⁠ can be made from:
+a single up or down quark together with an additional quark of higher flavour –  strange (kaons), charm (D meson), or bottom (B meson)
+a single up or down quark together with two additional quarks of higher flavour –  Xi baryon
+an up quark, a down quark, and either an up or a down quark –  nucleons. Note that three identical quarks would be forbidden by the Pauli exclusion principle due to requirement of anti-symmetric wave function
+Particles of total isospin 0 can be made from
+a neutral quark-antiquark pair: uu¯ or dd¯ –  eta mesons
+one up quark and one down quark, with an additional quark of higher flavour –  Lambda baryons
+anything not involving any up or down quarks
+
+
+== History ==
+
+
+=== Origin of isospin ===
+In 1932, Werner Heisenberg introduced a model for binding of the proton and the then newly discovered neutron (symbol n). His model resembled the bonding model for molecule Hydrogen ion, H2+: a single electron was shared by two protons.
+Heisenberg's theory had several problems, most notable it incorrectly predicted the exceptionally strong binding energy of He2+, alpha particles. However, its equal treatment of the proton and neutron gained significance when several experimental studies showed these particles must bind almost equally. In response, Eugene Wigner used Heisenberg's concept in his 1937 paper where he introduced the term "isotopic spin" to indicate how the concept is similar to  spin in behavior.
+
+
+=== The particle zoo ===
+
+These considerations would also prove useful in the analysis of meson-nucleon interactions after the discovery of the pions in 1947. The three pions (π+, π0, π−) could be assigned to an isospin triplet with I = 1 and I3 = +1, 0 or −1. By assuming that isospin was conserved by nuclear interactions, the new mesons were more easily accommodated by nuclear theory.
+As further particles were discovered, they were assigned into isospin multiplets according to the number of different charge states seen: 2 doublets I = ⁠1/2⁠ of K mesons (K−, K0), (K+, K0), a triplet I = 1 of Sigma baryons (Σ+, Σ0, Σ−), a singlet I = 0 Lambda baryon (Λ0), a quartet I = ⁠3/2⁠ Delta baryons (Δ++, Δ+, Δ0, Δ−), and so on.
+The power of isospin symmetry and related methods comes from the observation that families of particles with similar masses tend to correspond to the invariant subspaces associated with the irreducible representations of the Lie algebra SU(2). In this context, an invariant subspace is spanned by basis vectors which correspond to particles in a family. Under the action of the Lie algebra SU(2), which generates rotations in isospin space, elements corresponding to definite particle states or superpositions of states can be rotated into each other, but can never leave the space (since the subspace is in fact invariant). This is reflective of the symmetry present. The fact that unitary matrices will commute with the Hamiltonian means that the physical quantities calculated do not change even under unitary transformation. In the case of isospin, this machinery is used to reflect the fact that the mathematics of the strong force behaves the same if a proton and neutron are swapped around (in the modern formulation, the up and down quark).
+
+
+==== An example: Delta baryons ====
+For example, the particles known as the Delta baryons –  baryons of spin ⁠3/2⁠ –  were grouped together because they all have nearly the same mass (approximately 1232 MeV/c2) and interact in nearly the same way.
+They could be treated as the same particle, with the difference in charge being due to the particle being in different states. Isospin was introduced in order to be the variable that defined this difference of state. In an analogue to spin, an isospin projection (denoted I3) is associated to each charged state; since there were four Deltas, four projections were needed. Like spin, isospin projections were made to vary in increments of 1. Hence, in order to have four increments of 1, an isospin value of ⁠3/2⁠ is required (giving the projections I3 = +⁠3/2⁠, +⁠1/2⁠, −⁠1/2⁠, −⁠3/2⁠). Thus, all the Deltas were said to have isospin I = ⁠3/2⁠, and each individual charge had different I3 (e.g. the Δ++ was associated with I3 = +⁠3/2⁠).
+In the isospin picture, the four Deltas and the two nucleons were thought to simply be the different states of two particles. The Delta baryons are now understood to be made of a mix of three up and down quarks –  uuu (Δ++), uud (Δ+), udd (Δ0), and ddd (Δ−); the difference in charge being difference in the charges of up and down quarks (+⁠2/3⁠ e and −⁠1/3⁠ e respectively); yet, they can also be thought of as the excited states of the nucleons.
+
+
+=== Gauged isospin symmetry ===
+Attempts have been made to promote isospin from a global to a local symmetry. In 1954, Chen Ning Yang and Robert Mills suggested that the notion of protons and neutrons, which are continuously rotated into each other by isospin, should be allowed to vary from point to point. To describe this, the proton and neutron direction in isospin space must be defined at every point, giving local basis for isospin. A gauge connection would then describe how to transform isospin along a path between two points.
+This Yang–Mills theory describes interacting vector bosons, like the photon of electromagnetism. Unlike the photon, the SU(2) gauge theory would contain self-interacting gauge bosons. The condition of gauge invariance suggests that they have zero mass, just as in electromagnetism.
+Ignoring the massless problem, as Yang and Mills did, the theory makes a firm prediction: the vector particle should couple to all particles of a given isospin universally. The coupling to the nucleon would be the same as the coupling to the kaons. The coupling to the pions would be the same as the self-coupling of the vector bosons to themselves.
+When Yang and Mills proposed the theory, there was no candidate vector boson. J. J. Sakurai in 1960 predicted that there should be a massive vector boson which is coupled to isospin, and predicted that it would show universal couplings. The rho mesons were discovered a short time later, and were quickly identified as Sakurai's vector bosons. The couplings of the rho to the nucleons and to each other were verified to be universal, as best as experiment could measure. The fact that the diagonal isospin current contains part of the electromagnetic current led to the prediction of rho-photon mixing and the concept of vector meson dominance, ideas which led to successful theoretical pictures of GeV-scale photon-nucleus scattering.
+
+
+=== The introduction of quarks ===
+
+The discovery and subsequent analysis of additional particles, both mesons and baryons, made it clear that the concept of isospin symmetry could be broadened to an even larger symmetry group, now called flavor symmetry. Once the kaons and their property of strangeness became better understood, it started to become clear that these, too, seemed to be a part of an enlarged symmetry that contained isospin as a subgroup. The larger symmetry was named the Eightfold Way by Murray Gell-Mann, and was promptly recognized to correspond to the adjoint representation of SU(3). To better understand the origin of this symmetry, Gell-Mann proposed the existence of up, down and strange quarks which would belong to the fundamental representation of the SU(3) flavor symmetry.
+In the quark model, the isospin projection (I3) followed from the up and down quark content of particles; uud for the proton and udd for the neutron. Technically, the nucleon doublet states are seen to be linear combinations of products of 3-particle isospin doublet states and spin doublet states. That is, the (spin-up) proton wave function, in terms of quark-flavour eigenstates, is described by
+|p↑⟩=132(|duu⟩|udu⟩|uud⟩)(2−1−1−12−1−1−12)(|↓↑↑⟩|↑↓↑⟩|↑↑↓⟩)
+and the (spin-up) neutron by
+|n↑⟩=132(|udd⟩|dud⟩|ddu⟩)(2−1−1−12−1−1−12)(|↓↑↑⟩|↑↓↑⟩|↑↑↓⟩).
+Here, |u⟩ is the up quark flavour eigenstate, and |d⟩ is the down quark flavour eigenstate, while |↑⟩ and |↓⟩ are the eigenstates of Sz. Although these superpositions are the technically correct way of denoting a proton and neutron in terms of quark flavour and spin eigenstates, for brevity, they are often simply referred to as "uud" and "udd". The derivation above assumes exact isospin symmetry and is modified by SU(2)-breaking terms.
+Similarly, the isospin symmetry of the pions are given by:
+|π+⟩=|ud‾⟩|π0⟩=12(|uu‾⟩−|dd‾⟩)|π−⟩=−|du‾⟩.
+Although the discovery of the quarks led to reinterpretation of mesons as a vector bound state of a quark and an antiquark, it is sometimes still useful to think of them as being the gauge bosons of a hidden local symmetry.
+
+
+== Weak isospin ==
+
+In 1961 Sheldon Glashow proposed that a relation similar to the Gell-Mann–Nishijima formula for charge to isospin would also apply to the weak interaction:
+Q=T3+12Yw.
+Here the charge Q is related to the projection of weak isospin T3 and the weak hypercharge Yw.
+Isospin and weak isospin are related to the same symmetry but for different forces. Weak isospin is the gauge symmetry of the weak interaction which connects quark and lepton doublets of left-handed particles in all generations; for example, up and down quarks, top and bottom quarks, electrons and electron neutrinos. By contrast (strong) isospin connects only up and down quarks, acts on both chiralities (left and right) and is a global (not a gauge) symmetry.

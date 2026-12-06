@@ -1,0 +1,77 @@
+In computational complexity theory, the unique games conjecture (often referred to as UGC) is a conjecture made by Subhash Khot in 2002, that it is NP-hard to approximate the value of a certain type of game, known as a unique game.  It has broad applications in the theory of hardness of approximation. If the UGC is true and P ≠ NP, then for many important problems, no algorithm exists that always produces an exact solution in polynomial time (as postulated by the P versus NP problem), nor does one exist that always produces a good approximation in polynomial time. The problems for which such an inapproximability result would hold include constraint satisfaction problems, which crop up in a wide variety of disciplines.
+According to Ryan O'Donnell as quoted by the Simons Foundation in 2012, academics were roughly evenly divided on whether the conjecture is true or false. In 2026, the OpenAI bulk release of mathematical papers included a paper that claimed to have proved the conjecture.
+
+
+== Formulations ==
+The unique games conjecture can be stated in a number of equivalent ways.
+
+
+=== Unique label cover ===
+The following formulation of the unique games conjecture is often used in hardness of approximation. It concerns the coloring of the vertices of a graph, subject to certain constraints. The question is about the percentage of these constraints that can simultaneously be fulfilled. This problem, known as label cover with unique constraints, is, according to the unique games conjecture, NP-hard.
+An instance of label cover with unique constraints is given by a finite directed graph, a number k of colors, and a collection of permutations πe:[k]→[k], one for each edge e of the graph. Here, [k]={1,2,…,k} is taken to be the set of colors. A coloring, i.e. an assignment a:V→[k] of colors to vertices, is said to satisfy the constraint at the edge e=(u,v) if a(v)=πe(a(u)).
+
+Such colorings are strongly constrained in the sense that the color of a vertex uniquely defines the colors of its neighbours, and hence for its entire connected component. Thus, we have a polynomial time algorithm for deciding if a given set of constraints is satisfiable:
+
+For each node not yet colored, while there is still an untried color on it, try a color that has not yet been tried on it, and expand it to a coloring of its entire connected component. If this coloring satisfies all constraints, then use this coloring for all these nodes.
+If the node remains uncolored after trying all colors, return "unsatisfiable". Else, go to the next uncolored node.
+If all nodes have been colored, return "satisfiable".
+
+The value of a unique label cover instance G is the maximal fraction of constraints that can be satisfied by some assignment. A constraint instance G is satisfiable iff value(G) = 1, which is decidable in polynomial time. Also, value(G) = 0 is always false, thus decidable trivially.
+However, when value(G) is between 0 and 1, it seems suddenly very difficult to decide. This is the unique games conjecture. More formally, given two real numbers c>s, the (c,s)-gap label-cover problem with unique constraints is the following promise problem (Lyes,Lno):
+
+Lyes={G:value(G)≥c},
+Lno={G:value(G)≤s},
+where G is an instance of label cover with unique constraints.
+The unique games conjecture states:
+
+For every sufficiently small pair of constants ε,δ>0, there exists a natural number k such that the (1−δ,ε)-gap label-cover problem with unique constraints with k colors is NP-hard.
+
+
+=== Maximizing linear equations modulo k ===
+Consider the following system of linear equations over the integers modulo k:a1x1≡b1⋅x2+c1(modk),a2x2≡b2⋅x5+c2(modk),  ⋮amx1≡bm⋅x7+cm(modk).When each equation involves exactly two variables, this is an instance of the label cover problem with unique constraints; such instances are known as instances of the Max2Lin(k) problem. It is not immediately obvious that the inapproximability of Max2Lin(k) is equivalent to the UGC, but this is in fact the case, by a reduction. Namely, the UGC is equivalent to: for every sufficiently small pair of constants ε, δ > 0, there exists a constant k such that the (1 − δ, ε)-gap Max2Lin(k) problem is NP-hard.
+
+
+=== Connection with computational topology ===
+It has been argued that the UGC is essentially a question of computational topology, involving local-global principles (the latter are also evident in the proof of the 2-2 Games Conjecture, see below). 
+Linial observed that unique label cover is an instance of the Maximum Section of a Covering Graph problem (covering graphs is the terminology from topology; in the context of unique games these are often referred to as graph lifts). To date, all known problems whose inapproximability is equivalent to the UGC are instances of this problem, including Unique Label Cover and Max2Lin(k). When the latter two problems are viewed as instances of Max Section of a Covering Graph, the reduction between them preserves the structure of the graph covering spaces, so not only the problems, but the reduction between them has a natural topological interpretation. Grochow and Tucker-Foltz exhibited a third computational topology problem whose inapproximability is equivalent to the UGC: 1-Cohomology Localization on Triangulations of 2-Manifolds.
+
+
+=== Two-prover proof systems ===
+A unique game is a special case of a two-prover one-round (2P1R) game.  A two-prover one-round game has two players (also known as provers) and a referee.  The referee sends each player a question drawn from a known probability distribution, and the players each have to send an answer. The answers come from a set of fixed size.  The game is specified by a predicate that depends on the questions sent to the players and the answers provided by them.
+The players may decide on a strategy beforehand, although they cannot communicate with each other during the game.  The players win if the predicate is satisfied by their questions and their answers.
+A two-prover one-round game is called a unique game if for every question and every answer by the first player, there is exactly one answer by the second player that results in a win for the players, and vice versa. The value of a game is the maximum winning probability for the players over all strategies.
+The unique games conjecture states that for every sufficiently small pair of constants ε, δ > 0, there exists a constant k such that the following promise problem (Lyes, Lno) is NP-hard:
+
+Lyes = {G: the value of G is at least 1 − δ}
+Lno = {G: the value of G is at most ε}
+where G is a unique game whose answers come from a set of size k.
+
+
+=== Probabilistically checkable proofs ===
+Alternatively, the unique games conjecture postulates the existence of a certain type of probabilistically checkable proof for problems in NP.
+A unique game can be viewed as a special kind of nonadaptive probabilistically checkable proof with query complexity 2, where for each pair of possible queries of the verifier and each possible answer to the first query, there is exactly one possible answer to the second query that makes the verifier accept, and vice versa.
+The unique games conjecture states that for every sufficiently small pair of constants ε,δ>0 there is a constant K such that every problem in NP has a probabilistically checkable proof over an alphabet of size K with completeness 1−δ, soundness ε, and randomness complexity O(log⁡n) which is a unique game.
+
+
+== Relevance ==
+
+Some very natural, intrinsically interesting statements about things like voting and foams just popped out of studying the UGC.... Even if the UGC turns out to be false, it has inspired a lot of interesting math research.
+The unique games conjecture was introduced by Subhash Khot in 2002 in order to make progress on certain questions in the theory of hardness of approximation.
+The truth of the unique games conjecture would imply the optimality of many known approximation algorithms (assuming P ≠ NP).  For example, the approximation ratio achieved by the algorithm of Goemans and Williamson for approximating the maximum cut in a graph is optimal to within any additive constant assuming the unique games conjecture and P ≠ NP.
+A list of results that the unique games conjecture is known to imply is shown in the adjacent table together with the corresponding best results for the weaker assumption P ≠ NP. A constant of c+ε or c−ε means that the result holds for every constant (with respect to the problem size) strictly greater than or less than c, respectively.
+
+
+== Discussion and alternatives ==
+Certain stronger forms of the conjecture have been disproved. 
+A different form of the conjecture postulates that distinguishing the case when the value of a unique game is at least 1−δ from the case when the value is at most ε is impossible for polynomial-time algorithms (but perhaps not NP-hard).  This form of the conjecture would still be useful for applications in hardness of approximation.
+The constant δ>0 in the above formulations of the conjecture is necessary unless P = NP.  If the uniqueness requirement is removed the corresponding statement is known to be true by the parallel repetition theorem, even when δ=0.
+
+
+== Results ==
+Marek Karpinski and Warren Schudy have constructed linear time approximation schemes for dense instances of unique games problem.
+In 2008, Prasad Raghavendra has shown that if the unique games conjecture is true, then for every constraint satisfaction problem the best approximation ratio is given by a certain simple semidefinite programming instance, which is in particular polynomial.
+In 2010, Prasad Raghavendra and David Steurer defined the gap-small-set expansion problem, and conjectured that it is NP-hard. The resulting small set expansion hypothesis implies the unique games conjecture. It has also been used to prove strong hardness of approximation results for finding complete bipartite subgraphs.
+In 2010, Sanjeev Arora, Boaz Barak and David Steurer found a subexponential time approximation algorithm for the unique games problem. A key ingredient in their result was the spectral algorithm of Alexandra Kolla (see also the earlier manuscript of A. Kolla and Madhur Tulsiani). The latter also re-proved that unique games on expander graphs could be solved in polynomial time, and was one of (if not the) first graph algorithms to take advantage of the full spectrum of a graph rather than just its first two eigenvalues. 
+In 2012, it was shown that distinguishing instances with value at most 38+δ from instances with value at least 12 is NP-hard.
+In 2018, after a series of papers, a weaker version of the conjecture, called the 2-2 games conjecture, was proven. In a certain sense, this proves "a half" of the original conjecture. This also improves the best known gap for unique label cover: it is NP-hard to distinguish instances with value at most δ from instances with value at least 12.
+A preprint, released by OpenAI in 2026, claimed to prove the unique games conjecture. The preprint was part of a collection of over 700 mathematical papers that were produced by an internal unreleased large language model. The result was accompanied by a formalization in Lean. According to Dana Moshkovitz, the crucial reduction step in the preprint employs a novel error-correcting code that improves on the previously tried Hadamard code and long code.

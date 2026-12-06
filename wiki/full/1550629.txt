@@ -1,0 +1,34 @@
+A summed-area table is a data structure and algorithm for quickly and efficiently generating the sum of values in a rectangular subset of a grid. In the image processing domain, it is also known as an integral image. It was introduced to computer graphics in 1984 by Frank Crow for use with mipmaps. In computer vision it was popularized by Lewis and then given the name "integral image" and prominently used within the Viola–Jones object detection framework in 2001. Historically, this principle is very well known in the study of multi-dimensional probability distribution functions, namely in computing 2D (or ND) probabilities (area under the probability distribution) from the respective cumulative distribution functions.
+
+
+== The algorithm ==
+As the name suggests, the value at any point (x, y) in the summed-area table is the sum of all the pixels above and to the left of (x, y), inclusive:
+I(x,y)=∑x′≤xy′≤yi(x′,y′)
+where i(x,y) is the value of the pixel at (x,y).  
+The summed-area table can be computed efficiently in a single pass over the image, as the value in the summed-area table at (x, y) is just:
+I(x,y)=i(x,y)+I(x,y−1)+I(x−1,y)−I(x−1,y−1) (Noted that the summed matrix is calculated from top left corner)
+
+Once the summed-area table has been computed, evaluating the sum of intensities over any rectangular area requires exactly four array references regardless of the area size. That is, the notation in the figure at right, having A = (x0, y0), B = (x1, y0), C = (x0, y1) and D = (x1, y1), the sum of i(x,y) over the rectangle spanned by A, B, C, and D is:
+∑x0<x≤x1y0<y≤y1i(x,y)=I(D)+I(A)−I(B)−I(C)
+
+
+== Extensions ==
+This method is naturally extended to continuous domains.
+The method can be also extended to high-dimensional images. If the corners of the rectangle are xp with p in {0,1}d, then the sum of image values contained in the rectangle are computed with the formula
+∑p∈{0,1}d(−1)d−‖p‖1I(xp)
+where I(x) is the integral image at x and d the image dimension. The notation xp correspond in the example to d=2, A=x(0,0), B=x(1,0), C=x(1,1) and D=x(0,1). In neuroimaging, for example, the images have dimension d=3 or d=4, when using voxels or voxels with a time-stamp.
+This method has been extended to high-order integral image as in the work of Phan et al. who provided two, three, or four integral images for quickly and efficiently calculating the  standard deviation (variance), skewness, and kurtosis of local block in the image. This is detailed below:
+To compute variance or standard deviation of a block, we need two integral images:
+I(x,y)=∑x′≤xy′≤yi(x′,y′)
+I2(x,y)=∑x′≤xy′≤yi2(x′,y′)
+The variance is given by:
+Var⁡(X)=1n∑i=1n(xi−μ)2.
+Let S1 and S2 denote the summations of block ABCD of I and I2, respectively. S1 and S2 are computed quickly by integral image. Now, we manipulate the variance equation as:
+Var⁡(X)=1n∑i=1n(xi2−2μxi+μ2)=1n[∑i=1nxi2−2∑i=1nμxi+∑i=1nμ2]=1n[∑i=1nxi2−2∑i=1nμxi+nμ2]=1n[∑i=1nxi2−2μ∑i=1nxi+nμ2]=1n[S2−2S1nS1+n(S1n)2]=1n[S2−S12n]
+Where μ=S1/n and S2=∑i=1nxi2.
+Similar to the estimation of the mean (μ) and variance (Var), which requires the integral images of the first and second power of the image respectively (i.e. I,I2); manipulations similar to the ones mentioned above can be made to the third and fourth powers of the images  (i.e. I3(x,y),I4(x,y).) for obtaining the skewness and kurtosis.
+But one important implementation detail that must be kept in mind for the above methods, as mentioned by F Shafait et al. is that of integer overflow occurring for the higher order integral images in case 32-bit integers are used.
+
+
+== Implementation considerations ==
+The data type for the sums may need to be different from and larger than the data type used for the original values, in order to accommodate the largest expected sum without overflow. For floating-point data, error can be reduced using compensated summation.

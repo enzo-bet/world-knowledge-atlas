@@ -1,0 +1,18 @@
+In mathematics, Hall's conjecture is an open question on the differences between perfect squares and perfect cubes. It asserts that a perfect square y2 and a perfect cube x3 that are not equal must lie a substantial distance apart. This question arose from consideration of the Mordell equation in the theory of integer points on elliptic curves.
+The original version of Hall's conjecture, formulated by Marshall Hall, Jr. in 1970, says that there is a positive constant C such that for any integers x and y for which y2≠x3,
+
+|y2−x3|>C|x|1/2.
+Hall suggested that perhaps C could be taken as 1/5, which was consistent with all the data known at the time the conjecture was proposed.
+In 1982, Danilov proved that |y2−x3| is less than 4332×|x|1/2 infinitely often, thus providing an upper bound on C and proving that the exponent 1/2 (that is, the use of |x|1/2) is optimal and cannot be replaced by any higher power: for no δ>0 is there a constant C such that |y2−x3|>C|x|1/2+δ whenever y2≠x3.
+In 1965, Davenport proved an analogue of the above conjecture in the case of polynomials: if f(t) and g(t) are nonzero polynomials over the complex numbers ℂ such that g(t)3≠f(t)2 in ℂ[t], then
+
+deg⁡(g(t)2−f(t)3)≥12deg⁡f(t)+1.
+The weak form of Hall's conjecture, stated by Stark and Trotter around 1980, replaces the square root on the right side of the inequality by any exponent less than 1/2: for any ε>0, there is some constant c(ε) depending on ε such that for any integers x and y for which y2≠x3,
+
+|y2−x3|>c(ε)|x|1/2−ε.
+The original, strong, form of the conjecture with exponent 1/2 has never been disproved, although it is no longer believed to be true and the term Hall's conjecture now generally means the version with the ε in it.  For example, in 1998, Noam Elkies found the example
+4478849284284020423079182−58538865167812233=−1641843,
+for which compatibility with Hall's conjecture would require C to be less than 0.0214≈1/50, so roughly 10 times smaller than the original choice of 1/5 that Hall suggested.
+The weak form of Hall's conjecture would follow from the ABC conjecture.  A generalization to other perfect powers is Pillai's conjecture, though it is also known that Pillai's conjecture would be true if Hall's conjecture held for any specific 0<ε<1/2.
+The table below displays the known cases with r=x/|y2−x3|>1. Note that y can be computed as the
+nearest integer to x3/2.  This list is known to contain all examples with x≤1029 (the first 44 entries in the table) but may be incomplete past that point.

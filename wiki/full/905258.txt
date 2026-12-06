@@ -1,0 +1,70 @@
+In physics, the Young–Laplace equation () is an equation that describes the capillary pressure difference sustained across the interface between two static fluids, such as water and air, due to the phenomenon of surface tension or wall tension acting against the curvature of the surface (although use of the latter is only applicable if assuming that the wall is very thin). 
+
+The Young–Laplace equation relates the pressure difference to the shape of the surface or wall and it is fundamentally important in the study of static capillary surfaces. It is a statement of normal stress balance for static fluids meeting at an interface, where the interface is treated as a surface (zero thickness):
+Δp=−γ∇⋅n̂=−2γHf=−γ(1R1+1R2)
+where Δp is the Laplace pressure, the pressure difference across the fluid interface (the exterior pressure minus the interior pressure), γ is the surface tension (or wall tension), n̂ is the unit normal pointing out of the surface, Hf is the mean curvature, and R1 and R2 are the principal radii of curvature. Note that only normal stress is considered, because a static interface is possible only in the absence of tangential stress.
+The equation is named after Thomas Young, who developed the qualitative theory of surface tension in 1805, and Pierre-Simon Laplace who completed the mathematical description in the following year. It is sometimes also called the Young–Laplace–Gauss equation, as Carl Friedrich Gauss unified the work of Young and Laplace in 1830, deriving both the differential equation and boundary conditions using Johann Bernoulli's virtual work principles.
+
+
+== Soap films ==
+
+If the pressure difference is zero, as in a soap film without gravity, the interface will assume the shape of a minimal surface.
+
+
+== Emulsions ==
+The equation also explains the energy required to create an emulsion. To form the small, highly curved droplets of an emulsion, extra energy is required to overcome the large pressure that results from their small radius.
+The Laplace pressure, which is greater for smaller droplets, causes the diffusion of molecules out of the smallest droplets in an emulsion and drives emulsion coarsening via Ostwald ripening.
+
+
+== Capillary pressure in a tube ==
+
+In a sufficiently narrow (i.e., low Bond number) tube of circular cross-section (radius a), the interface between two fluids forms a meniscus that is a portion of the surface of a sphere with radius R. The pressure jump across this surface is related to the radius and the surface tension γ by
+Δp=2γR.
+This may be shown by writing the Young–Laplace equation in spherical form with a contact angle boundary condition and also a prescribed height boundary condition at, say, the bottom of the meniscus. The solution is a portion of a sphere, and the solution will exist only for the pressure difference shown above. This is significant because there isn't another equation or law to specify the pressure difference; existence of solution for one specific value of the pressure difference prescribes it.
+The radius of the sphere will be a function only of the contact angle, θ, which in turn depends on the exact properties of the fluids and the container material with which the fluids in question are contacting/interfacing:
+R=acos⁡θ
+so that the pressure difference may be written as:
+Δp=2γcos⁡θa.
+
+In order to maintain hydrostatic equilibrium, the induced capillary pressure is balanced by a change in height, h, which can be positive or negative, depending on whether the wetting angle is less than or greater than 90°. For a fluid of density ρ:
+ρgh=2γcos⁡θa.
+where g is the gravitational acceleration. This is sometimes known as the Jurin's law or Jurin height after James Jurin who studied the effect in 1718.
+For a water-filled glass tube in air at sea level:
+
+γ = 0.0728 J/m2 at 20 °C
+θ = 20° (0.35 rad)
+ρ = 1000 kg/m3
+g = 9.8 m/s2
+and so the height of the water column is given by:
+h≈1.4×10−5m2a.
+Thus for a 2 mm wide (1 mm radius) tube, the water would rise 14 mm. However, for a capillary tube with radius 0.1 mm, the water would rise 14 cm (about 6 inches).
+
+
+== Capillary action and gravity ==
+When including also the effects of gravity, for a free surface and for a pressure difference between the fluids equal to Δp at the level h=0, there is a balance, when the interface is in equilibrium, between Δp, the hydrostatic pressure and the effects of surface tension. The Young–Laplace equation becomes:
+Δp=ρgh−γ[1R1(h)+1R2(h)]
+Note that the mean curvature of the fluid-fluid interface now depends on h.
+The equation can be non-dimensionalised in terms of its characteristic length-scale, the capillary length:
+Lc=γρg,
+and characteristic pressure
+pc=γLc=γρg.
+For clean water at standard temperature and pressure, the capillary length is ~2 mm.
+The non-dimensional equation then becomes:
+h∗−Δp∗=[1R1∗(h)+1R2∗(h)].
+Thus, the surface shape is determined by only one parameter, the over pressure of the fluid, Δp* and the scale of the surface is given by the capillary length. The solution of the equation requires an initial condition for position, and the gradient of the surface at the start point.
+
+
+=== Axisymmetric equations ===
+The (nondimensional) shape, r(z)  of an axisymmetric surface can be found by substituting general expressions for principal curvatures to give the hydrostatic Young–Laplace equations:
+r″(1+r'2)3/2−1r(z)1+r'2=z−Δp∗
+z″(1+z'2)3/2+z′r(1+z'2)1/2=Δp∗−z(r).
+
+
+== Application in medicine ==
+In medicine it is often referred to as the Law of Laplace, used in the context of cardiovascular physiology, and also respiratory physiology, though the latter use is often erroneous.
+
+
+== History ==
+Francis Hauksbee performed some of the earliest observations and experiments in 1709 and these were repeated in 1718 by James Jurin who observed that the height of fluid in a capillary column was a function only of the cross-sectional area at the surface, not of any other dimensions of the column.
+Thomas Young laid the foundations of the equation in his 1804 paper An Essay on the Cohesion of Fluids where he set out in descriptive terms the principles governing contact between fluids (along with many other aspects of fluid behaviour).  Pierre Simon Laplace followed this up in Mécanique Céleste with the formal mathematical description given above, which reproduced in symbolic terms the relationship described earlier by Young.
+Laplace accepted the idea propounded by Hauksbee in his book Physico-mechanical Experiments (1709), that the phenomenon was due to a force of attraction that was insensible at sensible distances. The part which deals with the action of a solid on a liquid and the mutual action of two liquids was not worked out thoroughly, but ultimately was completed by Carl Friedrich Gauss in 1830. Franz Ernst Neumann (1798-1895) later filled in a few details.

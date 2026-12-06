@@ -1,0 +1,28 @@
+In geometry, the golden angle is the smaller of the two angles created by sectioning the circumference of a circle according to the golden ratio; that is, into two arcs such that the ratio of the length of the smaller arc to the length of the larger arc is the same as the ratio of the length of the larger arc to the full circumference of the circle. 
+Algebraically, let a+b be the circumference of a circle, divided into a longer arc of length a and a smaller arc of length b such that
+a+ba=ab
+The golden angle is then the angle subtended by the smaller arc of length b. It measures approximately 137.5077640500378546463487...°  (OEIS: A096627) or 2.39996322972865332... radians (OEIS: A131988).
+The name comes from the golden angle's connection to the golden ratio φ; the exact value of the golden angle is
+360(1−1φ)=360(2−φ)=360φ2=180(3−5) degrees
+or
+2π(1−1φ)=2π(2−φ)=2πφ2=π(3−5) radians,
+where the equivalences follow from well-known algebraic properties of the golden ratio.
+
+
+== Derivation ==
+Multiplying the defining equation for the golden ratio
+φ2=φ+1
+by ⁠1/φ2⁠ gives
+1=1φ+1φ2.
+When two angles that sum to ⁠360∘⁠ have a ratio of ⁠φ⁠, the larger one has size ⁠360∘/φ≈222.5∘≈3.883 radians⁠ and the smaller one has size ⁠360∘/φ2≈137.5∘≈2.400 radians⁠.  In particular, the fraction of a circle occupied by the golden angle is
+f=1φ2≈0.381966.
+
+
+== Golden angle in nature ==
+
+The golden angle plays a significant role in the theory of phyllotaxis; for example, the golden angle is the angle separating the florets on a sunflower. Analysis of the pattern shows that it is highly sensitive to the angle separating the individual primordia, with the Fibonacci angle giving the parastichy with optimal packing density.
+Mathematical modelling of a plausible physical mechanism for floret development has shown the pattern arising spontaneously from the solution of a nonlinear partial differential equation on a plane.
+
+
+== Straightedge and compass construction ==
+As its sine and cosine are transcendental numbers, the golden angle cannot be constructed using a straightedge and compass. Artist Almada Negreiros discovered an approximate construction that is accurate to 0.11°.

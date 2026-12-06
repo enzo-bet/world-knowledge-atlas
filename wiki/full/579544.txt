@@ -1,0 +1,109 @@
+In linear algebra, a Vandermonde matrix, named after Alexandre-Théophile Vandermonde, is a matrix with the terms of a geometric progression in each row: an (m+1)×(n+1) matrix
+
+V=V(x0,x1,⋯,xm)=(1x0x02…x0n1x1x12…x1n1x2x22…x2n⋮⋮⋮⋱⋮1xmxm2…xmn)
+with entries Vi,j=xij, the jth power of the number xi, for all zero-based indices i and j. Some authors define the Vandermonde matrix as the transpose of the above matrix.
+The determinant of a square Vandermonde matrix (when n=m) is called a Vandermonde determinant or Vandermonde polynomial. Its value is:
+
+det⁡(V)=∏0≤i<j≤n(xj−xi)=(−1)n(n+1)/2∏0≤i<j≤n(xi−xj).
+This is non-zero if and only if all xi are distinct (no two are equal), making the Vandermonde matrix invertible.
+
+
+== Applications ==
+The polynomial interpolation problem is to find a polynomial p(x)=a0+a1x+a2x2+⋯+anxn which satisfies p(x0)=y0,…,p(xm)=ym for given data points (x0,y0),…,(xm,ym). This problem can be reformulated in terms of linear algebra by means of the Vandermonde matrix, as follows. V computes the values of p(x) at the points x=x0, x1,…, xm via a matrix multiplication Va=y, where a=(a0,…,an) is the vector of coefficients and y=(y0,…,ym)=(p(x0),…,p(xm)) is the vector of values (both written as column vectors):
+
+(1x0x02…x0n1x1x12…x1n1x2x22…x2n⋮⋮⋮⋱⋮1xmxm2…xmn)⋅(a0a1⋮an)=(p(x0)p(x1)⋮p(xm)).If n=m and x0,…, xn are distinct, then V is a square matrix with non-zero determinant, i.e. an invertible matrix. Thus, given V and y, one can find the required p(x) by solving for its coefficients a in the equation Va=y:a=V−1y. That is, the map from coefficients to values of polynomials is a bijective linear mapping with matrix V, and the interpolation problem has a unique solution. This result is called the unisolvence theorem, and is a special case of the Chinese remainder theorem for polynomials.
+In statistics, the equation Va=y means that the Vandermonde matrix is the design matrix of polynomial regression.
+In numerical analysis, solving the equation Va=y naïvely by Gaussian elimination results in an algorithm with time complexity O(n3). Exploiting the structure of the Vandermonde matrix, one can use Newton's divided differences method) to solve the equation in O(n2) time, which also gives the UL factorization of V−1. The resulting algorithm produces extremely accurate solutions, even if V is ill-conditioned. (See polynomial interpolation.) Using displacement rank we obtain method requiring O~(αω−1n) operations with the use of fast matrix multiplication algorithms, where α is just the rank and ω<2.372 is the matrix multiplication exponent .
+The Vandermonde determinant is used in the representation theory of the symmetric group.
+When the values xi belong to a finite field, the Vandermonde determinant is also called the Moore determinant, and has properties which are important in the theory of BCH codes and Reed–Solomon error correction codes.
+The discrete Fourier transform is defined by a specific Vandermonde matrix, the DFT matrix, where the xi are chosen to be nth roots of unity. The Fast Fourier transform computes the product of this matrix with a vector in O(nlog2n) time. See the article on Multipoint Polynomial evaluation for details.
+In the physical theory of the quantum Hall effect, the Vandermonde determinant shows that the Laughlin wavefunction with filling factor 1 is equal to a Slater determinant. This is no longer true for filling factors different from 1 in the fractional quantum Hall effect.
+In the geometry of polyhedra, the Vandermonde matrix gives the normalized volume of arbitrary k-faces of cyclic polytopes. Specifically, if F=Cd(ti1,…,tik+1) is a k-face of the cyclic polytope Cd(T)⊂ℝd corresponding to T={t1<⋯<tN}⊂ℝ, thennvol(F)=1k!∏1≤m<n≤k+1(tin−tim).
+
+
+== Determinant ==
+The determinant of a square Vandermonde matrix is called a Vandermonde polynomial or Vandermonde determinant. Its value is the polynomial
+
+det⁡(V)=∏0≤i<j≤n(xj−xi)
+which is non-zero if and only if all xi are distinct.
+The Vandermonde determinant was formerly sometimes called the discriminant, but in current terminology the discriminant of a polynomial p(x)=(x−x0)⋯(x−xn) is the square of the Vandermonde determinant of the roots xi. The Vandermonde determinant is an alternating form in the xi, meaning that exchanging two xi changes the sign, and det⁡(V) thus depends on order for the xi. By contrast, the discriminant det⁡(V)2 does not depend on any order, so that Galois theory implies that the discriminant is a polynomial function of the coefficients of p(x).
+The determinant formula is proved below in three ways. The first uses polynomial properties, especially the unique factorization property of multivariate polynomials. Although conceptually simple, it involves non-elementary concepts of abstract algebra. The second proof is based on the linear algebra concepts of change of basis in a vector space and the determinant of a linear map. In the process, it computes the LU decomposition of the Vandermonde matrix. The third proof is more elementary but more complicated, using only elementary row and column operations.
+
+
+=== First proof: Polynomial properties ===
+The first proof relies on properties of polynomials. 
+By the Leibniz formula, det⁡(V) is a polynomial in the xi, with integer coefficients. All entries of the (i+1)-th column have total degree i. Thus, again by the Leibniz formula, all terms of the determinant have total degree 
+
+0+1+2+⋯+n=n(n+1)2;
+(that is, the determinant is a homogeneous polynomial of this degree).
+If, for i≠j, one substitutes xi for xj, one gets a matrix with two equal rows, which has thus a zero determinant. Thus, considering the determinant as univariate in xi, the factor theorem implies that xj−xi is a divisor of det⁡(V). It thus follows that for all i and j, xj−xi is a divisor of det⁡(V).
+This will now be strengthened to show that the product of all those divisors of det⁡(V) is a divisor of det⁡(V). Indeed, let p be a polynomial with xi−xj as a factor, then p=(xi−xj)q, for some polynomial q. If xk−xl is another factor of p, then p becomes zero after the substitution of xk for xl. If {xi,xj}≠{xk,xl}, the factor q becomes zero after this substitution, since the factor xi−xj remains nonzero. So, by the factor theorem, xk−xl divides q, and (xi−xj)(xk−xl) divides p. 
+Iterating this process by starting from det⁡(V), one gets that det⁡(V) is divisible by the product of all xi−xj with i<j; that is 
+
+det⁡(V)=Q∏0≤i<j≤n(xj−xi),
+where Q is a polynomial. As the product of all xj−xi and det⁡(V) have the same degree n(n+1)/2, the polynomial Q is, in fact, a constant. This constant is one, because the product of the diagonal entries of V is x1x22⋯xnn, which is also the monomial that is obtained by taking the first term of all factors in ∏0≤i<j≤n(xj−xi). This proves that Q=1, and finishes the proof.
+
+det⁡(V)=∏0≤i<j≤n(xj−xi).
+
+
+=== Second proof: linear maps ===
+Let F be a field containing all xi, and Pn the F vector space of the polynomials of degree at most n with coefficients in F. Let 
+
+φ:Pn→Fn+1
+be the linear map that maps every polynomial in Pn to the ⁠(n+1)⁠-tuple of its values at the xi, that is,
+
+φ(p)↦(p(x0),p(x1),…,p(xn)).
+The Vandermonde matrix V is the transformation matrix of φ with respect to the canonical bases of Pn and Fn+1. Changing the basis of Pn amounts to multiplying the Vandermonde matrix by a change-of-basis matrix U (from the right). The polynomials  {1,(x−x0),(x−x0)(x−x1),…,(x−x0)(x−x1)⋯(x−xn−1)} are monic of respective degrees 0, 1, …, n and form a basis of Pn whose change-of-basis matrix is an upper-triangular matrix U with all diagonal entries equal to one, which thus has det⁡(U)=1. The transformation matrix of φ on this new basis is thus:
+L=VU=(100…01x1−x00…01x2−x0(x2−x0)(x2−x1)…0⋮⋮⋮⋱⋮1xn−x0(xn−x0)(xn−x1)…(xn−x0)(xn−x1)⋯(xn−xn−1)).
+The determinant of this matrix is the product of its diagonal entries, so the Vandermonde determinant is: det⁡(V)=det⁡(LU−1)=det⁡(L)det⁡(U)−1=∏i<j(xj−xi)⋅1 This proves the desired equality, as well as giving the LU decomposition V=LU−1.
+
+
+=== Third proof: row and column operations ===
+The third proof is based on the fact that if one adds to a column of a matrix the product by a scalar of another column then the determinant remains unchanged.
+So, by subtracting to each column – except the first one – the preceding column multiplied by x0, the determinant is not changed. (These subtractions must be done by starting from last columns, for subtracting a column that has not yet been changed). This gives the matrix 
+
+V=(1000⋯01x1−x0x1(x1−x0)x12(x1−x0)⋯x1n−1(x1−x0)1x2−x0x2(x2−x0)x22(x2−x0)⋯x2n−1(x2−x0)⋮⋮⋮⋮⋱⋮1xn−x0xn(xn−x0)xn2(xn−x0)⋯xnn−1(xn−x0))
+Applying the Laplace expansion formula along the first row, we obtain det⁡(V)=det⁡(B), with
+
+B=(x1−x0x1(x1−x0)x12(x1−x0)⋯x1n−1(x1−x0)x2−x0x2(x2−x0)x22(x2−x0)⋯x2n−1(x2−x0)⋮⋮⋮⋱⋮xn−x0xn(xn−x0)xn2(xn−x0)⋯xnn−1(xn−x0))
+As all the entries in the i-th row of B have a factor of xi+1−x0, one can take these factors out and obtain
+
+det⁡(V)=(x1−x0)(x2−x0)⋯(xn−x0)|1x1x12⋯x1n−11x2x22⋯x2n−1⋮⋮⋮⋱⋮1xnxn2⋯xnn−1|=∏1<i≤n(xi−x0)det⁡(V′),
+where V′ is a Vandermonde matrix in x1,…,xn. Iterating this process on this smaller Vandermonde matrix, one eventually gets the desired expression of det⁡(V) as the product of all xj−xi such that i<j.
+
+
+=== Rank of the Vandermonde matrix ===
+An m × n rectangular Vandermonde matrix such that m ≤ n has rank m if and only if all xi are distinct.
+An m × n rectangular Vandermonde matrix such that m ≥ n has rank n if and only if there are n of the xi that are distinct.
+A square Vandermonde matrix is invertible if and only if the xi are distinct. An explicit formula for the inverse is known (see below).
+
+
+== Generalizations ==
+If the columns of the Vandermonde matrix, instead of 1,x,x2,..., are general polynomials p0,p1,...,pn, such that each one has degree 0,1,...,n, that is, if V=[pi(xj)]i,j∈0:n, then:det⁡V(x0:n)=(∏kck)Δ(x),where c0,...,cn are the head coefficients of p0,p1,...,pn, and Δ(x)=∏0≤i<j≤n(xj−xi) is the Vandermonde determinant.
+
+By multiplying with the Hermitian conjugate, we find that det⁡[∑lpj(zl)pk(zl)∗]=(∏k|ck|2)|Δ(z)|2=det⁡[∑lpl(zj)pl(zk)∗]
+
+
+== Inverse Vandermonde matrix ==
+As explained above in Applications, the polynomial interpolation problem for p(x)=a0+a1x+a2x2+⋯+anxnsatisfying p(x0)=y0,…,p(xn)=yn is equivalent to the matrix equation Va=y, which has the unique solution a=V−1y. There are other known formulas which solve the interpolation problem, which must be equivalent to the unique a=V−1y, so they must give explicit formulas for the inverse matrix V−1. In particular, Lagrange interpolation shows that the columns of the inverse matrix 
+V−1=(1x0…x0n⋮⋮⋮1xn…xnn)−1=L=(L00⋯L0n⋮⋮Ln0⋯Lnn) 
+
+are the coefficients of the Lagrange polynomials Lj(x)=L0j+L1jx+⋯+Lnjxn=∏0≤i≤ni≠jx−xixj−xi=f(x)(x−xj)f′(xj),where f(x)=(x−x0)⋯(x−xn). This is easily demonstrated: the polynomials clearly satisfy Lj(xi)=0 for i≠j while Lj(xj)=1, so we may compute the product VL=[Lj(xi)]i,j=0n=I, the identity matrix.
+
+
+== Confluent Vandermonde matrices ==
+
+As described before, a Vandermonde matrix describes the linear algebra interpolation problem of finding the coefficients of a polynomial p(x) of degree n−1 based on the values p(x1),...,p(xn), where x1,...,xn are distinct points. If xi are not distinct, then this problem does not have a unique solution (and the corresponding Vandermonde matrix is singular). However, if we specify the values of the derivatives at the repeated points, then the problem can have a unique solution. For example, the problem
+
+{p(0)=y1p′(0)=y2p(1)=y3
+where p(x)=ax2+bx+c, has a unique solution for all y1,y2,y3 with y1≠y3. In general, suppose that x1,x2,...,xn are (not necessarily distinct) numbers, and suppose for simplicity that equal values are adjacent:
+
+x1=⋯=xm1, xm1+1=⋯=xm2, …, xmk−1+1=⋯=xmk
+where m1<m2<⋯<mk=n, and xm1,…,xmk are distinct. Then the corresponding interpolation problem is
+
+{p(xm1)=y1,p′(xm1)=y2,…,p(m1−1)(xm1)=ym1,p(xm2)=ym1+1,p′(xm2)=ym1+2,…,p(m2−m1−1)(xm2)=ym2,⋮⋮p(xmk)=ymk−1+1,p′(xmk)=ymk−1+2,…,p(mk−mk−1−1)(xmk)=ymk.
+The corresponding matrix for this problem is called a confluent Vandermonde matrix, given as follows. If 1≤i,j≤n, then mℓ<i≤mℓ+1 for a unique 0≤ℓ≤k−1 (denoting m0=0). We let
+
+Vi,j={0if j<i−mℓ,(j−1)!(j−(i−mℓ))!xij−(i−mℓ)if j≥i−mℓ.
+This generalization of the Vandermonde matrix makes it non-singular, so that there exists a unique solution to the system of equations, and it possesses most of the other properties of the Vandermonde matrix. Its rows are derivatives (of some order) of the original Vandermonde rows. 
+Another way to derive the above formula is by taking a limit of the Vandermonde matrix as the xi's approach each other. For example, to get the case of x1=x2, take subtract the first row from second in the original Vandermonde matrix, and let x2→x1: this yields the corresponding row in the confluent Vandermonde matrix. This derives the generalized interpolation problem with given values and derivatives as a limit of the original case with distinct points: giving p(xi),p′(xi) is similar to giving p(xi),p(xi+ε) for small ε. Geometers have studied the problem of tracking confluent points along their tangent lines, known as compactification of configuration space.

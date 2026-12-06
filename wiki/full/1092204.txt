@@ -1,0 +1,31 @@
+The Eyring equation (occasionally also known as Eyring–Polanyi equation) is an equation used in chemical kinetics to describe changes in the rate of a chemical reaction against temperature. It was developed almost simultaneously in 1935 by Henry Eyring, Meredith Gwynne Evans and Michael Polanyi. The equation follows from the transition state theory, also known as activated-complex theory. If one assumes a constant enthalpy of activation and constant entropy of activation, the Eyring equation is similar to the Arrhenius equation, despite the Arrhenius equation being phenomenological and the Eyring equation based on statistical mechanical justification.
+
+
+== General form ==
+The general form of the Eyring–Polanyi equation somewhat resembles the Arrhenius equation:
+ k=κkBThe−ΔG‡RT
+where k is the rate constant, ΔG‡ is the Gibbs energy of activation, κ is the transmission coefficient, kB is the Boltzmann constant, T is the absolute temperature (Kelvin), and h is the Planck constant.
+The transmission coefficient κ is often assumed to be equal to one as it reflects what fraction of the flux through the transition state proceeds to the product without recrossing the transition state. So, a transmission coefficient equal to one means that the fundamental no-recrossing assumption of transition state theory holds perfectly. However, κ is typically not one because (i) the reaction coordinate chosen for the process at hand is usually not perfect and (ii) many barrier-crossing processes are somewhat or even strongly diffusive in nature. For example, the transmission coefficient of methane hopping in a gas hydrate from one site to an adjacent empty site is between 0.25 and 0.5. Typically, reactive flux correlation function (RFCF) simulations are performed in order to explicitly calculate κ from the resulting plateau in the RFCF. This approach is also referred to as the Bennett-Chandler approach, which yields a dynamical correction to the standard transition state theory-based rate constant.
+It can be rewritten as:
+k=κkBTheΔS‡Re−ΔH‡RT
+One can put this equation in the following form:
+ln⁡kT=−ΔH‡R⋅1T+ln⁡κkBh+ΔS‡R
+where:
+
+k = reaction rate constant
+T = absolute temperature
+ΔH‡ = enthalpy of activation
+R = gas constant
+κ = transmission coefficient
+kB = Boltzmann constant = R/NA, NA = Avogadro constant
+h = Planck constant
+ΔS‡ = entropy of activation
+If one assumes constant enthalpy of activation, constant entropy of activation, and constant transmission coefficient, this equation can be used as follows: A certain chemical reaction is performed at different temperatures and the reaction rate is determined. The plot of ln⁡(k/T) versus 1/T gives a straight line with slope −ΔH‡/R from which the enthalpy of activation can be derived and with intercept ln⁡(κkB/h)+ΔS‡/R from which the entropy of activation is derived.
+
+
+== Accuracy ==
+Transition state theory requires a value of the transmission coefficient, called κ in that theory. This value is often taken to be unity (i.e., the species passing through the transition state AB‡ always proceed directly to products AB and never revert to reactants A and B). To avoid specifying a value of κ, the rate constant can be compared to the value of the rate constant at some fixed reference temperature (i.e.,  k(T)/k(TRef)) which eliminates the κ factor in the resulting expression if one assumes that the transmission coefficient is independent of temperature.
+
+
+== Error propagation formulas ==
+Error propagation formulas for ΔH‡ and ΔS‡ have been published.

@@ -1,0 +1,124 @@
+The Borel–Cantelli lemma is a result in measure theory. It is often stated in the context of probability theory, where it is used to study whether, in a given sequence of events, a finite or infinite number of these events occur. The statement of the lemma is often split into two parts:
+
+The first Borel–Cantelli lemma, which states that if the sum of the probabilities of the events is finite, then the probability that infinitely many of them occur is 0. This result holds for any sequence of events, without additional assumptions;
+The second Borel–Cantelli lemma, which states that if the events are independent and the sum of their probabilities is infinite, then the probability that infinitely many of them occur is 1.
+It follows that the probability of the limit superior of a sequence of independent events is always either zero or one. For this reason, the Borel–Cantelli lemma is often referred to as a zero-one law. Other examples or similar results include Kolmogorov's zero–one law and the Hewitt–Savage zero–one law.
+The Borel–Cantelli lemma is named after Émile Borel and Francesco Paolo Cantelli, who stated it in the first decades of the 20th century.
+
+
+== Statement of lemma for probability spaces ==
+Let E1, E2, ... be a sequence of events in some probability space.
+The Borel–Cantelli lemma states:
+
+Here, "lim sup" denotes limit supremum of the sequence of events. That is, lim sup En is the outcome that infinitely many of the infinite sequence of events (En) actually occur. Explicitly,
+lim supn→∞En=⋂n=1∞⋃k=n∞Ek.The set lim sup En is sometimes denoted {En i.o.}, where "i.o." stands for "infinitely often". The theorem therefore asserts that if the sum of the probabilities of the events En is finite, then the set of all outcomes that contain infinitely many events must have probability zero. Note that no assumption of independence is required.
+
+
+=== Example ===
+Suppose (Xn) is a sequence of random variables with Pr(Xn = 0) = 1/n2 for each n. The probability that Xn = 0 occurs for infinitely many n is equivalent to the probability of the intersection of infinitely many [Xn = 0] events. The intersection of infinitely many such events is a set of outcomes common to all of them. However, the sum ΣPr(Xn = 0) converges to π2/6 ≈ 1.645 < ∞, and so the Borel–Cantelli Lemma states that the set of outcomes that are common to infinitely many such events occurs with probability zero. Hence, the probability of Xn = 0 occurring for infinitely many n is 0. Almost surely (i.e., with probability 1), Xn is nonzero for all but finitely many n.
+
+
+== Proof ==
+Let (En) be a sequence of events in some probability space.
+The sequence of events {⋃n=N∞En}N=1∞ is non-increasing:
+⋃n=1∞En⊇⋃n=2∞En⊇⋯⊇⋃n=N∞En⊇⋃n=N+1∞En⊇⋯⊇lim supn→∞En.By continuity from above,
+Pr⁡(lim supn→∞En)=limN→∞Pr⁡(⋃n=N∞En).By subadditivity,
+Pr⁡(⋃n=N∞En)≤∑n=N∞Pr⁡(En).By original assumption, ∑n=1∞Pr⁡(En)<∞. As the series ∑n=1∞Pr⁡(En) converges,
+limN→∞∑n=N∞Pr⁡(En)=0,
+as required.
+
+
+== General measure spaces ==
+For general measure spaces, the Borel–Cantelli lemma takes the following form:
+
+
+== Converse result ==
+A related result, sometimes called the second Borel–Cantelli lemma, is a partial converse of the first Borel–Cantelli lemma. The lemma states: If the events En are independent and the sum of the probabilities of the En diverges to infinity, then the probability that infinitely many of them occur is 1. That is:
+
+The assumption of independence can be weakened to pairwise independence, but in that case the proof is more difficult.
+The infinite monkey theorem follows from this second lemma.
+
+
+=== Example ===
+The lemma can be applied to give a covering theorem in Rn. Specifically Stein (1993, Lemma X.2.1), if Ej is a collection of Lebesgue measurable subsets of a compact set in Rn such that
+∑jμ(Ej)=∞,
+then there is a sequence Fj of translates
+Fj=Ej+xj
+such that
+lim supj→∞Fj=⋂n=1∞⋃k=n∞Fk=ℝn
+apart from a set of measure zero.
+
+
+=== Proof ===
+Suppose that ∑n=1∞Pr⁡(En)=∞ and the events (En)n=1∞ are independent. It is sufficient to show the event that the En's did not occur for infinitely many values of n has probability 0. This is just to say that it is sufficient to show that
+1−Pr⁡(lim supn→∞En)=0.
+Noting that:
+1−Pr⁡(lim supn→∞En)=1−Pr⁡({En i.o.})=Pr⁡({En i.o.}c)=Pr⁡((⋂N=1∞⋃n=N∞En)c)=Pr⁡(⋃N=1∞⋂n=N∞Enc)=Pr⁡(lim infn→∞Enc)=limN→∞Pr⁡(⋂n=N∞Enc), it is enough to show: Pr⁡(⋂n=N∞Enc)=0. Since the (En)n=1∞ are independent:
+Pr⁡(⋂n=N∞Enc)=∏n=N∞Pr⁡(Enc)=∏n=N∞(1−Pr⁡(En)).
+The convergence test for infinite products guarantees that the product above is 0, if ∑n=N∞Pr⁡(En) diverges. This completes the proof.
+
+
+== Generalizations ==
+
+
+=== Renyi–Lamperti lemma ===
+The assumption of independence in the second lemma can be relaxed. The Renyi–Lamperti lemma states that if the events (An) satisfy ∑Pr⁡(An)=∞ and a condition of weak dependence regarding the correlation of the events, specifically:
+lim infn→∞∑1≤i,j≤nPr⁡(Ai∩Aj)(∑i=1nPr⁡(Ai))2=1,
+then Pr⁡(An i.o.)=1.
+This result is related to the Kochen–Stone theorem, which provides a lower bound for the probability of infinitely many events occurring when the limit inferior in the condition above is positive but not necessarily 1.
+
+
+=== Conditional Borel–Cantelli lemma ===
+A powerful generalization involving conditional probability is known as the Conditional Borel–Cantelli lemma (or Lévy's extension of the Borel–Cantelli lemma). It connects the occurrence of events to the accumulation of their conditional probabilities given the past.
+Let (ℱn) be a filtration on a probability space, and let En∈ℱn be a sequence of events adapted to the filtration. Then, almost surely:
+{∑n=1∞Pr⁡(En∣ℱn−1)=∞}={En i.o.}.
+In other words, the event that En occurs infinitely often is almost surely equivalent to the event that the sum of the conditional probabilities diverges. This result is a consequence of martingale convergence theorems.
+
+
+== Counterpart ==
+Another related result is the so-called counterpart of the Borel–Cantelli lemma. It is a counterpart of the Lemma in the sense that it gives a necessary and sufficient condition for the limsup to be 1 by replacing the independence assumption by the completely different assumption that (An) is monotone increasing for sufficiently large indices. This Lemma says:
+Let (An) be such that Ak⊆Ak+1,
+and let A¯ denote the complement of A. Then the probability of infinitely many Ak occur (that is, at least one Ak occurs) is one if and only if there exists a strictly increasing sequence of positive integers (tk) such that
+∑kPr⁡(Atk+1∣A¯tk)=∞.This simple result can be useful in problems such as for instance those involving hitting probabilities for stochastic process with the choice of the sequence (tk) usually being the essence.
+
+
+== Kochen–Stone ==
+Let (An) be a sequence of events with ∑Pr⁡(An)=∞ and
+lim supk→∞(∑n=1kPr⁡(An))2∑1≤m,n≤kPr⁡(Am∩An)>0. Then there is a positive probability that An occur infinitely often.
+
+
+=== Proof ===
+Let Sm,n=∑i=mn𝟏Ai. Then, note that
+E[Sm,n]2=(∑i=mnPr⁡(Ai))2
+and
+E[Sm,n2]=∑1≤i≤j≤nPr⁡(Ai∩Aj).
+Hence, we know that
+lim supn→∞𝔼[S1,n]2𝔼[S1,n2]>0.
+We have that
+Pr⁡(⋃i=mnAi)=Pr⁡(Sm,n>0).
+Now, notice that by the Cauchy-Schwarz Inequality, for any random variable X≥0:
+𝔼[X]2≤𝔼[X𝟏{X>0}]2≤𝔼[X2]Pr⁡(X>0),
+therefore,
+Pr⁡(Sm,n>0)≥𝔼[Sm,n]2𝔼[Sm,n2].
+We then have
+𝔼[Sm,n]2𝔼[Sm,n2]≥E[S1,n−S1,m−1]2E[S1,n2].
+Given m, since limn→∞𝔼[S1,n]=∞, we can find n large enough so that
+|𝔼[S1,n]−𝔼[S1,m−1]𝔼[S1,n]−1|<ϵ,
+for any given ϵ>0. Therefore,
+limm→∞supn≥mPr⁡(⋃i=mnAi)≥limm→∞supn≥mE[S1,n]2E[S1,n2]>0.
+But the left side is precisely the probability that the An occur infinitely often since
+{Ak i.o.}={ω∈Ω:∀m,∃n≥m s.t. ω∈An}.
+We're done now, since we've shown that P(Ak i.o.)>0.
+
+
+== Applications ==
+
+
+=== Strong Law of Large Numbers ===
+The Borel–Cantelli lemma is a standard tool used to prove the Strong Law of Large Numbers. In many proofs, Chebyshev's inequality is applied to bound the probability that a sum of random variables deviates from its mean. If these probabilities sum to a finite value (often involving a convergence of ∑n−2), the first Borel–Cantelli lemma implies that large deviations occur only finitely often, establishing almost sure convergence.
+
+
+=== Metric Number Theory ===
+The lemma was originally formulated by Émile Borel in the context of number theory to study the properties of normal numbers. It is central to the metric theory of Diophantine approximation. For instance, the Borel–Bernstein theorem uses the lemma to show that for almost all real numbers x, the inequality
+|x−pq|<1q2ln⁡q
+holds for infinitely many pairs of coprime integers (p,q). Conversely, if the function ϕ(q) on the right-hand side is replaced by one where the sum ∑ϕ(q) converges, the inequality has only finitely many solutions almost surely.

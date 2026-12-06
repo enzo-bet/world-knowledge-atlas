@@ -1,0 +1,171 @@
+The forward–backward algorithm is an  inference algorithm for hidden Markov models which computes the posterior marginals of all hidden state variables given a sequence of observations/emissions o1:T:=o1,…,oT, i.e. it computes, for all hidden state variables Xt∈{X1,…,XT}, the distribution P(Xt | o1:T). This inference task is usually called smoothing. The algorithm makes use of the principle of dynamic programming to efficiently compute the values that are required to obtain the posterior marginal distributions in two passes. The first pass goes forward in time while the second goes backward in time; hence the name forward–backward algorithm.
+The term forward–backward algorithm is also used to refer to any algorithm belonging to the general class of algorithms that operate on sequence models in a forward–backward manner. In this sense, the descriptions in the remainder of this article refer only to one specific instance of this class.
+
+
+== Overview ==
+In the first pass, the forward–backward algorithm computes a set of forward probabilities which provide, for all t∈{1,…,T}, the probability of ending up in any particular state given the first t observations in the sequence, i.e. P(Xt | o1:t). In the second pass, the algorithm computes a set of backward probabilities which provide the probability of observing the remaining observations given any starting point t, i.e. P(ot+1:T | Xt).  These two sets of probability distributions can then be combined to obtain the distribution over states at any specific point in time given the entire observation sequence:
+
+P(Xt | o1:T)=P(Xt | o1:t,ot+1:T)∝P(ot+1:T | Xt)P(Xt|o1:t)
+The last step follows from an application of the Bayes' rule and the conditional independence of ot+1:T and o1:t given Xt.
+As outlined above, the algorithm involves three steps:
+
+computing forward probabilities
+computing backward probabilities
+computing smoothed values.
+The forward and backward steps may also be called "forward message pass" and "backward message pass" - these terms are due to the message-passing used in general belief propagation approaches. At each single observation in the sequence, probabilities to be used for calculations at the next observation are computed. The smoothing step can be calculated simultaneously during the backward pass. This step allows the algorithm to take into account any past observations of output for computing more accurate results.
+The forward–backward algorithm can be used to find the most likely state for any point in time. It cannot, however, be used to find the most likely sequence of states (see Viterbi algorithm).
+
+
+== Forward probabilities ==
+The following description will use matrices of probability values instead of probability distributions. However, the forward-backward algorithm can generally be applied to both continuous and discrete probability models.
+We transform the probability distributions related to a given hidden Markov model into matrix notation as follows.
+The transition probabilities 𝐏(Xt∣Xt−1) of a given random variable Xt representing all possible states in the hidden Markov model will be represented by the matrix 𝐓 where the column index j will represent the target state and the row index i represents the start state. A transition from row-vector state 𝝅𝐭 to the incremental row-vector state 𝝅𝐭+𝟏 is written as 𝝅𝐭+𝟏=𝝅𝐭𝐓. The example below represents a system where the probability of staying in the same state after each step is 70% and the probability of transitioning to the other state is 30%.  The transition matrix is then:
+
+𝐓=(0.70.30.30.7)
+In a typical Markov model, we would multiply a state vector by this matrix to obtain the probabilities for the subsequent state.  In a hidden Markov model the state is unknown, and we instead observe events associated with the possible states.  An event matrix of the form:
+
+𝐁=(0.90.10.20.8)
+provides the probabilities for observing events given a particular state.  In the above example, event 1 will be observed 90% of the time if we are in state 1 while event 2 has a 10% probability of occurring in this state.  In contrast, event 1 will only be observed 20% of the time if we are in state 2 and event 2 has an 80% chance of occurring.  Given an arbitrary row-vector describing the state of the system (𝝅), the probability of observing event j is then:
+
+𝐏(O=j)=∑iπiBi,j
+The probability of a given state leading to the observed event j can be represented in matrix form by multiplying the state row-vector (𝝅) with an observation matrix (𝐎𝐣=diag(B∗,oj)) containing only diagonal entries. Continuing the above example, the observation matrix for event 1 would be:
+
+𝐎𝟏=(0.90.00.00.2)
+This allows us to calculate the new unnormalized probabilities state vector 𝝅′ through Bayes rule, weighting by the likelihood that each element of 𝝅 generated event 1 as:
+
+𝝅′=𝝅𝐎𝟏
+We can now make this general procedure specific to our series of observations. Assuming an initial state vector 𝝅0, (which can be optimized as a parameter through repetitions of the forward-backward procedure), we begin with 𝐟𝟎:𝟎=𝝅0,  then updating the state distribution and weighting by the likelihood of the first observation:
+
+𝐟𝟎:𝟏=𝝅0𝐓𝐎𝐨𝟏
+This process can be carried forward with additional observations using:
+
+𝐟𝟎:𝐭=𝐟𝟎:𝐭−𝟏𝐓𝐎𝐨𝐭
+This value is the forward unnormalized probability vector.  The i'th entry of this vector provides:
+
+𝐟𝟎:𝐭(i)=𝐏(o1,o2,…,ot,Xt=xi|𝝅0)
+Typically, we will normalize the probability vector at each step so that its entries sum to 1.  A scaling factor is thus introduced at each step such that:
+
+𝐟̂𝟎:𝐭=ct−1 𝐟̂𝟎:𝐭−𝟏𝐓𝐎𝐨𝐭
+where 𝐟̂𝟎:𝐭−𝟏 represents the scaled vector from the previous step and ct represents the scaling factor that causes the resulting vector's entries to sum to 1.  The product of the scaling factors is the total probability for observing the given events irrespective of the final states:
+
+𝐏(o1,o2,…,ot|𝝅0)=∏s=1tcs
+This allows us to interpret the scaled probability vector as:
+
+𝐟̂𝟎:𝐭(i)=𝐟𝟎:𝐭(i)∏s=1tcs=𝐏(o1,o2,…,ot,Xt=xi|𝝅0)𝐏(o1,o2,…,ot|𝝅0)=𝐏(Xt=xi|o1,o2,…,ot,𝝅0)
+We thus find that the product of the scaling factors provides us with the total probability for observing the given sequence up to time t and that the scaled probability vector provides us with the probability of being in each state at this time.
+
+
+== Backward probabilities ==
+A similar procedure can be constructed to find backward probabilities.  These intend to provide the probabilities:
+
+𝐛𝐭:𝐓(i)=𝐏(ot+1,ot+2,…,oT|Xt=xi)
+That is, we now want to assume that we start in a particular state (Xt=xi), and we are now interested in the probability of observing all future events from this state.  Since the initial state is assumed as given (i.e. the prior probability of this state = 100%), we begin with:
+
+𝐛𝐓:𝐓=[1 1 1 …]T
+Notice that we are now using a column vector while the forward probabilities used row vectors.  We can then work backwards using:
+
+𝐛𝐭−𝟏:𝐓=𝐓𝐎𝐭𝐛𝐭:𝐓
+While we could normalize this vector as well so that its entries sum to one, this is not usually done.  Noting that each entry contains the probability of the future event sequence given a particular initial state, normalizing this vector would be equivalent to applying Bayes' theorem to find the likelihood of each initial state given the future events (assuming uniform priors for the final state vector).  However, it is more common to scale this vector using the same ct constants used in the forward probability calculations.  𝐛𝐓:𝐓 is not scaled, but subsequent operations use:
+
+𝐛̂𝐭−𝟏:𝐓=ct−1𝐓𝐎𝐭𝐛̂𝐭:𝐓
+where 𝐛̂𝐭:𝐓 represents the previous, scaled vector.  This result is that the scaled probability vector is related to the backward probabilities by:
+
+𝐛̂𝐭:𝐓(i)=𝐛𝐭:𝐓(i)∏s=t+1Tcs
+This is useful because it allows us to find the total probability of being in each state at a given time, t, by multiplying these values:
+
+𝜸𝐭(i)=𝐏(Xt=xi|o1,o2,…,oT,𝝅0)=𝐏(o1,o2,…,oT,Xt=xi|𝝅0)𝐏(o1,o2,…,oT|𝝅0)=𝐟𝟎:𝐭(i)⋅𝐛𝐭:𝐓(i)∏s=1Tcs=𝐟̂𝟎:𝐭(i)⋅𝐛̂𝐭:𝐓(i)
+To understand this, we note that 𝐟𝟎:𝐭(i)⋅𝐛𝐭:𝐓(i) provides the probability for observing the given events in a way that passes through state xi at time t.  This probability includes the forward probabilities covering all events up to time t as well as the backward probabilities which include all future events.  This is the numerator we are looking for in our equation, and we divide by the total probability of the observation sequence to normalize this value and extract only the probability that Xt=xi.  These values are sometimes called the "smoothed values" as they combine the forward and backward probabilities to compute a final probability.
+The values 𝜸𝐭(i) thus provide the probability of being in each state at time t.  As such, they are useful for determining the most probable state at any time. The term "most probable state" is somewhat ambiguous.  While the most probable state is the most likely to be correct at a given point, the sequence of individually probable states is not likely to be the most probable sequence.  This is because the probabilities for each point are calculated independently of each other. They do not take into account the transition probabilities between states, and it is thus possible to get states at two moments (t and t+1) that are both most probable at those time points but which have very little probability of occurring together, i.e. 𝐏(Xt=xi,Xt+1=xj)≠𝐏(Xt=xi)𝐏(Xt+1=xj). The most probable sequence of states that produced an observation sequence can be found using the Viterbi algorithm.
+
+
+== Example ==
+This example takes as its basis the umbrella world in Russell & Norvig 2010 Chapter 15 pp. 567 in which we would like to infer the weather given observation of another person either carrying or not carrying an umbrella.  We assume two possible states for the weather: state 1 = rain, state 2 = no rain.  We assume that the weather has a 70% chance of staying the same each day and a 30% chance of changing.  The transition probabilities are then:
+
+𝐓=(0.70.30.30.7)
+We also assume each state generates one of two possible events: event 1 = umbrella, event 2 = no umbrella.  The conditional probabilities for these occurring in each state are given by the probability matrix:
+
+𝐁=(0.90.10.20.8)
+We then observe the following sequence of events: {umbrella, umbrella, no umbrella, umbrella, umbrella} which we will represent in our calculations as:
+
+𝐎𝟏=(0.90.00.00.2)  𝐎𝟐=(0.90.00.00.2)  𝐎𝟑=(0.10.00.00.8)  𝐎𝟒=(0.90.00.00.2)  𝐎𝟓=(0.90.00.00.2)
+Note that 𝐎𝟑 differs from the others because of the "no umbrella" observation.
+In computing the forward probabilities we begin with:
+
+𝐟𝟎:𝟎=(0.50.5)
+which is our prior state vector indicating that we don't know which state the weather is in before our observations.  While a state vector should be given as a row vector, we will use the transpose of the matrix so that the calculations below are easier to read.  Our calculations are then written in the form:
+
+(𝐟̂𝟎:𝐭)T=ct−1𝐎𝐭(𝐓)T(𝐟̂𝟎:𝐭−𝟏)T
+instead of:
+
+𝐟̂𝟎:𝐭=ct−1𝐟̂𝟎:𝐭−𝟏𝐓𝐎𝐭
+Notice that the transformation matrix is also transposed, but in our example the transpose is equal to the original matrix.  Performing these calculations and normalizing the results provides:
+
+(𝐟̂𝟎:𝟏)T=c1−1(0.90.00.00.2)(0.70.30.30.7)(0.50000.5000)=c1−1(0.45000.1000)=(0.81820.1818)
+(𝐟̂𝟎:𝟐)T=c2−1(0.90.00.00.2)(0.70.30.30.7)(0.81820.1818)=c2−1(0.56450.0745)=(0.88340.1166)
+(𝐟̂𝟎:𝟑)T=c3−1(0.10.00.00.8)(0.70.30.30.7)(0.88340.1166)=c3−1(0.06530.2772)=(0.19070.8093)
+(𝐟̂𝟎:𝟒)T=c4−1(0.90.00.00.2)(0.70.30.30.7)(0.19070.8093)=c4−1(0.33860.1247)=(0.73080.2692)
+(𝐟̂𝟎:𝟓)T=c5−1(0.90.00.00.2)(0.70.30.30.7)(0.73080.2692)=c5−1(0.53310.0815)=(0.86730.1327)
+For the backward probabilities, we start with:
+
+𝐛𝟓:𝟓=(1.01.0)
+We are then able to compute (using the observations in reverse order and normalizing with different constants):
+
+𝐛̂𝟒:𝟓=α(0.70.30.30.7)(0.90.00.00.2)(1.00001.0000)=α(0.69000.4100)=(0.62730.3727)
+𝐛̂𝟑:𝟓=α(0.70.30.30.7)(0.90.00.00.2)(0.62730.3727)=α(0.41750.2215)=(0.65330.3467)
+𝐛̂𝟐:𝟓=α(0.70.30.30.7)(0.10.00.00.8)(0.65330.3467)=α(0.12890.2138)=(0.37630.6237)
+𝐛̂𝟏:𝟓=α(0.70.30.30.7)(0.90.00.00.2)(0.37630.6237)=α(0.27450.1889)=(0.59230.4077)
+𝐛̂𝟎:𝟓=α(0.70.30.30.7)(0.90.00.00.2)(0.59230.4077)=α(0.39760.2170)=(0.64690.3531)
+Finally, we will compute the smoothed probability values.  These results must also be scaled so that its entries sum to 1 because we did not scale the backward probabilities with the ct's found earlier.  The backward probability vectors above thus actually represent the likelihood of each state at time t given the future observations.  Because these vectors are proportional to the actual backward probabilities, the result has to be scaled an additional time.
+
+(𝜸𝟎)T=α(0.50000.5000)∘(0.64690.3531)=α(0.32350.1765)=(0.64690.3531)
+(𝜸𝟏)T=α(0.81820.1818)∘(0.59230.4077)=α(0.48460.0741)=(0.86730.1327)
+(𝜸𝟐)T=α(0.88340.1166)∘(0.37630.6237)=α(0.33240.0728)=(0.82040.1796)
+(𝜸𝟑)T=α(0.19070.8093)∘(0.65330.3467)=α(0.12460.2806)=(0.30750.6925)
+(𝜸𝟒)T=α(0.73080.2692)∘(0.62730.3727)=α(0.45840.1003)=(0.82040.1796)
+(𝜸𝟓)T=α(0.86730.1327)∘(1.00001.0000)=α(0.86730.1327)=(0.86730.1327)
+Notice that the value of 𝜸𝟎 is equal to 𝐛̂𝟎:𝟓 and that 𝜸𝟓 is equal to 𝐟̂𝟎:𝟓.  This follows naturally because both 𝐟̂𝟎:𝟓 and 𝐛̂𝟎:𝟓 begin with uniform priors over the initial and final state vectors (respectively) and take into account all of the observations.  However, 𝜸𝟎 will only be equal to 𝐛̂𝟎:𝟓 when our initial state vector represents a uniform prior (i.e. all entries are equal).  When this is not the case 𝐛̂𝟎:𝟓 needs to be combined with the initial state vector to find the most likely initial state.  We thus find that the forward probabilities by themselves are sufficient to calculate the most likely final state.  Similarly, the backward probabilities can be combined with the initial state vector to provide the most probable initial state given the observations.  The forward and backward probabilities need only be combined to infer the most probable states between the initial and final points.
+The calculations above reveal that the most probable weather state on every day except for the third one was "rain".  They tell us more than this, however, as they now provide a way to quantify the probabilities of each state at different times.  Perhaps most importantly, our value at 𝜸𝟓 quantifies our knowledge of the state vector at the end of the observation sequence.  We can then use this to predict the probability of the various weather states tomorrow as well as the probability of observing an umbrella.
+
+
+== Performance ==
+The forward–backward algorithm runs with time complexity O(S2T) in space O(ST), where T is the length of the time sequence and S is the number of symbols in the state alphabet.  The algorithm can also run in constant space with time complexity O(S2T2) by recomputing values at each step. For comparison, a brute-force procedure would generate all possible ST state sequences and calculate the joint probability of each state sequence with the observed series of events, which would have time complexity O(T⋅ST). Brute force is intractable for realistic problems, as the number of possible hidden node sequences typically is extremely high.
+An enhancement to the general forward-backward algorithm, called the Island algorithm, trades smaller memory usage for longer running time, taking O(S2Tlog⁡T) time and O(Slog⁡T) memory. Furthermore, it is possible to invert the process model to obtain an O(S) space, O(S2T) time algorithm, although the inverted process may not exist or be ill-conditioned.
+In addition, algorithms have been developed to compute 𝐟𝟎:𝐭+𝟏 efficiently through online smoothing such as the fixed-lag smoothing (FLS) algorithm.
+
+
+== Pseudocode ==
+algorithm forward_backward is
+    input: guessState
+           int sequenceIndex
+    output: result
+
+    if sequenceIndex is past the end of the sequence then
+        return 1
+    if (guessState, sequenceIndex) has been seen before then
+        return saved result
+
+    result := 0
+
+    for each neighboring state n:
+        result := result + (transition probability from guessState to 
+                            n given observation element at sequenceIndex)
+                            × Backward(n, sequenceIndex + 1)
+
+    save result for (guessState, sequenceIndex)
+
+    return result
+
+
+== Python example ==
+Given HMM (just like in Viterbi algorithm) represented in the Python programming language:
+
+We can write the implementation of the forward-backward algorithm like this:
+
+The function fwd_bkw takes the following arguments: 
+x is the sequence of observations, e.g. ['normal', 'cold', 'dizzy']; 
+states is the set of hidden states; 
+a_0 is the start probability; 
+a are the transition probabilities; 
+and e are the emission probabilities.
+For simplicity of code, we assume that the observation sequence x is non-empty and that  a[i][j] and e[i][j] is defined for all states i,j.
+In the running example, the forward-backward algorithm is used as follows:

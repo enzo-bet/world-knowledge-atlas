@@ -1,0 +1,37 @@
+The Ford–Fulkerson method or Ford–Fulkerson algorithm (FFA) is a greedy algorithm that computes the maximum flow in a flow network. It is sometimes called a "method" instead of an "algorithm" as the approach to finding augmenting paths in a residual graph is not fully specified or it is specified in several implementations with different running times. It was published in 1956 by L. R. Ford Jr. and D. R. Fulkerson. The name "Ford–Fulkerson" is often also used for the Edmonds–Karp algorithm, which is a fully defined implementation of the Ford–Fulkerson method.
+The idea behind the algorithm is as follows: as long as there is a path from the source (start node) to the sink (end node), with available capacity on all edges in the path, we send flow along one of the paths. Then we find another path, and so on. A path with available capacity is called an augmenting path.
+
+
+== Algorithm ==
+Let G(V,E) be a graph, and for each edge from u to v, let c(u,v) be the capacity and f(u,v) be the flow. We want to find the maximum flow from the source s to the sink t. After every step in the algorithm the following is maintained:
+
+This means that the flow through the network is a legal flow after each round in the algorithm. The residual network Gf(V,Ef) is defined to be the network with capacity cf(u,v)=c(u,v)−f(u,v). Notice that it can happen that a flow from v to u is allowed in the residual network, though disallowed in the original network: if f(u,v)>0 and c(v,u)=0 then cf(v,u)=c(v,u)−f(v,u)=f(u,v)>0.
+
+The path in step 2 can be found with, for example, breadth-first search (BFS) or depth-first search in Gf(V,Ef). The former is known as the Edmonds–Karp algorithm.
+When no more paths in step 2 can be found, s will not be able to reach t in the residual
+network. If S is the set of nodes reachable by s in the residual network, then the total
+capacity in the original network of edges from S to the remainder of V is on the one hand
+equal to the total flow we found from s to t, and on the other hand serves as an upper bound for all such flows. This proves that the flow we found is maximal. See also Max-flow Min-cut theorem.
+The algorithm may be applied to a graph G(V,E) with multiple sources and sinks as follows:
+Suppose that T={t∣t is a sink} and S={s∣s is a source}. Add a new source s∗ and, for each node s∈S, add an edge (s∗,s) from s∗ to s with capacity c(s∗,s)=ds=∑(s,u)∈Ec(s,u). Similarly, add a new sink t∗ and, for each node t∈T, add an edge (t,t∗) from t to t∗ with capacity c(t,t∗)=dt=∑(v,t)∈Ec(v,t). The Ford–Fulkerson algorithm is now applicable to the modified graph, with s∗ as the only source and t∗ as the only sink.
+It is also possible to accommodate a node u with a capacity constraint du. Such a node may be replaced with two nodes uin,uout and an edge (uin,uout) with capacity c(uin,uout)=du.
+
+
+== Complexity ==
+By adding the flow augmenting path to the flow already established in the graph, the maximum flow will be reached when no more flow augmenting paths can be found in the graph.  However, there is no certainty that this situation will ever be reached, so the best that can be guaranteed is that the answer will be correct if the algorithm terminates.  In the case that the algorithm does not terminate, the flow might not converge towards the maximum flow.  However, this situation only occurs with irrational flow values. When the capacities are integers, the runtime of Ford–Fulkerson is bounded by O(Ef) (see big O notation), where E is the number of edges in the graph and f is the maximum flow in the graph.  This is because each augmenting path can be found in O(E) time and increases the flow by an integer amount of at least 1, with the upper bound f.
+A variation of the Ford–Fulkerson algorithm with guaranteed termination and a runtime independent of the maximum flow value is the Edmonds–Karp algorithm, which runs in O(VE2) time.
+
+
+== Integer flow example ==
+The following example shows the first steps of Ford–Fulkerson in a flow network with 4 nodes, source A and sink D. This example shows the worst-case behaviour of the algorithm. In each step, only a flow of 1 is sent across the network. If breadth-first-search were used instead, only two steps would be needed.
+
+
+== Non-terminating example ==
+
+Consider the flow network shown on the right, with source s, sink t, capacities of edges e1=1, e2=r=(5−1)/2 and e3=1, and the capacity of all other edges some integer M≥2. The constant r was chosen so, that r2=1−r. We use augmenting paths according to the following table, where p1={s,v4,v3,v2,v1,t}, p2={s,v2,v3,v4,t} and p3={s,v1,v2,v3,t}.
+
+Note that after step 1 as well as after step 5, the residual capacities of edges e1, e2 and e3 are in the form rn, rn+1 and 0, respectively, for some n∈ℕ. This means that we can use augmenting paths p1, p2, p1 and p3 infinitely many times and residual capacities of these edges will always be in the same form. Total flow in the network after step 5 is 1+2(r1+r2). If we continue to use augmenting paths as above, the total flow converges to 1+2∑i=1∞ri=3+2r.  However, note that there is a flow of value 2M+1, by sending M units of flow along sv1t, 1 unit of flow along sv2v3t, and M units of flow along sv4t. Therefore, the algorithm never terminates and the flow does not converge to the maximum flow.
+Another non-terminating example based on the Euclidean algorithm is given by Backman & Huynh (2018), where they also show that the worst case running-time of the Ford-Fulkerson algorithm on a network G(V,E) in ordinal numbers is ωΘ(|E|).
+
+
+== Python implementation of the Edmonds–Karp algorithm ==

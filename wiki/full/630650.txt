@@ -1,0 +1,99 @@
+In mathematics, the Ramanujan-Petersson conjecture is a conjecture concerning the growth rate of coefficients of modular forms and more generally, automorphic forms. The name of the conjecture comes from Srinivasa Ramanujan, who proposed it for Ramanujan tau function, and Hans Petersson, who generalized it for coefficients of modular forms.
+In the version for modular forms, the conjecture says that for any cusp form of weight k with Fourier coefficients an and every ϵ>0 thatan=Oϵ(n(k−1)/2+ϵ)The generalization for automorphic forms is more sophisticated due to counterexamples found for many of the simplest propositions. Its current form was proposed by Howe and Piatetski-Shapiro, and states that for a globally generic cuspidal automorphic representation of a connected reductive group that admits a Whittaker model, each local component of the representation is tempered.
+For modular forms, the conjecture was proven following the extensive work of Erich Hecke, Michio Kuga and Pierre Deligne. Despite many similarities between modular forms and Maass forms, the conjecture's counterpart for Maass forms is still an open problem, as the Deligne method which solves the holomorphic case does not work in the real-analytic case of Maass forms. The generalization of the conjecture for automorphic forms also remains an open problem.
+
+
+== Ramanujan conjecture ==
+Let q=e2πiz. The discriminant modular form is usually defined byΔ(z)=q∏n>0(1−qn)24=η(z)24,where η(z) is the Dedekind eta function. Δ(z) is a holomorphic cusp form of weight 12 and level 1. The Ramanujan tau function τ(n) is defined for natural numbers by the Fourier series coefficients of this modular form:Δ(z)=∑n=1∞τ(n)qn=q−24q2+252q3−1472q4+4830q5−⋯.Ramanujan (1916) conjectured the following:
+
+τ is multiplicative.
+τ is not completely multiplicative, but has the following recursive dependence for prime p and j≥2: τ(pj+1)=τ(p)τ(pj)−p11τ(pj−1)
+|τ(p)|≤2p11/2 for all primes p.
+As noted by Ramanujan, these conjectures imply that |τ(n)|≤d(n)n11/2 for all n≥1, where d(n) is the number-of-divisor function. A classic bound on d(n) thus yields 
+
+τ(n)=O(n11/2+ϵ).
+In 1917, L. Mordell proved the first two relations using techniques from complex analysis, specifically using what are now known as Hecke operators. The proof that the full generality estimate follows from three previous conjectures was given by Michio Kuga with contributions from Mikio Sato, Goro Shimura, and Yasutaka Ihara, followed by Deligne (1971). The third statement followed from the proof of the Weil conjectures (more precisely, its counterpart of Riemann Hypothesis for local zeta functions) by Deligne (1974).
+
+
+=== Ramanujan L-function ===
+Ramanujan's original hypothesis was inspired by his research on a particular L-function, nowadays called the Ramanujan L-function. It can be defined as a Dirichlet series for Ramanujan tau function:L(s,τ)=∑n=1∞τ(n)ns.This series arises naturally as a Mellin transform of Δ(z).
+From general estimation for tau function∑k=1nτ(k)=O(n13/2+ϵ),so this series converges absolutely for Re⁡(s)>132. 
+On the rest of the complex plane, the Ramanujan L-function can be defined by analytic continuation of this series. Like other L-functions, the Ramanujan L-function satisfies a functional equation:Γ(s)L(s,τ)(2π)s=Γ(12−s)L(12−s,τ)(2π)12−s.From the mulitplicative property of the tau function, the L-series in the domain of convergence can be written as the following Euler product:L(s,τ)=∏p prime∑n=0∞τ(pn)pns.Since the tau function is not completely multiplicative, the sums cannot be written using geometric series like in the case of the Riemann zeta function or Dirichlet L-functions. However, using recursive dependence for powers of primes, this sum can be simplified and we can write
+
+L(s,τ)=∏p11−τ(p)p−s+p11−2s.
+Ramanujan used the properties above only conditionally. He checked some of the quadratic equations obtained from denominators in the formula for the L-function obtained by the substitution u=p−s:
+1−τ(p)u+p11u2=0.He observed that if such equations have non-real roots or double real roots, then from its discriminant it follows that
+Δ=τ(p)2−4p11≤0,
+and consequently |τ(p)|≤2p112.
+Equivalently, since all coefficients of the equation are real and non-real roots appear in conjugate pairs, we can say that this holds if roots of this equation lie on the same straight line in the complex plane and
+Re⁡(u1)=Re⁡(u2).
+This property follows exactly from the Riemann hypothesis counterpart for local zeta functions shown by Deligne.
+Ramanujan also conjectured, analogously to the Riemann hypothesis, that all nontrivial zeros should lie on the critical line Re⁡(s)=6, and observed that the conjecture implies
+τ(n)=O(n11/2+ϵ).The Riemann hypothesis for L(s,τ) is still unproven, but this estimate was proven unconditionally.
+
+
+== Ramanujan–Petersson conjecture for modular forms ==
+For any modular form f(z) of weight k≥2 with respect to an arithmetic subgroup Γ⊆SL(2,ℤ), we can write it as Fourier series
+f(z)=∑n=0∞anqn,where q=e2πiz as before.
+If we have a0=0, we say that f(z) is cusp form.
+In 1937, Erich Hecke used Hecke operators to generalize the method of Mordell's proof of the first two conjectures for holomorphic cusp forms. The more general Ramanujan–Petersson conjecture for holomorphic cusp forms for congruence subgroups was proposed in Petersson (1930) and has a similar formulation:an=O(n(k−1)/2+ϵ).Deligne (1971) used the Eichler–Shimura isomorphism to reduce this conjecture to the Weil conjectures that he later proved. This is also true for the case k=1, where it is a result of Deligne & Serre (1974).
+In the case k≥3, Hans Petersson introduced a metric on the space of modular forms, called the Petersson metric (also see Weil–Petersson metric). Under the Petersson metric, it can be shown that we can define orthogonality on the space of modular forms as on the subspace of cusp forms and its orthogonal space; moreover they both have finite dimensions. Furthermore, we can concretely calculate the dimension of the space of holomorphic modular forms using the Riemann–Roch theorem (see the dimensions of modular forms).
+As of 2025, the version of the Ramanujan–Petersson conjecture for Maass forms is still open. Deligne's method, which works well in the holomorphic case, does not work in the real analytic case. 
+
+
+=== L-functions for modular forms ===
+Given a modular form
+f(z)=∑n=0∞anqnone can form the Dirichlet series
+φ(s)=∑n=1∞anns.This correspondence between f and φ is one to one. DenoteR(s)=(2π)−sΓ(s)φ(s),andg(x)=f(ix)−a0for x>0.R(s) is related to g(x) via the Mellin transformation:
+R(s)=∫0∞g(x)xs−1dx. Applying the inverse Mellin transform gives
+g(x)=12πi∫Re⁡(s)=σ0R(s)x−sds.Because an=O(nk−1+ϵ), φ(s) converges absolutely for Re⁡(s)>k. In 1929, Wilton proved that this Dirichlet series has an analytic continuation and at most one simple pole at s=k (for non-cusp forms) with residue
+
+a0=(−1)k2Ress=kR(s)=(−1)k2(2π)k(k−1)!Ress=kφ(s).
+Using the notation above, it is seen that R satisfies the functional equation
+
+R(s−k)=(−1)k2R(s).
+The Mellin transform relates Dirichlet series that satisfy the above functional equation with automorphic forms of a discrete subgroup of SL(2,ℤ). From the residue formula, we see that exactly for cusp forms this series has an analytic continuation to an entire function. This shows that Ramanujan-Petersson conjecture fails for non-cusp forms, since every Dirichlet series with coefficients satisfying it is absolutely convergent for Re⁡>k+12 and if k>1 it cannot have pole at s=k.
+From the multiplicative property of coefficients, the existence of Euler product for this L-function follows. From the recursive property, rewriting sums of powers of primes as reciprocals of polynomials of p−s follows.
+
+
+== Ramanujan–Petersson conjecture for automorphic forms ==
+Satake (1966) reformulated the Ramanujan–Petersson conjecture in terms of automorphic representations for GL(2) as saying that the local components of automorphic representations lie in the principal series, and suggested this condition as a generalization of the Ramanujan–Petersson conjecture to automorphic forms on other groups. Another way of saying this is that the local components of cusp forms should be tempered. 
+However, several authors found counter-examples for anisotropic groups where the component at infinity was not tempered.Kurokawa (1978) and Howe & Piatetski-Shapiro (1979) showed that the conjecture was also false even for some quasi-split and split groups, by constructing automorphic forms for the unitary group U(2, 1) and the symplectic group Sp(4) that are non-tempered almost everywhere, related to the representation θ10.
+After the counterexamples were found, Howe & Piatetski-Shapiro (1979) suggested that a reformulation of the conjecture should still hold. The current formulation is for a globally generic cuspidal automorphic representation of a connected reductive group, where the generic assumption means that the representation admits a Whittaker model. It states that each local component of such a representation should be tempered. 
+It is an observation due to Langlands that establishing functoriality of symmetric powers of automorphic representations of GL(n) will give a proof of this version of the Ramanujan–Petersson conjecture. For reductive groups other than GL(n), the generalized Ramanujan conjecture would follow from principle of Langlands functoriality.
+
+
+=== The Ramanujan–Petersson conjecture over global function fields ===
+Drinfeld's proof of the global Langlands correspondence for GL(2) over a global function field leads towards a proof of the Ramanujan–Petersson conjecture. Lafforgue (2002) successfully extended Drinfeld's shtuka technique to the case of GL(n) in positive characteristic. Via a different technique that extends the Langlands–Shahidi method to include global function fields, Lomelí (2009) proves the Ramanujan conjecture for the classical groups.
+
+
+== Bounds towards Ramanujan over number fields ==
+In order to understand the Ramanujan bounds for GL(n), consider a unitary cuspidal automorphic representation:
+
+π=⨂πv.
+Langlands classification can be used for the archimedean places. The Bernstein–Zelevinsky classification tells us that each p-adic place πv can be obtained via unitary parabolic induction from a representation:
+
+τ1,v⊗⋯⊗τd,v.
+Here each τi,v is a representation of GL(ni), over the place v, of the form
+
+τi0,v⊗|det|vσi,v
+with τi0,v tempered. Given n ≥ 2, a Ramanujan bound is a number δ ≥ 0 such that
+
+maxi|σi,v|≤δ.
+Obtaining the best possible bounds towards the generalized Ramanujan conjecture in the case of number fields has caught the attention of many mathematicians. Each improvement is considered a milestone in the world of modern number theory. The generalized Ramanujan-Petersson conjecture is equivalent to the bound:
+
+δ=0
+Jacquet, Piatetskii-Shapiro & Shalika (1983) obtained a first bound of:
+
+δ=12
+for the general linear group GL(n), known as the trivial bound. An important breakthrough was made by Luo, Rudnick & Sarnak (1999), who currently hold the best general bound of:
+
+δ=12−1n2+1
+for arbitrary n and any number field.
+In special case of GL(2), best established bound is δ = 7/64. Original result of Kim and Sarnak in Kim (2002) was for number field  being rational numbers, which was obtained as a consequence of the functoriality result of  on the symmetric fourth obtained via the Langlands–Shahidi method. Generalization of the Kim-Sarnak result  to an arbitrary number field is possible by the results of Blomer & Brumley (2011).
+An important example are the classical groups, where the best possible bounds were obtained by Cogdell et al. (2004) as a consequence of their Langlands functorial lift.
+
+
+== Consequences ==
+An application of the Ramanujan conjecture is the explicit construction of Ramanujan graphs by Lubotzky, Phillips and Sarnak. Indeed, the name "Ramanujan graph" was derived from this connection.
+Another consequence of Ramanujan–Petersson conjecture for the general linear group GL(n) is Selberg's 1/4 conjecture about eigenvalues of the Laplacian for some discrete groups.

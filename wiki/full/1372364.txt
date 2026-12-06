@@ -1,0 +1,158 @@
+The secretary problem demonstrates a scenario involving optimal stopping theory that is studied extensively in the fields of applied probability, statistics, and decision theory. It is also known as the marriage problem, the sultan's dowry problem, the fussy suitor problem, the googol game, and the best choice problem. Its solution is also known as the 37% rule.
+The basic form of the problem is the following: imagine an administrator who wants to hire the best secretary out of n rankable applicants for a position. The applicants are interviewed one by one in random order. A decision about each particular applicant is to be made immediately after the interview. Once rejected, an applicant cannot be recalled. During the interview, the administrator gains information sufficient to rank the applicant among all applicants interviewed so far, but is unaware of the quality of yet unseen applicants. The question is about the optimal strategy (stopping rule) to maximize the probability of selecting the best applicant. If the decision can be deferred to the end, this can be solved by the simple maximum selection algorithm of tracking the running maximum (and who achieved it), and selecting the overall maximum at the end. The difficulty is that the decision must be made immediately.
+The shortest rigorous proof known so far is provided by the odds algorithm. It implies that the optimal win probability is always at least 1/e (where e is the base of the natural logarithm), and that the latter holds even in a much greater generality. The optimal stopping rule prescribes always rejecting the first ∼n/e applicants that are interviewed and then stopping at the first applicant who is better than every applicant interviewed so far (or continuing to the last applicant if this never occurs).  Sometimes this strategy is called the 1/e stopping rule, because the probability of stopping at the best applicant with this strategy is already about 1/e for moderate values of n. One reason why the secretary problem has received so much attention is that the optimal policy for the problem (the stopping rule) is simple and selects the single best candidate about 37% of the time, irrespective of whether there are 100 or 100 million applicants. The secretary problem is an exploration–exploitation dilemma.
+
+
+== Formulation ==
+Although there are many variations, the basic problem can be stated as follows:
+
+There is a single position to fill.
+There are n applicants for the position, and the value of n is known.
+The applicants, if all seen together, can be ranked from best to worst unambiguously.
+The applicants are interviewed sequentially in random order, with each order being equally likely.
+Immediately after an interview, the interviewed applicant is either accepted or rejected, and the decision is irrevocable.
+The decision to accept or reject an applicant can be based only on the relative ranks of the applicants interviewed so far.
+The objective of the general solution is to have the highest probability of selecting the best applicant of the whole group.  This is the same as maximizing the expected payoff, with payoff defined to be one for the best applicant and zero otherwise.
+A candidate is defined as an applicant who, when interviewed, is better than all the applicants interviewed previously. Skip is used to mean "reject immediately after the interview". Since the objective in the problem is to select the single best applicant, only candidates will be considered for acceptance. The "candidate" in this context corresponds to the concept of record in permutation.
+
+
+== Deriving the optimal policy ==
+The optimal policy for the problem is a stopping rule. Under it, the interviewer rejects the first r − 1 applicants (let applicant M be the best applicant among these r − 1 applicants), and then selects the first subsequent applicant that is better than applicant M. It can be shown that the optimal strategy lies in this class of strategies. For an arbitrary cutoff r, the probability that the best applicant is selected is
+
+P(r)=∑i=1nP(applicant i is selected∩applicant i is the best)=∑i=1nP(applicant i is selected|applicant i is the best)⋅P(applicant i is the best)=[∑i=1r−10+∑i=rnP(the best of the first i−1 applicantsis in the first r−1 applicants|applicant i is the best)]⋅1n=[∑i=rnr−1i−1]⋅1n=r−1n∑i=rn1i−1.
+The sum is not defined for r = 1, but in this case the only feasible policy is to select the first applicant, and hence P(1) = 1/n. This sum is obtained by noting that if applicant i is the best applicant, then they are selected if and only if the best applicant among the first i − 1 applicants is among the first r − 1 applicants that were rejected. Letting n tend to infinity, writing x as the limit of (r−1)/n, using t for (i−1)/n and dt for 1/n, the sum can be approximated by the integral
+
+P(x)=x∫x11tdt=−xln⁡(x).
+Taking the derivative of P(x) with respect to x, setting it to 0, and solving for x, we find that the optimal x is equal to 1/e.  Thus, the optimal cutoff tends to n/e as n increases, and the best applicant is selected with probability 1/e.
+For small values of n, the optimal r can also be obtained by standard dynamic programming methods. The optimal thresholds r and probability of selecting the best alternative P for several values of n are shown in the following table.
+
+The probability of selecting the best applicant in the classical secretary problem converges toward 1/e≈0.368.
+
+
+== Alternative solution ==
+This problem and several modifications can be solved (including the proof of optimality) in a straightforward manner by the odds algorithm, which also has other applications. Modifications for the secretary problem that can be solved by this algorithm include random availabilities of applicants, more general hypotheses for applicants to be of interest to the decision maker, group interviews for applicants, as well as certain models for a random number of applicants.
+
+
+== Limitations ==
+The solution of the secretary problem is only meaningful if it is justified to assume that the applicants have no knowledge of the decision strategy employed, because early applicants have no chance at all and may not show up otherwise.
+One important drawback for applications of the solution of the classical secretary problem is that the number of applicants n must be known in advance, which is rarely the case.  One way to overcome this problem is to suppose that the number of applicants is a random variable N with a known distribution of  P(N=k)k=1,2,⋯ (Presman and Sonin, 1972). For this model, the optimal solution is in general much harder, however. Moreover, the optimal success probability is now no longer around 1/e but typically lower. This can be understood in the context of having a "price" to pay for not knowing the number of applicants. However, in this model the price is high. Depending on the choice of the distribution of N, the optimal win probability can approach zero. Looking for ways to cope with this new problem led to a new model yielding the so-called 1/e-law of best choice.
+
+
+== 1/e-law of best choice ==
+The essence of the model is based on the idea that life is sequential and that real-world problems pose themselves in real time. Also, it is easier to estimate times in which specific events (arrivals of applicants) should occur more frequently (if they do) than to estimate the distribution of the number of specific events which will occur. This idea led to the following approach, the so-called unified approach (1984):
+The model is defined as follows: An applicant must be selected on some time interval [0,T] from an unknown number N of rankable applicants. The goal is to maximize the probability of selecting only the best under the hypothesis that all arrival orders of different ranks are equally likely. Suppose that all applicants have the same, but independent to each other, arrival time density f on [0,T] and let  F denote the corresponding arrival time distribution function, that is
+
+F(t)=∫0tf(s)ds, 0≤t≤T.
+Let τ be such that F(τ)=1/e. Consider the strategy to wait and observe all applicants up to time τ and then to select, if possible, the first candidate after time τ which is better than all preceding ones. Then this strategy, called 1/e-strategy, has the following properties:
+The 1/e-strategy
+
+(i) yields for all N a success probability of at least 1/e,
+(ii) is a minimax-optimal strategy for the selector who does not know N,
+(iii) selects, if there is at least one applicant, none at all with probability exactly 1/e.
+The 1/e-law, proved in 1984 by F. Thomas Bruss, came as a surprise. The reason was that a value of about 1/e had been considered before as being out of reach in a model for unknown N, whereas this value 1/e was now achieved as a lower bound for the success probability, and this in a model with arguably much weaker hypotheses (see e.g. Math. Reviews 85:m).
+However, there are many other strategies that achieve (i) and (ii) and, moreover, perform strictly better than the 1/e-strategy 
+simultaneously for all N>2. A simple example is the strategy which selects (if possible) the first relatively best candidate after time τ provided that at least one applicant arrived before this time, and otherwise selects (if possible) the second relatively best candidate after time τ.
+The 1/e-law is sometimes confused with the solution for the classical secretary problem described above because of the similar role of the number 1/e. However, in the 1/e-law, this role is more general. The result is also stronger, since it holds for an unknown number of applicants and since the model based on an arrival time distribution F is more tractable for applications.
+
+
+== The game of googol ==
+In the article "Who solved the Secretary problem?" (Ferguson, 1989), it's claimed the secretary problem first appeared in print in Martin Gardner's February 1960 Mathematical Games column in Scientific American:Ask someone to take as many slips of paper as he pleases, and on each slip write a different positive number. The numbers may range from small fractions of 1 to a number the size of a googol (1 followed by a hundred zeroes) or even larger. These slips are turned face down and shuffled over the top of a table. One at a time you turn the slips face up. The aim is to stop turning when you come to the number that you guess to be the largest of the series. You cannot go back and pick a previously turned slip. If you turn over all the slips, then of course you must pick the last one turned.Ferguson pointed out that the secretary game remained unsolved, as a zero-sum game with two antagonistic players. In this game:
+Alice, the informed player, writes secretly distinct numbers on n cards.
+Bob, the stopping player, observes the actual values and can stop turning cards whenever he wants, winning if the last card turned has the overall maximal number.
+Bob wants to guess the maximal number with the highest possible probability, while Alice's goal is to keep this probability as low as possible.
+The difference with the basic secretary problem are two:
+
+Alice does not have to write numbers uniformly at random. She may write them according to any joint probability distribution to trick Bob.
+Bob observes the actual values written on the cards, which he can use in his decision procedures.
+
+
+=== Strategic analysis ===
+Alice first writes down n numbers, which are then shuffled. So, their ordering does not matter, meaning that Alice's numbers must be an exchangeable random variable sequence X1,X2,...,Xn. Alice's strategy is then just picking the trickiest exchangeable random variable sequence.
+Bob's strategy is formalizable as a stopping rule τ for the sequence X1,X2,...,Xn.
+We say that a stopping rule τ for Bob is a relative rank stopping strategy if it depends on only the relative ranks of X1,X2,...,Xn, and not on their numerical values. In other words, it is as if someone secretly intervened after Alice picked her numbers, and changed each number in X1,X2,...,Xn into its relative rank (breaking ties randomly). For example, 0.2,0.3,0.3,0.1 is changed to 2,3,4,1 or 2,4,3,1 with equal probability. This makes it as if Alice played an exchangeable random permutation on {1,2,...,n}. Now, since the only exchangeable random permutation on {1,2,...,n} is just the uniform distribution over all permutations on {1,2,...,n}, the optimal relative rank stopping strategy is the optimal stopping rule for the secretary problem, given above, with a winning probabilityPr(Xτ=maxi∈1:nXi)=maxr∈1:nr−1n∑i=rn1i−1Alice's goal then is to make sure Bob cannot do better than the relative-rank stopping strategy.
+By the rules of the game, Alice's sequence must be exchangeable, but to do well in the game, Alice should not pick it to be independent. If Alice samples the numbers independently from some fixed distribution, it would allow Bob to do better. To see this intuitively, imagine if n=2, and Alice is to pick both numbers from the normal distribution N(0,1), independently. Then if Bob turns over one number and sees −3, then he can quite confidently turn over the second number, and if Bob turns over one number and sees +3, then he can quite confidently pick the first number. Alice can do better by picking X1,X2 that are positively correlated.
+So the fully formal statement is as below:
+
+Does there exist an exchangeable sequence of random variables X1,...,Xn, such that for any stopping rule τ, the inequality Pr(Xτ=maxi∈1:nXi)≤maxr∈1:nr−1n∑i=rn1i−1 holds?
+
+
+=== Solution ===
+For n=2, if Bob plays the optimal relative-rank stoppings strategy, then Bob has a winning probability 1/2. Surprisingly, Alice has no minimax strategy, which is closely related to a paradox of T. Cover and the two envelopes paradox. Concretely, Bob can play this strategy: sample a random number Y. If X1>Y, then pick X1, else pick X2. Now, Bob can win with probability strictly greater than 1/2. Suppose Alice's numbers are different, then condition on Y∉[min⁡(X1,X2),max⁡(X1,X2)], Bob wins with probability 1/2, but condition on Y∈[min⁡(X1,X2),max⁡(X1,X2)], Bob wins with probability 1.
+Note the random number Y can be sampled from any random distribution, as long as Y∈[min⁡(X1,X2),max⁡(X1,X2)] has a nonzero probability.
+However, for any ϵ>0, Alice can construct an exchangeable sequence X1,X2 such that Bob's winning probability is at most 1/2+ϵ.
+But for n>2, the answer is yes: Alice can choose random numbers (which are dependent random variables) in such a way that Bob cannot play better than using the classical stopping strategy based on the relative ranks.
+
+
+== Heuristic performance ==
+The remainder of the article deals again with the secretary problem for a known number of applicants.
+
+Stein, Seale & Rapoport 2003 derived the expected success probabilities for several psychologically plausible heuristics that might be employed in the secretary problem. The heuristics they examined were:
+
+The cutoff rule (CR): Do not accept any of the first y applicants; thereafter, select the first encountered candidate (i.e., an applicant with relative rank 1). This rule has as a special case the optimal policy for the classical secretary problem for which y = r.
+Candidate count rule (CCR): Select the y-th encountered candidate. Note, that this rule does not necessarily skip any applicants; it only considers how many candidates have been observed, not how deep the decision maker is in the applicant sequence.
+Successive non-candidate rule (SNCR): Select the first encountered candidate after observing y non-candidates (i.e., applicants with relative rank > 1).
+Each heuristic has a single parameter y. The figure (shown on right) displays the expected success probabilities for each heuristic as a function of y for problems with n = 80.
+
+
+== Cardinal payoff variant ==
+Finding the single best applicant might seem like a rather strict objective. One can imagine that the interviewer would rather hire a higher-valued applicant than a lower-valued one, and not only be concerned with getting the best. That is, the interviewer will derive some value from selecting an applicant that is not necessarily the best, and the derived value increases with the value of the one selected.
+To model this problem, suppose that the n applicants have "true" values that are random variables X drawn i.i.d. from a uniform distribution on [0, 1]. Similar to the classical problem described above, the interviewer only observes whether each applicant is the best so far (a candidate), must accept or reject each on the spot, and must accept the last one if reached. (To be clear, the interviewer does not learn the actual relative rank of each applicant. They learn only whether the applicant has relative rank 1.) However, in this version the payoff is given by the true value of the selected applicant. For example, if they select an applicant whose true value is 0.8, then they will earn 0.8. The interviewer's objective is to maximize the expected value of the selected applicant.
+Since the applicant's values are i.i.d. draws from a uniform distribution on [0, 1], the expected value of the tth applicant given that xt=max⁡{x1,x2,…,xt} is given by
+
+Et=E(Xt|It=1)=tt+1.
+As in the classical problem, the optimal policy is given by a threshold, which for this problem we will denote by c, at which the interviewer should begin accepting candidates. Bearden showed that c is either ⌊n⌋ or ⌈n⌉. (In fact, whichever is closest to n.) This follows from the fact that given a problem with n applicants, the expected payoff for some arbitrary threshold 1≤c≤n is
+
+Vn(c)=∑t=cn−1[∏s=ct−1(s−1s)](1t+1)+[∏s=cn−1(s−1s)]12=2cn−c2+c−n2cn.
+Differentiating Vn(c) with respect to c, one gets
+
+∂V∂c=−c2+n2c2n.
+
+Since ∂2V/∂c2<0 for all permissible values of c, we find that V is maximized at c=n. Since V is convex in c, the optimal integer-valued threshold must be either ⌊n⌋ or ⌈n⌉. Thus, for most values of n the interviewer will begin accepting applicants sooner in the cardinal payoff version than in the classical version where the objective is to select the single best applicant. Note that this is not an asymptotic result: It holds for all n. Interestingly, if each of the n secretaries has a fixed, distinct value from 1 to n, then V is maximized at c=n−1, with the same convexity claims as before. For other known distributions, optimal play can be calculated via dynamic programming.
+A more general form of this problem introduced by Palley and Kremer (2014) assumes that as each new applicant arrives, the interviewer observes their rank relative to all of the applicants that have been observed previously. This model is consistent with the notion of an interviewer learning as they continue the search process by accumulating a set of past data points that they can use to evaluate new candidates as they arrive. A benefit of this so-called partial-information model is that decisions and outcomes achieved given the relative rank information can be directly compared to the corresponding optimal decisions and outcomes if the interviewer had been given full information about the value of each applicant. This full-information problem, in which applicants are drawn independently from a known distribution and the interviewer seeks to maximize the expected value of the applicant selected, was originally solved by Moser (1956), Sakaguchi (1961), and Karlin (1962).
+
+
+== Other modifications ==
+There are several variants of the secretary problem that also have simple and elegant solutions.
+
+
+=== Pick the second-best, using one try ===
+One variant replaces the desire to pick the best with the desire to pick the second-best. For this problem, the probability of success for an even number of applicants is exactly 0.25n2n(n−1). This probability tends to 1/4 as n tends to infinity, illustrating the fact that it is easier to pick the best than the second-best.
+
+
+=== Pick the top-k ones, using k tries ===
+Consider the problem of picking the k best secretaries out of n candidates, using k tries.
+In general, the optimal decision method starts by observing r=⌊nke1/k⌋ candidates without picking any one of them, then pick every candidate that is better than those first r candidates until we run out of candidates or picks. If k is held constant while n→∞, then the probability of success converges to 1ek. By Vanderbei 1980, if k=n/2, then the probability of success is 1n/2+1.
+
+
+=== Pick the best, using multiple tries ===
+In this variant, a player is allowed r choices and wins if any choice is the best. An optimal strategy for this problem belongs to the class of strategies defined by a set of threshold numbers (a1,a2,...,ar), where a1>a2>⋯>ar.
+Specifically, imagine that you have r letters of acceptance labelled from 1 to r. You would have r application officers, each holding one letter. You keep interviewing the candidates and rank them on a chart that every application officer can see. Now officer i would send their letter of acceptance to the first candidate that is better than all candidates 1 to ai. (Unsent letters of acceptance are by default given to the last applicants, the same as in the standard secretary problem.)
+At n→∞ limit, each ai∼ne−ki, for some rational number ki.
+
+
+==== Probability of winning ====
+When r=2, the probability of winning converges to e−1+e−32,(n→∞). More generally, for positive integers r, the probability of winning converges to p1+p2+⋯+pr, where pi=limn→∞ain.
+ computed up to r=4, with e−1+e−32+e−4724+e−27611152.
+Matsui & Ano 2016 gave a general algorithm. For example, p5=e−41626371474560.
+
+
+== Experimental studies ==
+
+Experimental psychologists and economists have studied the decision behavior of actual people in secretary problem situations. In large part, this work has shown that people tend to stop searching too soon. This may be explained, at least in part, by the cost of evaluating candidates. In real world settings, this might suggest that people do not search enough whenever they are faced with problems where the decision alternatives are encountered sequentially. For example, when trying to decide at which gas station along a highway to stop for gas, people might not search enough before stopping. If true, then they would tend to pay more for gas than if they had searched longer. The same may be true when people search online for airline tickets. Experimental research on problems such as the secretary problem is sometimes referred to as behavioral operations research.
+
+
+== Neural correlates ==
+While there is a substantial body of neuroscience research on information integration, or the representation of belief, in perceptual decision-making tasks using both animal and human subjects, there is relatively little known about how the decision to stop gathering information is arrived at.
+Researchers have studied the neural bases of solving the secretary problem in healthy volunteers using functional MRI. A Markov decision process (MDP) was used to quantify the value of continuing to search versus committing to the current option. Decisions to take versus decline an option engaged parietal and dorsolateral prefrontal cortices, as well as ventral striatum, anterior insula, and anterior cingulate. Therefore, brain regions previously implicated in evidence integration and reward representation encode threshold crossings that trigger decisions to commit to a choice.
+
+
+== History ==
+The secretary problem was apparently introduced in 1949 by Merrill M. Flood, who called it the fiancée problem in a lecture he gave that year. He referred to it several times during the 1950s, for example, in a conference talk at Purdue on 9 May 1958, and it eventually became widely known in the folklore although nothing was published at the time. In 1958 he sent a letter to Leonard Gillman, with copies to a dozen friends including Samuel Karlin and J. Robbins, outlining a proof of the optimum strategy, with an appendix by R. Palermo who proved that all strategies are dominated by a strategy of the form "reject the first p unconditionally, then accept the next candidate who is better".
+The first publication was apparently by Martin Gardner in Scientific American, February 1960. He had heard about it from John H. Fox Jr., and L. Gerald Marnie, who had independently come up with an equivalent problem in 1958; they called it the "game of googol". Fox and Marnie did not know the optimum solution; Gardner asked for advice from Leo Moser, who (together with J. R. Pounder) provided a correct analysis for publication in the magazine. Soon afterwards, several mathematicians wrote to Gardner to tell him about the equivalent problem they had heard via the grapevine, all of which can most likely be traced to Flood's original work.
+The 1/e-law of best choice is due to F. Thomas Bruss.
+Ferguson has an extensive bibliography and points out that a similar (but different) problem had been considered by Arthur Cayley in 1875 and even by Johannes Kepler long before that, who spent 2 years investigating 11 candidates for marriage during 1611–1613 after the death of his first wife.
+
+
+== Combinatorial generalization ==
+The secretary problem can be generalized to the case where there are multiple different jobs. Again, there are n applicants coming in random order. When a candidate arrives, they reveal a set of nonnegative numbers. Each value specifies their qualification for one of the jobs. The administrator not only has to decide whether or not to take the applicant but, if so, also has to assign them permanently to one of the jobs. The objective is to find an assignment where the sum of qualifications is as big as possible. This problem is identical to finding a maximum-weight matching in an edge-weighted bipartite graph where the n nodes of one side arrive online in random order. Thus, it is a special case of the online bipartite matching problem.
+By a generalization of the classic algorithm for the secretary problem, it is possible to obtain an assignment where the expected sum of qualifications is only a factor of e less than an optimal (offline) assignment.

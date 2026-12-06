@@ -1,0 +1,43 @@
+In mathematics, the Weierstrass M-test is a test for determining whether an infinite series of functions converges uniformly and absolutely. It applies to series whose terms are bounded functions with real or complex values, and is analogous to the comparison test for determining the convergence of series of real or complex numbers. It is named after the German mathematician Karl Weierstrass (1815–1897).
+
+
+== Statement ==
+Weierstrass M-test. 
+Suppose that (fn) is a sequence of real- or complex-valued functions defined on a set A, and that there is a sequence of non-negative numbers (Mn) satisfying the conditions
+
+|fn(x)|≤Mn for all n≥1 and all x∈A, and
+∑n=1∞Mn converges.
+Then the series 
+
+∑n=1∞fn(x)
+converges absolutely and uniformly on A.
+A series satisfying the hypothesis is called normally convergent.  The result is often used in combination with the uniform limit theorem. Together they say that if, in addition to the above conditions, the set A is a topological space and the functions fn are continuous on A, then the series converges to a continuous function.
+
+
+== Proof ==
+Consider the sequence of functions
+
+Sn(x)=∑k=1nfk(x).
+Since the series ∑n=1∞Mn converges and Mn ≥ 0 for every n, then by the Cauchy criterion,
+
+∀ε>0:∃N:∀m>n>N:∑k=n+1mMk<ε.
+For the chosen N,
+
+∀x∈A:∀m>n>N
+|Sm(x)−Sn(x)|=|∑k=n+1mfk(x)|≤(1)∑k=n+1m|fk(x)|≤∑k=n+1mMk<ε.
+(Inequality (1) follows from the triangle inequality.)
+For each x, the sequence Sn(x) is thus a Cauchy sequence in R or C, and by completeness, it converges to some number S(x) that depends on x. For n > N we can write
+
+|S(x)−Sn(x)|=|limm→∞Sm(x)−Sn(x)|=limm→∞|Sm(x)−Sn(x)|≤ε.
+Since N does not depend on x, this means that the sequence Sn of partial sums converges uniformly to the function S.  Hence, by definition, the series ∑k=1∞fk(x) converges uniformly.
+Analogously, one can prove that ∑k=1∞|fk(x)| converges uniformly.
+
+
+== Generalization ==
+A more general version of the Weierstrass M-test holds if the common codomain of the functions (fn) is a Banach space, in which case the premise
+
+|fn(x)|≤Mn
+is to be replaced by
+
+‖fn(x)‖≤Mn,
+where ‖⋅‖ is the norm on the Banach space. For an example of the use of this test on a Banach space, see the article Fréchet derivative.

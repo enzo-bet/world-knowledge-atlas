@@ -1,0 +1,239 @@
+In combinatorics, Ramsey's theorem, in one of its graph-theoretic forms, states that one will find monochromatic cliques in any edge labelling (with colours) of a sufficiently large complete graph.
+As the simplest example, consider two colours (say, blue and red). Let r and s be any two positive integers. Ramsey's theorem states that there exists a least positive integer R(r, s) for which every blue-red edge colouring of the complete graph on R(r, s) vertices contains a blue clique on r vertices or a red clique on s vertices. (Here R(r, s) signifies an integer that depends on both r and s.)
+Ramsey's theorem is a foundational result in combinatorics. The first version of this result was proved by Frank Ramsey. This initiated the combinatorial theory now called Ramsey theory, that seeks regularity amid disorder: general conditions for the existence of substructures with regular properties. In this application it is a question of the existence of monochromatic subsets, that is, subsets of connected edges of just one colour.
+An extension of this theorem applies to any finite number of colours, rather than just two. More precisely, the theorem states that for any given number of colours, c, and any given integers n1, …, nc, there is a number, R(n1, …, nc), such that if the edges of a complete graph of order R(n1, …, nc) are coloured with c different colours, then for some i between 1 and c, it must contain a complete subgraph of order ni whose edges are all colour i. The special case above has c = 2 (and n1 = r and n2 = s).
+
+
+== Examples ==
+
+
+=== R(3, 3) = 6 ===
+
+Suppose the edges of a complete graph on 6 vertices are coloured red and blue. Pick a vertex, v. There are 5 edges incident to v and so (by the pigeonhole principle) at least 3 of them must be the same colour. Without loss of generality we can assume at least 3 of these edges, connecting the vertex, v, to vertices, r, s and t, are blue. (If not, exchange red and blue in what follows.) If any of the edges, (rs), (rt), (st), are also blue then we have an entirely blue triangle. If not, then those three edges are all red and we have an entirely red triangle. Since this argument works for any colouring, any K6 contains a monochromatic K3, and therefore R(3, 3) ≤ 6. The popular version of this is called the theorem on friends and strangers.
+An alternative proof works by double counting. It goes as follows: Count the number of ordered triples of vertices, x, y, z, such that the edge, (xy), is red and the edge, (yz), is blue. Firstly, any given vertex will be the middle of either 0 × 5 = 0 (all edges from the vertex are the same colour), 1 × 4 = 4 (four are the same colour, one is the other colour), or 2 × 3 = 6 (three are the same colour, two are the other colour) such triples. Therefore, there are at most 6 × 6 = 36 such triples. Secondly, for any non-monochromatic triangle (xyz), there exist precisely two such triples. Therefore, there are at most 18 non-monochromatic triangles. Therefore, at least 2 of the 20 triangles in the K6 are monochromatic.
+Conversely, it is possible to 2-colour a K5 without creating any monochromatic K3, showing that R(3, 3) > 5. The unique colouring is shown to the right. Thus R(3, 3) = 6.
+The task of proving that R(3, 3) ≤ 6 was one of the problems of William Lowell Putnam Mathematical Competition in 1953, as well as in the Hungarian Math Olympiad in 1947.
+
+
+=== A multicolour example: R(3, 3, 3) = 17 ===
+
+A multicolour Ramsey number is a Ramsey number using 3 or more colours. There are (up to symmetries) only two non-trivial multicolour Ramsey numbers for which the exact value is known, namely R(3, 3, 3) = 17 and R(3, 3, 4) = 30.
+Suppose that we have an edge colouring of a complete graph using 3 colours, red, green and blue. Suppose further that the edge colouring has no monochromatic triangles. Select a vertex v. Consider the set of vertices that have a red edge to the vertex v. This is called the red neighbourhood of v. The red neighbourhood of v cannot contain any red edges, since otherwise there would be a red triangle consisting of the two endpoints of that red edge and the vertex v. Thus, the induced edge colouring on the red neighbourhood of v has edges coloured with only two colours, namely green and blue. Since R(3, 3) = 6, the red neighbourhood of v can contain at most 5 vertices. Similarly, the green and blue neighbourhoods of v can contain at most 5 vertices each. Since every vertex, except for v itself, is in one of the red, green or blue neighbourhoods of v, the entire complete graph can have at most 1 + 5 + 5 + 5 = 16 vertices. Thus, we have R(3, 3, 3) ≤ 17.
+To see that R(3, 3, 3) = 17, it suffices to draw an edge colouring on the complete graph on 16 vertices with 3 colours that avoids monochromatic triangles. It turns out that there are exactly two such colourings on K16, the so-called untwisted and twisted colourings. Both colourings are shown in the figures to the right, with the untwisted colouring on the left, and the twisted colouring on the right.
+
+If we select any colour of either the untwisted or twisted colouring on K16, and consider the graph whose edges are precisely those edges that have the specified colour, we will get the Clebsch graph.
+It is known that there are exactly two edge colourings with 3 colours on K15 that avoid monochromatic triangles, which can be constructed by deleting any vertex from the untwisted and twisted colourings on K16, respectively.
+It is also known that there are exactly 115 edge colourings with 3 colours on K14 that avoid monochromatic triangles, provided that we consider edge colourings that differ by a permutation of the colours as being the same.
+It is of interest to find the sequence of the multicolor Ramsey numbers R(3,3,...,3), where there are n 3's. The sequence currently is only known up to n = 3, with the bounds for values as early as n = 4 being relatively loose: 51 ≤ a(4) ≤ 62. (sequence A003323 in the OEIS)
+
+
+== Proof ==
+
+
+=== 2-colour case ===
+The theorem for the 2-colour case can be proved by induction on r + s. It is clear from the definition that for all n, R(n, 2) = R(2, n) = n. This starts the induction. We prove that R(r, s) exists by finding an explicit bound for it. By the inductive hypothesis R(r − 1, s) and R(r, s − 1) exist.
+
+Lemma 1. R(r,s)≤R(r−1,s)+R(r,s−1).
+Proof. Consider a complete graph on R(r − 1, s) + R(r, s − 1) vertices whose edges are coloured with two colours. Pick a vertex v from the graph, and partition the remaining vertices into two sets M and N, such that for every vertex w, w is in M if edge (vw) is blue, and w is in N if (vw) is red. Because the graph has R(r−1,s)+R(r,s−1)=|M|+|N|+1 vertices, it follows that either |M|≥R(r−1,s) or |N|≥R(r,s−1). In the former case, if M has a red Ks then so does the original graph and we are finished. Otherwise M has a blue Kr − 1 and so M∪{v} has a blue Kr by the definition of M. The latter case is analogous. Thus the claim is true and we have completed the proof for 2 colours.
+In this 2-colour case, if R(r − 1, s) and R(r, s − 1) are both even, the induction inequality can be strengthened to:
+
+R(r,s)≤R(r−1,s)+R(r,s−1)−1.
+Proof. Suppose p = R(r − 1, s) and q = R(r, s − 1) are both even. Let t = p + q − 1 and consider a two-coloured graph of t vertices. If di is the degree of the i-th vertex in the blue subgraph, then by the Handshaking lemma, ∑i=1tdi is even. Given that t is odd, there must be an even di. Assume without loss of generality that d1 is even, and that M and N are the vertices incident to vertex 1 in the blue and red subgraphs, respectively. Then both |M|=d1 and |N|=t−1−d1 are even. By the Pigeonhole principle, either |M|≥p−1, or |N|≥q. Since |M| is even and p – 1 is odd, the first inequality can be strengthened, so either |M|≥p or |N|≥q.  Suppose |M|≥p=R(r−1,s). Then either the M subgraph has a red Ks and the proof is complete, or it has a blue Kr – 1 which along with vertex 1 makes a blue Kr. The case |N|≥q=R(r,s−1) is treated similarly.
+
+
+=== Case of more colours ===
+Lemma 2. If c > 2, then R(n1,…,nc)≤R(n1,…,nc−2,R(nc−1,nc)).
+Proof. Consider a complete graph of R(n1,…,nc−2,R(nc−1,nc)) vertices and colour its edges with c colours. Now 'go colour-blind' and pretend that c − 1 and c are the same colour. Thus the graph is now (c − 1)-coloured. Due to the definition of R(n1,…,nc−2,R(nc−1,nc)), such a graph contains either a Kni mono-chromatically coloured with colour i for some 1 ≤ i ≤ c − 2 or a KR(nc − 1, nc)-coloured in the 'blurred colour'. In the former case we are finished. In the latter case, we recover our sight again and see from the definition of R(nc − 1, nc) we must have either a (c − 1)-monochrome Knc − 1 or a c-monochrome Knc. In either case the proof is complete.
+Lemma 1 implies that any R(r,s) is finite. The right hand side of the inequality in Lemma 2 expresses a Ramsey number for  c colours  in terms of Ramsey numbers for fewer colours. Therefore, any R(n1, …, nc) is finite for any number of colours. This proves the theorem.
+
+
+== Ramsey numbers ==
+The numbers R(r, s) in Ramsey's theorem (and their extensions to more than two colours) are known as Ramsey numbers. The Ramsey number R(m, n) gives the solution to the party problem, which asks the minimum number of guests, R(m, n), that must be invited so that at least m will know each other or at least n will not know each other. In the language of graph theory, the Ramsey number is the minimum number of vertices, v = R(m, n), such that all undirected simple graphs of order v, contain a clique of order m, or an independent set of order n. Ramsey's theorem states that such a number exists for all m and n.
+By symmetry, it is true that R(m, n) = R(n, m). An upper bound for R(r, s) can be extracted from the proof of the theorem, and other arguments give lower bounds. (The first exponential lower bound was obtained by Paul Erdős using the probabilistic method.) However, there is a vast gap between the tightest lower bounds and the tightest upper bounds. There are also very few numbers r and s for which we know the exact value of R(r, s).
+Computing a lower bound L for R(r, s) usually requires exhibiting a blue/red colouring of the graph KL−1 with no blue Kr subgraph and no red Ks subgraph. Such a counterexample is called a Ramsey graph. Brendan McKay maintains a list of known Ramsey graphs. Upper bounds are often considerably more difficult to establish: one either has to check all possible colourings to confirm the absence of a counterexample, or to present a mathematical argument for its absence.
+
+
+=== Computational complexity ===
+Erdős asks us to imagine an alien force, vastly more powerful than us, landing on Earth and demanding the value of R(5, 5) or they will destroy our planet. In that case, he claims, we should marshal all our computers and all our mathematicians and attempt to find the value. But suppose, instead, that they ask for R(6, 6). In that case, he believes, we should attempt to destroy the aliens.
+A sophisticated computer program does not need to look at all colourings individually in order to eliminate all of them; nevertheless it is a very difficult computational task that existing software can only manage on small sizes. Each complete graph Kn has ⁠1/2⁠n(n − 1) edges, so there would be a total of cn(n − 1)/2 graphs to search through (for c colours) if brute force is used. Therefore, the complexity for searching all possible graphs (via brute force) is O(cn2) for c colourings and at most n nodes.
+The situation is unlikely to improve with the advent of quantum computers.  One of the best-known searching algorithms for unstructured datasets exhibits only a quadratic speedup (cf. Grover's algorithm) relative to classical computers, so that the computation time is still exponential in the number of nodes.
+
+
+=== Known values ===
+
+As described above, R(3, 3) = 6. It is easy to prove that R(4, 2) = 4, and, more generally, that R(2,s) = s for all s: a graph on s − 1 nodes with all edges coloured red serves as a counterexample and proves that R(2,s) ≥ s; among colourings of a graph on s nodes, the colouring with all edges coloured red contains a s-node red subgraph, and all other colourings contain a 2-node blue subgraph (that is, a pair of nodes connected with a blue edge.)
+Using induction inequalities and the handshaking lemma, it can be concluded that R(4, 3) ≤ R(4, 2) + R(3, 3) − 1 = 9, and therefore R(4, 4) ≤ R(4, 3) + R(3, 4) ≤ 18. There are only two (4, 4, 16) graphs (that is, 2-colourings of a complete graph on 16 nodes without 4-node red or blue complete subgraphs) among 6.4 × 1022 different 2-colourings of 16-node graphs, and only one (4, 4, 17) graph (the Paley graph of order 17) among 2.46 × 1026 colourings. It follows that R(4, 4) = 18.
+The fact that R(4, 5) = 25 was first established by Brendan McKay and Stanisław Radziszowski in 1995.
+The exact value of R(5, 5) is unknown, although it is known to lie between 43 (Geoffrey Exoo (1989)) and 46 (Angeltveit and McKay (2024)), inclusive.
+In 1997, McKay, Radziszowski and Exoo employed computer-assisted graph generation methods to conjecture that R(5, 5) = 43. They were able to construct exactly 656 (5, 5, 42) graphs, arriving at the same set of graphs through different routes. None of the 656 graphs can be extended to a (5, 5, 43) graph.
+For R(r, s) with r, s > 5, only weak bounds are available. Lower bounds for R(6, 6) and R(8, 8) have not been improved since 1965 and 1972, respectively.
+R(r, s) with r, s ≤ 10 are shown in the table below. Where the exact value is unknown, the table lists the best known bounds. R(r, s) with r < 3 are given by R(1, s) = 1 and R(2, s) = s for all values of s.
+The standard survey on the development of Ramsey number research is the Dynamic Survey 1 of the Electronic Journal of Combinatorics, by Radziszowski, which is periodically updated.   Where not cited otherwise, entries in the table below are taken from the June 2024 edition.  (Note there is a trivial symmetry across the diagonal since R(r, s) = R(s, r).)
+
+
+=== Asymptotics ===
+The inequality R(r, s) ≤ R(r − 1, s) + R(r, s − 1) may be applied inductively to prove that
+
+R(r,s)≤(r+s−2r−1).
+In particular, this result, due to Erdős and Szekeres, implies that when r = s,
+
+R(s,s)≤(1+o(1))4s−1πs.
+An exponential lower bound,
+
+R(s,s)≥(1+o(1))s2e2s/2,
+was given by Erdős in 1947 and was instrumental in his introduction of the probabilistic method. There is a huge gap between these two bounds: for example, for s = 10, this gives 101 ≤ R(10, 10) ≤ 48,620.
+Nevertheless, the exponential growth factors of either bound were not improved for a long time, and for the lower bound it still stands at √2. There is no known explicit construction producing an exponential lower bound. The best known lower and upper bounds for diagonal Ramsey numbers are
+
+[1+o(1)]2se2s2≤R(s,s)≤s−(clog⁡s)/(log⁡log⁡s)4s,
+due to Spencer and Conlon, respectively; a 2023 preprint by Campos, Griffiths, Morris and Sahasrabudhe claims to have made exponential progress using an algorithmic construction relying on a graph structure called a "book", improving the upper bound to
+
+R(s,s)≤(4−ε)s and R(r,s)≤e−δs+o(r)(r+ss).
+with ε=2−7 and δ=50−1.
+In a separate preprint in 2024, Balister, Bollobás, Coampos, Griffiths, Hurley, Morris, Sahasrabudhe, and Tiba showed that there exists δ>0 such that the r-colour Ramsey number Rr(k) is bounded above by (e−δrr)k, and in particular
+Rr(k)≤(e−2−160r−12rr)k
+for sufficiently large k.
+A 2024 preprint by Gupta, Ndiaye, Norin, and Wei claims an improvement of δ to −0.14e−1≤20−1, and the diagonal Ramsey upper bound to
+R(s,s)≤(4e−0.14e−1)s+o(s)=3.7992...s+o(s)
+
+
+==== Bounds for R(r, s) ====
+Studying the general "H-free process" has set the best known asymptotic lower bounds for general off-diagonal Ramsey numbers, R(r, s) to
+
+c′sr+12(log⁡s)r+12−1r−2≤R(r,s)≤csr−1(log⁡s)r−2.
+
+
+==== Bounds for R(3, s) ====
+Analysing the special triangle-free process a lower bound was originally obtained by Kim, and the implicit constant was improved independently by Fiz Pontiveros, Griffiths and Morris, as well as Bohman and Keevash. 
+The upper bound for R(3, s) was given by Ajtai, Komlós, and Szemerédi, and the implicit constant was determined by Shearer yielding the asymptotics
+
+(14+o(1))s2log⁡s≤R(3,s)≤(1+o(1))s2log⁡s.
+This shows that the Ramsey numbers R(3, s) are of order ⁠s2/log s⁠; this may be stated equivalently as saying that the smallest possible independence number in an n-vertex triangle-free graph is Θ(nlog⁡n).
+
+
+==== Bounds for R(4, s) ====
+Mattheus and Verstraete (2024) gave a lower bound of  R(4,s), additionally applying the general upper bound of R(r, s), determines the asymptotics for r=4 up to logarithmic factors 
+
+c'ss3(log⁡s)−4≤R(4,s)≤css3(log⁡s)−2.
+This settled a question of Erdős, who offered 250 dollars for a proof that the lower limit has form c'ss3(log⁡s)−d.
+
+
+=== Formal verification of Ramsey numbers ===
+The Ramsey number R(3,8) and R(3,9) have been formally verified to be 28 and 36. This verification was achieved using a combination of Boolean satisfiability (SAT) solving and computer algebra systems (CAS). The proof was generated automatically using the SAT+CAS approach, marking the first certifiable proof of R(3,8)=28 and R(3,9)=36. The verification process for R(3,8) and R(3,9) was conducted using the SAT+CAS framework MathCheck, which integrates a SAT solver with a computer algebra system. The verification for R(3,8)=28 was completed in approximately 8 hours of wall clock time, producing a total proof size of 5.8 GiB. The verification for R(3,9)=36 was significantly more computationally intensive, requiring 26 hours of wall clock time and generating 289 GiB of proof data. The correctness of these results was independently verified using a modified version of the DRAT-trim proof checker.
+The Ramsey number R(4,5) has been formally verified to be 25. The original proof, developed by McKay and Radziszowski in 1995, combined high-level mathematical arguments with computational steps and used multiple independent implementations to reduce the possibility of programming errors. The formal proof was carried out using the HOL4 interactive theorem prover, limiting the potential for errors to the HOL4 kernel. Rather than directly verifying the original algorithms, the authors utilized HOL4's interface to the MiniSat SAT solver to formally prove key gluing lemmas.
+
+
+== Induced Ramsey ==
+There is a less well-known yet interesting analogue of Ramsey's theorem for induced subgraphs. Roughly speaking, instead of finding a monochromatic subgraph, we are now required to find a monochromatic induced subgraph. In this variant, it is no longer sufficient to restrict our focus to complete graphs, since the existence of a complete subgraph does not imply the existence of an induced subgraph. The qualitative statement of the theorem in the next section was first proven independently by Erdős, Hajnal and Pósa, Deuber and Rödl in the 1970s. Since then, there has been much research in obtaining good bounds for induced Ramsey numbers.
+
+
+=== Statement ===
+Let H be a graph on n vertices. Then, there exists a graph G such that any coloring of the edges of G using two colors contains a monochromatic induced copy of H (i.e. an induced subgraph of G such that it is isomorphic to H and its edges are monochromatic). The smallest possible number of vertices of G is the induced Ramsey number rind(H)
+Sometimes, we also consider the asymmetric version of the problem. We define rind(X,Y) to be the smallest possible number of vertices of a graph G such that every coloring of the edges of G using only red or blue contains a red induced subgraph of X or blue induced subgraph of Y.
+Considering X = Kr  and Y = Ks  is then nothing else then the normal Ramsey numbers i.e. rind(Kr,Ks) = R(r,s). 
+
+
+=== History and bounds ===
+Similar to Ramsey's theorem, it is unclear a priori whether induced Ramsey numbers exist for every graph H. In the early 1970s, Erdős, Hajnal and Pósa, Deuber, and Rödl independently proved that this is the case. However, the original proofs gave terrible bounds (e.g. towers of twos) on the induced Ramsey numbers. It is interesting to ask if better bounds can be achieved. In 1974, Paul Erdős conjectured that there exists a constant c such that every graph H on k vertices satisfies rind(H) ≤ 2ck. If this conjecture is true, it would be optimal up to the constant c because the complete graph achieves a lower bound of this form (in fact, it's the same as Ramsey numbers). However, this conjecture is still open as of now.
+In 1984, Erdős and Hajnal claimed that they proved the bound
+
+rind(H)≤22k1+o(1).
+However, that was still far from the exponential bound conjectured by Erdős. It was not until 1998 when a major breakthrough was achieved by Kohayakawa, Prömel and Rödl, who proved the first almost-exponential bound of rind(H) ≤ 2ck(log k)2 for some constant c. Their approach was to consider a suitable random graph constructed on projective planes and show that it has the desired properties with nonzero probability. The idea of using random graphs on projective planes have also previously been used in studying Ramsey properties with respect to vertex colorings and the induced Ramsey problem on bounded degree graphs H.
+Kohayakawa, Prömel and Rödl's bound remained the best general bound for a decade. In 2008, Fox and Sudakov provided an explicit construction for induced Ramsey numbers with the same bound. In fact, they showed that every (n,d,λ)-graph G with small λ and suitable d contains an induced monochromatic copy of any graph on k vertices in any coloring of edges of G in two colors. In particular, for some constant c, the Paley graph on n ≥ 2ck log2k vertices is such that all of its edge colorings in two colors contain an induced monochromatic copy of every k-vertex graph.
+In 2010, Conlon, Fox and Sudakov were able to improve the bound to rind(H) ≤ 2ck log k, which remains the current best upper bound for general induced Ramsey numbers. Similar to the previous work in 2008, they showed that every (n,d,λ)-graph G with small λ and edge density 1⁄2 contains an induced monochromatic copy of every graph on k vertices in any edge coloring in two colors. Currently, Erdős's conjecture that rind(H) ≤ 2ck remains open and is one of the important problems in extremal graph theory.
+For lower bounds, not much is known in general except for the fact that induced Ramsey numbers must be at least the corresponding Ramsey numbers. Some lower bounds have been obtained for some special cases (see Special Cases).
+
+
+=== Special cases ===
+While the general bounds for the induced Ramsey numbers are exponential in the size of the graph, the behaviour is much different on special classes of graphs (in particular, sparse ones). Many of these classes have induced Ramsey numbers polynomial in the number of vertices.
+If H is a cycle, path or star on k vertices, it is known that rind(H) is linear in k.
+If H is a tree on k vertices, it is known that rind(H) = O(k2 log2k). It is also known that rind(H) is superlinear (i.e.  rind(H) = ω(k)). Note that this is in contrast to the usual Ramsey numbers, where the Burr–Erdős conjecture (now proven) tells us that r(H) is linear (since trees are 1-degenerate).
+For graphs H with number of vertices k and bounded degree Δ, it was conjectured that rind(H) ≤ cnd(Δ), for some constant d depending only on Δ. This result was first proven by Łuczak and Rödl in 1996, with d(Δ) growing as a tower of twos with height O(Δ2). More reasonable bounds for d(Δ) were obtained since then. In 2013, Conlon, Fox and Zhao showed using a counting lemma for sparse pseudorandom graphs that rind(H) ≤ cn2Δ+8, where the exponent is best possible up to constant factors.
+For the asymetric case Erdős was able to show that 
+
+rind(Pn,Km)=(n−1)(m−1)+1,
+for a path Pn with n and a complete graph Km with m vertices. 
+Similarly Chvatal showed that
+
+rind(Tn,Km)=(n−1)(m−1)+1,
+for a tree Tn with n and a complete graph Km with m vertices.
+
+
+=== Generalizations ===
+Similar to Ramsey numbers, we can generalize the notion of induced Ramsey numbers to hypergraphs and multicolor settings.
+
+
+==== More colors ====
+We can also generalize the induced Ramsey's theorem to a multicolor setting. For graphs H1, H2, …, Hr, define rind(H1, H2, …, Hr) to be the minimum number of vertices in a graph G such that, given any coloring of the edges of G into r colors, there exists an i such that 1 ≤ i ≤ r and such that G contains an induced subgraph isomorphic to Hi whose edges are all colored in the i-th color. Let rind(H;q) := rind(H, H, …, H) (q copies of H).
+It is possible to derive a bound on rind(H;q) which is approximately a tower of two of height ~ log q by iteratively applying the bound on the two-color case. The current best known bound is due to Fox and Sudakov, which achieves rind(H;q) ≤ 2ck3, where k is the number of vertices of H and c is a constant depending only on q.
+
+
+==== Hypergraphs ====
+We can extend the definition of induced Ramsey numbers to d-uniform hypergraphs by simply changing the word graph in the statement to hypergraph. Furthermore, we can define the multicolor version of induced Ramsey numbers in the same way as the previous subsection.
+Let H be a d-uniform hypergraph with k vertices.  Define the tower function tr(x) by letting t1(x) = x and for i ≥ 1, ti+1(x) = 2ti(x). Using the hypergraph container method, Conlon, Dellamonica, La Fleur, Rödl and Schacht were able to show that for d ≥ 3, q ≥ 2, rind(H;q) ≤ td(ck) for some constant c depending on only d and q. In particular, this result mirrors the best known bound for the usual Ramsey number when d = 3.
+
+
+== Extensions of the theorem ==
+
+
+=== Infinite graphs ===
+A further result, also commonly called Ramsey's theorem, applies to infinite graphs. In a context where finite graphs are also being discussed it is often called the "Infinite Ramsey theorem". As intuition provided by the pictorial representation of a graph is diminished when moving from finite to infinite graphs, theorems in this area are usually phrased in set-theoretic terminology.
+
+Theorem. Let X be some infinite set and colour the elements of [X]n (the subsets of X of size n) in c different colours. Then there exists some infinite subset M of X such that the size n subsets of M all have the same colour.
+Proof: The proof is by induction on n, the size of the subsets. For n = 1, the statement is equivalent to saying that if you split an infinite set into a finite number of sets, then one of them is infinite. This is evident. Assuming the theorem is true for n ≤ r, we prove it for n = r + 1. Given a c-colouring of the (r + 1)-element subsets of X, let a0 be an element of X and let Y = X   \ {a0}. We then induce a c-colouring of the r-element subsets of Y, by just adding a0 to each r-element subset (to get an (r + 1)-element subset of X). By the induction hypothesis, there exists an infinite subset Y1 of Y such that every r-element subset of Y1 is coloured the same colour in the induced colouring. Thus there is an element a0 and an infinite subset Y1 such that all the (r + 1)-element subsets of X consisting of a0 and r elements of Y1 have the same colour. By the same argument, there is an element a1 in Y1 and an infinite subset Y2 of Y1 with the same properties. Inductively, we obtain a sequence {a0, a1, a2, …}  such that the colour of each (r + 1)-element subset (ai(1), ai(2), …, ai(r + 1)) with i(1) < i(2) < … < i(r + 1) depends only on the value of i(1). Further, there are infinitely many values of i(n) such that this colour will be the same. Take these ai(n)'s to get the desired monochromatic set.
+A stronger but unbalanced infinite form of Ramsey's theorem for graphs, the Erdős–Dushnik–Miller theorem, states that every infinite graph contains either a countably infinite independent set, or an infinite clique of the same cardinality as the original graph.
+
+
+==== Infinite version implies the finite ====
+It is possible to deduce the finite Ramsey theorem from the infinite version by a proof by contradiction. Suppose the finite Ramsey theorem is false. Then there exist integers c, n, T such that for every integer k, there exists a c-colouring of [k](n) without a monochromatic set of size T. Let Ck denote the c-colourings of [k](n) without a monochromatic set of size T.
+For any k, the restriction of a colouring in Ck+1 to [k](n) (by ignoring the colour of all sets containing k + 1) is a colouring in Ck. Define ⁠Ck1⁠ to be the colourings in Ck which are restrictions of colourings in Ck+1. Since Ck+1 is not empty, neither is ⁠Ck1⁠.
+Similarly, the restriction of any colouring in ⁠Ck+11⁠ is in ⁠Ck1⁠, allowing one to define ⁠Ck2⁠ as the set of all such restrictions, a non-empty set. Continuing so, define ⁠Ckm⁠ for all integers m, k.
+Now, for any integer k,
+
+Ck⊇Ck1⊇Ck2⊇⋯
+and each set is non-empty. Furthermore, Ck is finite as
+
+|Ck|≤ck!n!(k−n)!
+It follows that the intersection of all of these sets is non-empty, and let
+
+Dk=Ck∩Ck1∩Ck2∩⋯
+Then every colouring in Dk is the restriction of a colouring in Dk+1. Therefore, by unrestricting a colouring in Dk to a colouring in Dk+1, and continuing doing so, one constructs a colouring of ℕ(n) without any monochromatic set of size T. This contradicts the infinite Ramsey theorem.
+If a suitable topological viewpoint is taken, this argument becomes a standard compactness argument showing that the infinite version of the theorem implies the finite version.
+
+
+=== Hypergraphs ===
+The theorem can also be extended to hypergraphs. An m-hypergraph is a graph whose "edges" are sets of m vertices – in a normal graph an edge is a set of 2 vertices. The full statement of Ramsey's theorem for hypergraphs is that for any integers m and c, and any integers n1, …, nc, there is an integer R(n1, …, nc; m) such that if the hyperedges of a complete m-hypergraph of order R(n1, …, nc; m) are coloured with c different colours, then for some i between 1 and c, the hypergraph must contain a complete sub-m-hypergraph of order ni whose hyperedges are all colour i. This theorem is usually proved by induction on m, the 'hyper-ness' of the graph. The base case for the proof is m = 2, which is exactly the theorem above.
+For m = 3 we know the exact value of one non-trivial Ramsey number, namely R(4, 4; 3) = 13. This fact was established by Brendan McKay and Stanisław Radziszowski in 1991. Additionally, we have: R(4, 5; 3) ≥ 35, R(4, 6; 3) ≥ 63 and R(5, 5; 3) ≥ 88.
+
+
+=== Directed graphs ===
+It is also possible to define Ramsey numbers for directed graphs; these were introduced by P. Erdős and L. Moser (1964). Let R(n) be the smallest number Q such that any complete graph with singly directed arcs (also called a "tournament") and with ≥ Q nodes contains an acyclic (also called "transitive") n-node subtournament.
+This is the directed-graph analogue of what (above) has been called R(n, n; 2), the smallest number Z such that any 2-colouring of the edges of a complete undirected graph with ≥ Z nodes, contains a monochromatic complete graph on n nodes. (The directed analogue of the two possible arc colours is the two directions of the arcs, the analogue of "monochromatic" is "all arc-arrows point the same way"; i.e., "acyclic.")
+We have R(0) = 0, R(1) = 1, R(2) = 2, R(3) = 4, R(4) = 8, R(5) = 14, R(6) = 28, and 34 ≤ R(7) ≤ 47.
+
+
+=== Uncountable cardinals ===
+
+In terms of the partition calculus, Ramsey's theorem can be stated as ℵ0→(ℵ0)kn for all finite n and k. Wacław Sierpiński showed that the Ramsey theorem does not extend to graphs of size ℵ1 by showing that 2ℵ0↛(ℵ1)22. In particular, the continuum hypothesis implies that ℵ1↛(ℵ1)22. Stevo Todorčević showed that in fact in ZFC, ℵ1↛[ℵ1]ℵ12, a much stronger statement than ℵ1↛(ℵ1)22. Justin T. Moore has strengthened this result further. On the positive side, a Ramsey cardinal is a large cardinal κ axiomatically defined to satisfy the related formula: κ→(κ)2<ω. The existence of Ramsey cardinals cannot be proved in ZFC.
+
+
+== Reverse mathematics ==
+In reverse mathematics, there is a significant difference in proof strength between the versions of Ramsey's theorem. Some are equally strong as one of the big five subsystems in reverse mathematics, but others are not. By a theorem of David Seetapun, the graph version of the theorem is weaker than ACA0, and (combining Seetapun's result with others) it does not fall into one of the big five subsystems.
+Let RTkn denote Ramsey's theorem for when we k-color the n-sized subsets of the natural numbers ℕ, and let RT<∞n:=∀k,RTkn denote Ramsey's theorem for any finite k with a single fixed n.
+Also, let c:ℕ2→{1,2,…,k} be a k-coloring of the complete graph on ℕ. It is a stable coloring iff ∀n∈ℕ, there exists some color i, such that c(n,m)=i for all large enough m. The Stable Ramsey's Theorem for Pairs SRTk2 is defined as Ramsey's theorem for when we stably k-color the edges of the complete graph on ℕ. This is a weakening on RTk2, since by definition, we have RTk2⊢SRTk2.
+Over the system of RCA0, we have
+
+RT<∞1 is the infinite pigeonhole principle.
+For any particularly fixed k, RCA0⊢RTk1.
+However, RCA0⊬RT<∞1. In fact, RT<∞1 is slightly stronger, and equivalent in strength to BΣ20 and to IΔ20.
+This shows that RCA0 is not ω-complete.
+The axiom schema IΔ20, called "Δ20-induction", states that ϕ(0)→∀n(ϕ(n)→ϕ(Sn))→∀n,ϕ(n) for each ϕ that is a Δ20 formula without quantification over set variables.
+The axiom schema BΣ20, called "Σ20-bounding", states that ∀n[∀i<n∃k,ϕ(i,k)→∃b∀i<n∃k<b,ϕ(i,k)]for each ϕ that is a Σ20 formula without quantification over set variables. Intuitively, it says that if ϕ(0,k),ϕ(1,k),…,ϕ(n,k) each can be satisfied for some k1,k2,…,kn, then there exists some common upper bound b>k1,…,kn. This allows one to exchange bounded quantifiers with unbounded quantifiers.
+RCA0+SRT22⊢RT<∞1
+WKL0,RT22 are mutually incomparable in strength over RCA0. That is, both RCA0+RT22⊬WKL0 and WKL0⊬RT22.
+WKL0+RT22⊬ACA0. That is, their combined system is still too weak to prove the system with the arithmetical comprehension axiom.
+RCA0+RT23⊢ACA0.
+For any n≥3, ACA0⊢RT<∞n. That is, ACA0,RT23,RT<∞3,RT<∞4,… are equivalent in strength.
+However, ACA0⊬∀n,RT<∞n. In fact, ∀n,RT<∞n is stronger than ACA0, such that it is sufficient to prove the Paris–Harrington theorem.
+This is the same issue as with RCA0⊬RT<∞1. Roughly, in the previous statement, given some n, the proof of RT<∞n can be carried out in ACA0, but there is no proof that works uniformly over all n. That is, the "for any n" part was external to the system. This shows that ACA0 is not ω-complete.
+From the recursion theory side, the power of RT2n is that it allows us to construct the sets at exactly the level of ∅︀(n−2), using the notation for Turing jumps.
+Over ZF, the graph version implies the classical Kőnig's lemma, whereas the converse implication does not hold, since Kőnig's lemma is equivalent to countable choice from finite sets in this setting.

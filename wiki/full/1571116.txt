@@ -1,0 +1,35 @@
+The Kelvin–Helmholtz instability (after Lord Kelvin and Hermann von Helmholtz) is a fluid instability that occurs when there is velocity shear in a single continuous fluid or a velocity difference across the interface between two fluids. Kelvin-Helmholtz instabilities are visible in the atmospheres of planets and moons, such as in cloud formations on Earth or the Great Red Spot on Jupiter, and the atmosphere of the Sun.
+
+
+== Theory overview and mathematical concepts ==
+
+Fluid dynamics predicts the onset of instability and transition to turbulent flow within fluids of different densities moving at different speeds. If surface tension is ignored, two fluids in parallel motion with different velocities and densities yield an interface that is unstable to short-wavelength perturbations for all speeds. However, surface tension is able to stabilize the short wavelength instability up to a threshold velocity.
+Suppose we have two parallel plane streams of fluid of same density with speeds U1 and U2. Then the perturbed interface with the normal-mode decomposition ei(kx−ωt) obeys the dispersion relation (for ideal flow with no surface tension),
+
+ω=kρ1U1+ρ2U2ρ1+ρ2+iiρ1ρ2ρ1+ρ2|U1−U2|.
+If the density and velocity vary continuously in space (with the lighter layers uppermost, so that the fluid is RT-stable), the dynamics of the Kelvin-Helmholtz instability is described by the Taylor–Goldstein equation: 
+(U−c)2(d2ϕ~dz2−k2ϕ~)+[N2−(U−c)d2Udz2]ϕ~=0, where N=g/Lρ denotes the Brunt–Väisälä frequency, U is the horizontal parallel velocity, k is the wave number, c is the eigenvalue parameter of the problem, ϕ~ is complex amplitude of the stream function. Its onset is given by the Richardson number Ri. Typically the layer is unstable for Ri<0.25. These effects are common in cloud layers. The study of this instability is applicable in plasma physics, for example in inertial confinement fusion and the plasma–beryllium interface. In situations where there is a state of static stability (where there is a continuous density gradient), the Rayleigh–Taylor instability is often insignificant compared to the magnitude of the Kelvin–Helmholtz instability.
+Numerically, the Kelvin–Helmholtz instability is simulated in a temporal or a spatial approach. In the temporal approach, the flow is considered in a periodic (cyclic) box "moving" at mean speed (absolute instability). In the spatial approach, simulations mimic a lab experiment with natural inlet and outlet conditions (convective instability).
+
+
+== Discovery and history ==
+The existence of the Kelvin-Helmholtz instability was first discovered by German physiologist and physicist Hermann von Helmholtz in 1868. Helmholtz identified that "every perfect geometrically sharp edge by which a fluid flows must tear it asunder and establish a surface of separation". Following that work, in 1871, collaborator William Thomson (later Lord Kelvin), developed a mathematical solution of linear instability whilst attempting to model the formation of ocean wind waves.
+Throughout the early 20th Century, the ideas of Kelvin-Helmholtz instabilities were applied to a range of stratified fluid applications. In the early 1920s, Lewis Fry Richardson developed the concept that such shear instability would only form where shear overcame static stability due to stratification, encapsulated in the Richardson Number. 
+Geophysical observations of the Kelvin-Helmholtz instability were made through the late 1960s/early 1970s, for clouds, and later the ocean.
+
+
+== Kelvin–Helmholtz instability in compressible flows: Landau stabilization ==
+The Kelvin–Helmholtz instability in compressible flows was first studied by Lev Landau in 1944, and was later refined by Sergei Ivanovich Syrovatskii in 1954. Suppose U2=0 and U1=U (which can always be achieved by a suitable choice of the frame of reference); then the dispersion relation for the normal mode ei(kxx+kyy−ωt) is given by
+
+[1ω2−1(ω−Ukx)2][1c2k2−1ω2−1(ω−Ukx)2]=0,k=kx2+ky2,
+where c is the sound speed. The zero of the first factor is ω=12Ukx, which is always real. The zeros of the second factor are given by solving the bi-quadratic form in terms of (ω−12Ukx):
+
+ω=12Ukx±14U2kx2+c2k2±c2k21+U2kx2c2k2.
+These roots are real only if Ukx/ck>22≈2.83, as shown elegantly by Landau. Let ϕ be the angle between the velocity flow U𝐞x and the wavevector 𝐤=kx𝐞x+ky𝐞y. Since kx=kcos⁡ϕ, the instability condition can be rewritten as
+
+Mcos⁡ϕ<22,M=Uc;
+here M is the Mach number. The above condition yields two distinct physical regimes based on the Mach number of the flow:
+
+If the flow velocity is relatively low, specifically M<22, the inequality holds for all angles, meaning the flow is unstable to perturbations propagating in any direction along the interface.
+If the flow is highly supersonic such that M≥22, the interface becomes completely stabilized against directional perturbations traveling within a forward cone where cos⁡ϕ≥22/M; this is known as the Landau stabilization. In this supersonic regime, the instability only appears for oblique waves propagating at sufficiently large angles relative to the flow, satisfying cos⁡ϕ<22/M.
+Landau in his original 1944 paper considered only the case where ϕ=0 (i.e., ky=0), leading to the prediction that the interface becomes completely stable at high supersonic speeds. However, Yakov Zeldovich subsequently conducted a laboratory experiment testing this phenomenon and found that the interface remains highly unstable and transitions into turbulence. Sergei I. Syrovatskii's 1954 generalization for arbitrary values of ϕ provided the missing mathematical framework, proving that oblique waves (ky≠0) will always grow, thereby explaining the experimental instability observed by Zeldovich.

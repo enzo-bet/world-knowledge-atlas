@@ -1,0 +1,38 @@
+In geometry, Euler's theorem states that the distance d between the circumcenter and incenter of a triangle is given by
+d2=R(R−2r)
+or equivalently
+1R−d+1R+d=1r,
+where R and r denote the circumradius and inradius respectively (the radii of the circumscribed circle and inscribed circle respectively). The theorem is named for  Leonhard Euler, who published it in 1765. However, the same result was published earlier by William Chapple in 1746.
+From the theorem follows the Euler inequality:
+R≥2r,
+which holds with equality only in the equilateral case.
+
+
+== Proof ==
+
+Let O be the center of the circumcircle of triangle ABC, and let I be the center of its incircle.
+If the ray AI intersects the circumcircle at the point L, then L is the midpoint of arc BC. Draw the ray LO and denote its intersection with the circumcircle by M.
+Then LM is a diameter of the circumcircle. Drop the perpendicular ID from the point I to AB. Then ID=r. Rewrite Euler's formula in the following form:
+
+d2−R2=−2rR
+Notice that the left-hand side is the power of the point I with respect to the circumcircle.
+Therefore, it suffices to prove the equality LI⋅IA=2Rr.
+By the trident lemma, LI=LB, so it suffices to prove that LB⋅IA=2Rr.
+Now observe that 2R=LM and r=ID, that is, the required equality can be rewritten as LB⋅IA=LM⋅ID. Rewriting it once more, we obtain LB/LM=ID/IA.
+This equality follows from the similarity of triangles △AID and △MLB.
+Indeed, the angles at B and D in these triangles are right angles, while the angles at A and M are equal because they both subtend the arc BL (moreover, the ratio LB/LM=ID/IA is equal to the sine of the angle ∠BAL).
+
+
+== Stronger version of the inequality ==
+A stronger version is
+Rr≥abc+a3+b3+c32abc≥ab+bc+ca−1≥23(ab+bc+ca)≥2,
+where a, b, and c are the side lengths of the triangle.
+
+
+== Euler's theorem for the escribed circle ==
+If ra and da denote respectively the radius of the escribed circle opposite to the vertex A and the distance between its center and the center of 
+the circumscribed circle, then da2=R(R+2ra).
+
+
+== Euler's inequality in absolute geometry ==
+Euler's inequality, in the form stating that, for all triangles inscribed in a given circle, the maximum of the radius of the inscribed circle is reached for the equilateral triangle and only for it, is valid in absolute geometry.

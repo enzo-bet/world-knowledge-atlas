@@ -1,0 +1,352 @@
+In mathematics, the Chinese remainder theorem states that if one knows the remainders of the Euclidean division of an integer n by several integers, then one can determine uniquely the remainder of the division of n by the product of these integers, under the condition that the divisors are pairwise coprime (no two divisors share a common factor other than 1).
+
+The theorem is sometimes called Sunzi's theorem. Both names of the theorem refer to its earliest known statement that appeared in Sunzi Suanjing, a Chinese manuscript written during the 3rd to 5th century CE. This first statement was restricted to the following example:
+The Chinese remainder theorem is widely used for computing with large integers, as it allows replacing a computation for which one knows a bound on the size of the result by several similar computations on small integers.
+The Chinese remainder theorem (expressed in terms of congruences) is true over every principal ideal domain. It has been generalized to any ring, with a formulation involving two-sided ideals.
+
+
+== History ==
+The earliest known statement of the problem appears in the 5th-century book Sunzi Suanjing by the Chinese mathematician Sunzi:
+
+There are certain things whose number is unknown. If we count them by threes, we have two left over; by fives, we have three left over; and by sevens, two are left over. How many things are there?
+Sunzi's work would not be considered a theorem by modern standards; it only gives one particular problem, without showing how to solve it, much less any proof about the general case or a general algorithm for solving it. An algorithm for solving this problem was described by Aryabhata (6th century). Special cases of the Chinese remainder theorem were also known to Brahmagupta (7th century) and appear in Fibonacci's Liber Abaci (1202). The result was later generalized with a complete solution called Da-yan-shu (大衍術) in Qin Jiushao's 1247 Mathematical Treatise in Nine Sections  which was translated into English in early 19th century by British missionary Alexander Wylie.
+
+The notion of congruences was first introduced and used by Carl Friedrich Gauss in his Disquisitiones Arithmeticae of 1801. Gauss illustrates the Chinese remainder theorem on a problem involving calendars, namely, "to find the years that have a certain period number with respect to the solar and lunar cycle and the Roman indiction." Gauss introduces a procedure for solving the problem that had already been used by Leonhard Euler but was in fact an ancient method that had appeared several times.
+
+
+== Statement ==
+Let n1, ..., nk be integers greater than 1, which are often called moduli or divisors. Let us denote by N the product of the ni.
+The Chinese remainder theorem asserts that if the ni are pairwise coprime, and if a1, ..., ak are integers such that 0 ≤ ai < ni for every i, then there is one and only one integer x, such that 0 ≤ x < N and the remainder of the Euclidean division of x by ni is ai for every i.
+This may be restated as follows in terms of congruences:
+If the ni are pairwise coprime, and if a1, ..., ak are any integers, then the system
+
+x≡a1(modn1)⋮x≡ak(modnk),
+has a solution, and any two solutions, say x1 and x2, are congruent modulo N, that is, x1 ≡ x2 (mod N ).
+In abstract algebra, the theorem is often restated as: If the ni are pairwise coprime, the map
+
+xmodN↦(xmodn1,…,xmodnk)
+defines a ring isomorphism
+
+ℤ/Nℤ≅ℤ/n1ℤ×⋯×ℤ/nkℤ
+between the ring of integers modulo N and the direct product of the rings of integers modulo the ni. This means that for doing a sequence of arithmetic operations in ℤ/Nℤ, one may do the same computation independently in each ℤ/niℤ and then get the result by applying the isomorphism (from the right to the left). This may be much faster than the direct computation if N and the number of operations are large. This is widely used, under the name multi-modular computation, for linear algebra over the integers or the rational numbers.
+The theorem can also be restated in the language of combinatorics as the fact that the infinite arithmetic progressions of integers form a Helly family.
+
+
+== Proof ==
+The existence and the uniqueness of the solution may be proven independently. However, the first proof of existence, given below, uses this uniqueness.
+
+
+=== Uniqueness ===
+Suppose that x and y are both solutions to all the congruences. As x and y give the same remainder, when divided by ni, their difference x − y is a multiple of each ni. As the ni are pairwise coprime, their product N also divides x − y, and thus x and y are congruent modulo N. If x and y  are supposed to be non-negative and less than N (as in the first statement of the theorem), then their difference may be a multiple of N only if x = y.
+
+
+=== Existence (first proof) ===
+The map
+
+xmodN↦(xmodn1,…,xmodnk)
+maps congruence classes modulo N to sequences of congruence classes modulo ni. The proof of uniqueness shows that this map is injective. As the domain and the codomain of this map have the same number of elements, the map is also surjective, which proves the existence of the solution.
+This proof is very simple but does not provide any direct way for computing a solution. Moreover, it cannot be generalized to other situations where the following proof can.
+
+
+=== Existence (constructive proof) ===
+Existence may be established by an explicit construction of x. This construction may be split into two steps, first solving the problem in the case of two moduli, and then extending this solution to the general case by induction on the number of moduli.
+
+
+==== Case of two moduli ====
+We want to solve the system:
+
+x≡a1(modn1)x≡a2(modn2),
+where n1 and n2 are coprime.
+Bézout's identity asserts the existence of two integers m1 and m2 such that 
+
+m1n1+m2n2=1.
+The integers m1 and m2 may be computed by the extended Euclidean algorithm.
+A solution is given by
+
+x=a1m2n2+a2m1n1.
+Indeed, 
+
+x=a1m2n2+a2m1n1=a1(1−m1n1)+a2m1n1=a1+(a2−a1)m1n1,
+implying that x≡a1(modn1). The second congruence is proved similarly, by exchanging the subscripts 1 and 2.
+
+
+==== General case ====
+Consider a sequence of congruence equations:
+
+x≡a1(modn1)⋮x≡ak(modnk),
+where the ni are pairwise coprime. The two first equations have a solution a1,2 provided by the method of the previous section. The set of the solutions of these two first equations is the set of all solutions of the equation
+
+x≡a1,2(modn1n2).
+As the other ni are coprime with n1n2, this reduces solving the initial problem of k equations to a similar problem with k−1 equations. Iterating the process, one gets eventually the solutions of the initial problem.
+
+
+=== Existence (direct construction) ===
+For constructing a solution, it is not necessary to make an induction on the number of moduli. However, such a direct construction involves more computation with large numbers, which makes it less efficient and less used. Nevertheless, Lagrange interpolation is a special case of this construction, applied to polynomials instead of integers.
+Let Ni=N/ni be the product of all moduli but one. As the ni are pairwise coprime, Ni and ni are coprime. Thus Bézout's identity applies, and there exist integers Mi and mi such that
+
+MiNi+mini=1.
+A solution of the system of congruences is
+
+x=∑i=1kaiMiNi.
+In fact, as Nj is a multiple of ni for i≠j,
+we have
+
+x≡aiMiNi≡ai(1−mini)≡ai(modni),
+for every i.
+
+
+== Computation ==
+Consider a system of congruences:
+
+x≡a1(modn1)⋮x≡ak(modnk),
+where the ni are pairwise coprime, and let N=n1n2⋯nk. In this section several methods are described for computing the unique solution for x, such that 0≤x<N, and these methods are applied on the example
+
+x≡0(mod3)x≡3(mod4)x≡4(mod5).
+Several methods of computation are presented. The two first ones are useful for small examples, but become very inefficient when the product n1⋯nk is large. The third one uses the existence proof given in § Existence (constructive proof). It is the most convenient when the product n1⋯nk is large, or for computer computation.
+
+
+=== Systematic search ===
+It is easy to check whether a value of x is a solution: it suffices to compute the remainder of the Euclidean division of x by each ni. Thus, to find the solution, it suffices to check successively the integers from 0 to N until finding the solution.
+Although very simple, this method is very inefficient. For the simple example considered here, 40 integers (including 0) have to be checked for finding the solution, which is 39. This is an exponential time algorithm, as the size of the input is, up to a constant factor, the number of digits of N, and the average number of operations is of the order of N.
+Therefore, this method is rarely used, either for hand-written computation or on computers.
+
+
+=== Search by sieving ===
+
+The search of the solution may be made dramatically faster by sieving. For this method, we suppose, without loss of generality, that 0≤ai<ni (if it were not the case, it would suffice to replace each ai by the remainder of its division by ni). This implies that the solution belongs to the arithmetic progression
+
+a1,a1+n1,a1+2n1,…
+By testing the values of these numbers modulo n2, one eventually finds a solution x2 of the two first congruences. Then the solution belongs to the arithmetic progression 
+
+x2,x2+n1n2,x2+2n1n2,…
+Testing the values of these numbers modulo n3, and continuing until every modulus has been tested eventually yields the solution.
+This method is faster if the moduli have been ordered by decreasing value, that is if n1>n2>⋯>nk. For the example, this gives the following computation. We consider first the numbers that are congruent to 4 modulo 5 (the largest modulus), which are 4, 9 = 4 + 5, 14 = 9 + 5, ... For each of them, compute the remainder by 4 (the second largest modulus) until getting a number congruent to 3 modulo 4. Then one can proceed  by adding 20 = 5 × 4 at each step, and computing only the remainders by 3. This gives
+
+4 mod 4 → 0. Continue
+4 + 5 = 9 mod 4 →1.  Continue
+9 + 5 = 14 mod 4 → 2. Continue
+14 + 5 = 19 mod 4 → 3. OK, continue by considering remainders modulo 3 and adding 5 × 4 = 20 each time
+19 mod 3 → 1. Continue
+19 + 20 = 39 mod 3 → 0. OK, this is the result.
+This method works well for hand-written computation with a product of moduli that is not too big. However, it is much slower than other methods, for very large products of moduli. Although dramatically faster than the systematic search, this method also has an exponential time complexity and is therefore not used on computers.
+
+
+=== Using the existence construction ===
+The constructive existence proof shows that, in the case of two moduli, the solution may be obtained by the computation of the Bézout coefficients of the moduli, followed by a few multiplications, additions and reductions modulo n1n2 (for getting a result in the interval (0,n1n2−1)). As the Bézout's coefficients may be computed with the extended Euclidean algorithm, the whole computation, at most, has a quadratic time complexity of O((s1+s2)2), where si denotes the number of digits of ni.
+For more than two moduli, the method for two moduli allows the replacement of any two congruences by a single congruence modulo the product of the moduli. Iterating this process provides eventually the solution with a complexity, which is quadratic in the number of digits of the product of all moduli. This quadratic time complexity does not depend on the order in which the moduli are regrouped. One may regroup the two first moduli, then regroup the resulting modulus with the next one, and so on. This strategy is the easiest to implement, but it also requires more computation involving large numbers.
+Another strategy consists in partitioning the moduli in pairs whose product have comparable sizes (as much as possible), applying, in parallel, the method of two moduli to each pair, and iterating with a number of moduli approximatively divided by two. This method allows an easy parallelization of the algorithm. Also, if fast algorithms (that is, algorithms working in quasilinear time) are used for the basic operations, this method provides an algorithm for the whole computation that works in quasilinear time.
+On the current example (which has only three moduli), both strategies are identical and work as follows.
+Bézout's identity for 3 and 4 is
+
+1×4+(−1)×3=1.
+Putting this in the formula given for proving the existence gives 
+
+0×1×4+3×(−1)×3=−9
+for a solution of the two first congruences, the other solutions being obtained by adding to −9 any multiple of 3 × 4 = 12. One may continue with any of these solutions, but the solution 3 = −9 +12 is smaller (in absolute value) and thus leads probably to an easier computation
+Bézout identity for 5 and 3 × 4 = 12 is
+
+5×5+(−2)×12=1.
+Applying the same formula again, we get a solution of the problem:
+
+5×5×3+12×(−2)×4=−21.
+The other solutions are obtained by adding any multiple of 3 × 4 × 5 = 60, and the smallest positive solution is −21 + 60 = 39.
+
+
+=== As a linear Diophantine system ===
+The system of congruences solved by the Chinese remainder theorem may be rewritten as a system of linear Diophantine equations:
+
+x=a1+x1n1⋮x=ak+xknk,
+where the unknown integers are x and the xi. Therefore, every general method for solving such systems may be used for finding the solution of Chinese remainder theorem, such as the reduction of the matrix of the system to Smith normal form or Hermite normal form. However, as usual when using a general algorithm for a more specific problem, this approach is less efficient than the method of the preceding section, based on a direct use of Bézout's identity.
+
+
+== Over principal ideal domains ==
+In § Statement, the Chinese remainder theorem has been stated in three different ways: in terms of remainders, of congruences, and of a ring isomorphism. The statement in terms of remainders does not apply, in general, to principal ideal domains, as remainders are not defined in such rings. However, the two other versions make sense over a principal ideal domain R: it suffices to replace "integer" by "element of the domain" and ℤ by  R. These two versions of the theorem are true in this context, because the proofs (except for the first existence proof), are based on Euclid's lemma and Bézout's identity, which are true over every principal domain.
+However, in general, the theorem is only an existence theorem and does not provide any way for computing the solution, unless one has an algorithm for computing the coefficients of Bézout's identity.
+
+
+== Over univariate polynomial rings and Euclidean domains ==
+The statement in terms of remainders given in § Theorem statement cannot be generalized to any principal ideal domain, but its generalization to Euclidean domains is straightforward. The univariate polynomials over a field is the typical example of a Euclidean domain which is not the integers. Therefore, we state the theorem for the case of the ring R=K[X] for a field K. For getting the theorem for a general Euclidean domain, it suffices to replace the degree by the Euclidean function of the Euclidean domain.
+The Chinese remainder theorem for polynomials is thus: Let Pi(X) (the moduli) be, for i=1,…,k, pairwise coprime polynomials in R=K[X]. Let di=deg⁡Pi be the degree of Pi(X), and D be the sum of the di.
+If A1(X),…,Ak(X) are polynomials such that Ai(X)=0 or deg⁡Ai<di for every i, then, there is one and only one polynomial P(X), such that deg⁡P<D and the remainder of the Euclidean division of P(X) by Pi(X) is Ai(X) for every i.
+The construction of the solution may be done as in § Existence (constructive proof) or § Existence (direct proof). However, the latter construction may be simplified by using, as follows, partial fraction decomposition instead of the extended Euclidean algorithm.
+Thus, we want to find a polynomial P(X), which satisfies the congruences
+
+P(X)≡Ai(X)(modPi(X)),
+for i=1,…,k.
+Consider the polynomials
+
+Q(X)=∏i=1kPi(X)Qi(X)=Q(X)Pi(X).
+The partial fraction decomposition of 1/Q(X) gives k polynomials Si(X) with degrees deg⁡Si(X)<di, such that
+
+1Q(X)=∑i=1kSi(X)Pi(X),
+and thus
+
+1=∑i=1kSi(X)Qi(X).
+Then a solution of the simultaneous congruence system is given by the polynomial
+
+∑i=1kAi(X)Si(X)Qi(X).
+In fact, we have
+
+∑i=1kAi(X)Si(X)Qi(X)=Ai(X)+∑j=1k(Aj(X)−Ai(X))Sj(X)Qj(X)≡Ai(X)(modPi(X)),
+for 1≤i≤k.
+This solution may have a degree larger than D=∑i=1kdi. The unique solution of degree less than D may be deduced by considering the remainder Bi(X) of the Euclidean division of Ai(X)Si(X) by Pi(X). This solution is 
+
+P(X)=∑i=1kBi(X)Qi(X).
+
+
+=== Lagrange interpolation ===
+A special case of Chinese remainder theorem for polynomials is Lagrange interpolation. For this, consider k monic polynomials of degree one:
+
+Pi(X)=X−xi.
+They are pairwise coprime if the xi are all different. The remainder of the division by Pi(X) of a polynomial P(X) is P(xi), by the polynomial remainder theorem.
+Now, let A1,…,Ak be constants (polynomials of degree 0) in K. Both Lagrange interpolation and Chinese remainder theorem assert the existence of a unique polynomial P(X), of degree less than k such that
+
+P(xi)=Ai,
+for every i.
+Lagrange interpolation formula is exactly the result, in this case, of the above construction of the solution. More precisely, let
+
+Q(X)=∏i=1k(X−xi)Qi(X)=Q(X)X−xi.
+The partial fraction decomposition of 1Q(X) is
+
+1Q(X)=∑i=1k1Qi(xi)(X−xi).
+In fact, reducing the right-hand side to a common denominator one gets
+
+∑i=1k1Qi(xi)(X−xi)=1Q(X)∑i=1kQi(X)Qi(xi),
+and the numerator is equal to one, as being a polynomial of degree less than k, which takes the value one for k different values of X.
+Using the above general formula, we get the Lagrange interpolation formula:
+
+P(X)=∑i=1kAiQi(X)Qi(xi).
+
+
+=== Hermite interpolation ===
+Hermite interpolation is an application of the Chinese remainder theorem for univariate polynomials, which may involve moduli of arbitrary degrees (Lagrange interpolation involves only moduli of degree one).
+The problem consists of finding a polynomial of the least possible degree, such that the polynomial and its first derivatives take given values at some fixed points.
+More precisely, let x1,…,xk be k elements of the ground field K, and, for i=1,…,k, let ai,0,ai,1,…,ai,ri−1 be the values of the first ri derivatives of the sought polynomial at xi (including the 0th derivative, which is the value of the polynomial itself). The problem is to find a polynomial P(X) such that its j th derivative takes the value ai,j at xi, for i=1,…,k and j=0,…,rj.
+Consider the polynomial
+
+Pi(X)=∑j=0ri−1ai,jj!(X−xi)j.
+This is the Taylor polynomial of order ri−1 at xi, of the unknown polynomial P(X). Therefore, we must have
+
+P(X)≡Pi(X)(mod(X−xi)ri).
+Conversely, any polynomial P(X) that satisfies these k congruences, in particular verifies, for any i=1,…,k
+
+P(X)=Pi(X)+o(X−xi)ri−1
+therefore Pi(X) is its Taylor polynomial of order ri−1 at xi, that is, P(X) solves the initial Hermite interpolation problem.
+The Chinese remainder theorem asserts that there exists exactly one polynomial of degree less than the sum of the ri, which satisfies these k congruences.
+There are several ways for computing the solution P(X). One may use the method described at the beginning of § Over univariate polynomial rings and Euclidean domains. One may also use the constructions given in § Existence (constructive proof) or § Existence (direct proof).
+
+
+== Generalization to non-coprime moduli ==
+The Chinese remainder theorem can be generalized to non-coprime moduli.
+Let n1,…,nk be positive integers and let a1,…,ak be integers.
+The system of simultaneous congruences
+
+x≡a1(modn1)⋮x≡ak(modnk),
+has a solution if and only if gcd⁡(ni,nj) divides ai−aj whenever i≠j.
+When this condition is satisfied, the set of solutions forms a single congruence class modulo N=lcm(n1,…,nk).
+That is, any two solutions differ by a multiple of N, and adding a multiple of N to a solution gives another solution.
+To illustrate this for the case of two congruences,
+let m,n be positive integers and let a,b be any integers; let g=gcd⁡(m,n) and M=lcm⁡(m,n), and consider the system of congruences:
+
+x≡a(modm)x≡b(modn),
+If a≡b(modg), then this system has a unique solution modulo M=mn/g. Otherwise, it has no solutions.
+If one uses Bézout's identity to write g=um+vn, then a solution is given by
+
+x=avn+bumg.
+This defines an integer, as g divides both m and n.
+
+
+== Generalization to arbitrary rings ==
+The Chinese remainder theorem can be generalized to any ring, by using coprime ideals (also called comaximal ideals). Two ideals I and J are coprime if there are elements i∈I and j∈J such that i+j=1. This relation plays the role of Bézout's identity in the proofs related to this generalization, which otherwise are very similar. The generalization may be stated as follows.
+Let I1, ..., Ik be two-sided ideals of a ring R and let I be their intersection. If the ideals are pairwise coprime, we have the isomorphism: 
+
+R/I→(R/I1)×⋯×(R/Ik)xmodI↦(xmodI1,…,xmodIk),
+between the quotient ring R/I and the direct product of the R/Ii,
+where "xmodI" denotes the image of the element x in the quotient ring defined by the ideal I.
+Moreover, if R is commutative, then the ideal intersection of pairwise coprime ideals is equal to their product; that is
+
+I=I1∩I2∩⋯∩Ik=I1I2⋯Ik,
+if Ii and Ij are coprime for all i ≠ j.
+
+
+=== Interpretation in terms of idempotents ===
+Let I1,I2,…,Ik be pairwise coprime two-sided ideals with ⋂i=1kIi=0, and 
+
+φ:R→(R/I1)×⋯×(R/Ik)
+be the isomorphism defined above. Let fi=(0,…,1,…,0) be the element of (R/I1)×⋯×(R/Ik) whose components are all 0 except the i th which is 1, and ei=φ−1(fi).
+The ei are central idempotents that are pairwise orthogonal; this means, in particular, that ei2=ei and eiej=ejei=0 for every i and j. Moreover, one has e1+⋯+en=1, and Ii=R(1−ei).
+In summary, this generalized Chinese remainder theorem is the equivalence between giving pairwise coprime two-sided ideals with a zero intersection, and giving central and pairwise orthogonal idempotents that sum to 1.
+
+
+== Applications ==
+
+
+=== Sequence numbering ===
+The Chinese remainder theorem has been used to construct a Gödel numbering for sequences, which is involved in the proof of Gödel's incompleteness theorems.
+
+
+=== Fast Fourier transform ===
+The prime-factor FFT algorithm (also called Good-Thomas algorithm) uses the Chinese remainder theorem for reducing the computation of a fast Fourier transform of size n1n2 to the computation of two fast Fourier transforms of smaller sizes n1 and n2 (providing that n1 and n2 are coprime).
+
+
+=== Encryption ===
+Most implementations of RSA use the Chinese remainder theorem during signing of HTTPS certificates and during decryption.
+The Chinese remainder theorem can also be used in secret sharing, which consists of distributing a set of shares among a group of people who, all together (but no one alone), can recover a certain secret from the given set of shares. Each of the shares is represented in a congruence, and the solution of the system of congruences using the Chinese remainder theorem is the secret to be recovered. Secret sharing using the Chinese remainder theorem uses, along with the Chinese remainder theorem, special sequences of integers that guarantee the impossibility of recovering the secret from a set of shares with less than a certain cardinality.
+
+
+=== Range ambiguity resolution ===
+
+The range ambiguity resolution techniques used with medium pulse repetition frequency radar can be seen as a special case of the Chinese remainder theorem.
+
+
+=== Decomposition of surjections of finite abelian groups ===
+Given a surjection ℤ/n→ℤ/m of finite abelian groups, we can use the Chinese remainder theorem to give a complete description of any such map. First of all, the theorem gives isomorphisms
+
+ℤ/n≅ℤ/pn1a1×⋯×ℤ/pniaiℤ/m≅ℤ/pm1b1×⋯×ℤ/pmjbj
+where {pm1,…,pmj}⊆{pn1,…,pni}. In addition, for any induced map
+
+ℤ/pnkak→ℤ/pmlbl
+from the original surjection, we have ak≥bl and pnk=pml, since for a pair of primes p,q, the only non-zero surjections
+
+ℤ/pa→ℤ/qb
+can be defined if p=q and a≥b.
+These observations are pivotal for constructing the ring of profinite integers, which is given as an inverse limit of all such maps.
+
+
+=== Dedekind's theorem ===
+Dedekind's theorem on the linear independence of characters. Let M be a monoid and k an integral domain, viewed as a monoid by considering the multiplication on k. Then any finite family ( fi )i∈I of distinct monoid homomorphisms  fi : M → k is linearly independent. In other words, every family (αi)i∈I of elements αi ∈ k satisfying 
+
+∑i∈Iαifi=0
+must be equal to the family (0)i∈I.
+Proof. First assume that k is a field, otherwise, replace the integral domain k by its quotient field, and nothing will change. We can linearly extend the monoid homomorphisms  fi : M → k to k-algebra homomorphisms Fi : k[M] → k, where k[M] is the monoid ring of M over k. Then, by linearity, the condition
+
+∑i∈Iαifi=0,
+yields
+
+∑i∈IαiFi=0.
+Next, for i, j ∈ I; i ≠ j the two k-linear maps Fi : k[M] → k and Fj : k[M] → k are not proportional to each other. Otherwise  fi  and  fj  would also be proportional, and thus equal since as monoid homomorphisms they satisfy:  fi (1) = 1 =  fj (1), which contradicts the assumption that they are distinct.
+Therefore, the kernels Ker Fi and Ker Fj are distinct. Since k[M]/Ker Fi ≅ Fi (k[M]) = k is a field, Ker Fi is a maximal ideal of k[M] for every i in I. Because they are distinct and maximal the ideals Ker Fi and Ker Fj are coprime whenever i ≠ j. The Chinese Remainder Theorem (for general rings) yields an isomorphism:
+
+ϕ:k[M]/K→∏i∈Ik[M]/KerFiϕ(x+K)=(x+KerFi)i∈I
+where
+
+K=∏i∈IKerFi=⋂i∈IKerFi.
+Consequently, the map
+
+Φ:k[M]→∏i∈Ik[M]/KerFiΦ(x)=(x+KerFi)i∈I
+is surjective. Under the isomorphisms k[M]/Ker Fi → Fi (k[M]) = k, the map Φ corresponds to:
+
+ψ:k[M]→∏i∈Ikψ(x)=[Fi(x)]i∈I
+Now,
+
+∑i∈IαiFi=0
+yields
+
+∑i∈Iαiui=0
+for every vector (ui)i∈I in the image of the map ψ. Since ψ is surjective, this means that
+
+∑i∈Iαiui=0
+for every vector
+
+(ui)i∈I∈∏i∈Ik.
+Consequently, (αi)i∈I = (0)i∈I. QED.

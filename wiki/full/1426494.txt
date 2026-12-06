@@ -1,0 +1,61 @@
+In mathematics and computing, the Levenberg–Marquardt algorithm (LMA or just LM), also known as the  damped least-squares (DLS) method, is used to solve non-linear least squares problems.  These minimization problems arise especially in least squares curve fitting.  The LMA interpolates between the Gauss–Newton algorithm (GNA) and the method of gradient descent. The LMA is more robust than the GNA, which means that in many cases it finds a solution even if it starts very far off the final minimum. For well-behaved functions and reasonable starting parameters, the LMA tends to be slower than the GNA. LMA can also be viewed as GNA using a trust region approach.
+The algorithm was first published in 1944 by Kenneth Levenberg, while working at the Frankford Army Arsenal. It was rediscovered in 1963 by Donald Marquardt, who worked as a statistician at DuPont, and independently by Girard, Wynne and Morrison.
+The LMA is used in many software applications for solving generic curve-fitting problems. By using the Gauss–Newton algorithm it often converges faster than first-order methods. However, like other iterative optimization algorithms, the LMA finds only a local minimum, which is not necessarily the global minimum.
+
+
+== The problem ==
+The primary application of the Levenberg–Marquardt algorithm is in the least-squares curve fitting problem: given a set of m empirical pairs (xi,yi) of independent and dependent variables, find the parameters ⁠𝜷⁠ of the model curve f(x,𝜷) so that the sum of the squares of the deviations S(𝜷) is minimized:
+𝜷̂∈argmin𝜷S(𝜷)≡argmin𝜷∑i=1m[yi−f(xi,𝜷)]2, which is assumed to be non-empty.
+
+
+== The solution ==
+Like other numeric minimization algorithms, the Levenberg–Marquardt algorithm is an iterative procedure. To start a minimization, the user has to provide an initial guess for the parameter vector ⁠𝜷⁠. In cases with only one minimum, an uninformed standard guess like 𝜷T=(1, 1, …, 1) will work fine; in cases with multiple minima, the algorithm converges to the global minimum only if the initial guess is already somewhat close to the final solution.
+In each iteration step, the parameter vector ⁠𝜷⁠ is replaced by a new estimate ⁠𝜷+𝜹⁠. To determine ⁠𝜹⁠, the function f(xi,𝜷+𝜹) is approximated by its linearization:
+f(xi,𝜷+𝜹)≈f(xi,𝜷)+𝐉i𝜹,
+where 
+𝐉i=∂f(xi,𝜷)∂𝜷 
+is the gradient (row-vector in this case) of ⁠f⁠ with respect to ⁠𝜷⁠.
+The sum S(𝜷) of square deviations has its minimum at a zero gradient with respect to ⁠𝜷⁠. The above first-order approximation of f(xi,𝜷+𝜹) gives
+S(𝜷+𝜹)≈∑i=1m[yi−f(xi,𝜷)−𝐉i𝜹]2,
+or in vector notation,
+S(𝜷+𝜹)≈‖𝐲−𝐟(𝜷)−𝐉𝜹‖2=[𝐲−𝐟(𝜷)−𝐉𝜹]T[𝐲−𝐟(𝜷)−𝐉𝜹]=[𝐲−𝐟(𝜷)]T[𝐲−𝐟(𝜷)]−[𝐲−𝐟(𝜷)]T𝐉𝜹−(𝐉𝜹)T[𝐲−𝐟(𝜷)]+𝜹T𝐉T𝐉𝜹=[𝐲−𝐟(𝜷)]T[𝐲−𝐟(𝜷)]−2[𝐲−𝐟(𝜷)]T𝐉𝜹+𝜹T𝐉T𝐉𝜹.
+Taking the derivative of this approximation of S(𝜷+𝜹) with respect to ⁠𝜹⁠ and setting the result to zero gives
+(𝐉T𝐉)𝜹=𝐉T[𝐲−𝐟(𝜷)],
+where 𝐉 is the Jacobian matrix, whose ⁠i⁠-th row equals 𝐉i, and where 𝐟(𝜷) and 𝐲 are vectors with ⁠i⁠-th component 
+f(xi,𝜷) and yi respectively. The above expression obtained for ⁠𝜷⁠ comes under the Gauss–Newton method. The Jacobian matrix as defined above is not (in general) a square matrix, but a rectangular matrix of size m×n, where n is the number of parameters (size of the vector 𝜷). The matrix multiplication (𝐉T𝐉) yields the required n×n square matrix and the matrix-vector product on the right hand side yields a vector of size n. The result is a set of n linear equations, which can be solved for ⁠𝜹⁠.
+Levenberg's contribution is to replace this equation by a "damped version":
+(𝐉T𝐉+λ𝐈)𝜹=𝐉T[𝐲−𝐟(𝜷)],
+where ⁠𝐈⁠ is the identity matrix, giving as the increment ⁠𝜹⁠ to the estimated parameter vector ⁠𝜷⁠.
+The (non-negative) damping factor ⁠λ⁠ is adjusted at each iteration. If reduction of ⁠S⁠ is rapid, a smaller value can be used, bringing the algorithm closer to the Gauss–Newton algorithm, whereas if an iteration gives insufficient reduction in the residual, ⁠λ⁠ can be increased, giving a step closer to the gradient-descent direction. Note that the gradient of ⁠S⁠ with respect to ⁠𝜷⁠ equals −2(𝐉T[𝐲−𝐟(𝜷)])T. Therefore, for large values of ⁠λ⁠, the step will be taken approximately in the direction opposite to the gradient. If either the length of the calculated step ⁠𝜹⁠ or the reduction of sum of squares from the latest parameter vector ⁠𝜷+𝜹⁠ fall below predefined limits, iteration stops, and the last parameter vector ⁠𝜷⁠ is considered to be the solution.
+When the damping factor ⁠λ⁠ is large relative to ‖𝐉T𝐉‖, inverting 𝐉T𝐉+λ𝐈 is not necessary, as the update is well-approximated by the small gradient step λ−1𝐉T[𝐲−𝐟(𝜷)].
+To make the solution scale invariant Marquardt's algorithm solved a modified problem with each component of the gradient scaled according to the curvature. This provides larger movement along the directions where the gradient is smaller, which avoids slow convergence in the direction of small gradient. Fletcher in his 1971 paper A modified Marquardt subroutine for non-linear least squares simplified the form, replacing the identity matrix ⁠𝐈⁠ with the diagonal matrix consisting of the diagonal elements of ⁠𝐉T𝐉⁠:
+[𝐉T𝐉+λdiag⁡(𝐉T𝐉)]𝜹=𝐉T[𝐲−𝐟(𝜷)].
+A similar damping factor appears in Tikhonov regularization, which is used to solve linear ill-posed problems, as well as in ridge regression, an estimation technique in statistics.
+
+
+=== Choice of damping parameter ===
+Various more or less heuristic arguments have been put forward for the best choice for the damping parameter ⁠λ⁠.  Theoretical arguments exist showing why some of these choices guarantee local convergence of the algorithm; however, these choices can make the global convergence of the algorithm suffer from the undesirable properties of steepest descent, in particular, very slow convergence close to the optimum.
+The absolute values of any choice depend on how well-scaled the initial problem is.  Marquardt recommended starting with a value ⁠λ0⁠ and a factor ⁠ν>1⁠. Initially setting λ=λ0 and computing the residual sum of squares S(𝜷) after one step from the starting point with the damping factor of λ=λ0 and secondly with ⁠λ0/ν⁠.  If both of these are worse than the initial point, then the damping is increased by successive multiplication by ⁠ν⁠ until a better point is found with a new damping factor of ⁠λ0νk⁠ for some ⁠k⁠.
+If use of the damping factor ⁠λ/ν⁠ results in a reduction in squared residual, then this is taken as the new value of ⁠λ⁠ (and the new optimum location is taken as that obtained with this damping factor) and the process continues; if using ⁠λ/ν⁠ resulted in a worse residual, but using ⁠λ⁠ resulted in a better residual, then ⁠λ⁠ is left unchanged and the new optimum is taken as the value obtained with ⁠λ⁠ as damping factor.
+An effective strategy for the control of the damping parameter, called delayed gratification, consists of increasing the parameter by a small amount for each uphill step, and decreasing by a large amount for each downhill step. The idea behind this strategy is to avoid moving downhill too fast in the beginning of optimization, therefore restricting the steps available in future iterations and therefore slowing down convergence. An increase by a factor of 2 and a decrease by a factor of 3 has been shown to be effective in most cases, while for large problems more extreme values can work better, with an increase by a factor of 1.5 and a decrease by a factor of 5.
+
+
+=== Geodesic acceleration ===
+When interpreting the Levenberg–Marquardt step as the velocity 𝒗k along a geodesic path in the parameter space, it is possible to improve the method by adding a second order term that accounts for the acceleration 𝒂k along the geodesic
+𝒗k+12𝒂k
+where 𝒂k is the solution of
+𝑱k𝒂k=−fvv.
+Since this geodesic acceleration term depends only on the directional derivative fvv=∑μνvμvν∂μ∂νf(𝒙) along the direction of the velocity 𝒗, it does not require computing the full second order derivative matrix, requiring only a small overhead in terms of computing cost. Since the second order derivative can be a fairly complex expression, it can be convenient to replace it with a finite difference approximation
+fvvi≈fi(𝒙+h𝜹)−2fi(𝒙)+fi(𝒙−h𝜹)h2=2h(fi(𝒙+h𝜹)−fi(𝒙)h−𝑱i𝜹)
+where f(𝒙) and 𝑱 have already been computed by the algorithm, therefore requiring only one additional function evaluation to compute f(𝒙+h𝜹). The choice of the finite difference step h can affect the stability of the algorithm, and a value of around 0.1 is usually reasonable in general.
+Since the acceleration may point in opposite direction to the velocity, to prevent it to stall the method in case the damping is too small, an additional criterion on the acceleration is added in order to accept a step, requiring that
+2‖𝒂k‖‖𝒗k‖≤α
+where α is usually fixed to a value lesser than 1, with smaller values for harder problems.
+The addition of a geodesic acceleration term can allow significant increase in convergence speed and it is especially useful when the algorithm is moving through narrow canyons in the landscape of the objective function, where the allowed steps are smaller and the higher accuracy due to the second order term gives significant improvements.
+
+
+== Example ==
+
+In this example we try to fit the function y=acos⁡(bX)+bsin⁡(aX) using the Levenberg–Marquardt algorithm implemented in GNU Octave as the leasqr function. The graphs show progressively better fitting for the parameters a=100, b=102 used
+in the initial curve. Only when the parameters in the last graph are chosen closest to the original, are the curves fitting exactly. This equation
+is an example of very sensitive initial conditions for the Levenberg–Marquardt algorithm. One reason for this sensitivity is the existence of multiple minima — the function cos⁡(βx) has minima at parameter value β̂ and β̂+2nπ.

@@ -1,0 +1,61 @@
+In geometry, Bretschneider's formula is a mathematical expression for the area of a general quadrilateral.
+It works on both convex and concave quadrilaterals, whether it is cyclic or not.
+
+
+== History ==
+The German mathematician Carl Anton Bretschneider discovered the formula in 1842. The formula was also derived in the same year by the German mathematician Karl Georg Christian von Staudt.
+
+
+== Formulation ==
+Bretschneider's formula is expressed as:
+
+K=(s−a)(s−b)(s−c)(s−d)−abcd⋅cos2(α+γ2)
+=(s−a)(s−b)(s−c)(s−d)−12abcd[1+cos⁡(α+γ)].
+Here, a, b, c, d are the sides of the quadrilateral, s is the semiperimeter, and α and γ are any two opposite angles. Bretschneider's formula works on any quadrilateral, whether it is cyclic or not.
+
+
+== Proof ==
+Denote the area of the quadrilateral by K. Then we have
+
+K=adsin⁡α2+bcsin⁡γ2.
+Therefore
+
+2K=(ad)sin⁡α+(bc)sin⁡γ.
+4K2=(ad)2sin2α+(bc)2sin2γ+2abcdsin⁡αsin⁡γ.
+The law of cosines implies that
+
+a2+d2−2adcos⁡α=b2+c2−2bccos⁡γ,
+because both sides equal the square of the length of the diagonal BD. This can be rewritten as
+
+(a2+d2−b2−c2)24=(ad)2cos2α+(bc)2cos2γ−2abcdcos⁡αcos⁡γ.
+Adding this to the above formula for 4K2 yields
+
+4K2+(a2+d2−b2−c2)24=(ad)2+(bc)2−2abcdcos⁡(α+γ)=(ad+bc)2−2abcd−2abcdcos⁡(α+γ)=(ad+bc)2−2abcd(cos⁡(α+γ)+1)=(ad+bc)2−4abcd(cos⁡(α+γ)+12)=(ad+bc)2−4abcdcos2(α+γ2).
+Note that: cos2α+γ2=1+cos⁡(α+γ)2 (a trigonometric identity true for all α+γ2)
+Following the same steps as in Brahmagupta's formula, this can be written as
+
+16K2=(a+b+c−d)(a+b−c+d)(a−b+c+d)(−a+b+c+d)−16abcdcos2(α+γ2).
+Introducing the semiperimeter
+
+s=a+b+c+d2,
+the above becomes
+
+16K2=16(s−d)(s−c)(s−b)(s−a)−16abcdcos2(α+γ2)
+K2=(s−a)(s−b)(s−c)(s−d)−abcdcos2(α+γ2)
+and Bretschneider's formula follows after taking the square root of both sides:
+
+K=(s−a)(s−b)(s−c)(s−d)−abcd⋅cos2(α+γ2)
+The second form is given by using the cosine half-angle identity
+
+cos2(α+γ2)=1+cos⁡(α+γ)2,
+yielding
+
+K=(s−a)(s−b)(s−c)(s−d)−12abcd[1+cos⁡(α+γ)].
+Emmanuel García has used the generalized half angle formulas to give an alternative proof.
+
+
+== Related formulae ==
+Bretschneider's formula generalizes Brahmagupta's formula for the area of a cyclic quadrilateral, which in turn generalizes Heron's formula for the area of a triangle.
+The trigonometric adjustment in Bretschneider's formula for non-cyclicality of the quadrilateral can be rewritten non-trigonometrically in terms of the sides and the diagonals e and f to give
+
+K=144e2f2−(b2+d2−a2−c2)2=(s−a)(s−b)(s−c)(s−d)−14((ac+bd)2−e2f2)=(s−a)(s−b)(s−c)(s−d)−14(ac+bd+ef)(ac+bd−ef)

@@ -1,0 +1,312 @@
+In classical mechanics, the Laplace–Runge–Lenz vector (LRL vector) is a vector used chiefly to describe the shape and orientation of the orbit of one astronomical body around another, such as a binary star or a planet revolving around a star. For two bodies interacting by Newtonian gravity, the LRL vector is a constant of motion, meaning that it is the same no matter where it is calculated on the orbit; equivalently, the LRL vector is said to be conserved. More generally, the LRL vector is conserved in all problems in which two bodies interact by a central force that varies as the inverse square of the distance between them; such problems are called Kepler problems.
+Thus the hydrogen atom is a Kepler problem, since it comprises two charged particles interacting by Coulomb's law of electrostatics, another inverse-square central force. The LRL vector was essential in the first quantum mechanical derivation of the spectrum of the hydrogen atom, before the development of the Schrödinger equation. However, this approach is rarely used today.
+In classical and quantum mechanics, conserved quantities generally correspond to a symmetry of the system. The conservation of the LRL vector corresponds to an unusual symmetry; the Kepler problem is mathematically equivalent to a particle moving freely on the surface of a four-dimensional (hyper-)sphere, so that the whole problem is symmetric under certain rotations of the four-dimensional space. This higher symmetry results from two properties of the Kepler problem: the velocity vector always moves in a perfect circle and, for a given total energy, all such velocity circles intersect each other in the same two points.
+The Laplace–Runge–Lenz vector is named after Pierre-Simon de Laplace, Carl Runge and Wilhelm Lenz. It is also known as the Laplace vector, the Runge–Lenz vector and the Lenz vector. Ironically, none of those scientists discovered it. The LRL vector has been re-discovered and re-formulated several times; for example, it is equivalent to the dimensionless eccentricity vector of celestial mechanics. Its first use seems to go back at least to Jakob Hermann. Various generalisations of the LRL vector have been defined, which incorporate the effects of special relativity, electromagnetic fields and even different types of central forces.
+
+
+== Context ==
+A single particle moving under any conservative central force has at least four constants of motion: the total energy E and the three Cartesian components of the angular momentum vector L with respect to the center of force. The particle's orbit is confined to the plane defined by the particle's initial momentum p (or, equivalently, its velocity v) and the vector r between the particle and the center of force (see Figure 1). This plane of motion is perpendicular to the constant angular momentum vector L = r × p; this may be expressed mathematically by the vector dot product equation r ⋅ L = 0. Given its mathematical definition below, the Laplace–Runge–Lenz vector (LRL vector) A is always perpendicular to the constant angular momentum vector L for all central forces (A ⋅ L = 0). Therefore, A always lies in the plane of motion. As shown below, A points from the center of force to the periapsis of the motion, the point of closest approach, and its length is proportional to the eccentricity of the orbit.
+The LRL vector A is constant in length and direction, but only for an inverse-square central force. For other central forces, the vector A is not constant, but changes in both length and direction. If the central force is approximately an inverse-square law, the vector A is approximately constant in length, but slowly rotates its direction. A generalized conserved LRL vector 𝒜 can be defined for all central forces, but this generalized vector is a complicated function of position, and usually not expressible in closed form.
+The LRL vector differs from other conserved quantities in the following property. Whereas for typical conserved quantities, there is a corresponding cyclic coordinate in the three-dimensional Lagrangian of the system, there does not exist such a coordinate for the LRL vector. Thus, the conservation of the LRL vector must be derived directly, e.g., by the method of Poisson brackets, as described below. Conserved quantities of this kind are called "dynamic", in contrast to the usual "geometric" conservation laws, e.g., that of the angular momentum.
+
+
+== History of rediscovery ==
+The LRL vector A is a constant of motion of the Kepler problem, and is useful in describing astronomical orbits, such as the motion of planets and binary stars. Nevertheless, it has never been well known among physicists, possibly because it is less intuitive than momentum and angular momentum. Consequently, it has been rediscovered independently several times over the last three centuries.
+Jakob Hermann was the first to show that A is conserved for a special case of the inverse-square central force, and worked out its connection to the eccentricity of the orbital ellipse. Hermann's work was generalized to its modern form by Johann Bernoulli in 1710. At the end of the century, Pierre-Simon de Laplace rediscovered the conservation of A, deriving it analytically, rather than geometrically. In the middle of the nineteenth century, William Rowan Hamilton derived the equivalent eccentricity vector defined below, using it to show that the momentum vector p moves on a circle for motion under an inverse-square central force (Figure 3).
+At the beginning of the twentieth century, Josiah Willard Gibbs derived the same vector by vector analysis. Gibbs' derivation was used as an example by Carl Runge in a popular German textbook on vectors, which was referenced by Wilhelm Lenz in his paper on the (old) quantum mechanical treatment of the hydrogen atom. In 1926, Wolfgang Pauli used the LRL vector to derive the energy levels of the hydrogen atom using the matrix mechanics formulation of quantum mechanics, after which it became known mainly as the Runge–Lenz vector.
+
+
+== Definition ==
+An inverse-square central force acting on a single particle is described by the equation 
+𝐅(r)=−kr2𝐫̂;
+The corresponding potential energy is given by V(r)=−k/r. The constant parameter k describes the strength of the central force; it is equal to GMm for gravitational and −⁠1/4πε0⁠Qq for electrostatic forces. The force is attractive if k > 0 and repulsive if k < 0.
+
+The LRL vector A is defined mathematically by the formula
+
+where
+
+m is the mass of the point particle moving under the central force,
+p is its momentum vector,
+L = r × p is its angular momentum vector,
+r is the position vector of the particle (Figure 1),
+𝐫̂ is the corresponding unit vector, i.e., 𝐫̂=𝐫r, and
+r is the magnitude of r, the distance of the mass from the center of force.
+The SI units of the LRL vector are joule-kilogram-meter (J⋅kg⋅m). This follows because the units of p and L are kg⋅m/s and J⋅s, respectively. This agrees with the units of m (kg) and of k (N⋅m2).
+This definition of the LRL vector A pertains to a single point particle of mass m moving under the action of a fixed force. However, the same definition may be extended to two-body problems such as the Kepler problem, by taking m as the reduced mass of the two bodies and r as the vector between the two bodies.
+Since the assumed force is conservative, the total energy E is a constant of motion,
+E=p22m−kr=12mv2−kr.
+The assumed force is also a central force. Hence, the angular momentum vector L is also conserved and defines the plane in which the particle travels. The LRL vector A is perpendicular to the angular momentum vector L because both p × L and r are perpendicular to L. It follows that A lies in the plane of motion.
+Alternative formulations for the same constant of motion may be defined, typically by scaling the vector with constants, such as the mass m, the force parameter k or the angular momentum L. The most common variant is to divide A by mk, which yields the eccentricity vector, a dimensionless vector along the semi-major axis whose modulus equals the eccentricity of the conic:
+𝐞=𝐀mk=1mk(𝐩×𝐋)−𝐫̂.
+An equivalent formulation multiplies this eccentricity vector by the major semiaxis a, giving the resulting vector the units of length. Yet another formulation divides A by L2, yielding an equivalent conserved quantity with units of inverse length, a quantity that appears in the solution of the Kepler problem
+u≡1r=kmL2+AL2cos⁡θ
+where θ is the angle between A and the position vector r. Further alternative formulations are given below.
+
+
+== Derivation of the Kepler orbits ==
+
+The shape and orientation of the orbits can be determined from the LRL vector as follows. Taking the dot product of A with the position vector r gives the equation
+𝐀⋅𝐫=A⋅r⋅cos⁡θ=𝐫⋅(𝐩×𝐋)−mkr,
+where θ is the angle between r and A (Figure 2). Permuting the scalar triple product yields
+𝐫⋅(𝐩×𝐋)=(𝐫×𝐩)⋅𝐋=𝐋⋅𝐋=L2
+Rearranging yields the solution for the Kepler equation
+
+This corresponds to the formula for a conic section of eccentricity e
+1r=C⋅(1+e⋅cos⁡θ)
+where the eccentricity e=A|mk|≥0 and C is a constant.
+Taking the dot product of A with itself yields an equation involving the total energy E,
+A2=m2k2+2mEL2,
+which may be rewritten in terms of the eccentricity,
+e2=1+2L2mk2E.
+Thus, if the energy E is negative (bound orbits), the eccentricity is less than one and the orbit is an ellipse. Conversely, if the energy is positive (unbound orbits, also called "scattered orbits"), the eccentricity is greater than one and the orbit is a hyperbola. Finally, if the energy is exactly zero, the eccentricity is one and the orbit is a parabola. In all cases, the direction of A lies along the symmetry axis of the conic section and points from the center of force toward the periapsis, the point of closest approach.
+
+
+== Circular momentum hodographs ==
+
+The conservation of the LRL vector A and angular momentum vector L is useful in showing that the momentum vector p moves on a circle under an inverse-square central force.
+Taking the dot product of
+mk𝐫̂=𝐩×𝐋−𝐀
+with itself yields
+(mk)2=A2+p2L2+2𝐋⋅(𝐩×𝐀).
+Further choosing L along the z-axis, and the major semiaxis as the x-axis, yields the locus equation for p,
+
+In other words, the momentum vector p is confined to a circle of radius mk/L = L/ℓ centered on (0, A/L). For bounded orbits, the eccentricity e corresponds to the cosine of the angle η shown in Figure 3.  For unbounded orbits, we have A>mk and so the circle does not intersect the px-axis.
+In the degenerate limit of circular orbits, and thus vanishing A, the circle centers at the origin (0,0).
+For brevity, it is also useful to introduce the variable p0=2m|E|.
+This circular hodograph is useful in illustrating the symmetry of the Kepler problem.
+
+
+== Constants of motion and superintegrability ==
+The seven scalar quantities E, A and L (being vectors, the latter two contribute three conserved quantities each) are related by two equations, A ⋅ L = 0 and A2 = m2k2 + 2 mEL2, giving five independent constants of motion. (Since the magnitude of A, hence the eccentricity e of the orbit, can be determined from the total angular momentum L and the energy E, only the direction of A is conserved independently; moreover, since A must be perpendicular to L, it contributes only one additional conserved quantity.)
+This is consistent with the six initial conditions (the particle's initial position and velocity vectors, each with three components) that specify the orbit of the particle, since the initial time is not determined by a constant of motion. The resulting 1-dimensional orbit in 6-dimensional phase space is thus completely specified.
+A mechanical system with d degrees of freedom can have at most 2d − 1 constants of motion, since there are 2d initial conditions and the initial time cannot be determined by a constant of motion. A system with more than d constants of motion is called superintegrable and a system with 2d − 1 constants is called maximally superintegrable. Since the solution of the Hamilton–Jacobi equation in one coordinate system can yield only d constants of motion, superintegrable systems must be separable in more than one coordinate system. The Kepler problem is maximally superintegrable, since it has three degrees of freedom (d = 3) and five independent constant of motion; its Hamilton–Jacobi equation is separable in both spherical coordinates and parabolic coordinates, as described below.
+Maximally superintegrable systems follow closed, one-dimensional orbits in phase space, since the orbit is the intersection of the phase-space isosurfaces of their constants of motion. Consequently, the orbits are perpendicular to all gradients of all these independent isosurfaces, five in this specific problem, and hence are determined by the generalized cross products of all of these gradients. As a result, all superintegrable systems are automatically describable by Nambu mechanics, alternatively, and equivalently, to Hamiltonian mechanics.
+Maximally superintegrable systems can be quantized using commutation relations, as illustrated below. Nevertheless, equivalently, they are also quantized in the Nambu framework, such as this classical Kepler problem into the quantum hydrogen atom.
+
+
+== Evolution under perturbed potentials ==
+
+The Laplace–Runge–Lenz vector A is conserved only for a perfect inverse-square central force. In most practical problems such as planetary motion, however, the interaction potential energy between two bodies is not exactly an inverse square law, but may include an additional central force, a so-called perturbation described by a potential energy h(r). In such cases, the LRL vector rotates slowly in the plane of the orbit, corresponding to a slow apsidal precession of the orbit.
+By assumption, the perturbing potential h(r) is a conservative central force, which implies that the total energy E and angular momentum vector L are conserved. Thus, the motion still lies in a plane perpendicular to L and the magnitude A is conserved, from the equation A2 = m2k2 + 2mEL2. The perturbation potential h(r) may be any sort of function, but should be significantly weaker than the main inverse-square force between the two bodies.
+The rate at which the LRL vector rotates provides information about the perturbing potential h(r). Using canonical perturbation theory and action-angle coordinates, it is straightforward to show that A rotates at a rate of,
+∂∂L⟨h(r)⟩=∂∂L{1T∫0Th(r)dt}=∂∂L{mL2∫02πr2h(r)dθ},
+where T is the orbital period, and the identity L dt = m r2 dθ was used to convert the time integral into an angular integral (Figure 5). The expression in angular brackets, ⟨h(r)⟩, represents the perturbing potential, but averaged over one full period; that is, averaged over one full passage of the body around its orbit. Mathematically, this time average corresponds to the following quantity in curly braces. This averaging helps to suppress fluctuations in the rate of rotation.
+This approach was used to help verify Einstein's theory of general relativity, which adds a small effective inverse-cubic perturbation to the normal Newtonian gravitational potential,
+h(r)=kL2m2c2(1r3).
+Inserting this function into the integral and using the equation
+1r=mkL2(1+Amkcos⁡θ)
+to express r in terms of θ, the precession rate of the periapsis caused by this non-Newtonian perturbation is calculated to be
+6πk2TL2c2,
+which closely matches the observed anomalous precession of Mercury and binary pulsars. This agreement with experiment is strong evidence for general relativity.
+
+
+== Poisson brackets ==
+
+
+=== Unscaled functions ===
+The algebraic structure of the problem is, as explained in later sections, SO(4)/Z2 ~ SO(3) × SO(3).
+The three components Li of the angular momentum vector L have the Poisson brackets
+{Li,Lj}=∑s=13εijsLs,
+where i=1,2,3 and εijs is the fully antisymmetric tensor, i.e., the Levi-Civita symbol; the summation index s is used here to avoid confusion with the force parameter k defined above. Then since the LRL vector A transforms like a vector, we have the following Poisson bracket relations between A and L:
+{Ai,Lj}=∑s=13εijsAs. 
+Finally, the Poisson bracket relations between the different components of A are as follows:
+{Ai,Aj}=−2mH∑s=13εijsLs,
+where H is the Hamiltonian. Note that the span of the components of A and the components of L is not closed under Poisson brackets, because of the factor of H on the right-hand side of this last relation.
+Finally, since both L and A are constants of motion, we have
+{Ai,H}={Li,H}=0.
+The Poisson brackets will be extended to quantum mechanical commutation relations in the next section and to Lie brackets in a following section.
+
+
+=== Scaled functions ===
+As noted below, a scaled Laplace–Runge–Lenz vector D may be defined with the same units as angular momentum by dividing A by p0=2m|H|. Since D still transforms like a vector, the Poisson brackets of D with the angular momentum vector L can then be written in a similar form
+{Di,Lj}=∑s=13εijsDs.
+The Poisson brackets of D with itself depend on the sign of H, i.e., on whether the energy is negative (producing closed, elliptical orbits under an inverse-square central force) or positive (producing open, hyperbolic orbits under an inverse-square central force). For negative energies—i.e., for bound systems—the Poisson brackets are
+{Di,Dj}=∑s=13εijsLs.
+We may now appreciate the motivation for the chosen scaling of D: With this scaling, the Hamiltonian no longer appears on the right-hand side of the preceding relation. Thus, the span of the three components of L and the three components of D forms a six-dimensional Lie algebra under the Poisson bracket. This Lie algebra is isomorphic to so(4), the Lie algebra of the 4-dimensional rotation group SO(4).
+By contrast, for positive energy, the Poisson brackets have the opposite sign,
+{Di,Dj}=−∑s=13εijsLs.
+In this case, the Lie algebra is isomorphic to so(3,1).
+The distinction between positive and negative energies arises because the desired scaling—the one that eliminates the Hamiltonian from the right-hand side of the Poisson bracket relations between the components of the scaled LRL vector—involves the square root of the Hamiltonian. To obtain real-valued functions, we must then take the absolute value of the Hamiltonian, which distinguishes between positive values (where |H|=H) and negative values (where |H|=−H).
+
+
+=== Laplace-Runge-Lenz operator for the hydrogen atom in momentum space ===
+Scaled Laplace-Runge-Lenz operator in the momentum space was found in 2022. The formula for the operator is simpler than in position space:
+
+𝐀̂𝐩=ı(l̂𝐩+1)𝐩−(p2+1)2ı𝜵𝐩,
+where the "degree operator" 
+
+l̂𝐩=(𝐩𝜵𝐩)
+multiplies a homogeneous polynomial by its degree.
+
+
+=== Casimir invariants and the energy levels ===
+The Casimir invariants for negative energies are
+C1=𝐃⋅𝐃+𝐋⋅𝐋=mk22|E|,C2=𝐃⋅𝐋=0,
+and have vanishing Poisson brackets with all components of D and L,
+{C1,Li}={C1,Di}={C2,Li}={C2,Di}=0.
+C2 is trivially zero, since the two vectors are always perpendicular.
+However, the other invariant, C1, is non-trivial and depends only on m, k and E. Upon canonical quantization, this invariant allows the energy levels of hydrogen-like atoms to be derived using only quantum mechanical canonical commutation relations, instead of the conventional solution of the Schrödinger equation. This derivation is discussed in detail in the next section.
+
+
+== Quantum mechanics of the hydrogen atom ==
+
+Poisson brackets provide a simple guide for quantizing most classical systems: the commutation relation of two quantum mechanical operators is specified by the Poisson bracket of the corresponding classical variables, multiplied by iħ.
+By carrying out this quantization and calculating the eigenvalues of the C1 Casimir operator for the Kepler problem, Wolfgang Pauli was able to derive the energy levels of hydrogen-like atoms (Figure 6) and, thus, their atomic emission spectrum. This elegant 1926 derivation was obtained before the development of the Schrödinger equation.
+A subtlety of the quantum mechanical operator for the LRL vector A is that the momentum and angular momentum operators do not commute; hence, the quantum operator cross product of p and L must be defined carefully. Typically, the operators for the Cartesian components As are defined using a symmetrized (Hermitian) product,
+As=−mkr̂s+12∑i=13∑j=13εsij(piℓj+ℓjpi),
+Once this is done, one can show that the quantum LRL operators satisfy commutations relations exactly analogous to the Poisson bracket relations in the previous section—just replacing the Poisson bracket with 1/(iℏ) times the commutator.
+From these operators, additional ladder operators for L can be defined,
+J0=A3,J±1=∓12(A1±iA2).
+These further connect different eigenstates of L2, so different spin multiplets, among themselves.
+A normalized first Casimir invariant operator, quantum analog of the above, can likewise be defined,
+C1=−mk22ℏ2H−1−I,
+where H−1 is the inverse of the Hamiltonian energy operator, and I is the identity operator.
+Applying these ladder operators to the eigenstates |ℓmn〉 of the total angular momentum, azimuthal angular momentum and energy operators, the eigenvalues of the first Casimir operator, C1, are seen to be quantized, n2 − 1. Importantly, by dint of the vanishing of C2, they are independent of the ℓ and m quantum numbers, making the energy levels degenerate.
+Hence, the energy levels are given by
+En=−mk22ℏ2n2,
+which coincides with the Rydberg formula for hydrogen-like atoms (Figure 6). The additional symmetry operators A have connected the different ℓ multiplets among themselves, for a given energy (and C1), dictating n2 states at each level. In effect, they have enlarged the angular momentum group SO(3) to SO(4)/Z2 ~ SO(3) × SO(3).
+
+
+== Conservation and symmetry ==
+The conservation of the LRL vector corresponds to a subtle symmetry of the system. In classical mechanics, symmetries are continuous operations that map one orbit onto another without changing the energy of the system; in quantum mechanics, symmetries are continuous operations that "mix" electronic orbitals of the same energy, i.e., degenerate energy levels. A conserved quantity is usually associated with such symmetries. For example, every central force is symmetric under the rotation group SO(3), leading to the conservation of the angular momentum L. Classically, an overall rotation of the system does not affect the energy of an orbit; quantum mechanically, rotations mix the spherical harmonics of the same quantum number ℓ without changing the energy.
+
+The symmetry for the inverse-square central force is higher and more subtle. The peculiar symmetry of the Kepler problem results in the conservation of both the angular momentum vector L and the LRL vector A (as defined above) and, quantum mechanically, ensures that the energy levels of hydrogen do not depend on the angular momentum quantum numbers ℓ and m. The symmetry is more subtle, however, because the symmetry operation must take place in a higher-dimensional space; such symmetries are often called "hidden symmetries".
+Classically, the higher symmetry of the Kepler problem allows for continuous alterations of the orbits that preserve energy but not angular momentum; expressed another way, orbits of the same energy but different angular momentum (eccentricity) can be transformed continuously into one another. Quantum mechanically, this corresponds to mixing orbitals that differ in the ℓ and m quantum numbers, such as the s(ℓ = 0) and p(ℓ = 1) atomic orbitals. Such mixing cannot be done with ordinary three-dimensional translations or rotations, but is equivalent to a rotation in a higher dimension.
+For negative energies – i.e., for bound systems – the higher symmetry group is SO(4), which preserves the length of four-dimensional vectors
+|𝐞|2=e12+e22+e32+e42.
+In 1935, Vladimir Fock showed that the quantum mechanical bound Kepler problem is equivalent to the problem of a free particle confined to a three-dimensional unit sphere in four-dimensional space. Specifically, Fock showed that the Schrödinger wavefunction in the momentum space for the Kepler problem was the stereographic projection of the spherical harmonics on the sphere. Rotation of the sphere and re-projection results in a continuous mapping of the elliptical orbits without changing the energy, an SO(4) symmetry sometimes known as Fock symmetry; quantum mechanically, this corresponds to a mixing of all orbitals of the same energy quantum number n. Valentine Bargmann noted subsequently that the Poisson brackets for the angular momentum vector L and the scaled LRL vector A formed the Lie algebra for SO(4). Simply put, the six quantities A and L correspond to the six conserved angular momenta in four dimensions, associated with the six possible simple rotations in that space (there are six ways of choosing two axes from four). This conclusion does not imply that our universe is a three-dimensional sphere; it merely means that this particular physics problem (the two-body problem for inverse-square central forces) is mathematically equivalent to a free particle on a three-dimensional sphere.
+For positive energies – i.e., for unbound, "scattered" systems – the higher symmetry group is SO(3,1), which preserves the Minkowski length of 4-vectors
+ds2=e12+e22+e32−e42.
+Both the negative- and positive-energy cases were considered by Fock and Bargmann and have been reviewed encyclopedically by Bander and Itzykson.
+The orbits of central-force systems – and those of the Kepler problem in particular – are also symmetric under reflection. Therefore, the SO(3), SO(4) and SO(3,1) groups cited above are not the full symmetry groups of their orbits; the full groups are O(3), O(4), and O(3,1), respectively. Nevertheless, only the connected subgroups, SO(3), SO(4), and SO+(3,1), are needed to demonstrate the conservation of the angular momentum and LRL vectors; the reflection symmetry is irrelevant for conservation, which may be derived from the Lie algebra of the group.
+
+
+== Rotational symmetry in four dimensions ==
+
+The connection between the Kepler problem and four-dimensional rotational symmetry SO(4) can be readily visualized. Let the four-dimensional Cartesian coordinates be denoted (w, x, y, z) where (x, y, z) represent the Cartesian coordinates of the normal position vector r. The three-dimensional momentum vector p is associated with a four-dimensional vector 𝜼 on a three-dimensional unit sphere
+𝜼=p2−p02p2+p02𝐰̂+2p0p2+p02𝐩=mk−rp02mk𝐰̂+rp0mk𝐩,
+where 𝐰̂ is the unit vector along the new w axis. The transformation mapping p to η can be uniquely inverted; for example, the x component of the momentum equals
+px=p0ηx1−ηw,
+and similarly for py and pz. In other words, the three-dimensional vector p is a stereographic projection of the four-dimensional 𝜼 vector, scaled by p0 (Figure 8).
+Without loss of generality, we may eliminate the normal rotational symmetry by choosing the Cartesian coordinates such that the z axis is aligned with the angular momentum vector L and the momentum hodographs are aligned as they are in Figure 7, with the centers of the circles on the y axis. Since the motion is planar, and p and L are perpendicular, pz = ηz = 0 and attention may be restricted to the three-dimensional vector 𝜼=(ηw,ηx,ηy). The family of Apollonian circles of momentum hodographs (Figure 7) correspond to a family of great circles on the three-dimensional 𝜼 sphere, all of which intersect the ηx axis at the two foci ηx = ±1, corresponding to the momentum hodograph foci at px = ±p0. These great circles are related by a simple rotation about the ηx-axis (Figure 8). This rotational symmetry transforms all the orbits of the same energy into one another; however, such a rotation is orthogonal to the usual three-dimensional rotations, since it transforms the fourth dimension ηw. This higher symmetry is characteristic of the Kepler problem and corresponds to the conservation of the LRL vector.
+An elegant action-angle variables solution for the Kepler problem can be obtained by eliminating the redundant four-dimensional coordinates 𝜼 in favor of elliptic cylindrical coordinates (χ, ψ, φ)
+ηw=cn⁡χcn⁡ψ,ηx=sn⁡χdn⁡ψcos⁡ϕ,ηy=sn⁡χdn⁡ψsin⁡ϕ,ηz=dn⁡χsn⁡ψ,
+where sn, cn and dn are Jacobi's elliptic functions.
+
+
+== Generalizations to other potentials and relativity ==
+The Laplace–Runge–Lenz vector can also be generalized to identify conserved quantities that apply to other situations.
+In the presence of a uniform electric field E, the generalized Laplace–Runge–Lenz vector 𝒜 is
+𝒜=𝐀+mq2[(𝐫×𝐄)×𝐫],
+where q is the charge of the orbiting particle. Although 𝒜 is not conserved, it gives rise to a conserved quantity, namely 𝒜⋅𝐄.
+Further generalizing the Laplace–Runge–Lenz vector to other potentials and special relativity, the most general form can be written as
+𝒜=(∂ξ∂u)(𝐩×𝐋)+[ξ−u(∂ξ∂u)]L2𝐫̂,
+where u = 1/r and ξ = cos θ, with the angle θ defined by
+θ=L∫udum2c2(γ2−1)−L2u2,
+and γ is the Lorentz factor. As before, we may obtain a conserved binormal vector B by taking the cross product with the conserved angular momentum vector
+ℬ=𝐋×𝒜.
+These two vectors may likewise be combined into a conserved dyadic tensor W,
+𝒲=α𝒜⊗𝒜+βℬ⊗ℬ.
+In illustration, the LRL vector for a non-relativistic, isotropic harmonic oscillator can be calculated. Since the force is central,
+𝐅(r)=−k𝐫,
+the angular momentum vector is conserved and the motion lies in a plane.
+The conserved dyadic tensor can be written in a simple form
+𝒲=12m𝐩⊗𝐩+k2𝐫⊗𝐫,
+although p and r are not necessarily perpendicular.
+The corresponding Runge–Lenz vector is more complicated,
+𝒜=1mr2ω0A−mr2E+L2{(𝐩×𝐋)+(mrω0A−mrE)𝐫̂},
+where 
+ω0=km 
+is the natural oscillation frequency, and 
+A=(E2−ω2L2)1/2/ω.
+
+
+== Proofs that the Laplace–Runge–Lenz vector is conserved in Kepler problems ==
+The following are arguments showing that the LRL vector is conserved under central forces that obey an inverse-square law.
+
+
+=== Direct proof of conservation ===
+A central force 𝐅 acting on the particle is
+𝐅=d𝐩dt=f(r)𝐫r=f(r)𝐫̂
+for some function f(r) of the radius r. Since the angular momentum 𝐋=𝐫×𝐩 is conserved under central forces, ddt𝐋=0 and
+ddt(𝐩×𝐋)=d𝐩dt×𝐋=f(r)𝐫̂×(𝐫×md𝐫dt)=f(r)mr[𝐫(𝐫⋅d𝐫dt)−r2d𝐫dt],
+where the momentum 𝐩=md𝐫dt and where the triple cross product has been simplified using Lagrange's formula
+𝐫×(𝐫×d𝐫dt)=𝐫(𝐫⋅d𝐫dt)−r2d𝐫dt.
+The identity
+ddt(𝐫⋅𝐫)=2𝐫⋅d𝐫dt=ddt(r2)=2rdrdt
+yields the equation
+ddt(𝐩×𝐋)=−mf(r)r2[1rd𝐫dt−𝐫r2drdt]=−mf(r)r2ddt(𝐫r).
+For the special case of an inverse-square central force f(r)=−kr2, this equals
+ddt(𝐩×𝐋)=mkddt(𝐫r)=ddt(mk𝐫̂).
+Therefore, A is conserved for inverse-square central forces
+ddt𝐀=ddt(𝐩×𝐋)−ddt(mk𝐫̂)=𝟎.
+A shorter proof is obtained by using the relation of angular momentum to angular velocity, 𝐋=mr2𝝎, which holds for a particle traveling in a plane perpendicular to 𝐋. Specifying to inverse-square central forces, the time derivative of 𝐩×𝐋 is
+ddt𝐩×𝐋=(−kr2𝐫̂)×(mr2𝝎)=mk𝝎×𝐫̂=mkddt𝐫̂,
+where the last equality holds because a unit vector can only change by rotation, and 𝝎×𝐫̂ is the orbital velocity of the rotating vector. Thus, A is seen to be a difference of two vectors with equal time derivatives.
+As described elsewhere in this article, this LRL vector A is a special case of a general conserved vector 𝒜 that can be defined for all central forces. However, since most central forces do not produce closed orbits (see Bertrand's theorem), the analogous vector 𝒜 rarely has a simple definition and is generally a multivalued function of the angle θ between r and 𝒜.
+
+
+=== Hamilton–Jacobi equation in parabolic coordinates ===
+The constancy of the LRL vector can also be derived from the Hamilton–Jacobi equation in parabolic coordinates (ξ, η), which are defined by the equations
+ξ=r+x,η=r−x,
+where r represents the radius in the plane of the orbit
+r=x2+y2.
+The inversion of these coordinates is
+x=12(ξ−η),y=ξη,
+Separation of the Hamilton–Jacobi equation in these coordinates yields the two equivalent equations
+2ξpξ2−mk−mEξ=−Γ,2ηpη2−mk−mEη=Γ,
+where Γ is a constant of motion. Subtraction and re-expression in terms of the Cartesian momenta px and py shows that Γ is equivalent to the LRL vector
+Γ=py(xpy−ypx)−mkxr=Ax.
+
+
+=== Noether's theorem ===
+The connection between the rotational symmetry described above and the conservation of the LRL vector can be made quantitative by way of Noether's theorem. This theorem, which is used for finding constants of motion, states that any infinitesimal variation of the generalized coordinates of a physical system
+δqi=εgi(𝐪,𝐪˙,t)
+that causes the Lagrangian to vary to first order by a total time derivative
+δL=εddtG(𝐪,t)
+corresponds to a conserved quantity Γ
+Γ=−G+∑igi(∂L∂q˙i).
+In particular, the conserved LRL vector component As corresponds to the variation in the coordinates
+δsxi=ε2[2pixs−xips−δis(𝐫⋅𝐩)],
+where i equals 1, 2 and 3, with xi and pi being the i-th components of the position and momentum vectors r and p, respectively; as usual, δis represents the Kronecker delta. The resulting first-order change in the Lagrangian is
+δL=12εmkddt(xsr).
+Substitution into the general formula for the conserved quantity Γ yields the conserved component As of the LRL vector,
+As=[p2xs−ps (𝐫⋅𝐩)]−mk(xsr)=[𝐩×(𝐫×𝐩)]s−mk(xsr).
+
+
+=== Lie transformation ===
+
+Noether's theorem derivation of the conservation of the LRL vector A is elegant, but has one drawback: the coordinate variation δxi involves not only the position r, but also the momentum p or, equivalently, the velocity v. This drawback may be eliminated by instead deriving the conservation of A using an approach pioneered by Sophus Lie. Specifically, one may define a Lie transformation in which the coordinates r and the time t are scaled by different powers of a parameter λ (Figure 9),
+t→λ3t,𝐫→λ2𝐫,𝐩→1λ𝐩.
+This transformation changes the total angular momentum L and energy E,
+L→λL,E→1λ2E,
+but preserves their product EL2. Therefore, the eccentricity e and the magnitude A are preserved, as may be seen from the equation for A2
+A2=m2k2e2=m2k2+2mEL2.
+The direction of A is preserved as well, since the semiaxes are not altered by a global scaling. This transformation also preserves Kepler's third law, namely, that the semiaxis a and the period T form a constant T2/a3.
+
+
+== Alternative scalings, symbols and formulations ==
+Unlike the momentum and angular momentum vectors p and L, there is no universally accepted definition of the Laplace–Runge–Lenz vector; several different scaling factors and symbols are used in the scientific literature. The most common definition is given above, but another common alternative is to divide by the quantity mk to obtain a dimensionless conserved eccentricity vector
+𝐞=1mk(𝐩×𝐋)−𝐫̂=mk(𝐯×(𝐫×𝐯))−𝐫̂,
+where v is the velocity vector. This scaled vector e has the same direction as A and its magnitude equals the eccentricity of the orbit, and thus vanishes for circular orbits.
+Other scaled versions are also possible, e.g., by dividing A by m alone
+𝐌=𝐯×𝐋−k𝐫̂,
+or by p0
+𝐃=𝐀p0=12m|E|(𝐩×𝐋−mk𝐫̂),
+which has the same units as the angular momentum vector L.
+In rare cases, the sign of the LRL vector may be reversed, i.e., scaled by −1. Other common symbols for the LRL vector include a, R, F, J and V. However, the choice of scaling and symbol for the LRL vector do not affect its conservation.
+
+An alternative conserved vector is the binormal vector B studied by William Rowan Hamilton,
+
+which is conserved and points along the minor semiaxis of the ellipse. (It is not defined for vanishing eccentricity.)
+The LRL vector A = B × L is the cross product of B and L (Figure 4). On the momentum hodograph in the relevant section above, B is readily seen to connect the origin of momenta with the center of the circular hodograph, and to possess magnitude A/L. At perihelion, it points in the direction of the momentum.
+The vector B is denoted as "binormal" since it is perpendicular to both A and L. Similar to the LRL vector itself, the binormal vector can be defined with different scalings and symbols.
+The two conserved vectors, A and B can be combined to form a conserved dyadic tensor W,
+𝐖=α𝐀⊗𝐀+β𝐁⊗𝐁,
+where α and β are arbitrary scaling constants and ⊗ represents the tensor product (which is not related to the vector cross product, despite their similar symbol). Written in explicit components, this equation reads
+Wij=αAiAj+βBiBj.
+Being perpendicular to each another, the vectors A and B can be viewed as the principal axes of the conserved tensor W, i.e., its scaled eigenvectors. W is perpendicular to L ,
+𝐋⋅𝐖=α(𝐋⋅𝐀)𝐀+β(𝐋⋅𝐁)𝐁=0,
+since A and B are both perpendicular to L as well, L ⋅ A = L ⋅ B = 0.
+More directly, this equation reads, in explicit components,
+(𝐋⋅𝐖)j=α(∑i=13LiAi)Aj+β(∑i=13LiBi)Bj=0.

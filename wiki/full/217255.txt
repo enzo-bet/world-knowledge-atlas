@@ -1,0 +1,364 @@
+In physics, the Lorentz transformations are a six-parameter family of linear transformations from a coordinate frame in spacetime to another frame that moves at a constant velocity relative to the former. The respective inverse transformation is then parameterized by the negative of this velocity. The transformations are named after the Dutch physicist Hendrik Lorentz.
+The most common form of the transformation, parametrized by the real constant ⁠v⁠, representing a velocity confined to the x-direction, is expressed as
+t′=γ(t−vxc2)x′=γ(x−vt)y′=yz′=z
+where (t, x, y, z) and (t′, x′, y′, z′) are the coordinates of an event in two frames with the spatial origins coinciding at t = t′ = 0, where the primed frame is seen from the unprimed frame as moving with speed v along the x-axis, where c is the speed of light, and 
+γ=11−v2/c2
+is the Lorentz factor. When speed v is much smaller than c, the Lorentz factor is negligibly different from 1, but as v approaches c, γ grows without bound. The value of v must be smaller than c for the transformation to produce functional solutions.
+Expressing the speed as a fraction of the speed of light, β=v/c, an equivalent form of the transformation is
+ct′=γ(ct−βx)x′=γ(x−βct)y′=yz′=z.
+Frames of reference can be divided into two groups: inertial (relative motion with constant velocity) and non-inertial (accelerating, moving in curved paths, rotational motion with constant angular velocity, etc.). The term "Lorentz transformations" only refers to transformations between inertial frames, usually in the context of special relativity.
+In each reference frame, an observer can use a local coordinate system (usually Cartesian coordinates in this context) to measure lengths, and a clock to measure time intervals. An event is something that happens at a point in space at an instant of time, or more formally a point in spacetime. The transformations connect the space and time coordinates of an event as measured by an observer in each frame.
+They supersede the Galilean transformation of Newtonian physics, which assumes an absolute space and time (see Galilean relativity). The Galilean transformation is a good approximation only at relative speeds much less than the speed of light. Lorentz transformations have a number of unintuitive features that do not appear in Galilean transformations. For example, they reflect the fact that observers moving at different velocities may measure different distances, elapsed times, and even different orderings of events, but always such that the speed of light is the same in all inertial reference frames. The invariance of light speed is one of the postulates of special relativity.
+Historically, the transformations were the result of attempts by Lorentz and others to explain how the speed of light was observed to be independent of the reference frame, and to understand the symmetries of the laws of electromagnetism. The transformations later became a cornerstone for special relativity.
+The Lorentz transformation is a linear transformation. It may include a rotation of space; a rotation-free Lorentz transformation is called a Lorentz boost. In Minkowski space—the mathematical model of spacetime in special relativity—the Lorentz transformations preserve the spacetime interval between any two events. They describe only the transformations in which the spacetime event at the origin is left fixed. They can be considered as a hyperbolic rotation of Minkowski space. The more general set of transformations that also includes translations is known as the Poincaré group.
+
+
+== History ==
+
+In the 1890s, Hendrik Lorentz began to develop theories of electrodynamics based on a pervasive luminiferous aether uncoupled from matter. In a series of paper from 1892 to 1904 he used transformations which would come to bear his name as mathematical aids in analyzing these theories. 
+Woldemar Voigt had developed similar transformations when studying Doppler shift physics in 1887. In that year, the aether-wind experiment of Michelson and Morley was repeated with better accuracy, leading George FitzGerald to  conjecture that bodies in motion through aether are being contracted. In 1892, Lorentz independently presented the same idea in a more detailed manner, which was subsequently called FitzGerald–Lorentz contraction hypothesis. This hypothesis was widely known before 1905.
+Many other physicists were also involved in the development and understanding of these transformation. Lorentz indirectly discovered time dilation in 1892, but Joseph Larmor was the first to explicit mention that the 'scale of time is enlarged'.
+The time coordinate in these transformation came to be called ("local time"). Henri Poincaré gave a physical interpretation to local time (to first order in v/c, the relative velocity of the two reference frames normalized to the speed of light) as the consequence of clock synchronization, under the assumption that the speed of light is constant in moving frames.
+In 1905, Poincaré was the first to recognize that the transformation has the properties of a mathematical group,
+and he named it after Lorentz.
+All of the work up to 1905 assumed that the constant speed of light was a consequence of an aether and hypothesized the transformation.
+In that year Albert Einstein published what is now called special relativity, by deriving the Lorentz transformation under the assumptions of the principle of relativity and the constancy of the speed of light in any inertial reference frame, and by abandoning the mechanistic aether as unnecessary.
+
+
+== Derivation of the group of Lorentz transformations ==
+
+An event is something that happens at a certain point in spacetime, or more generally, the point in spacetime itself. In any inertial frame an event is specified by a time coordinate ct and a set of Cartesian coordinates x, y, z to specify position in space in that frame. Subscripts label individual events.
+From Einstein's second postulate of relativity (invariance of c) it follows that:
+
+in all inertial frames for events connected by light signals. The quantity on the left is called the spacetime interval between events a1 = (t1, x1, y1, z1) and a2 = (t2, x2, y2, z2). The interval between any two events, not necessarily separated by light signals, is in fact invariant, i.e., independent of the state of relative motion of observers in different inertial frames, as is shown using homogeneity and isotropy of space. The transformation sought after thus must possess the property that:
+
+where (t, x, y, z) are the spacetime coordinates used to define events in one frame, and (t′, x′, y′, z′) are the coordinates in another frame. First one observes that (D2) is satisfied if an arbitrary 4-tuple b of numbers are added to events a1 and a2. Such transformations are called spacetime translations and are not dealt with further here. Then one observes that a linear solution preserving the origin of the simpler problem solves the general problem too:
+
+(a solution satisfying the first formula automatically satisfies the second one as well; see Polarization identity). Finding the solution to the simpler problem is just a matter of look-up in the theory of classical groups that preserve bilinear forms of various signature. First equation in (D3) can be written more compactly as:
+
+where (·, ·) refers to the bilinear form of signature (1, 3) on R4 exposed by the right hand side formula in (D3). The alternative notation defined on the right is referred to as the relativistic dot product. Spacetime mathematically viewed as R4 endowed with this bilinear form is known as Minkowski space M. The Lorentz transformation is thus an element of the group O(1, 3), the Lorentz group or, for those that prefer the other metric signature, O(3, 1) (also called the Lorentz group). One has:
+
+which is precisely preservation of the bilinear form (D3) which implies (by linearity of Λ and bilinearity of the form) that (D2) is satisfied. The elements of the Lorentz group are rotations and boosts and mixes thereof. If the spacetime translations are included, then one obtains the inhomogeneous Lorentz group or the Poincaré group.
+
+
+== Generalities ==
+The relations between the primed and unprimed spacetime coordinates are the Lorentz transformations, each coordinate in one frame is a linear function of all the coordinates in the other frame, and the inverse functions are the inverse transformation. Depending on how the frames move relative to each other, and how they are oriented in space relative to each other, other parameters that describe direction, speed, and orientation enter the transformation equations.
+Transformations describing relative motion with constant (uniform) velocity and without rotation of the space coordinate axes are called Lorentz boosts or simply boosts, and the relative velocity between the frames is the parameter of the transformation. The other basic type of Lorentz transformation is only a rotation in the spatial coordinates. Unlike boosts, these are inertial transformations since there is no relative motion, the frames are simply tilted (and not continuously rotating), and in this case quantities defining the rotation are the parameters of the transformation (e.g., axis–angle representation, or Euler angles, etc.). A combination of a rotation and a boost is a homogeneous transformation, which transforms the origin back to the origin.
+The full Lorentz group O(3, 1) also contains special transformations that are neither rotations nor boosts, but rather reflections in a plane through the origin. Two of these can be singled out; spatial inversion in which the spatial coordinates of all events are reversed in sign and temporal inversion in which the time coordinate for each event gets its sign reversed.
+Boosts should not be conflated with mere displacements in spacetime; in this case, the coordinate systems are simply shifted and there is no relative motion. However, these also count as symmetries forced by special relativity since they leave the spacetime interval invariant. A combination of a rotation with a boost, followed by a shift in spacetime, is an inhomogeneous Lorentz transformation, an element of the Poincaré group, which is also called the inhomogeneous Lorentz group.
+
+
+== Physical formulation of Lorentz boosts ==
+
+
+=== Coordinate transformation ===
+ 
+
+A "stationary" observer in frame F defines events with coordinates t, x, y, z. Another frame F′ moves with velocity v relative to F, and an observer in this "moving" frame F′ defines events using the coordinates t′, x′, y′, z′.
+The coordinate axes in each frame are parallel (the x and x′ axes are parallel, the y and y′ axes are parallel, and the z and z′ axes are parallel), remain mutually perpendicular, and relative motion is along the coincident xx′ axes. At t = t′ = 0, the origins of both coordinate systems are the same, (x, y, z) = (x′, y′, z′) = (0, 0, 0). In other words, the times and positions are coincident at this event. If all these hold, then the coordinate systems are said to be in standard configuration, or synchronized.
+If an observer in F records an event t, x, y, z, then an observer in F′ records the same event with coordinates
+
+where v is the relative velocity between frames in the x-direction, c is the speed of light, and
+γ=11−v2c2
+(lowercase gamma) is the Lorentz factor.
+Here, v is the parameter of the transformation, for a given boost it is a constant number, but can take a continuous range of values. In the setup used here, positive relative velocity v > 0 is motion along the positive directions of the xx′ axes, zero relative velocity v = 0 is no relative motion, while negative relative velocity v < 0 is relative motion along the negative directions of the xx′ axes. The magnitude of relative velocity v cannot equal or exceed c, so only subluminal speeds −c < v < c are allowed. The corresponding range of γ is 1 ≤ γ < ∞.
+The transformations are not defined if v is outside these limits. At the speed of light (v = c) γ is infinite, and faster than light (v > c) γ is a complex number, each of which make the transformations unphysical. The space and time coordinates are measurable quantities and numerically must be real numbers.
+As an active transformation, an observer in F′ notices the coordinates of the event to be "boosted" in the negative directions of the xx′ axes, because of the −v in the transformations. This has the equivalent effect of the coordinate system F′ boosted in the positive directions of the xx′ axes, while the event does not change and is simply represented in another coordinate system, a passive transformation.
+The inverse relations (t, x, y, z in terms of t′, x′, y′, z′) can be found by algebraically solving the original set of equations. A more efficient way is to use physical principles. Here F′ is the "stationary" frame while F is the "moving" frame. According to the principle of relativity, there is no privileged frame of reference, so the transformations from F′ to F must take exactly the same form as the transformations from F to F′. The only difference is F moves with velocity −v relative to F′ (i.e., the relative velocity has the same magnitude but is oppositely directed). Thus if an observer in F′ notes an event t′, x′, y′, z′, then an observer in F notes the same event with coordinates
+
+and the value of γ remains unchanged. This "trick" of simply reversing the direction of relative velocity while preserving its magnitude, and exchanging primed and unprimed variables, always applies to finding the inverse transformation of every boost in any direction.
+Sometimes it is more convenient to use β = v/c (lowercase beta) instead of v, so that
+ct′=γ(ct−βx),x′=γ(x−βct),
+which shows much more clearly the symmetry in the transformation. From the allowed ranges of v and the definition of β, it follows −1 < β < 1. The use of β and γ is standard throughout the literature. In the case of three spatial dimensions [ct, x, y, z], where the boost β is in the x direction, the eigenstates of the transformation are [1, 1, 0, 0] with eigenvalue (1−β)/(1+β), [1, −1, 0, 0] with eigenvalue (1+β)/(1−β), and [0, 0, 1, 0] and [0, 0, 0, 1], the latter two with eigenvalue 1.
+When the boost velocity 𝒗 is in an arbitrary vector direction with the boost vector 𝜷=𝒗/c, then the transformation from an unprimed spacetime coordinate system to a primed coordinate system is given by
+[ct′−γβxx′1+γ21+γβx2y′γ21+γβxβyz′γ21+γβyβz]=[γ−γβx−γβy−γβz−γβx1+γ21+γβx2γ21+γβxβyγ21+γβxβz−γβyγ21+γβxβy1+γ21+γβy2γ21+γβyβz−γβzγ21+γβxβzγ21+γβyβz1+γ21+γβz2][ct−γβxx1+γ21+γβx2yγ21+γβxβyzγ21+γβyβz],
+where the Lorentz factor is γ=1/1−𝜷2. The determinant of the transformation matrix is +1 and its trace is 2(1+γ). The inverse of the transformation is given by reversing the sign of 𝜷. The quantity c2t2−x2−y2−z2 is invariant under the transformation: namely (c2t'2−x'2−y'2−z'2)=(c2t2−x2−y2−z2).
+The Lorentz transformations can also be derived in a way that resembles circular rotations in 3-dimensional space using the hyperbolic functions. For the boost in the x direction, the results are
+
+where ζ (lowercase zeta) is a parameter called rapidity (many other symbols are used, including Latin w and Greek η, θ, ξ, ϕ, φ, ψ). Given the strong resemblance to rotations of spatial coordinates in 3-dimensional space in the Cartesian xy, yz, and zx planes, a Lorentz boost can be thought of as a hyperbolic rotation of spacetime coordinates in the xt, yt, and zt Cartesian-time planes of 4-dimensional Minkowski space. The parameter ζ is the hyperbolic angle of rotation, analogous to the ordinary angle for circular rotations. This transformation can be illustrated with a Minkowski diagram.
+The hyperbolic functions arise from the difference between the squares of the time and spatial coordinates in the spacetime interval, rather than a sum. The geometric significance of the hyperbolic functions can be visualized by taking x = 0 or ct = 0 in the transformations. Squaring and subtracting the results, one can derive hyperbolic curves of constant coordinate values but varying ζ, which parametrizes the curves according to the identity
+cosh2ζ−sinh2ζ=1.
+Conversely the ct and x axes can be constructed for varying coordinates but constant ζ. The definition
+tanh⁡ζ=sinh⁡ζcosh⁡ζ,
+provides the link between a constant value of rapidity, and the slope of the ct axis in spacetime. A consequence these two hyperbolic formulae is an identity that matches the Lorentz factor
+cosh⁡ζ=11−tanh2ζ.
+Comparing the Lorentz transformations in terms of the relative velocity and rapidity, or using the above formulae, the connections between β, γ, and ζ are
+β=tanh⁡ζ,γ=cosh⁡ζ,βγ=sinh⁡ζ.
+Taking the inverse hyperbolic tangent gives the rapidity ζ=tanh−1β.
+Since −1 < β < 1, it follows −∞ < ζ < ∞. From the relation between ζ and β, positive rapidity ζ > 0 is motion along the positive directions of the xx′ axes, zero rapidity ζ = 0 is no relative motion, while negative rapidity ζ < 0 is relative motion along the negative directions of the xx′ axes.
+The inverse transformations are obtained by exchanging primed and unprimed quantities to switch the coordinate frames, and negating rapidity ζ → −ζ since this is equivalent to negating the relative velocity. Therefore,
+
+The inverse transformations can be similarly visualized by considering the cases when x′ = 0 and ct′ = 0.
+So far the Lorentz transformations have been applied to one event. If there are two events, there is a spatial separation and time interval between them. It follows from the linearity of the Lorentz transformations that two values of space and time coordinates can be chosen, the Lorentz transformations can be applied to each, then subtracted to get the Lorentz transformations of the differences:
+Δt′=γ(Δt−vΔxc2),Δx′=γ(Δx−vΔt),
+with inverse relations
+Δt=γ(Δt′+vΔx′c2),Δx=γ(Δx′+vΔt′).
+where Δ (uppercase delta) indicates a difference of quantities; e.g., Δx = x2 − x1 for two values of x coordinates, and so on.
+These transformations on differences rather than spatial points or instants of time are useful for a number of reasons:
+
+in calculations and experiments, it is lengths between two points or time intervals that are measured or of interest (e.g., the length of a moving vehicle, or time duration it takes to travel from one place to another),
+the transformations of velocity can be readily derived by making the difference infinitesimally small and dividing the equations, and the process repeated for the transformation of acceleration,
+if the coordinate systems are never coincident (i.e., not in standard configuration), and if both observers can agree on an event t0, x0, y0, z0 in F and t′0, x′0, y′0, z′0 in F′, then they can use that event as the origin, and the spacetime coordinate differences are the differences between their coordinates and this origin, e.g., Δx = x − x0, Δx′ = x′ − x′0, etc.
+
+
+=== Physical implications ===
+A critical requirement of the Lorentz transformations is the invariance of the speed of light, a fact used in their derivation, and contained in the transformations themselves. If in F the equation for a pulse of light along the x direction is x = ct, then in F′ the Lorentz transformations give x′ = ct′, and vice versa, for any −c < v < c.
+For relative speeds much less than the speed of light, the Lorentz transformations reduce to the Galilean transformation:
+t′≈tx′≈x−vt
+in accordance with the correspondence principle. It is sometimes said that nonrelativistic physics is a physics of "instantaneous action at a distance".
+Three counterintuitive, but correct, predictions of the transformations are:
+
+Relativity of simultaneity
+Suppose two events occur along the x axis simultaneously (Δt = 0) in F, but separated by a nonzero displacement Δx. Then in F′, we find that Δt′=−γvΔx/c2, so the events are no longer simultaneous according to a moving observer.
+Time dilation
+Suppose there is a clock at rest in F. If a time interval is measured at the same point in that frame, so that Δx = 0, then the transformations give this interval in F′ by Δt′ = γΔt. Conversely, suppose there is a clock at rest in F′. If an interval is measured at the same point in that frame, so that Δx′ = 0, then the transformations give this interval in F by Δt = γΔt′. Either way, each observer measures the time interval between ticks of a moving clock to be longer by a factor γ than the time interval between ticks of his own clock.
+Length contraction
+Suppose there is a rod at rest in F aligned along the x axis, with length Δx. In F′, the rod moves with velocity −v, so its length must be measured by taking two simultaneous (Δt′ = 0) measurements at opposite ends.  Under these conditions, the inverse Lorentz transform shows that Δx = γΔx′. In F the two measurements are no longer simultaneous, but this does not matter because the rod is at rest in F. So each observer measures the distance between the end points of a moving rod to be shorter by a factor 1/γ than the end points of an identical rod at rest in his own frame. Length contraction affects any geometric quantity related to lengths, so from the perspective of a moving observer, areas and volumes will also appear to shrink along the direction of motion.
+
+
+=== Vector transformations ===
+
+The use of vectors allows positions and velocities to be expressed in arbitrary directions compactly. A single boost in any direction depends on the full relative velocity vector v with a magnitude |v| = v that cannot equal or exceed c, so that 0 ≤ v < c.
+Only time and the coordinates parallel to the direction of relative motion change, while those coordinates perpendicular do not. With this in mind, split the spatial position vector r as measured in F, and r′ as measured in F′, each into components perpendicular (⊥) and parallel ( || ) to v,
+𝐫=𝐫⊥+𝐫‖,𝐫′=𝐫⊥′+𝐫‖′,
+then the transformations are
+t′=γ(t−𝐫∥⋅𝐯c2)𝐫‖′=γ(𝐫‖−𝐯t)𝐫⊥′=𝐫⊥
+where · is the dot product. The Lorentz factor γ retains its definition for a boost in any direction, since it depends only on the magnitude of the relative velocity. The definition β = v/c with magnitude 0 ≤ β < 1 is also used by some authors.
+Introducing a unit vector n = v/v = β/β in the direction of relative motion, the relative velocity is v = vn with magnitude v and direction n, and vector projection and rejection give respectively
+𝐫∥=(𝐫⋅𝐧)𝐧,𝐫⊥=𝐫−(𝐫⋅𝐧)𝐧
+Accumulating the results gives the full transformations,
+
+The projection and rejection also applies to r′. For the inverse transformations, exchange r and r′ to switch observed coordinates, and negate the relative velocity v → −v (or simply the unit vector n → −n since the magnitude v is always positive) to obtain
+
+The unit vector has the advantage of simplifying equations for a single boost, allows either v or β to be reinstated when convenient, and the rapidity parametrization is immediately obtained by replacing β and βγ. It is not convenient for multiple boosts.
+The vectorial relation between relative velocity and rapidity is
+𝜷=β𝐧=𝐧tanh⁡ζ,
+and the "rapidity vector" can be defined as
+𝜻=ζ𝐧=𝐧tanh−1β,
+each of which serves as a useful abbreviation in some contexts. The magnitude of ζ is the absolute value of the rapidity scalar confined to 0 ≤ ζ < ∞, which agrees with the range 0 ≤ β < 1.
+
+
+=== Transformation of velocities ===
+
+Defining the coordinate velocities and Lorentz factor by
+𝐮=d𝐫dt,𝐮′=d𝐫′dt′,γ𝐯=11−𝐯⋅𝐯c2
+taking the differentials in the coordinates and time of the vector transformations, then dividing equations, leads to
+𝐮′=11−𝐯⋅𝐮c2[𝐮γ𝐯−𝐯+1c2γ𝐯γ𝐯+1(𝐮⋅𝐯)𝐯]
+The velocities u and u′ are the velocity of some massive object. They can also be for a third inertial frame (say F′′), in which case they must be constant. Denote either entity by X. Then X moves with velocity u relative to F, or equivalently with velocity u′ relative to F′, in turn F′ moves with velocity v relative to F. The inverse transformations can be obtained in a similar way, or as with position coordinates exchange u and u′, and change v to −v.
+The transformation of velocity is useful in stellar aberration, the Fizeau experiment, and the relativistic Doppler effect.
+The Lorentz transformations of acceleration can be similarly obtained by taking differentials in the velocity vectors, and dividing these by the time differential.
+
+
+=== Transformation of other quantities ===
+In general, given four quantities A and Z = (Zx, Zy, Zz) and their Lorentz-boosted counterparts A′ and Z′ = (Z′x, Z′y, Z′z), a relation of the form
+A2−𝐙⋅𝐙=A′2−𝐙′⋅𝐙′
+implies the quantities transform under Lorentz transformations similar to the transformation of spacetime coordinates;
+A′=γ(A−v𝐧⋅𝐙c),𝐙′=𝐙+(γ−1)(𝐙⋅𝐧)𝐧−γAv𝐧c.
+The decomposition of Z (and Z′) into components perpendicular and parallel to v is exactly the same as for the position vector, as is the process of obtaining the inverse transformations (exchange (A, Z) and (A′, Z′) to switch observed quantities, and reverse the direction of relative motion by the substitution n ↦ −n).
+The quantities (A, Z) collectively make up a four-vector, where A is the "timelike component", and Z the "spacelike component". Examples of A and Z are the following:
+
+For a given object (e.g., particle, fluid, field, material), if A or Z correspond to properties specific to the object like its charge density, mass density, spin, etc., its properties can be fixed in the rest frame of that object. Then the Lorentz transformations give the corresponding properties in a frame moving relative to the object with constant velocity. This breaks some notions taken for granted in non-relativistic physics. For example, the energy E of an object is a scalar in non-relativistic mechanics, but not in relativistic mechanics because energy changes under Lorentz transformations; its value is different for various inertial frames. In the rest frame of an object, it has a rest energy and zero momentum. In a boosted frame its energy is different and it appears to have a momentum. Similarly, in non-relativistic quantum mechanics the spin of a particle is a constant vector, but in relativistic quantum mechanics spin s depends on relative motion. In the rest frame of the particle, the spin pseudovector can be fixed to be its ordinary non-relativistic spin with a zero timelike quantity st, however a boosted observer will perceive a nonzero timelike component and an altered spin.
+Not all quantities are invariant in the form as shown above, for example orbital angular momentum L does not have a timelike quantity, and neither does the electric field E nor the magnetic field B. The definition of angular momentum is L = r × p, and in a boosted frame the altered angular momentum is L′ = r′ × p′. Applying this definition using the transformations of coordinates and momentum leads to the transformation of angular momentum. It turns out L transforms with another vector quantity N = (E/c2)r − tp related to boosts, see Relativistic angular momentum for details. For the case of the E and B fields, the transformations cannot be obtained as directly using vector algebra. The Lorentz force is the definition of these fields, and in F it is F = q(E + v × B) while in F′ it is F′ = q(E′ + v′ × B′). A method of deriving the EM field transformations in an efficient way which also illustrates the unit of the electromagnetic field uses tensor algebra, given below.
+
+
+== Mathematical formulation ==
+
+Throughout, italic non-bold capital letters are 4 × 4 matrices, while non-italic bold letters are 3 × 3 matrices.
+
+
+=== Homogeneous Lorentz group ===
+Writing the coordinates in column vectors and the Minkowski metric η as a square matrix
+X′=[ct′x′y′z′],η=[−1000010000100001],X=[ctxyz]
+the spacetime interval takes the form (superscript T denotes transpose)
+X⋅X=XTηX=X′TηX′
+and is invariant under a Lorentz transformation
+X′=ΛX
+where Λ is a square matrix which can depend on parameters.
+The set of all Lorentz transformations Λ in this article is denoted ℒ. This set together with matrix multiplication forms a group, in this context known as the Lorentz group. Also, the above expression X·X is a quadratic form of signature (3,1) on spacetime, and the group of transformations which leaves this quadratic form invariant is the indefinite orthogonal group O(3,1), a Lie group. In other words, the Lorentz group is O(3,1). As presented in this article, any Lie groups mentioned are matrix Lie groups. In this context the operation of composition amounts to matrix multiplication.
+From the invariance of the spacetime interval it follows
+η=ΛTηΛ
+and this matrix equation contains the general conditions on the Lorentz transformation to ensure invariance of the spacetime interval. Taking the determinant of the equation using the product rule gives immediately
+[det⁡(Λ)]2=1⇒det⁡(Λ)=±1
+Writing the Minkowski metric as a block matrix, and the Lorentz transformation in the most general form,
+η=[−100𝐈],Λ=[Γ−𝐚T−𝐛𝐌],
+carrying out the block matrix multiplications obtains general conditions on Γ, a, b, M to ensure relativistic invariance. Not much information can be directly extracted from all the conditions, however one of the results
+Γ2=1+𝐛T𝐛
+is useful; bTb ≥ 0 always so it follows that
+Γ2≥1⇒Γ≤−1,Γ≥1
+The negative inequality may be unexpected, because Γ multiplies the time coordinate and this has an effect on time symmetry. If the positive equality holds, then Γ is the Lorentz factor.
+The determinant and inequality provide four ways to classify Lorentz Transformations (herein LTs for brevity). Any particular LT has only one determinant sign and only one inequality. There are four sets which include every possible pair given by the intersections ("n"-shaped symbol meaning "and") of these classifying sets.
+
+where "+" and "−" indicate the determinant sign, while "↑" for ≥ and "↓" for ≤ denote the inequalities.
+The full Lorentz group splits into the union ("u"-shaped symbol meaning "or") of four disjoint sets
+ℒ=ℒ+↑∪ℒ−↑∪ℒ+↓∪ℒ−↓
+A subgroup of a group must be closed under the same operation of the group (here matrix multiplication). In other words, for two Lorentz transformations Λ and L from a particular subgroup, the composite Lorentz transformations ΛL and LΛ must be in the same subgroup as Λ and L. This is not always the case: the composition of two antichronous Lorentz transformations is orthochronous, and the composition of two improper Lorentz transformations is proper. In other words, while the sets ℒ+↑, ℒ+, ℒ↑, and ℒ0=ℒ+↑∪ℒ−↓ all form subgroups, the sets containing improper and/or antichronous transformations without enough proper orthochronous transformations (e.g. ℒ+↓, ℒ−↓, ℒ−↑) do not form subgroups.
+
+
+=== Proper transformations ===
+If a Lorentz covariant 4-vector is measured in one inertial frame with result X, and the same measurement made in another inertial frame (with the same orientation and origin) gives result X′, the two results will be related by
+X′=B(𝐯)X
+where the boost matrix B(𝐯) represents the rotation-free Lorentz transformation between the unprimed and primed frames and 𝐯 is the velocity of the primed frame as seen from the unprimed frame. The matrix is given by
+B(𝐯)=[γ−γvx/c−γvy/c−γvz/c−γvx/c1+(γ−1)vx2v2(γ−1)vxvyv2(γ−1)vxvzv2−γvy/c(γ−1)vyvxv21+(γ−1)vy2v2(γ−1)vyvzv2−γvz/c(γ−1)vzvxv2(γ−1)vzvyv21+(γ−1)vz2v2]=[γ−γβ→T−γβ→I+(γ−1)β→β→Tβ2],
+where v=vx2+vy2+vz2 is the magnitude of the velocity and γ=11−v2/c2 is the Lorentz factor. This formula represents a passive transformation, as it describes how the coordinates of the measured quantity changes from the unprimed frame to the primed frame. The active transformation is given by B(−𝐯).
+If a frame F′ is boosted with velocity u relative to frame F, and another frame F′′ is boosted with velocity v relative to F′, the separate boosts are
+X″=B(𝐯)X′,X′=B(𝐮)X
+and the composition of the two boosts connects the coordinates in F′′ and F,
+X″=B(𝐯)B(𝐮)X.
+Successive transformations act on the left. If u and v are collinear (parallel or antiparallel along the same line of relative motion), the boost matrices commute: B(v)B(u) = B(u)B(v). This composite transformation happens to be another boost, B(w), where w is collinear with u and v.
+If u and v are not collinear but in different directions, the situation is considerably more complicated. Lorentz boosts along different directions do not commute: B(v)B(u) and B(u)B(v) are not equal. Although each of these compositions is not a single boost, each composition is still a Lorentz transformation as it preserves the spacetime interval. It turns out the composition of any two Lorentz boosts is equivalent to a boost followed or preceded by a rotation on the spatial coordinates, in the form of R(ρ)B(w) or B(w)R(ρ). The w and w are composite velocities, while ρ and ρ are rotation parameters (e.g. axis-angle variables, Euler angles, etc.). The rotation in block matrix form is simply
+R(𝝆)=[100𝐑(𝝆)],
+where R(ρ) is a 3 × 3 rotation matrix, which rotates any 3-dimensional vector in one sense (active transformation), or equivalently the coordinate frame in the opposite sense (passive transformation). It is not simple to connect w and ρ (or w and ρ) to the original boost parameters u and v. In a composition of boosts, the R matrix is named the Wigner rotation, and gives rise to the Thomas precession. These articles give the explicit formulae for the composite transformation matrices, including expressions for w, ρ, w, ρ.
+In this article the axis-angle representation is used for ρ. The rotation is about an axis in the direction of a unit vector e, through angle θ (positive anticlockwise, negative clockwise, according to the right-hand rule). The "axis-angle vector"
+𝜽=θ𝐞
+will serve as a useful abbreviation.
+Spatial rotations alone are also Lorentz transformations since they leave the spacetime interval invariant. Like boosts, successive rotations about different axes do not commute. Unlike boosts, the composition of any two rotations is equivalent to a single rotation. Some other similarities and differences between the boost and rotation matrices include:
+
+inverses: B(v)−1 = B(−v) (relative motion in the opposite direction), and R(θ)−1 = R(−θ) (rotation in the opposite sense about the same axis)
+identity transformation for no relative motion/rotation: B(0) = R(0) = I
+unit determinant: det(B) = det(R) = +1. This property makes them proper transformations.
+matrix symmetry: B is symmetric (equals transpose), while R is nonsymmetric but orthogonal (transpose equals inverse, RT = R−1).
+The most general proper Lorentz transformation Λ(v, θ) includes a boost and rotation together, and is a nonsymmetric matrix. As special cases, Λ(0, θ) = R(θ) and Λ(v, 0) = B(v). An explicit form of the general Lorentz transformation is cumbersome to write down and will not be given here. Nevertheless, closed form expressions for the transformation matrices will be given below using group theoretical arguments. It will be easier to use the rapidity parametrization for boosts, in which case one writes Λ(ζ, θ) and B(ζ).
+
+
+==== Lie group SO+(3,1) ====
+The set of transformations
+{B(𝜻),R(𝜽),Λ(𝜻,𝜽)}
+with matrix multiplication as the operation of composition forms a group, called the "restricted Lorentz group", and is the special indefinite orthogonal group SO+(3,1). (The plus sign indicates that it preserves the orientation of the temporal dimension).
+For simplicity, look at the infinitesimal Lorentz boost in the x direction (examining a boost in any other direction, or rotation about any axis, follows an identical procedure). The infinitesimal boost is a small boost away from the identity, obtained by the Taylor expansion of the boost matrix to first order about ζ = 0,
+Bx=I+ζ∂Bx∂ζ|ζ=0+⋯
+where the higher order terms not shown are negligible because ζ is small, and Bx is simply the boost matrix in the x direction. The derivative of the matrix is the matrix of derivatives (of the entries, with respect to the same variable), and it is understood the derivatives are found first then evaluated at ζ = 0,
+∂Bx∂ζ|ζ=0=−Kx.
+For now, Kx is defined by this result (its significance will be explained shortly). In the limit of an infinite number of infinitely small steps, the finite boost transformation in the form of a matrix exponential is obtained
+Bx=limN→∞(I−ζNKx)N=e−ζKx
+where the limit definition of the exponential has been used (see also Characterizations of the exponential function). More generally
+B(𝜻)=e−𝜻⋅𝐊,R(𝜽)=e𝜽⋅𝐉.
+The axis-angle vector θ and rapidity vector ζ are altogether six continuous variables which make up the group parameters (in this particular representation), and the generators of the group are K = (Kx, Ky, Kz) and J = (Jx, Jy, Jz), each vectors of matrices with the explicit forms
+Kx=[0100100000000000],Ky=[0010000010000000],Kz=[0001000000001000]Jx=[00000000000−10010],Jy=[0000000100000−100],Jz=[000000−1001000000]
+These are all defined in an analogous way to Kx above, although the minus signs in the boost generators are conventional. Physically, the generators of the Lorentz group correspond to important symmetries in spacetime: J are the rotation generators which correspond to angular momentum, and K are the boost generators which correspond to the motion of the system in spacetime. The derivative of any smooth curve C(t) with C(0) = I in the group depending on some group parameter t with respect to that group parameter, evaluated at t = 0, serves as a definition of a corresponding group generator G, and this reflects an infinitesimal transformation away from the identity. The smooth curve can always be taken as an exponential as the exponential will always map G smoothly back into the group via t → exp(tG) for all t; this curve will yield G again when differentiated at t = 0.
+Expanding the exponentials in their Taylor series obtains
+B(𝜻)=I−sinh⁡ζ(𝐧⋅𝐊)+(cosh⁡ζ−1)(𝐧⋅𝐊)2
+R(𝜽)=I+sin⁡θ(𝐞⋅𝐉)+(1−cos⁡θ)(𝐞⋅𝐉)2.
+which compactly reproduce the boost and rotation matrices as given in the previous section.
+It has been stated that the general proper Lorentz transformation is a product of a boost and rotation. At the infinitesimal level the product
+Λ=(I−𝜻⋅𝐊+⋯)(I+𝜽⋅𝐉+⋯)=(I+𝜽⋅𝐉+⋯)(I−𝜻⋅𝐊+⋯)=I−𝜻⋅𝐊+𝜽⋅𝐉+⋯
+is commutative because only linear terms are required (products like (θ·J)(ζ·K) and (ζ·K)(θ·J) count as higher order terms and are negligible). Taking the limit as before leads to the finite transformation in the form of an exponential
+Λ(𝜻,𝜽)=e−𝜻⋅𝐊+𝜽⋅𝐉.
+The converse is also true, but the decomposition of a finite general Lorentz transformation into such factors is nontrivial. In particular,
+e−𝜻⋅𝐊+𝜽⋅𝐉≠e−𝜻⋅𝐊e𝜽⋅𝐉,
+because the generators do not commute. For a description of how to find the factors of a general Lorentz transformation in terms of a boost and a rotation in principle (this usually does not yield an intelligible expression in terms of generators J and K), see Wigner rotation. If, on the other hand, the decomposition is given in terms of the generators, and one wants to find the product in terms of the generators, then the Baker–Campbell–Hausdorff formula applies.
+
+
+==== Lie algebra so(3,1) ====
+Lorentz generators can be added together, or multiplied by real numbers, to obtain more Lorentz generators. In other words, the set of all Lorentz generators
+V={𝜻⋅𝐊+𝜽⋅𝐉}
+together with the operations of ordinary matrix addition and multiplication of a matrix by a number, forms a vector space over the real numbers. The generators Jx, Jy, Jz, Kx, Ky, Kz form a basis set of V, and the components of the axis-angle and rapidity vectors, θx, θy, θz, ζx, ζy, ζz, are the coordinates of a Lorentz generator with respect to this basis.
+Three of the commutation relations of the Lorentz generators are
+[Jx,Jy]=Jz,[Kx,Ky]=−Jz,[Jx,Ky]=Kz,
+where the bracket [A, B] = AB − BA is known as the commutator, and the other relations can be found by taking cyclic permutations of x, y, z components (i.e. change x to y, y to z, and z to x, repeat).
+These commutation relations, and the vector space of generators, fulfill the definition of the Lie algebra 𝔰𝔬(3,1). In summary, a Lie algebra is defined as a vector space V over a field of numbers, and with a binary operation [ , ] (called a Lie bracket in this context) on the elements of the vector space, satisfying the axioms of bilinearity, alternatization, and the Jacobi identity. Here the operation [ , ] is the commutator which satisfies all of these axioms, the vector space is the set of Lorentz generators V as given previously, and the field is the set of real numbers.
+Linking terminology used in mathematics and physics: A group generator is any element of the Lie algebra. A group parameter is a component of a coordinate vector representing an arbitrary element of the Lie algebra with respect to some basis. A basis, then, is a set of generators being a basis of the Lie algebra in the usual vector space sense.
+The exponential map from the Lie algebra to the Lie group,
+exp⁡:𝔰𝔬(3,1)→SO(3,1),
+provides a one-to-one correspondence between small enough neighborhoods of the origin of the Lie algebra and neighborhoods of the identity element of the Lie group. In the case of the Lorentz group, the exponential map is just the matrix exponential. Globally, the exponential map is not one-to-one, but in the case of the Lorentz group, it is surjective (onto). Hence any group element in the connected component of the identity can be expressed as an exponential of an element of the Lie algebra.
+
+
+=== Improper transformations ===
+Lorentz transformations also include parity inversion
+P=[100−𝐈]
+which negates all the spatial coordinates only, and time reversal
+T=[−100𝐈]
+which negates the time coordinate only, because these transformations leave the spacetime interval invariant. Here I is the 3 × 3 identity matrix. These are both symmetric, they are their own inverses (see Involution (mathematics)), and each have determinant −1. This latter property makes them improper transformations.
+If Λ is a proper orthochronous Lorentz transformation, then TΛ is improper antichronous, PΛ is improper orthochronous, and TPΛ = PTΛ is proper antichronous.
+
+
+=== Inhomogeneous Lorentz group ===
+Two other spacetime symmetries have not been accounted for. In order for the spacetime interval to be invariant, it can be shown that it is necessary and sufficient for the coordinate transformation to be of the form
+X′=ΛX+C
+where C is a constant column containing translations in time and space. If C ≠ 0, this is an inhomogeneous Lorentz transformation or Poincaré transformation. If C = 0, this is a homogeneous Lorentz transformation. Poincaré transformations are not dealt further in this article.
+
+
+== Tensor formulation ==
+
+
+=== Contravariant vectors ===
+Writing the general matrix transformation of coordinates as the matrix equation
+[x′0x′1x′2x′3]=[Λ00Λ01Λ02Λ03x′0Λ10Λ11Λ12Λ13x′0Λ20Λ21Λ22Λ23x′0Λ30Λ31Λ32Λ33x′0][x0x′0x1x′0x2x′0x3x′0]
+allows the transformation of other physical quantities that cannot be expressed as four-vectors; e.g., tensors or spinors of any order in 4-dimensional spacetime, to be defined. In the corresponding tensor index notation, the above matrix expression is
+x′ν=Λνμxμ,
+where lower and upper indices label covariant and contravariant components respectively, and the summation convention is applied. It is a standard convention to use Greek indices that take the value 0 for time components, and 1, 2, 3 for space components, while Latin indices simply take the values 1, 2, 3, for spatial components (the opposite for Landau and Lifshitz). Note that the first index (reading left to right) corresponds in the matrix notation to a row index. The second index corresponds to the column index.
+The transformation matrix is universal for all four-vectors, not just 4-dimensional spacetime coordinates. If A is any four-vector, then in tensor index notation A′ν=ΛνμAμ.
+Alternatively, one writes Aν′=Λν′μAμ. in which the primed indices denote the indices of A in the primed frame. For a general n-component object one may write X′α=Π(Λ)αβXβ, where Π is the appropriate representation of the Lorentz group, an n × n matrix for every Λ. In this case, the indices should not be thought of as spacetime indices (sometimes called Lorentz indices), and they run from 1 to n. E.g., if X is a Dirac spinor, then the indices are called Dirac indices.
+
+
+=== Covariant vectors ===
+There are also vector quantities with covariant indices. They are generally obtained from their corresponding objects with contravariant indices by the operation of lowering an index; e.g.,
+xν=ημνxμ,
+where η is the metric tensor. (The linked article also provides more information about what the operation of raising and lowering indices really is mathematically.) The inverse of this transformation is given by
+xμ=ημνxν,
+where, when viewed as matrices, ημν is the inverse of ημν. As it happens, ημν = ημν. This is referred to as raising an index. To transform a covariant vector Aμ, first raise its index, then transform it according to the same rule as for contravariant 4-vectors, then finally lower the index;
+A′ν=ηρνΛρσημσAμ.
+But ηρνΛρσημσ=(Λ−1)μν,
+That is, it is the (μ, ν)-component of the inverse Lorentz transformation. One defines (as a matter of notation),
+Λνμ≡(Λ−1)μν,
+and may in this notation write
+A′ν=ΛνμAμ.
+Now for a subtlety. The implied summation on the right hand side of
+A′ν=ΛνμAμ=(Λ−1)μνAμ
+is running over a row index of the matrix representing Λ−1. Thus, in terms of matrices, this transformation should be thought of as the inverse transpose of Λ acting on the column vector Aμ. That is, in pure matrix notation,
+A′=(Λ−1)TA.
+This means exactly that covariant vectors (thought of as column matrices) transform according to the dual representation of the standard representation of the Lorentz group. This notion generalizes to general representations, simply replace Λ with Π(Λ).
+
+
+=== Tensors ===
+If A and B are linear operators on vector spaces U and V, then a linear operator A ⊗ B may be defined on the tensor product of U and V, denoted U ⊗ V according to
+
+From this it is immediately clear that if u and v are a four-vectors in V, then u ⊗ v ∈ T2V ≡ V ⊗ V transforms as
+
+The second step uses the bilinearity of the tensor product and the last step defines a 2-tensor on component form, or rather, it just renames the tensor u ⊗ v.
+These observations generalize in an obvious way to more factors, and using the fact that a general tensor on a vector space V can be written as a sum of a coefficient (component!) times tensor products of basis vectors and basis covectors, one arrives at the transformation law for any tensor quantity T. It is given by
+
+where Λχ′ψ is defined above. This form can generally be reduced to the form for general n-component objects given above with a single matrix (Π(Λ)) operating on column vectors. This latter form is sometimes preferred; e.g., for the electromagnetic field tensor.
+
+
+==== Transformation of the electromagnetic field ====
+
+Lorentz transformations can also be used to illustrate that the magnetic field B and electric field E are simply different aspects of the same force—the electromagnetic force, as a consequence of relative motion between electric charges and observers. The fact that the electromagnetic field shows relativistic effects becomes clear by carrying out a simple thought experiment.
+
+An observer measures a charge at rest in frame F. The observer will detect a static electric field. As the charge is stationary in this frame, there is no electric current, so the observer does not observe any magnetic field.
+The other observer in frame F′ moves at velocity v relative to F and the charge. This observer sees a different electric field because the charge moves at velocity −v in their rest frame. The motion of the charge corresponds to an electric current, and thus the observer in frame F′ also sees a magnetic field.
+The electric and magnetic fields transform differently from space and time, but exactly the same way as relativistic angular momentum and the boost vector.
+The electromagnetic field strength tensor is given by
+Fμν=[0−1cEx−1cEy−1cEz1cEx0−BzBy1cEyBz0−Bx1cEz−ByBx0]
+in with signature (+, −, −, −). In relativity, the factor c may be absorbed into the tensor components to eliminate its explicit appearance in expressions. Consider a Lorentz boost in the x-direction. It is given by
+Λμν=[γ−γβ00−γβγ0000100001],Fμν=[0ExEyEz−Ex0Bz−By−Ey−Bz0Bx−EzBy−Bx0],
+where the signature is (−, +, +, +) and the field tensor is displayed side by side for easiest possible reference in the manipulations below.
+The general transformation law (T3) becomes
+Fμ′ν′=Λμ′μΛν′νFμν.
+For the magnetic field one obtains
+Bx′=F2′3′=Λ2μΛ3νFμν=Λ22Λ33F23=1×1×Bx=Bx,By′=F3′1′=Λ3μΛ1νFμν=Λ33Λ1νF3ν=Λ33Λ10F30+Λ33Λ11F31=1×(−βγ)(−Ez)+1×γBy=γBy+βγEz=γ(𝐁−𝜷×𝐄)yBz′=F1′2′=Λ1μΛ2νFμν=Λ1μΛ22Fμ2=Λ10Λ22F02+Λ11Λ22F12=(−γβ)×1×Ey+γ×1×Bz=γBz−βγEy=γ(𝐁−𝜷×𝐄)z
+For the electric field results
+Ex′=F0′1′=Λ0μΛ1νFμν=Λ01Λ10F10+Λ00Λ11F01=(−γβ)(−γβ)(−Ex)+γγEx=−γ2β2(Ex)+γ2Ex=Ex(1−β2)γ2=Ex,Ey′=F0′2′=Λ0μΛ2νFμν=Λ0μΛ22Fμ2=Λ00Λ22F02+Λ01Λ22F12=γ×1×Ey+(−βγ)×1×Bz=γEy−βγBz=γ(𝐄+𝜷×𝐁)yEz′=F0′3′=Λ0μΛ3νFμν=Λ0μΛ33Fμ3=Λ00Λ33F03+Λ01Λ33F13=γ×1×Ez−βγ×1×(−By)=γEz+βγBy=γ(𝐄+𝜷×𝐁)z.
+Here, β = (β, 0, 0) is used. These results can be summarized by
+𝐄∥′=𝐄∥𝐁∥′=𝐁∥𝐄⊥′=γ(𝐄⊥+𝜷×𝐁⊥)=γ(𝐄+𝜷×𝐁)⊥,𝐁⊥′=γ(𝐁⊥−𝜷×𝐄⊥)=γ(𝐁−𝜷×𝐄)⊥,
+and are independent of the metric signature. For SI units, substitute E → E/c. Misner, Thorne & Wheeler (1973) refer to this last form as the 3 + 1 view as opposed to the geometric view represented by the tensor expression
+Fμ′ν′=Λμ′μΛν′νFμν,
+and make a strong point of the ease with which results that are difficult to achieve using the 3 + 1 view can be obtained and understood. Only objects that have well defined Lorentz transformation properties (in fact under any smooth coordinate transformation) are geometric objects. In the geometric view, the electromagnetic field is a six-dimensional geometric object in spacetime as opposed to two interdependent, but separate, 3-vector fields in space and time. The fields E (alone) and B (alone) do not have well defined Lorentz transformation properties. The mathematical underpinnings are equations (T1) and (T2) that immediately yield (T3). The primed and unprimed tensors refer to the same event in spacetime. Thus the complete equation with spacetime dependence is
+Fμ′ν′(x′)=Λμ′μΛν′νFμν(Λ−1x′)=Λμ′μΛν′νFμν(x).
+Length contraction has an effect on charge density ρ and current density J, and time dilation has an effect on the rate of flow of charge (current), so charge and current distributions must transform in a related way under a boost. It turns out they transform exactly like the space-time and energy-momentum four-vectors,
+𝐣′=𝐣−γρv𝐧+(γ−1)(𝐣⋅𝐧)𝐧ρ′=γ(ρ−𝐣⋅v𝐧c2),
+or, in the simpler geometric view,
+jμ′=Λμ′μjμ.
+Charge density transforms as the time component of a four-vector. It is a rotational scalar. The current density is a 3-vector.
+The Maxwell equations are invariant under Lorentz transformations.
+
+
+=== Spinors ===
+Equation (T1) hold unmodified for any representation of the Lorentz group, including the Dirac spinor representation. In (T2) one simply replaces all occurrences of Λ by the Dirac spinor representation Π(Λ),
+
+The above equation could, for instance, be the transformation of a state in Fock space describing two free electrons.
+
+
+==== Transformation of general fields ====
+A general noninteracting multi-particle state (Fock space state) in quantum field theory transforms according to the rule
+
+where W(Λ, p) is the Wigner's little group and D(j) is the (2j + 1)-dimensional representation of SO(3).

@@ -1,0 +1,249 @@
+In probability theory and statistics, the binomial distribution with parameters n and p is the discrete probability distribution of the number of successes in a sequence of n independent experiments, each asking a yes–no question, and each with its own Boolean-valued outcome: success (with probability p) or failure (with probability q = 1 − p). A single success/failure experiment is also called a Bernoulli trial or Bernoulli experiment, and a sequence of outcomes is called a Bernoulli process. For a single trial, that is, when n = 1, the binomial distribution is a Bernoulli distribution. The binomial distribution is the basis for the binomial test of statistical significance.
+The binomial distribution is frequently used to model the number of successes in a sample of size n drawn with replacement from a population of size N. If the sampling is carried out without replacement, the draws are not independent and so the resulting distribution is a hypergeometric distribution, not a binomial one.  However, for N much larger than n, the binomial distribution remains a good approximation, and is widely used.
+
+
+== Definitions ==
+
+
+=== Probability mass function ===
+If the random variable X follows the binomial distribution with parameters n∈ℕ (a natural number) and p ∈ [0, 1], we write X ~ B(n, p). The probability of getting exactly k successes in n independent Bernoulli trials (with the same rate p) is given by the probability mass function:
+f(k;n,p)=Pr⁡(X=k)=(nk)pk(1−p)n−k
+for k = 0, 1, 2, ..., n, where
+(nk)=n!k!(n−k)!
+is the binomial coefficient. The formula can be understood as follows: pk qn−k is the probability of obtaining the sequence of n independent Bernoulli trials in which k trials are "successes" and the remaining n − k trials are "failures". Since the trials are independent with probabilities remaining constant between them, any sequence of n trials with k successes (and n − k failures) has the same probability of being achieved (regardless of positions of successes within the sequence). There are (nk) such sequences, since the binomial coefficient (nk) counts the number of ways to choose the positions of the k successes among the n trials. The binomial distribution is concerned with the probability of obtaining any of these sequences, meaning the probability of obtaining one of them (pk qn−k) must be added (nk) times, hence ⁠Pr⁡(X=k)=(nk)pk(1−p)n−k⁠.
+In creating reference tables for binomial distribution probability, usually, the table is filled in up to ⁠n2⁠ values. This is because for ⁠k>n2⁠, the probability can be calculated by its complement as
+f(k;n,p)=f(n−k;n,1−p).
+
+
+=== Example ===
+Suppose a biased coin comes up heads with probability 0.3 when tossed. The probability of seeing exactly 4 heads in 6 tosses is
+f(4;6,0.3)=(64)0.34(1−0.3)6−4=0.059535.
+
+
+=== Cumulative distribution function ===
+The cumulative distribution function can be expressed as:
+F(k;n,p)=Pr⁡(X≤k)=∑i=0k(ni)pi(1−p)n−i
+for any integer k.
+It can also be represented in terms of the regularized incomplete beta function, as follows:
+F(k;n,p)=Pr⁡(X≤k)=I1−p(n−k,k+1)=(n−k)(nk)∫01−ptn−k−1(1−t)kdt,
+which is equivalent to the  cumulative distribution functions of the beta distribution and of the F-distribution:
+F(k;n,p)=Fbeta-distribution(x=1−p;α=n−k,β=k+1)
+F(k;n,p)=FF-distribution(x=1−ppk+1n−k;d1=2(n−k),d2=2(k+1)).
+Some closed-form bounds for the cumulative distribution function are given below.
+
+
+== Properties ==
+
+
+=== Expected value and variance ===
+If X ~ B(n, p), that is, X is a binomially distributed random variable, n being the total number of experiments and p the probability of each experiment yielding a successful result, then the expected value of X is:
+E⁡[X]=np.
+This follows from the linearity of the expected value along with the fact that X is the sum of n identical Bernoulli random variables, each with expected value p.  In other words, if X1,…,Xn are identical (and independent) Bernoulli random variables with parameter p, then X = X1 + ... + Xn and
+E⁡[X]=E⁡[X1+⋯+Xn]=E⁡[X1]+⋯+E⁡[Xn]=p+⋯+p=np.
+The variance is:
+Var⁡(X)=npq=np(1−p).
+This similarly follows from the fact that the variance of a sum of independent random variables is the sum of the variances.
+
+
+=== Higher moments ===
+The first 6 central moments, defined as μc=E⁡[(X−E⁡[X])c], are given by 
+μ1=0,μ2=np(1−p),μ3=np(1−p)(1−2p),μ4=np(1−p)[1+(3n−6)p(1−p)],μ5=np(1−p)(1−2p)[1+(10n−12)p(1−p)],μ6=np(1−p)[1−30p(1−p)[1−4p(1−p)]+5np(1−p)[5−26p(1−p)]+15n2p2(1−p)2].
+The non-central moments satisfy
+E⁡[X]=np,E⁡[X2]=np(1−p)+n2p2,
+and in general
+E⁡[Xc]=∑k=0c{ck}nk_pk,
+where {ck} are the Stirling numbers of the second kind, and nk_=n(n−1)⋯(n−k+1) is the k-th falling power of n.
+A simple bound
+ follows by bounding the Binomial moments via the higher Poisson moments: 
+E⁡[Xc]≤[cln⁡(1+cnp)]c≤(np)cexp⁡(c22np).
+This shows that if c=O(np), then E⁡[Xc] is at most a constant factor away from E⁡[X]c.
+The moment-generating function is MX(t)=𝔼[etX]=(1−p+pet)n.
+
+
+=== Mode ===
+Usually the mode of a binomial B(n, p) distribution is equal to ⌊(n+1)p⌋, where ⌊⋅⌋ is the floor function. However, when (n + 1)p is an integer and p is neither 0 nor 1, then the distribution has two modes: (n + 1)p and (n + 1)p − 1. When p is equal to 0 or 1, the mode will be 0 and n correspondingly. These cases can be summarized as follows:
+mode={⌊(n+1)p⌋if (n+1)p is 0 or a noninteger,(n+1)p  and  (n+1)p−1if (n+1)p∈{1,…,n},nif (n+1)p=n+1.
+Proof: Let
+f(k)=(nk)pkqn−k.
+For p=0 only f(0) has a nonzero value with f(0)=1. For p=1 we find f(n)=1 and f(k)=0 for k≠n. This proves that the mode is 0 for p=0 and n for p=1.
+Let 0<p<1. We find
+f(k+1)f(k)=(n−k)p(k+1)(1−p).
+From this follows
+k>(n+1)p−1⇒f(k+1)<f(k)k=(n+1)p−1⇒f(k+1)=f(k)k<(n+1)p−1⇒f(k+1)>f(k)
+So when (n+1)p−1 is an integer, then (n+1)p−1 and (n+1)p is a mode. In the case that (n+1)p−1∉ℤ, then only ⌊(n+1)p−1⌋+1=⌊(n+1)p⌋ is a mode.
+
+
+=== Median ===
+In general, there is no single formula to find the median for a binomial distribution, and it may even be non-unique. However, several special results have been established:
+
+If np is an integer, then the mean, median, and mode coincide and equal np.
+Any median m must lie within the interval ⌊np⌋≤m≤⌈np⌉.
+A median m cannot lie too far away from the mean:|m−np|≤min⁡{ln⁡2,max⁡{p,1−p}}.
+The median is unique and equal to m = round(np) when |m − np| ≤ min{p, 1 − p} (except for the case when p = 1/2 and n is odd).
+When p is a rational number (with the exception of p = 1/2 and n odd), the median is unique.
+When p=12 and n is odd, any number m in the interval 12(n−1)≤m≤12(n+1)  is a median of the binomial distribution. If p=12 and n is even, then  m=n2 is the unique median.
+
+
+=== Tail bounds ===
+For k ≤ np, upper bounds can be derived for the lower tail of the cumulative distribution function F(k;n,p)=Pr⁡(X≤k), the probability that there are at most k successes. Since Pr⁡(X≥k)=F(n−k;n,1−p), these bounds can also be seen as bounds for the upper tail of the cumulative distribution function for k ≥ np.
+Hoeffding's inequality yields the simple bound
+F(k;n,p)≤exp⁡(−2n(p−kn)2),
+which is however not very tight. In particular, for p = 1, we have that F(k; n, p) = 0 (for fixed k, n with k < n), but Hoeffding's bound evaluates to a positive constant.
+A sharper bound can be obtained from the Chernoff bound:
+F(k;n,p)≤exp⁡(−nD(kn∥p))
+where D(a ∥ p) is the relative entropy (or Kullback-Leibler divergence) between an a-coin and a p-coin (that is, between the Bernoulli(a) and Bernoulli(p) distribution):
+D(a∥p)=(a)ln⁡ap+(1−a)ln⁡1−a1−p.
+Asymptotically, this bound is reasonably tight; see  for details.
+One can also obtain lower bounds on the tail F(k; n, p), known as anti-concentration bounds. By approximating the binomial coefficient with Stirling's formula it can be shown that
+F(k;n,p)≥18nkn(1−kn)exp⁡(−nD(kn∥p)),
+which implies the simpler but looser bound
+F(k;n,p)≥12nexp⁡(−nD(kn∥p)).
+For p = 1/2 and k ≥ 3n/8 for even n, it is possible to make the denominator constant:
+F(k;n,12)≥115exp⁡(−16n(12−kn)2).
+
+
+== Statistical inference ==
+
+
+=== Estimation of parameters ===
+
+When n is known, the parameter p can be estimated using the proportion of successes:
+p^=xn.
+This estimator is found using maximum likelihood estimator and also the method of moments. This estimator is unbiased and uniformly with minimum variance, proven using Lehmann–Scheffé theorem, since it is based on a minimal sufficient and complete statistic (that is, x). It is also consistent both in probability and in MSE. This statistic is asymptotically normal thanks to the central limit theorem, because it is the same as taking the mean over Bernoulli samples.  It has a variance of Var⁡(p̂)=p(1−p)n, a property which is used in various ways, such as in Wald's confidence intervals.
+A closed form Bayes estimator for p also exists when using the Beta distribution as a conjugate prior distribution. When using a general Beta⁡(α,β) as a prior, the posterior mean estimator is:
+p^b=x+αn+α+β.
+The Bayes estimator is asymptotically efficient and as the sample size approaches infinity (n → ∞), it approaches the MLE solution. The Bayes estimator is biased (how much depends on the priors),  admissible and consistent in probability. Using the Bayesian estimator with the Beta distribution can be used with Thompson sampling.
+For the special case of using the standard uniform distribution as a non-informative prior, Beta⁡(α=1,β=1)=U(0,1), the posterior mean estimator becomes:
+p^b=x+1n+2.
+(A posterior mode should just lead to the standard estimator.) This method is called the rule of succession, which was introduced in the 18th century by Pierre-Simon Laplace.
+When relying on Jeffreys prior, the prior is Beta⁡(α=12,β=12), which leads to the estimator:
+p^Jeffreys=x+12n+1.
+When estimating p with very rare events and a small n (for example, if x = 0), then using the standard estimator leads to p^=0, which sometimes is unrealistic and undesirable. In such cases there are various alternative estimators. One way is to use the Bayes estimator p^b, leading to:
+p^b=1n+2.
+Another method is to use the upper bound of the confidence interval obtained using the rule of three:
+p^rule of 3=3n.
+
+
+=== Confidence intervals for the parameter p ===
+
+Even for quite large values of n, the actual distribution of the mean is significantly nonnormal. Because of this problem several methods to estimate confidence intervals have been proposed.
+In the equations for confidence intervals below, the variables have the following meaning:
+
+n1 is the number of successes out of n, the total number of trials
+p^=n1n is the proportion of successes
+z is the 1−12α quantile of a standard normal distribution (that is, probit) corresponding to the target error rate α. For example, for a 95% confidence level the error α=0.05, so 1−12α=0.975 and z=1.96.
+
+
+==== Wald method ====
+
+p^±zp^(1−p^)n.
+A continuity correction of 0.5 / n may be added.
+
+
+==== Agresti–Coull method ====
+
+p~±zp~(1−p~)n+z2
+Here the estimate of p is modified to
+p~=n1+12z2n+z2
+This method works well for n > 10 and n1 ≠ 0, n. See here for n≤10. For n1 = 0, n use the Wilson (score) method below.
+
+
+==== Arcsine method ====
+
+sin2(arcsin⁡(p̂)±z2n).
+
+
+==== Wilson (score) method ====
+
+The notation in the formula below differs from the previous formulas in two respects:
+
+Firstly, zx has a slightly different interpretation in the formula below: it has its ordinary meaning of 'the xth quantile of the standard normal distribution', rather than being a shorthand for 'the (1 − x)th quantile'.
+Secondly, this formula does not use a plus-minus to define the two bounds. Instead, one may use z=zα/2 to get the lower bound, or use z=z1−α/2 to get the upper bound. For example: for a 95% confidence level the error α=0.05, so one gets the lower bound by using z=zα/2=z0.025=−1.96, and one gets the upper bound by using z=z1−α/2=z0.975=1.96.
+p̂+z22n+zp̂(1−p̂)n+z24n21+z2n
+
+
+==== Comparison ====
+The so-called "exact" (Clopper–Pearson) method is the most conservative.  (Exact does not mean perfectly accurate;  rather, it indicates that the estimates will not be less conservative than the true value.)
+The Wald method, although commonly recommended in textbooks, is the most biased.
+
+
+== Related distributions ==
+
+
+=== Sums of binomials ===
+If X ~ B(n, p) and Y ~ B(m, p) are independent binomial variables with the same probability p, then X + Y is again a binomial variable; its distribution is Z = X + Y ~ B(n + m, p):
+P⁡(Z=k)=∑i=0k[(ni)pi(1−p)n−i][(mk−i)pk−i(1−p)m−k+i]=(n+mk)pk(1−p)n+m−k
+A Binomial distributed random variable X ~ B(n, p) can be considered as the sum of n Bernoulli distributed random variables. So the sum of two Binomial distributed random variables X ~ B(n, p) and Y ~ B(m, p) is equivalent to the sum of n + m Bernoulli distributed random variables, which means Z = X + Y ~ B(n + m, p). This can also be proven directly using the addition rule.
+However, if X and Y do not have the same probability p, then the variance of the sum will be smaller than the variance of a binomial variable distributed as B(n + m, p).
+
+
+=== Poisson binomial distribution ===
+The binomial distribution is a special case of the Poisson binomial distribution, which is the distribution of a sum of n independent non-identical Bernoulli trials B(pi).
+
+
+=== Ratio of two binomial distributions ===
+This result was first derived by Katz and coauthors in 1978.
+Let X ~ B(n, p1) and Y ~ B(m, p2) be independent. Let T = (X/n) / (Y/m).
+Then log(T) is approximately normally distributed with mean log(p1/p2) and variance ((1/p1) − 1)/n + ((1/p2) − 1)/m.
+
+
+=== Conditional binomials ===
+If X ~ B(n, p) and Y | X ~ B(X, q) (the conditional distribution of Y, given X), then Y is a simple binomial random variable with distribution Y ~ B(n, pq).
+For example, imagine throwing n balls to a basket UX and taking the balls that hit and throwing them to another basket UY. If p is the probability to hit UX then X ~ B(n, p) is the number of balls that hit UX. If q is the probability to hit UY then the number of balls that hit UY is Y ~ B(X, q) and therefore Y ~ B(n, pq).
+
+
+=== Bernoulli distribution ===
+The Bernoulli distribution is a special case of the binomial distribution, where n = 1. Symbolically, X ~ B(1, p) has the same meaning as X ~ Bernoulli(p). Conversely, any binomial distribution, B(n, p), is the distribution of the sum of n independent Bernoulli trials, Bernoulli(p), each with the same probability p.
+
+
+=== Normal approximation ===
+
+If n is large enough, then the skew of the distribution is not too great. In this case a reasonable approximation to B(n, p) is given by the normal distribution
+𝒩(np,np(1−p)),
+and this basic approximation can be improved in a simple way by using a suitable continuity correction.
+The basic approximation generally improves as n increases (at least 20) and is better when p is not near to 0 or 1. Various rules of thumb may be used to decide whether n is large enough, and p is far enough from the extremes of zero or one:
+
+One rule is that for n > 5 the normal approximation is adequate if the absolute value of the skewness is strictly less than 0.3; that is, if |1−2p|np(1−p)=1n|1−pp−p1−p|<0.3.
+This can be made precise using the Berry–Esseen theorem.
+
+A stronger rule states that the normal approximation is appropriate only if everything within 3 standard deviations of its mean is within the range of possible values; that is, only if μ±3σ=np±3np(1−p)∈(0,n).
+This 3-standard-deviation rule is equivalent to the following conditions, which also imply the first rule above. n>9(1−pp)andn>9(p1−p).
+
+Another commonly used rule is that both values np and n(1 − p) must be greater than or equal to 5. However, the specific number varies from source to source, and depends on how good an approximation one wants. In particular, if one uses 9 instead of 5, the rule implies the results stated in the previous paragraphs.
+
+The following is an example of applying a continuity correction. Suppose one wishes to calculate Pr(X ≤ 8) for a binomial random variable X. If Y has a distribution given by the normal approximation, then Pr(X ≤ 8) is approximated by Pr(Y ≤ 8.5). The addition of 0.5 is the continuity correction; the uncorrected normal approximation gives considerably less accurate results.
+This approximation, known as de Moivre–Laplace theorem, is a huge time-saver when undertaking calculations by hand (exact calculations with large n are very onerous); historically, it was the first use of the normal distribution, introduced in Abraham de Moivre's book The Doctrine of Chances in 1738. Nowadays, it can be seen as a consequence of the central limit theorem since B(n, p) is a sum of n independent, identically distributed Bernoulli variables with parameter p. This fact is the basis of a hypothesis test, a "proportion z-test", for the value of p using x / n, the sample proportion and estimator of p, in a common test statistic.
+For example, suppose one randomly samples n people out of a large population and ask them whether they agree with a certain statement. The proportion of people who agree will of course depend on the sample. If groups of n people were sampled repeatedly and truly randomly, the proportions would follow an approximate normal distribution with mean equal to the true proportion p of agreement in the population and with standard deviation
+σ=p(1−p)n
+
+
+=== Poisson approximation ===
+The binomial distribution converges towards the Poisson distribution as the number of trials goes to infinity while the product np converges to a finite limit. Therefore, the Poisson distribution with parameter λ = np can be used as an approximation to B(n, p) of the binomial distribution if n is sufficiently large and p is sufficiently small.  According to rules of thumb, this approximation is good if n ≥ 20 and p ≤ 0.05 such that np ≤ 1, or if n > 50 and p < 0.1 such that np < 5, or if n ≥ 100 and np ≤ 10.
+Concerning the accuracy of Poisson approximation, see Novak, ch. 4, and references therein.
+
+
+=== Limiting distributions ===
+Poisson limit theorem: As n approaches ∞ and p approaches 0 with the product np held fixed, the Binomial(n, p) distribution approaches the Poisson distribution with expected value λ = np.
+de Moivre–Laplace theorem: As n approaches ∞ while p remains fixed, the distribution of X−npnp(1−p) approaches the normal distribution with expected value 0 and variance 1. This result is sometimes loosely stated by saying that the distribution of X is asymptotically normal with expected value 0 and variance 1. This result is a specific case of the central limit theorem.
+
+
+=== Beta distribution ===
+The binomial distribution and beta distribution are different views of the same model of repeated Bernoulli trials. The binomial distribution is the PMF of k successes given n independent events each with a probability p of success. 
+Mathematically, when α = k + 1 and β = n − k + 1, the beta distribution and the binomial distribution are related by a factor of n + 1:
+Beta⁡(p;α;β)=(n+1)B(k;n;p)
+Beta distributions also provide a family of prior probability distributions for binomial distributions in Bayesian inference: 
+P(p;α,β)=pα−1(1−p)β−1Beta⁡(α,β).
+Given a uniform prior, the posterior distribution for the probability of success p given n independent events with k observed successes is a beta distribution.
+
+
+== Computational methods ==
+
+
+=== Random number generation ===
+
+Methods for random number generation where the marginal distribution is a binomial distribution are well-established.
+One way to generate random variates samples from a binomial distribution is to use an inversion algorithm. To do so, one must calculate the probability that Pr(X = k) for all values k from 0 through n. (These probabilities should sum to a value close to one, in order to encompass the entire sample space.) Then by using a pseudorandom number generator to generate samples uniformly between 0 and 1, one can transform the calculated samples into discrete numbers by using the probabilities calculated in the first step.
+
+
+== History ==
+This distribution was derived by Jacob Bernoulli. He considered the case where p = r/(r + s) where p is the probability of success and r and s are positive integers. Blaise Pascal had earlier considered the case where p = 1/2, tabulating the corresponding binomial coefficients in what is now recognized as Pascal's triangle.

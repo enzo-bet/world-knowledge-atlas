@@ -1,0 +1,64 @@
+In mathematical analysis, Cesàro summation assigns values to some infinite sums that are not necessarily convergent in the usual sense. The Cesàro sum, also known as the Cesàro mean or Cesàro limit, is defined as the limit, as n tends to infinity, of the sequence of arithmetic means of the first n partial sums of the series.
+This special case of a matrix summability method is named for the Italian analyst Ernesto Cesàro (1859–1906).
+
+
+== Definition ==
+Let (an)n=1∞ be a sequence, and let
+sk=a1+⋯+ak=∑n=1kan
+be its kth partial sum.
+The sequence (an) is called Cesàro summable, with Cesàro sum A ∈ ℝ, if, as n tends to infinity, the arithmetic mean of its first n partial sums s1, s2, ..., sn tends to A:
+limn→∞1n∑k=1nsk=A.
+The value of the resulting limit is called the Cesàro sum of the series ∑n=1∞an.  If this series is convergent, then it is Cesàro summable and its Cesàro sum is the usual sum.
+
+
+== Examples ==
+
+
+=== First example ===
+Let an = (−1)n for n ≥ 0. That is, (an)n=0∞ is the sequence
+(1,−1,1,−1,…).
+Let G denote the series
+G=∑n=0∞an=1−1+1−1+1−⋯
+The series G is known as Grandi's series.
+Let (sk)k=0∞ denote the sequence of partial sums of G:
+sk=∑n=0kan(sk)=(1,0,1,0,…).
+This sequence of partial sums does not converge, so the series G is divergent.  However, G is Cesàro summable.  Let (tn)n=1∞ be the sequence of arithmetic means of the first n partial sums:
+tn=1n∑k=0n−1sk(tn)=(11,12,23,24,35,36,47,48,…).
+Then
+limn→∞tn=1/2,
+and therefore, the Cesàro sum of the series G is 1/2.
+
+
+=== Second example ===
+As another example, let an = n for n ≥ 1. That is, (an)n=1∞ is the sequence
+(1,2,3,4,…).
+Let G now denote the series
+G=∑n=1∞an=1+2+3+4+⋯.
+Then the sequence of partial sums (sk)k=1∞ is
+(1,3,6,10,…).
+Since the sequence of partial sums grows without bound, the series G diverges to infinity.  The sequence (tn) of means of partial sums of GG is
+(11,42,103,204,…).
+This sequence diverges to infinity as well, so G is not Cesàro summable. In fact, for the series of any sequence which diverges to (positive or negative) infinity, the Cesàro method also leads to the series of a sequence that diverges likewise, and hence such a series is not Cesàro summable.
+
+
+== (C, α) summation ==
+In 1890, Ernesto Cesàro stated a broader family of summation methods which have since been called (C, α) for non-negative integers α. The (C, 0) method is just ordinary summation, and (C, 1) is Cesàro summation as described above.
+The higher-order methods can be described as follows: given a series Σan define the quantities
+An−1=anAnα=∑k=0nAkα−1
+(where the upper indices do not denote exponents) and define ⁠Enα⁠ to be ⁠Anα⁠ for the series 1 + 0 + 0 + 0 + .... Then the "(C, α)-sum" of Σan is denoted by (C, α)-Σan (using a notational hyphen, not an operational minus sign, between "(C, α)" and "Σan") and has the value
+(C,α)-∑j=0∞aj=limn→∞AnαEnα
+if it exists. This description represents an α-times iterated application of the initial summation method and can be restated as
+(C,α)-∑j=0∞aj=limn→∞∑j=0n(nj)(n+αj)aj=limn→∞∑j=0n(n−j+1)α(n+1)αaj.
+Even more generally, for ⁠α∈ℝ∖⁡ℤ−⁠, let ⁠Anα⁠ be implicitly given by the coefficients of the series
+∑n=0∞Anαxn=∑n=0∞anxn(1−x)1+α,
+and ⁠Enα⁠ as above. In particular, ⁠Enα⁠ are the binomial coefficients of power −1 − α. Then the (C, α)-sum of Σan is defined as above.
+If Σan has a (C, α)-sum, then it also has a (C, β)-sum for every β > α, and the sums agree; furthermore, using little-o notation we have an = o(nα) if α > −1.
+
+
+== Cesàro summability of an integral ==
+Let α ≥ 0. The integral ∫0∞f(x)dx is (C, α)-summable if
+limλ→∞∫0λ(1−xλ)αf(x)dx
+exists and is finite. The value of this limit, should it exist, is the (C, α)-sum of the integral.  Analogously to the case of the sum of a series, if α = 0, the result is convergence of the improper integral.  In the case α = 1, (C, 1) convergence is equivalent to the existence of the limit
+limλ→∞1λ∫0λ∫0xf(y)dydx
+which is the limit of means of the partial integrals.
+As is the case with series, if an integral is (C, α)-summable for some value of α ≥ 0, then it is also (C, β)-summable for all β > α, and the value of the resulting limit is the same.

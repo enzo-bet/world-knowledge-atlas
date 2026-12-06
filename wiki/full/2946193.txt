@@ -1,0 +1,338 @@
+In celestial mechanics, a Kepler orbit (or Keplerian orbit, named after the German astronomer Johannes Kepler) is the motion of one body relative to another, in the form of an ellipse, parabola, or hyperbola, which forms a two-dimensional orbital plane in three-dimensional space. A Kepler orbit can also tend toward a straight line. It considers only the point-like gravitational attraction of two bodies, neglecting perturbations due to gravitational interactions with other objects, atmospheric drag, solar radiation pressure, a non-spherical central body, and so on. It is thus said to be a solution of a special case of the two-body problem, known as the Kepler problem. As a theory in classical mechanics, it also does not take into account the effects of general relativity. Keplerian orbits can be parameterized into six orbital elements in various ways.
+In most applications, there is a massive body, the center of mass of which is assumed to be the center of mass of the entire system. The orbits of two objects of similar mass can be described as Kepler orbits around their common center of mass, their barycenter.
+
+
+== Introduction ==
+From ancient times until the 16th and 17th centuries, the motions of the planets were believed to follow perfectly circular geocentric paths as taught by the ancient Greek philosophers Aristotle and Ptolemy. Variations in the motions of the planets were explained by smaller circular paths overlaid on the larger path (see epicycle). As measurements of the planets became increasingly accurate, revisions to the theory were proposed. In 1543, Nicolaus Copernicus published a heliocentric model of the Solar System, although he still believed that the planets traveled in perfectly circular paths centered on the Sun.
+
+
+== Development of the laws ==
+In 1601, Johannes Kepler acquired the extensive, meticulous observations of the planets made by Tycho Brahe. Kepler would spend the next five years trying to fit the observations of the planet Mars to various curves. In 1609, Kepler published the first two of his three laws of planetary motion. The first law states:
+
+The orbit of every planet is an ellipse with the sun at a focus.
+More generally, the path of an object undergoing Keplerian motion may also follow a parabola or a hyperbola, which, along with ellipses, belong to a group of curves known as conic sections. Mathematically, the distance between a central body and an orbiting body can be expressed as:
+r(θ)=a(1−e2)1+ecos⁡(θ)
+where:
+
+r is the distance
+a is the semi-major axis, which defines the size of the orbit
+e is the eccentricity, which defines the shape of the orbit
+θ is the true anomaly, which is the angle between the current position of the orbiting object and the location in the orbit at which it is closest to the central body (called the periapsis).
+Alternately, the equation can be expressed as:
+r(θ)=p1+ecos⁡(θ)
+Where p is called the semi-latus rectum of the curve. This form of the equation is particularly useful when dealing with parabolic trajectories, for which the semi-major axis is infinite.
+Despite developing these laws from observations, Kepler was never able to develop a theory to explain these motions. Isaac Newton produced the first such theory based around the concept of gravity. Albert Einstein's general relativity is the current description of gravitation in modern physics. The two-body problem in general relativity has no closed-form solutions.
+
+
+=== Isaac Newton ===
+Between 1665 and 1666, Isaac Newton developed several concepts related to motion, gravitation and differential calculus. However, these concepts were not published until 1687 in the Principia, in which he outlined his laws of motion and his law of universal gravitation. His second of his three laws of motion states:
+
+The acceleration of a body is parallel and directly proportional to the net force acting on the body, is in the direction of the net force, and is inversely proportional to the mass of the body:
+𝐅=m𝐚=md2𝐫dt2
+Where:
+
+𝐅 is the force vector
+m is the mass of the body on which the force is acting
+𝐚 is the acceleration vector, the second time derivative of the position vector 𝐫
+
+Strictly speaking, this form of the equation only applies to an object of constant mass, which holds true based on the simplifying assumptions made below.
+
+Newton's law of gravitation states:
+
+Every point mass attracts every other point mass by a force pointing along the line intersecting both points. The force is proportional to the product of the two masses and inversely proportional to the square of the distance between the point masses:
+F=Gm1m2r2
+where:
+
+F is the magnitude of the gravitational force between the two point masses
+G is the gravitational constant
+m1 is the mass of the first point mass
+m2 is the mass of the second point mass
+r is the distance between the two point masses
+
+From the laws of motion and the law of universal gravitation, Newton was able to derive Kepler's laws, which are specific to orbital motion in astronomy. Since Kepler's laws were well-supported by observation data, this consistency provided strong support of the validity of Newton's generalized theory, and unified celestial and ordinary mechanics. These laws of motion formed the basis of modern celestial mechanics until Albert Einstein introduced the concepts of special and general relativity in the early 20th century. For most applications, Keplerian motion approximates the motions of planets and satellites to relatively high degrees of accuracy and is used extensively in astronomy and astrodynamics.
+
+
+=== Simplified two body problem ===
+
+To solve for the motion of an object in a two body system, two simplifying assumptions can be made:
+
+The bodies are spherically symmetric and can be treated as point masses.
+There are no external or internal forces acting upon the bodies other than their mutual gravitation.
+The shapes of large celestial bodies are close to spheres. By symmetry, the net gravitational force attracting a mass point towards a homogeneous sphere must be directed towards its centre. The shell theorem (also proven by Isaac Newton) states that the magnitude of this force is the same as if all mass was concentrated in the middle of the sphere, even if the density of the sphere varies with depth (as it does for most celestial bodies). From this immediately follows that the attraction between two homogeneous spheres is as if both had its mass concentrated to its center.
+Smaller objects, like asteroids or spacecraft often have a shape strongly deviating from a sphere. But the gravitational forces produced by these irregularities are generally small compared to the gravity of the central body. The difference between an irregular shape and a perfect sphere also diminishes with distances, and most orbital distances are very large when compared with the diameter of a small orbiting body. Thus for some applications, shape irregularity can be neglected without significant impact on accuracy. This effect is quite noticeable for artificial Earth satellites, especially those in low orbits.
+Planets rotate at varying rates and thus may take a slightly oblate shape because of the centrifugal force. With such an oblate shape, the gravitational attraction will deviate somewhat from that of a homogeneous sphere.  At larger distances the effect of this oblateness becomes negligible. Planetary motions in the Solar System can be computed with sufficient precision if they are treated as point masses.
+Two point mass objects with masses m1 and m2 and position vectors 𝐫1 and 𝐫2 relative to some inertial reference frame experience gravitational forces:
+m1𝐫¨1=−Gm1m2r2𝐫̂
+m2𝐫¨2=Gm1m2r2𝐫̂
+where 𝐫 is the relative position vector of mass 1 with respect to mass 2, expressed as:
+𝐫=𝐫1−𝐫2
+and 𝐫̂ is the unit vector in that direction and r is the length of that vector.
+Dividing by their respective masses and subtracting the second equation from the first yields the equation of motion for the acceleration of the first object with respect to the second:
+
+where α is the gravitational parameter and is equal to
+α=G(m1+m2)
+In many applications, a third simplifying assumption can be made:
+
+ When compared to the central body, the mass of the orbiting body is insignificant. Mathematically, m1 >> m2, so α = G (m1 + m2) ≈ Gm1. Such standard gravitational parameters, often denoted as μ=GM, are widely available for Sun, major planets and Moon, which have much larger masses M than their orbiting satellites.
+This assumption is not necessary to solve the simplified two body problem, but it simplifies calculations, particularly with Earth-orbiting satellites and planets orbiting the Sun. Even Jupiter's mass is less than the Sun's by a factor of 1047, which would constitute an error of 0.096% in the value of α. Notable exceptions include the Earth-Moon system (mass ratio of 81.3), the Pluto-Charon system (mass ratio of 8.9) and binary star systems.
+
+Under these assumptions the differential equation for the two body case can be completely solved mathematically and the resulting orbit which follows Kepler's laws of planetary motion is called a "Kepler orbit". The orbits of all planets are to high accuracy Kepler orbits around the Sun. The small deviations are due to the much weaker gravitational attractions between the planets, and in the case of Mercury, due to general relativity. The orbits of the artificial satellites around the Earth are, with a fair approximation, Kepler orbits with small perturbations due to the gravitational attraction of the Sun, the Moon and the oblateness of the Earth. In high accuracy applications for which the equation of motion must be integrated numerically with all gravitational and non-gravitational forces (such as solar radiation pressure and atmospheric drag) being taken into account, the Kepler orbit concepts are of paramount importance and heavily used.
+
+
+=== Keplerian elements ===
+
+Any Keplerian trajectory can be defined by six parameters. The motion of an object moving in three-dimensional space is characterized by a position vector and a velocity vector. Each vector has three components, so the total number of values needed to define a trajectory through space is six. An orbit is generally defined by six elements (known as Keplerian elements) that can be computed from position and velocity, three of which have already been discussed. These elements are convenient in that of the six, five are unchanging for an unperturbed orbit (a stark contrast to two constantly changing vectors). The future location of an object within its orbit can be predicted and its new position and velocity can be easily obtained from the orbital elements.
+
+Two define the size and shape of the trajectory:
+
+Semimajor axis (a)
+Eccentricity (e)
+Three define the orientation of the orbital plane:
+
+Inclination (i) defines the angle between the orbital plane and the reference plane.
+Longitude of the ascending node (Ω) defines the angle between the reference direction and the upward crossing of the orbit on the reference plane (the ascending node).
+Argument of periapsis (ω) defines the angle between the ascending node and the periapsis.
+And finally:
+
+True anomaly (ν) defines the position of the orbiting body along the trajectory, measured from periapsis. Several alternate values can be used instead of true anomaly, the most common being M the mean anomaly and T, the time since periapsis.
+Because i, Ω and ω are simply angular measurements defining the orientation of the trajectory in the reference frame, they are not strictly necessary when discussing the motion of the object within the orbital plane. They have been mentioned here for completeness, but are not required for the proofs below.
+
+
+=== Mathematical solution of the differential equation (1) above ===
+For movement under any central force, i.e. a force parallel to r, the specific relative angular momentum 𝐇=𝐫×𝐫˙ stays constant:
+𝐇˙=ddt(𝐫×𝐫˙)=𝐫˙×𝐫˙+𝐫×𝐫¨=𝟎+𝟎=𝟎
+Since the cross product of the position vector and its velocity stays constant, they must lie in the same plane, orthogonal to 𝐇. This implies the vector function is a plane curve.
+Because the equation has symmetry around its origin, it is easier to solve in polar coordinates. However, equation (1) refers to linear acceleration (𝐫¨), as opposed to angular (θ¨) or radial (r¨) acceleration. Therefore, one must be cautious when transforming the equation.
+Introducing a cartesian coordinate system (𝐱̂,𝐲̂) and polar unit vectors (𝐫̂,𝐪̂) in the plane orthogonal to 𝐇:
+𝐫̂=cos⁡θ𝐱̂+sin⁡θ𝐲̂𝐪̂=−sin⁡θ𝐱̂+cos⁡θ𝐲̂
+The vector function 𝐫 and its derivatives can now be rewritten as:
+𝐫=r(cos⁡θ𝐱̂+sin⁡θ𝐲̂)=r𝐫̂𝐫˙=r˙𝐫̂+rθ˙𝐪̂𝐫¨=(r¨−rθ˙2)𝐫̂+(rθ¨+2r˙θ˙)𝐪̂
+(see "Vector calculus"). Substituting these into (1) yields:
+(r¨−rθ˙2)𝐫̂+(rθ¨+2r˙θ˙)𝐪̂=(−αr2)𝐫̂+(0)𝐪̂
+This gives the ordinary differential equation in the two variables r and θ:
+
+In order to solve this equation, all time derivatives must be eliminated. This brings:
+H=|𝐫×𝐫˙|=|(rcos⁡(θ)rsin⁡(θ)0)×(r˙cos⁡(θ)−rsin⁡(θ)θ˙r˙sin⁡(θ)+rcos⁡(θ)θ˙0)|=|(00r2θ˙)|=r2θ˙
+
+Taking the time derivative of (3) gets
+
+Equations (3) and (4) can be used to eliminate the time derivatives of θ. In order to eliminate the time derivatives of r, the chain rule is used to find appropriate substitutions:
+
+Using these four substitutions, all time derivatives in (2) can be eliminated, yielding an ordinary differential equation for r as function of θ.
+r¨−rθ˙2=−αr2
+d2rdθ2⋅θ˙2+drdθ⋅θ¨−rθ˙2=−αr2
+d2rdθ2⋅(Hr2)2+drdθ⋅(−2⋅H⋅r˙r3)−r(Hr2)2=−αr2
+
+The differential equation (7) can be solved analytically by the variable substitution
+
+Using the chain rule for differentiation gets:
+
+Using the expressions (10) and (9) for d2rdθ2 and drdθ gets
+
+with the general solution
+
+where e and θ0 are constants of integration depending on the initial values for s and dsdθ.
+Instead of using the constant of integration θ0 explicitly one introduces the convention that the unit vectors x̂,ŷ defining the coordinate system in the orbital plane are selected such that θ0 takes the value zero and e is positive. This then means that θ is zero at the point where s is maximal and therefore r=1s is minimal. Defining the parameter p as H2α one has that
+r=1s=p1+e⋅cos⁡θ
+
+
+==== Alternate derivation ====
+Another way to solve this equation without the use of polar differential equations is as follows:
+Define a unit vector 𝐮, 𝐮=𝐫r, such that 𝐫=r𝐮 and 𝐫¨=−αr2𝐮. It follows that
+𝐇=𝐫×𝐫˙=r𝐮×ddt(r𝐮)=r𝐮×(r𝐮˙+r˙𝐮)=r2(𝐮×𝐮˙)+rr˙(𝐮×𝐮)=r2𝐮×𝐮˙
+Now consider
+𝐫¨×𝐇=−αr2𝐮×(r2𝐮×𝐮˙)=−α𝐮×(𝐮×𝐮˙)=−α[(𝐮⋅𝐮˙)𝐮−(𝐮⋅𝐮)𝐮˙]
+(see Vector triple product). Notice that
+𝐮⋅𝐮=|𝐮|2=1
+𝐮⋅𝐮˙=12(𝐮⋅𝐮˙+𝐮˙⋅𝐮)=12ddt(𝐮⋅𝐮)=0
+Substituting these values into the previous equation gives:
+𝐫¨×𝐇=α𝐮˙
+Integrating both sides:
+𝐫˙×𝐇=α𝐮+𝐜
+where c is a constant vector. Dotting this with r yields an interesting result:
+𝐫⋅(𝐫˙×𝐇)=𝐫⋅(α𝐮+𝐜)=α𝐫⋅𝐮+𝐫⋅𝐜=αr(𝐮⋅𝐮)+rccos⁡(θ)=r(α+ccos⁡(θ))
+where θ is the angle between 𝐫 and 𝐜. Solving for r :
+r=𝐫⋅(𝐫˙×𝐇)α+ccos⁡(θ)=(𝐫×𝐫˙)⋅𝐇α+ccos⁡(θ)=|𝐇|2α+ccos⁡(θ)=|𝐇|2/α1+(c/α)cos⁡(θ).
+Notice that (r,θ) are effectively the polar coordinates of the vector function. Making the substitutions p=|𝐇|2α and e=cα, again results in the equation
+
+This is the equation in polar coordinates for a conic section with origin in a focal point. The argument θ is called "true anomaly".
+
+
+==== Eccentricity Vector ====
+Notice also that, since θ is the angle between the position vector 𝐫 and the integration constant 𝐜, the vector 𝐜 must be pointing in the direction of the periapsis of the orbit. Then, the eccentricity vector associated with the orbit can be defined as:
+𝐞≜𝐜α=𝐫˙×𝐇α−𝐮=𝐯×𝐇α−𝐫r=𝐯×(𝐫×𝐯)α−𝐫r
+where 𝐇=𝐫×𝐫˙=𝐫×𝐯 is the constant angular momentum vector of the orbit, and 𝐯 is the velocity vector associated with the position vector 𝐫.
+Obviously, the eccentricity vector, having the same direction as the integration constant 𝐜, also points to the direction of the periapsis of the orbit, and it has the magnitude of orbital eccentricity. This makes it very useful in orbit determination (OD) for the orbital elements of an orbit when a state vector [𝐫,𝐫˙] or [𝐫,𝐯] is known.
+
+
+=== Properties of trajectory equation ===
+For e=0 this is a circle with radius p.
+For 0<e<1, this is an ellipse with
+
+For e=1 this is a parabola with focal length p2
+For e>1 this is a hyperbola with
+
+The following image illustrates a circle (grey), an ellipse (red), a parabola (green) and a hyperbola (blue)
+
+The point on the horizontal line going out to the right from the focal point is the point with θ=0 for which the distance to the focus takes the minimal value p1+e, the pericentre. For the ellipse there is also an apocentre for which the distance to the focus takes the maximal value p1−e. For the hyperbola the range for θ is
+−cos−1(−1e)<θ<cos−1(−1e)
+and for a parabola the range is
+−π<θ<π
+Using the chain rule for differentiation (5), the equation (2) and the definition of p as H2α one gets that the radial velocity component is
+
+and that the tangential component (velocity component perpendicular to Vr) is
+
+The connection between the polar argument θ and time t is slightly different for elliptic and hyperbolic orbits.
+For an elliptic orbit one switches to the "eccentric anomaly" E for which
+
+and consequently
+
+and the angular momentum H is
+
+Integrating with respect to time t gives
+
+under the assumption that time t=0 is selected such that the integration constant is zero.
+As by definition of p one has
+
+this can be written
+
+For a hyperbolic orbit one uses the hyperbolic functions for the parameterisation
+
+for which one has
+
+and the angular momentum H is
+
+Integrating with respect to time t gets
+
+i.e.
+
+To find what time, t, corresponds to a certain true anomaly θ it is necessary to compute the corresponding parameter E connected to time with relation (27) for an elliptic and with relation (34) for a hyperbolic orbit.
+Note that the relations (27) and (34) define a mapping between the ranges
+[−∞<t<∞]⟷[−∞<E<∞]
+
+
+=== Some additional formulae ===
+
+
+==== Elliptic orbit ====
+For an elliptic orbit, from (20) and (21) that
+
+and therefore that
+
+From (36) then follows that
+tan2θ2=1−cos⁡θ1+cos⁡θ=1−cos⁡E−e1−ecos⁡E1+cos⁡E−e1−ecos⁡E=1−ecos⁡E−cos⁡E+e1−ecos⁡E+cos⁡E−e=1+e1−e⋅1−cos⁡E1+cos⁡E=1+e1−e⋅tan2E2
+From the geometrical construction defining the eccentric anomaly it is clear that the vectors (cos⁡E,sin⁡E) and (cos⁡θ,sin⁡θ) are on the same side of the x-axis. From this then follows that the vectors (cos⁡E2,sin⁡E2) and (cos⁡θ2,sin⁡θ2) are in the same quadrant. One therefore has that
+
+and that
+
+where "arg⁡(x,y)" is the polar argument of the vector (x,y) and n is selected such that |E−θ|<π
+For the numerical computation of arg⁡(x,y) the standard function ATAN2(y,x) (or in double precision DATAN2(y,x)) available in for example the programming language FORTRAN can be used.
+Note that this is a mapping between the ranges
+[−∞<θ<∞]⟷[−∞<E<∞]
+
+
+==== Hyperbolic orbit ====
+For a hyperbolic orbit, from (28) and (29), it follows that
+
+and therefore that
+
+As
+tan2θ2=1−cos⁡θ1+cos⁡θ=1−e−cosh⁡Ee⋅cosh⁡E−11+e−cosh⁡Ee⋅cosh⁡E−1=e⋅cosh⁡E−e+cosh⁡Ee⋅cosh⁡E+e−cosh⁡E=e+1e−1⋅cosh⁡E−1cosh⁡E+1=e+1e−1⋅tanh2E2
+and as tan⁡θ2 and tanh⁡E2 have the same sign it follows that
+
+This relation is convenient for passing between "true anomaly" and the parameter E, the latter being connected to time through relation (34). Note that this is a mapping between the ranges
+[−cos−1(−1e)<θ<cos−1(−1e)]⟷[−∞<E<∞]
+and that E2 can be computed using the relation
+tanh−1x=12ln⁡(1+x1−x)
+From relation (27) follows that the orbital period P for an elliptic orbit is
+
+As the potential energy corresponding to the force field of relation (1) is −αr
+it follows from (13), (14), (18) and (19) that the sum of the kinetic and the potential energy
+Vr2+Vt22−αr
+for an elliptic orbit is
+
+and from (13), (16), (18) and (19) that the sum of the kinetic and the potential energy for a hyperbolic orbit is
+
+Relative the inertial coordinate system
+x̂,ŷ
+in the orbital plane with x̂ towards pericentre one gets from (18) and (19) that the velocity components are
+
+The equation of the center relates mean anomaly to true anomaly for elliptical orbits, for small numerical eccentricity.
+
+
+==== Parabolic orbit ====
+For a parabolic orbit, let e=1 and p=2f in (13) so that the orbit in polar coordinates is
+r=2f1+cos⁡θ
+This gives the orbit in cartesian coordinates as
+y2=−4f(x−f)
+This is a parabola with focal length f and focus at the origin.  The parabola extends to minus infinity in x.  In terms of the true anomaly θ and the periapsis distance q=f, the equations for the x and y coordinates are 
+x=q(1−tan2(θ2))y=2qtan⁡(θ2)
+As required 
+yx=tan⁡θr=x2+y2=qsec2(θ2)=2q1+cos⁡θ
+The area S(θ) swept out from the periapsis by the radius vector is
+S(θ)=∫0θ12r2dθ=∫0θ12q2sec4(θ2)dθ=∫0θq2(1+tan2(θ2))dtan⁡(θ2)=q2(tan⁡(θ2)+13tan3(θ2))
+By  Kepler's Second Law of equal areas in equal times this must be proportional to the time t since the periapsis.  Let q2K be the constant of proportionality so that 
+S(θ)=q2Kt
+
+Differentiation with respect to t gives
+dθdt=2Kcos4(θ2)
+By conservation of energy, the sum of the kinetic energy KE and potential energy PE must not depend upon θ.  These are given by
+KE=12(x˙2+y˙2)=q22sec6(θ2)(dθdt)2=2q2K2cos2(θ2)PE=−GMr=−GMqcos2(θ2)
+For KE+PE to be independent of θ, it must be that
+K=GM2q3
+This makes the total energy be zero, as expected.  Then 
+tan⁡(θ2)+13tan3(θ2)=GM2q3t
+This is Barker's equation and can be solved exactly for θ(t).  Solve this cubic equation by letting
+tan⁡(θ2)=B−1B
+to obtain
+B3−1B3=2AforA=32GM2q3t
+This is a quadratic equation in B3 which has the solution
+B=A+A2+13
+
+
+=== Determination of the Kepler orbit that corresponds to a given initial state ===
+This is the "initial value problem" for the differential equation (1) which is a first order equation for the 6-dimensional "state vector" (𝐫,𝐯) when written as
+
+For any values for the initial "state vector" (𝐫0,𝐯0) the Kepler orbit corresponding
+to the solution of this initial value problem can be found with the following algorithm:
+Define the orthogonal unit vectors (𝐫̂,𝐭̂) through
+
+with r>0 and Vt>0
+From (13), (18) and (19) follows that by setting
+
+and by defining e≥0 and θ such that
+
+where
+
+one gets a Kepler orbit that for true anomaly θ has the same r, Vr and Vt values as those defined by (50) and (51).
+If this Kepler orbit then also has the same (𝐫̂,𝐭̂) vectors for this true anomaly θ as the ones defined by (50) and (51) the state vector (𝐫,𝐯) of the Kepler orbit takes the desired values (𝐫0,𝐯0) for true anomaly θ.
+The standard inertially fixed coordinate system (𝐱̂,𝐲̂) in the orbital plane (with 𝐱̂ directed from the centre of the homogeneous sphere to the pericentre) defining the orientation of the conical section (ellipse, parabola or hyperbola) can then be determined with the relation
+
+Note that the relations (53) and (54) has a singularity when Vr=0 and
+Vt=V0=αp=α(r⋅Vt)2α
+i.e.
+
+which is the case that it is a circular orbit that is fitting the initial state (𝐫0,𝐯0)
+
+
+=== The osculating Kepler orbit ===
+
+For any state vector (𝐫,𝐯) the Kepler orbit corresponding to this state can be computed with the algorithm defined above.
+First the parameters p,e,θ are determined from r,Vr,Vt and then the orthogonal unit vectors in the orbital plane x̂,ŷ using the relations (56) and (57).
+If now the equation of motion is
+
+where
+𝐅(𝐫,𝐫˙,t)
+is a function other than
+−α𝐫r2
+the resulting parameters p, e, θ, 𝐱̂, 𝐲̂ defined by 𝐫,𝐫˙ will all vary with time as opposed to the case of a Kepler orbit for which only the parameter θ will vary.
+The Kepler orbit computed in this way having the same "state vector" as the solution to the "equation of motion" (59) at time t is said to be "osculating" at this time.
+This concept is for example useful in case
+𝐅(𝐫,𝐫˙,t)=−α𝐫̂r2+𝐟(𝐫,𝐫˙,t)
+where
+𝐟(𝐫,𝐫˙,t)
+is a small "perturbing force" due to for example a faint gravitational pull from other celestial bodies. The parameters of the osculating Kepler orbit will then only slowly change and the osculating Kepler orbit is a good approximation to the real orbit for a considerable time period before and after the time of osculation.
+This concept can also be useful for a rocket during powered flight as it then tells which Kepler orbit the rocket would continue in case the thrust is switched off.
+For a "close to circular" orbit the concept "eccentricity vector" defined as 𝐞=e𝐱̂ is useful. From (53), (54) and (56) follows that
+
+i.e. 𝐞 is a smooth differentiable function of the state vector (𝐫,𝐯) also if this state corresponds to a circular orbit.

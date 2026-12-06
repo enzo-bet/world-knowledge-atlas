@@ -1,0 +1,46 @@
+In geometry, the lemniscate of Bernoulli is a plane curve whose shape resembles the numeral 8 or the ∞ symbol. It can be defined from two given points ⁠F1⁠ and ⁠F2⁠, called the foci, as the locus of points ⁠P⁠ satisfying the relation
+|PF1|⋅|PF2|=c2,
+where the notation |AB| means the distance between two points ⁠A⁠ and ⁠B⁠, and c=12|F1F2| is half the distance between foci. The name lemniscate derives from the Latin word lemniscatus, meaning "decorated with hanging ribbons". The lemniscate of Bernoulli is a special case of the Cassini oval and is a rational algebraic curve of degree four.
+The curve was first studied in 1694 by Jakob Bernoulli, who introduced it as a modification of an ellipse. An ellipse is defined as the locus of points for which the sum of the distances to two fixed focal points is constant, whereas a Cassini oval is defined as the locus of points for which the product of these distances is constant. The lemniscate of Bernoulli is the special case of a Cassini oval which passes through the midpoint between its foci.
+The lemniscate of Bernoulli results from applying a circle inversion transformation to a hyperbola, where the center of inversion is the midpoint of the hyperbola's foci. It can also be drawn mechanically using a mechanical linkage known as Watt's linkage, provided that the lengths of the three bars and the distance between the fixed endpoints are chosen to form an crossed parallelogram.
+
+
+== Equations ==
+The lemniscate of Bernoulli may be described using either the focal parameter ⁠c⁠ or the half-width ⁠a⁠. These parameters are related by ⁠a=c2⁠.
+
+In Cartesian coordinates (up to translation and rotation): (x2+y2)2=a2(x2−y2)=2c2(x2−y2)
+Solved for ⁠y2⁠ as a function of ⁠x⁠: y2=(8x2+a2−a)a2−x2
+As a parametric equation: x=acos⁡t1+sin2t,y=asin⁡tcos⁡t1+sin2t
+A rational parametrization:x=at+t31+t4,y=at−t31+t4
+In polar coordinates: r2=a2cos⁡2θ
+In the complex plane: |z−c|⋅|z+c|=c2
+In two-center bipolar coordinates:rr′=c2
+
+
+== Arc length and elliptic functions ==
+
+The determination of the arc length of arcs of the lemniscate leads to elliptic integrals, as was discovered in the eighteenth century. Around 1800, the elliptic functions inverting those integrals were studied by C. F. Gauss (largely unpublished at the time, but allusions in the notes to his Disquisitiones Arithmeticae). The period lattices are of a very special form, being proportional to the Gaussian integers. For this reason the case of elliptic functions with complex multiplication by −1 is called the lemniscatic case in some sources.
+Using the elliptic integral
+arcsl⁡x=def∫0xdt1−t4
+the formula of the arc length L can be given as
+L=4a∫01dt1−t4=4aarcsl⁡1=2ϖa=Γ(1/4)2πc=2πM⁡(1,1/2)c≈7.416⋅c
+where c and a=2c are defined as above, ϖ=2arcsl⁡1 is the lemniscate constant, Γ is the gamma function and M is the arithmetic–geometric mean.
+
+
+== Angles ==
+Given two distinct points A and B, let M be the midpoint of AB. Then the lemniscate of diameter AB can also be defined as the set of points A, B, M, together with the locus of the points P such that |APM^−BPM^| is a right angle (cf. Thales' theorem and its converse).
+
+The following theorem about angles occurring in the lemniscate is due to German mathematician Gerhard Christoph Hermann Vechtmann, who described it 1843 in his dissertation on lemniscates. 
+
+F1 and F2 are the foci of the lemniscate, O is the midpoint of the line segment F1F2 and P is any point on the lemniscate outside the line connecting F1 and F2. The normal n of the lemniscate in P intersects the line connecting F1 and F2 in R. Now the interior angle of the triangle OPR at O is one third of the triangle's exterior angle at R (see also angle trisection). In addition the interior angle at P is twice the interior angle at O.
+
+
+== Further properties ==
+
+The lemniscate is symmetric to the line connecting its foci F1 and F2 and as well to the perpendicular bisector of the line segment F1F2.
+The lemniscate is symmetric to the midpoint of the line segment F1F2.
+The area enclosed by the lemniscate is a2 = 2c2.
+The lemniscate is the circle inversion of a hyperbola and vice versa.
+The two tangents at the midpoint O are perpendicular, and each of them forms an angle of ⁠π/4⁠ with the line connecting F1 and F2.
+The planar cross-section of a standard torus tangent to its inner equator is a lemniscate.
+The curvature at (x,y) is 3a2x2+y2. The maximum curvature, which occurs at (±a,0), is therefore 3/a.

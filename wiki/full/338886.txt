@@ -1,0 +1,214 @@
+In vector calculus, the divergence theorem, also known as Gauss's theorem or Ostrogradsky's theorem, is a theorem relating the flux of a vector field through a closed surface to the divergence of the field in the volume enclosed.
+More precisely, the divergence theorem states that the surface integral of a vector field over a closed surface, which is called the "flux" through the surface, is equal to the volume integral of the divergence over the region enclosed by the surface. Intuitively, it states that "the sum of all sources of the field in a region (with sinks regarded as negative sources) gives the net flux out of the region".
+The divergence theorem is an important result for the mathematics of physics and engineering, particularly in electrostatics and fluid dynamics. In these fields, it is usually applied in three dimensions. However, it generalizes to any number of dimensions. In one dimension, it is equivalent to the fundamental theorem of calculus. In two dimensions, it is equivalent to Green's theorem.
+
+
+== Explanation using liquid flow ==
+
+Vector fields are often illustrated using the example of the velocity field of a fluid, such as a gas or liquid. A moving liquid has a velocity—a speed and a direction—at each point, which can be represented by a vector, so that the velocity of the liquid at any moment forms a vector field.  Consider a closed surface S inside a body of liquid, enclosing a volume of liquid.  The flux of liquid out of the volume at any time is equal to the volume rate of fluid crossing this surface, i.e., the surface integral of the velocity over the surface.
+Under the assumption of an incompressible fluid, the amount of liquid inside a closed volume is constant; if there are no sources or sinks inside the volume then the flux of liquid out of S is zero.  If the liquid is moving, it may flow into the volume at some points on the surface S and out of the volume at other points, but the amounts flowing in and out at any moment are equal, so the net flux of liquid out of the volume is zero.
+However, if a source of liquid is inside the closed surface, such as a pipe through which liquid is introduced, the additional liquid will exert pressure on the surrounding liquid, causing an outward flow in all directions.  This will cause a net outward flow through the surface S.  The flux outward through S equals the volume rate of flow of fluid into S from the pipe.  Similarly if there is a sink or drain inside S, such as a pipe which drains the liquid off, the external pressure of the liquid will cause a velocity throughout the liquid directed inward toward the location of the drain.  The volume rate of flow of liquid inward through the surface S equals the rate of liquid removed by the sink.
+If there are multiple sources and sinks of liquid inside S, the flux through the surface can be calculated by adding up the volume rate of liquid added by the sources and subtracting the rate of liquid drained off by the sinks.  The volume rate of flow of liquid through a source or sink (with the flow through a sink given a negative sign) is equal to the divergence of the velocity field at the pipe mouth, so adding up (integrating) the divergence of the liquid throughout the volume enclosed by S equals the volume rate of flux through S. This is the divergence theorem.
+The divergence theorem is employed in any conservation law which states that the total volume of all sinks and sources, that is the volume integral of the divergence, is equal to the net flow across the volume's boundary.
+
+
+== Mathematical statement ==
+
+Suppose V is a subset of ℝn (in the case of n = 3, V represents a volume in three-dimensional space) which is compact and has a piecewise smooth boundary S (also indicated with ∂V=S). If F is a continuously differentiable vector field defined on a neighborhood of V, then:
+
+∭V(𝜵⋅𝐅)dV= S (𝐅⋅𝐧̂)dS.
+The left side is a volume integral over the volume V, and the right side is the surface integral over the boundary of the volume V. The closed, measurable set ∂V is oriented by outward-pointing normals, and 𝐧̂ is the outward pointing unit normal at almost each point on the boundary ∂V. (d𝐒 may be used as a shorthand for 𝐧̂dS, representing an area vector.)  In terms of the intuitive description above, the left-hand side of the equation represents the total of the sources in the volume V, and the right-hand side represents the total flow across the boundary S.
+
+
+== Informal derivation ==
+The divergence theorem follows from the fact that if a volume V is partitioned into separate parts, the flux out of the original volume is equal to the algebraic sum of the flux out of each component volume.  This is true despite the fact that the new subvolumes have surfaces that were not part of the original volume's surface, because these surfaces are just partitions between two of the subvolumes and the flux through them just passes from one volume to the other and so cancels out when the flux out of the subvolumes is summed.
+
+See the diagram.  A closed, bounded volume V is divided into two volumes V1 and V2 by a surface S3 (green).  The flux Φ(Vi) out of each component region Vi is equal to the sum of the flux through its two faces, so the sum of the flux out of the two parts is
+
+Φ(V1)+Φ(V2)=Φ1+Φ31+Φ2+Φ32
+where Φ1 and Φ2 are the flux out of surfaces S1 and S2,  Φ31 is the flux through S3 out of volume 1, and Φ32 is the flux through S3 out of volume 2.  The point is that surface S3 is part of the surface of both volumes.  The "outward" direction of the normal vector 𝐧̂ is opposite for each volume, so the flux out of one through S3 is equal to the negative of the flux out of the other so these two fluxes cancel in the sum.
+
+Φ31=∬S3𝐅⋅𝐧̂dS=−∬S3𝐅⋅(−𝐧̂)dS=−Φ32
+Therefore:
+
+Φ(V1)+Φ(V2)=Φ1+Φ2
+Since the union of surfaces S1 and S2 is S
+
+Φ(V1)+Φ(V2)=Φ(V)
+
+This principle applies to a volume divided into any number of parts, as shown in the diagram.  Since the integral over each internal partition (green surfaces) appears with opposite signs in the flux of the two adjacent volumes they cancel out, and the only contribution to the flux is the integral over the external surfaces (grey).  Since the external surfaces of all the component volumes equal the original surface.
+
+Φ(V)=∑Vi⊂VΦ(Vi)
+
+The flux Φ out of each volume is the surface integral of the vector field F(x) over the surface
+
+∬S(V)𝐅⋅𝐧̂dS=∑Vi⊂V∬S(Vi)𝐅⋅𝐧̂dS
+The goal is to divide the original volume into infinitely many infinitesimal volumes.  As the volume is divided into smaller and smaller parts, the surface integral on the right, the flux out of each subvolume, approaches zero because the surface area S(Vi) approaches zero. However, from the definition of divergence, the ratio of flux to volume, Φ(Vi)|Vi|=1|Vi|∬S(Vi)𝐅⋅𝐧̂dS, the part in parentheses below, does not in general vanish but approaches the divergence div F as the volume approaches zero.
+
+∬S(V)𝐅⋅𝐧̂dS=∑Vi⊂V(1|Vi|∬S(Vi)𝐅⋅𝐧̂dS)|Vi|
+As long as the vector field F(x) has continuous derivatives, the sum above holds even in the limit when the volume is divided into infinitely small increments
+
+∬S(V)𝐅⋅𝐧̂dS=lim|Vi|→0∑Vi⊂V(1|Vi|∬S(Vi)𝐅⋅𝐧̂dS)|Vi|
+As |Vi| approaches zero volume, it becomes the infinitesimal dV, the part in parentheses becomes the divergence, and the sum becomes a volume integral over V
+
+Since this derivation is coordinate free, it shows that the divergence does not depend on the coordinates used.
+
+
+== Proofs ==
+
+
+=== For bounded open subsets of Euclidean space ===
+We are going to prove the following:
+
+Proof of Theorem.
+
+
+=== For compact Riemannian manifolds with boundary ===
+We are going to prove the following:
+
+Proof of Theorem.
+
+We use the Einstein summation convention. By using a partition of unity, we may assume that u and X have compact support in a coordinate patch O⊂Ω‾. First consider the case where the patch is disjoint from ∂Ω. Then O is identified with an open subset of ℝn and integration by parts produces no boundary terms:
+(grad⁡u,X)=∫O⟨grad⁡u,X⟩gdx=∫O∂juXjgdx=−∫Ou∂j(gXj)dx=−∫Ou1g∂j(gXj)gdx=(u,−1g∂j(gXj))=(u,−div⁡X).
+In the last equality we used the Voss–Weyl coordinate formula for the divergence, although the preceding identity could be used to define −div as the formal adjoint of grad. Now suppose O intersects ∂Ω. Then O is identified with an open set in ℝ+n={x∈ℝn:xn≥0}. We zero extend u and X to ℝ+n and perform integration by parts to obtain
+(grad⁡u,X)=∫O⟨grad⁡u,X⟩gdx=∫ℝ+n∂juXjgdx=(u,−div⁡X)−∫ℝn−1u(x′,0)Xn(x′,0)g(x′,0)dx′,
+where dx′=dx1⋯dxn−1.
+By a variant of the straightening theorem for vector fields, we may choose O so that ∂∂xn is the inward unit normal −N at ∂Ω. In this case g(x′,0)dx′=g∂Ω(x′)dx′=dS is the volume element on ∂Ω and the above formula reads
+(grad⁡u,X)=(u,−div⁡X)+∫∂Ωu⟨X,N⟩dS.
+This completes the proof.
+
+
+== Corollaries ==
+By replacing F in the divergence theorem with specific forms, other useful identities can be derived (cf. vector identities).
+
+With 𝐅→𝐅g for a scalar function g and a vector field F,
+∭V[𝐅⋅(∇g)+g(∇⋅𝐅)]dV= S g𝐅⋅𝐧dS.
+A special case of this is 𝐅=∇f, in which case the theorem is the basis for Green's identities.
+With 𝐅→𝐅×𝐆 for two vector fields F and G, where × denotes a cross product,
+∭V∇⋅(𝐅×𝐆)dV=∭V[𝐆⋅(∇×𝐅)−𝐅⋅(∇×𝐆)]dV= S (𝐅×𝐆)⋅𝐧dS.
+With 𝐅→𝐅⋅𝐆 for two vector fields F and G, where ⋅ denotes a dot product,
+∭V∇(𝐅⋅𝐆)dV=∭V[(∇𝐆)⋅𝐅+(∇𝐅)⋅𝐆]dV= S (𝐅⋅𝐆)𝐧dS.
+With 𝐅→f𝐜 for a scalar function  f  and vector field c:
+∭V𝐜⋅∇fdV= S (𝐜f)⋅𝐧dS−∭Vf(∇⋅𝐜)dV.
+The last term on the right vanishes for constant 𝐜 or any divergence free (solenoidal) vector field,  e.g. Incompressible flows without sources or sinks such as phase change or chemical reactions etc. In particular, taking 𝐜 to be constant:
+∭V∇fdV= S f𝐧dS.
+With 𝐅→𝐜×𝐅 for vector field F and constant vector c:
+∭V𝐜⋅(∇×𝐅)dV= S (𝐅×𝐜)⋅𝐧dS.
+By reordering the triple product on the right hand side and taking out the constant vector of the integral,
+∭V(∇×𝐅)dV⋅𝐜= S (d𝐒×𝐅)⋅𝐜.
+Hence,
+∭V(∇×𝐅)dV= S 𝐧×𝐅dS.
+
+
+== Example ==
+
+Suppose we wish to evaluate
+
+ S 𝐅⋅𝐧dS,
+where S is the unit sphere defined by
+
+S={(x,y,z)∈ℝ3 : x2+y2+z2=1},
+and F is the vector field
+
+𝐅=2x𝐢+y2𝐣+z2𝐤.
+The direct computation of this integral is quite difficult, but we can simplify the derivation of the result using the divergence theorem, because the divergence theorem says that the integral is equal to:
+
+∭W(∇⋅𝐅)dV=2∭W(1+y+z) dV=2∭WdV+2∭WydV+2∭WzdV,
+where W is the unit ball:
+
+W={(x,y,z)∈ℝ3 : x2+y2+z2≤1}.
+Since the function y is positive in one hemisphere of W and negative in the other, in an equal and opposite way, its total integral over W is zero. The same is true for z:
+
+∭WydV=∭WzdV=0.
+Therefore,
+
+ S 𝐅⋅𝐧dS=2∭WdV=8π3,
+because the unit ball W has volume ⁠4π/3⁠.
+
+
+== Applications ==
+
+
+=== Differential and integral forms of physical laws ===
+As a result of the divergence theorem, a host of physical laws can be written in both a differential form (where one quantity is the divergence of another) and an integral form (where the flux of one quantity through a closed surface is equal to another quantity). Three examples are Gauss's law (in electrostatics), Gauss's law for magnetism, and Gauss's law for gravity.
+
+
+==== Continuity equations ====
+
+Continuity equations offer more examples of laws with both differential and integral forms, related to each other by the divergence theorem. In fluid dynamics, electromagnetism, quantum mechanics, relativity theory, and a number of other fields, there are continuity equations that describe the conservation of mass, momentum, energy, probability, or other quantities. Generically, these equations state that the divergence of the flow of the conserved quantity is equal to the distribution of sources or sinks of that quantity. The divergence theorem states that any such continuity equation can be written in a differential form (in terms of a divergence) and an integral form (in terms of a flux).
+
+
+=== Inverse-square laws ===
+Any inverse-square law can instead be written in a Gauss's law-type form (with a differential and integral form, as described above). Two examples are Gauss's law (in electrostatics), which follows from the inverse-square Coulomb's law, and Gauss's law for gravity, which follows from the inverse-square Newton's law of universal gravitation. The derivation of the Gauss's law-type equation from the inverse-square formulation or vice versa is exactly the same in both cases; see either of those articles for details.
+
+
+== History ==
+Joseph-Louis Lagrange introduced the notion of surface integrals in 1760 and again in more general terms in 1811, in the second edition of his Mécanique Analytique. Lagrange employed surface integrals in his work on fluid mechanics. He discovered the divergence theorem in 1762.
+Carl Friedrich Gauss was also using surface integrals while working on the gravitational attraction of an elliptical spheroid in 1813, when he proved special cases of the divergence theorem. He proved additional special cases in 1833 and 1839. But it was Mikhail Ostrogradsky, who gave the first proof of the general theorem, in 1826, as part of his investigation of heat flow. Special cases were proven by George Green in 1828 in An Essay on the Application of Mathematical Analysis to the Theories of Electricity and Magnetism, Siméon Denis Poisson in 1824 in a paper on elasticity, and Frédéric Sarrus in 1828 in his work on floating bodies.
+
+
+== Worked examples ==
+
+
+=== Example 1 ===
+To verify the planar variant of the divergence theorem for a region R:
+
+R={(x,y)∈ℝ2 : x2+y2≤1},
+and the vector field:
+
+𝐅(x,y)=2y𝐢+5x𝐣.
+The boundary of R is the unit circle, C, that can be represented parametrically by:
+
+x=cos⁡(s),y=sin⁡(s)
+such that 0≤s≤2π where s units is the length arc from the point s=0 to the point P on C. Then a vector equation of C is
+
+C(s)=cos⁡(s)𝐢+sin⁡(s)𝐣.
+At a point P on C:
+
+P=(cos⁡(s),sin⁡(s))⇒𝐅=2sin⁡(s)𝐢+5cos⁡(s)𝐣.
+Therefore,
+
+∮C𝐅⋅𝐧ds=∫02π(2sin⁡(s)𝐢+5cos⁡(s)𝐣)⋅(cos⁡(s)𝐢+sin⁡(s)𝐣)ds=∫02π(2sin⁡(s)cos⁡(s)+5sin⁡(s)cos⁡(s))ds=7∫02πsin⁡(s)cos⁡(s)ds=0.
+Because M=ℜ𝔢(𝐅)=2y, we can evaluate ∂M∂x=0, and because N=ℑ𝔪(𝐅)=5x, ∂N∂y=0. Thus
+
+∬R𝜵⋅𝐅dA=∬R(∂M∂x+∂N∂y)dA=0.
+
+
+=== Example 2 ===
+Let's say we wanted to evaluate the flux of the following vector field defined by 𝐅=2x2𝐢+2y2𝐣+2z2𝐤 bounded by the following inequalities:
+
+{0≤x≤3},{−2≤y≤2},{0≤z≤2π}
+By the divergence theorem,
+
+∭V(𝜵⋅𝐅)dV= S (𝐅⋅𝐧)dS.
+We now need to determine the divergence of 𝐅. If 𝐅 is a three-dimensional vector field, then the divergence of 𝐅 is given by ∇⋅𝐅=(∂∂x𝐢+∂∂y𝐣+∂∂z𝐤)⋅𝐅.
+Thus, we can set up the following flux integral I= S 𝐅⋅𝐧dS,
+as follows:
+
+I=∭V∇⋅𝐅dV=∭V(∂𝐅𝐱∂x+∂𝐅𝐲∂y+∂𝐅𝐳∂z)dV=∭V(4x+4y+4z)dV=∫03∫−22∫02π(4x+4y+4z)dV
+Now that we have set up the integral, we can evaluate it.
+
+∫03∫−22∫02π(4x+4y+4z)dV=∫−22∫02π(12y+12z+18)dydz=∫02π24(2z+3)dz=48π(2π+3)
+
+
+== Generalizations ==
+
+
+=== Multiple dimensions ===
+One can use the generalised Stokes' theorem to equate the n-dimensional volume integral of the divergence of a vector field F over a region U to the (n − 1)-dimensional surface integral of F over the boundary of U:
+
+∫⋯∫U⏟n∇⋅𝐅dV=∮⋯∮∂U⏟n−1𝐅⋅𝐧dS
+This equation is also known as the divergence theorem.
+When n = 2, this is equivalent to Green's theorem.
+When n = 1, it reduces to the fundamental theorem of calculus, part 2.
+
+
+=== Tensor fields ===
+
+Writing the theorem in Einstein notation:
+
+∭V∂𝐅i∂xidV= S 𝐅inidS
+suggestively, replacing the vector field F with a rank-n tensor field T, this can be generalized to:
+
+∭V∂Ti1i2⋯iq⋯in∂xiqdV= S Ti1i2⋯iq⋯inniqdS.
+where on each side, tensor contraction occurs for at least one index. This form of the theorem is still in 3d, each index takes values 1, 2, and 3. It can be generalized further still to higher (or lower) dimensions (for example to 4d spacetime in general relativity).

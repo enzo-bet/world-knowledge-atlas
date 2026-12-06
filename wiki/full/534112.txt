@@ -1,0 +1,164 @@
+In probability theory, a martingale is a stochastic process in which the expected value of the next observation, given all prior observations, is equal to the most recent value. In other words, the conditional expectation of the next value, given the past, is equal to the present value. Martingales are used to model fair games, where future expected winnings are equal to the current amount regardless of past outcomes.
+
+
+== History ==
+Originally, martingale referred to a class of betting strategies that was popular in 18th-century France. 
+The historical development of the concept can be summarized as follows:
+
+The simplest of these strategies was designed for a game in which the gambler wins their stake if a coin comes up heads and loses it if the coin comes up tails.
+The strategy had the gambler double their bet after every loss so that the first win would recover all previous losses plus win a profit equal to the original stake.
+As the gambler's wealth and available time jointly approach infinity, their probability of eventually flipping heads approaches 1, which makes the martingale betting strategy seem like a sure thing.
+However, the exponential growth of the bets eventually bankrupts its users due to finite bankrolls. Stopped Brownian motion, which is a martingale process, can be used to model the trajectory of such games.
+The concept of the martingale in probability theory was introduced by Paul Lévy in 1934, though he did not formally name it.
+The term "martingale" was introduced later by Ville (1939), who also extended the definition to continuous martingales.
+Much of the original development of the theory was done by Joseph Leo Doob among others. Part of the motivation for that early work was to mathematically prove the impossibility of successful betting strategies in games of chance.
+
+
+== Definitions ==
+A basic definition of a discrete-time martingale is a discrete-time stochastic process (i.e., a sequence of random variables) X1,X2,X3,… that satisfies for any time n:
+
+𝐄[|Xn|]<∞
+𝐄[Xn+1∣X1,…,Xn]=Xn.
+That is, the conditional expected value of the next observation, given all the past observations, is equal to the most recent observation.
+
+
+=== Martingale sequences with respect to another sequence ===
+More generally, a sequence Y1,Y2,Y3,… is said to be a martingale with respect to another sequence X1,X2,X3,… if for all n:
+
+𝐄[|Yn|]<∞
+𝐄[Yn+1∣X1,…,Xn]=Yn.
+Similarly, a continuous-time martingale with respect to the stochastic process Xt is a stochastic process Yt such that for all t:
+
+𝐄[|Yt|]<∞
+𝐄[Yt∣{Xτ,τ≤s}]=Ys∀s≤t.
+This expresses the property that the conditional expectation of an observation at time t, given all the observations up to time s, is equal to the observation at time s (provided that s≤t). The second property implies that Yn is measurable with respect to X1,…,Xn.
+
+
+=== General definition ===
+In full generality, a stochastic process Y:T×Ω→S taking values in a Banach space S with norm ‖⋅‖S is a martingale with respect to a filtration Σ∗ and probability measure ℙ if:
+
+Σ∗ is a filtration of the underlying probability space (Ω,Σ,ℙ);
+Y is adapted to the filtration Σ∗, i.e., for each t in the index set T, the random variable Yt is a Σt-measurable function;
+for each t, Yt lies in the Lp space L1(Ω,Σt,ℙ;S), i.e.,
+𝐄ℙ[‖Yt‖S]<+∞;
+for all s and t with s<t and all F∈Σs,
+𝐄ℙ[(Yt−Ys)χF]=0,
+where χF denotes the indicator function of the event F. In Grimmett and Stirzaker's Probability and Random Processes, this last condition is denoted as:
+Ys=𝐄ℙ[Yt∣Σs],
+which is a general form of conditional expectation. This is also called the martingale property.
+The property of being a martingale involves both the filtration and the probability measure (with respect to which the expectations are taken). It is possible that Y could be a martingale with respect to one measure but not another one; the Girsanov theorem offers a way to find a measure with respect to which an Itō process is a martingale.
+In the Banach space setting the conditional expectation is also denoted in operator notation as 𝐄ΣsYt.
+
+
+== Examples of martingales ==
+An unbiased random walk, in any number of dimensions, is an example of a martingale. For example, consider a 1-dimensional random walk where at each time step a move to the right or left is equally likely.
+A gambler's fortune (capital) is a martingale if all the betting games which the gambler plays are fair. Suppose Xn is the gambler's fortune after n tosses of a fair coin, such that the gambler wins $1 if the coin toss outcome is heads and loses $1 if the outcome is tails. The gambler's conditional expected fortune after the next game, given the history, is equal to his present fortune.
+Let Yn=Xn2−n where Xn is the gambler's fortune from the prior example. Then the sequence {Yn:n=1,2,3,…} is a martingale. This can be used to show that the gambler's total gain or loss varies roughly between plus or minus the square root of the number of games played.
+de Moivre's martingale: Suppose the coin toss outcomes are unfair (biased), with probability p of coming up heads and probability q=1−p of tails. Let
+Xn+1=Xn±1
+with "+" in case of "heads" and "−" in case of "tails". Let
+Yn=(q/p)Xn
+Then {Yn:n=1,2,3,…} is a martingale with respect to {Xn:n=1,2,3,…}. To show this:
+𝐄[Yn+1∣X1,…,Xn]=p(q/p)Xn+1+q(q/p)Xn−1=p(q/p)(q/p)Xn+q(p/q)(q/p)Xn=q(q/p)Xn+p(q/p)Xn=(q/p)Xn=Yn.
+Pólya's urn contains a number of different-coloured marbles; at each iteration a marble is randomly selected from the urn and replaced with several more of that same colour. For any given colour, the fraction of marbles in the urn with that colour is a martingale.
+Likelihood-ratio testing in statistics: A random variable X is thought to be distributed according either to probability density f or to a different probability density g. A random sample X1,…,Xn is taken. Let Yn be the "likelihood ratio":
+Yn=∏i=1ng(Xi)f(Xi)
+If X is actually distributed according to the density f rather than g, then {Yn} is a martingale with respect to {Xn}.
+Doob martingale: Let Y be any random variable with a finite expected value, and let {ℱn} be a filtration. The sequence defined by Xn=𝐄[Y∣ℱn] is a martingale. This represents the sequentially updated best estimate of Y as more information becomes available.
+
+In an ecological community, the number of individuals of any particular species of fixed size is a function of time, and may be viewed as a sequence of random variables. This sequence is a martingale under the unified neutral theory of biodiversity and biogeography.
+In population genetics, the frequency of an allele in a population of fixed size evolving under genetic drift (with no mutation or selection) follows a martingale. This is a defining feature of the Wright–Fisher model.
+If {Nt:t≥0} is a Poisson process with intensity λ, then the compensated Poisson process {Nt−λt:t≥0} is a continuous-time martingale with right-continuous/left-limit sample paths.
+Exponential martingale: If Wt is a standard one-dimensional Brownian motion, then the process Zt=exp⁡(θWt−12θ2t) is a continuous-time martingale for any real parameter θ. This process plays a critical role in stochastic calculus and the Girsanov theorem for changing probability measures.
+Wald's martingale: If X1,X2,… are independent and identically distributed random variables with moment-generating function M(θ)=𝐄[exp⁡(θX1)], and their partial sums are denoted by Sn=X1+⋯+Xn, then the sequence Wn=exp⁡(θSn)/M(θ)n is a martingale.
+Asset pricing in mathematical finance: By the fundamental theorem of asset pricing, in an arbitrage-free market, the discounted price of any tradable asset is a martingale under the risk-neutral measure. For example, if St is a stock price and r is the risk-free interest rate, then e−rtSt is a martingale under the equivalent martingale measure.
+A d-dimensional process M=(M(1),…,M(d)) in some space Sd is a martingale if each component Ti(M)=M(i) is a one-dimensional martingale in S.
+
+
+== Submartingales, supermartingales, and relationship to harmonic functions ==
+
+There are two generalizations of a martingale that include cases when the current observation Xn is not necessarily equal to the future conditional expectation, but instead acts as an upper or lower bound on the conditional expectation. 
+These generalizations reflect the relationship between martingale theory and potential theory (the study of harmonic functions):
+
+Just as a continuous-time martingale satisfies 𝐄[Xt∣{Xτ:τ≤s}]−Xs=0 for all s≤t, a harmonic function f satisfies the partial differential equation Δf=0 where Δ is the Laplacian operator.
+Given a Brownian motion process Wt and a harmonic function f, the resulting process f(Wt) is also a martingale.
+Submartingales:
+
+A discrete-time submartingale is a sequence X1,X2,X3,… of integrable random variables satisfying:
+𝐄[Xn+1∣X1,…,Xn]≥Xn.
+Likewise, a continuous-time submartingale satisfies:
+𝐄[Xt∣{Xτ:τ≤s}]≥Xs∀s≤t.
+In potential theory, a subharmonic function f satisfies Δf≥0. Any subharmonic function bounded above by a harmonic function for all points on the boundary of a ball is bounded above by the harmonic function inside the ball.
+Similarly, if a submartingale and a martingale have equivalent expectations for a given time, the history of the submartingale tends to be bounded above by the history of the martingale. Roughly speaking, the prefix "sub-" is consistent because the current observation Xn is less than (or equal to) the conditional expectation. Consequently, the process tends to increase in future time.
+Supermartingales:
+
+Analogously, a discrete-time supermartingale satisfies:
+𝐄[Xn+1∣X1,…,Xn]≤Xn.
+Likewise, a continuous-time supermartingale satisfies:
+𝐄[Xt∣{Xτ:τ≤s}]≤Xs∀s≤t.
+In potential theory, a superharmonic function f satisfies Δf≤0.
+Roughly speaking, the prefix "super-" is consistent because the current observation Xn is greater than (or equal to) the conditional expectation. Consequently, the process tends to decrease in future time.
+
+
+=== Examples of submartingales and supermartingales ===
+Every martingale is also a submartingale and a supermartingale. Conversely, any stochastic process that is both a submartingale and a supermartingale is a martingale.
+Consider again the gambler who wins $1 when a coin comes up heads and loses $1 when it comes up tails. Suppose now that the coin may be biased, coming up heads with probability p.
+If p=1/2, the gambler on average neither wins nor loses money, and the fortune over time is a martingale.
+If p<1/2, the gambler loses money on average, and the fortune over time is a supermartingale.
+If p>1/2, the gambler wins money on average, and the fortune over time is a submartingale.
+A convex function of a martingale is a submartingale, by Jensen's inequality. For example, the square of the gambler's fortune in the fair coin game is a submartingale (which also follows from the fact that Xn2−n is a martingale). Similarly, a concave function of a martingale is a supermartingale.
+
+
+== Martingales and stopping times ==
+
+A stopping time with respect to a sequence of random variables X1,X2,X3,… is a random variable τ with the property that for each t, the occurrence or non-occurrence of the event τ=t depends only on the values of X1,X2,…,Xt. The intuition behind the definition is that at any particular time t, you can look at the sequence so far and tell if it is time to stop. An example might be the time at which a gambler leaves the gambling table, which might depend on previous winnings, but not on games that haven't been played yet.
+In some contexts the concept of stopping time is defined by requiring only that the occurrence or non-occurrence of the event τ=t is probabilistically independent of Xt+1,Xt+2,… but not completely determined by the history up to time t.
+One of the basic properties of martingales is that, if (Xt)t>0 is a (sub-/super-) martingale and τ is a stopping time, then the corresponding stopped process (Xtτ)t>0 defined by Xtτ:=Xmin⁡{τ,t} is also a (sub-/super-) martingale.
+The concept of a stopped martingale leads to a series of important theorems, including the optional stopping theorem which states that, under certain conditions, the expected value of a martingale at a stopping time is equal to its initial value.
+
+
+== Martingale convergence ==
+One of the central results of martingale theory is Doob's martingale convergence theorem. In one standard discrete-time form, if (Xn,ℱn)n≥0 is a supermartingale satisfying
+
+supn≥0E⁡[|Xn|]<∞,
+then there exists an integrable random variable X∞ such that
+
+Xn⟶X∞ almost surely.
+In particular, every nonnegative supermartingale converges almost surely, and its limiting expectation satisfies
+
+E⁡[X∞]≤E⁡[X0].
+For martingales, stronger convergence is characterized by uniform integrability. A martingale (Xn,ℱn) is uniformly integrable if and only if it converges almost surely and in L1 to an integrable random variable X∞. In that case,
+
+Xn=E⁡[X∞∣ℱn]
+for every n. Thus each value of the martingale is the conditional expectation of its terminal value given the information available at that time. Almost-sure convergence alone does not generally imply L1 convergence or preservation of expectations.
+
+
+== Martingale problem ==
+The martingale problem is a framework in stochastic analysis for characterizing solutions to stochastic differential equations (SDEs) through martingale conditions.
+
+
+=== General martingale problem (A, μ) ===
+Let E be a Polish space with Borel σ-algebra ℰ, and let 𝒫(E) be the set of probability measures on E. Suppose A:𝒟(A)→C(E) is a Markov pregenerator, where 𝒟(A) is a dense subspace of C(E). A probability measure ℙ on the Skorokhod space DE[0,∞) solves the martingale problem (A,μ) for μ∈𝒫(E) if:
+
+For every Γ∈ℰ, ℙ(ζ0∈Γ)=μ(Γ).
+For every f∈𝒟(A), the process f(ζt)−∫0tAf(ζs)ds is a local martingale under ℙ with respect to its natural filtration.
+If μ=δη (the Dirac measure at η), then ℙ is said to solve the martingale problem for A with initial point η.
+
+
+=== Martingale problem for diffusions M(a, b) ===
+A process X=(Xt)t≥0 on a filtered probability space (Ω,ℱ,(ℱt),ℙ) solves the martingale problem M(a,b) for measurable functions a:ℝd→𝕊+d and b:ℝd→ℝd if:
+
+For each 1≤i≤d, Mti=Xti−∫0tbi(Xs)ds is a local martingale.
+For each 1≤i,j≤d, MtiMtj−∫0taij(Xs)ds is a local martingale.
+
+
+=== Connection to Stochastic Differential Equations ===
+Solutions to M(a,b) correspond (in a weak sense) to solutions of the SDE dXt=b(Xt)dt+σ(Xt)dBt, where σσ⊤=a. One sees this by applying the generator A to simple functions such as xi or xixj, thereby recovering the drift b and the diffusion matrix a.
+
+
+== Applications in mathematical finance ==
+Martingales form the foundational mathematics behind modern quantitative finance and asset pricing theory. 
+
+The Fundamental Theorem of Asset Pricing: This theorem states that a financial market is free of arbitrage if and only if there exists a risk-neutral probability measure (also known as an equivalent martingale measure).
+Risk-Neutral Pricing: Under this equivalent martingale measure, the discounted price process of any tradable asset is a martingale. This implies that the current price of an asset is exactly equal to the expected value of its future discounted payoffs.
+Derivatives Pricing: Models such as the Black–Scholes model rely heavily on martingale representations. By finding the correct martingale measure via the Girsanov theorem, complex financial derivatives and options can be priced accurately without needing to predict the actual real-world direction of the stock market.

@@ -1,0 +1,164 @@
+The Möbius function μ(n) is a multiplicative function in number theory introduced by the German mathematician August Ferdinand Möbius (also transliterated Moebius) in 1832. It is ubiquitous in elementary and analytic number theory and most often appears as part of its namesake the Möbius inversion formula. Following work of Gian-Carlo Rota in the 1960s, generalizations of the Möbius function were introduced into combinatorics, and are similarly denoted μ(x).
+
+
+== Definition ==
+The Möbius function is defined by
+
+μ(n)={1if n=1(−1)kif n is the product of k distinct primes0if n is divisible by a square>1.
+The Möbius function can alternatively be represented as
+
+μ(n)=δω(n)Ω(n)λ(n),
+where δij is the Kronecker delta, λ(n) is the Liouville function, and ω(n) and Ω(n) are the prime omega functions.  ω(n) is the number of distinct prime divisors of n, and Ω(n) is the number of prime factors of n, counted with multiplicity.
+Another characterization by Carl Friedrich Gauss is the sum of all primitive roots.
+
+
+== Values ==
+The values of μ(n) for the first 60 positive numbers are
+
+The first 50 values of the function are plotted below:
+
+Larger values can be checked in: 
+
+Wolframalpha
+the b-file of OEIS
+
+
+== Applications ==
+
+
+=== Mathematical series ===
+The Dirichlet series that generates the Möbius function is the (multiplicative) inverse of the Riemann zeta function; if s is a complex number with real part larger than 1 we have
+
+∑n=1∞μ(n)ns=1ζ(s).
+This may be seen from its Euler product
+
+1ζ(s)=∏p prime(1−1ps)=(1−12s)(1−13s)(1−15s)⋯
+Also:
+
+∑n=1∞|μ(n)|ns=ζ(s)ζ(2s);
+∑n=1∞μ(n)n=0;
+∑n=1∞μ(n)ln⁡nn=−1;
+∑n=1∞μ(n)ln2nn=−2γ, where γ is Euler's constant.
+The Lambert series for the Möbius function is
+
+∑n=1∞μ(n)qn1−qn=q,
+which converges for |q|<1. For prime α≥2, we also have
+
+∑n=1∞μ(αn)qnqn−1=∑n≥0qαn,|q|<1.
+
+
+=== Algebraic number theory ===
+Gauss proved that for a prime number p the sum of its primitive roots is congruent to μ(p−1)modp.
+If 𝔽q denotes the finite field of order q (where q is necessarily a prime power), then the number N of monic irreducible polynomials of degree n over 𝔽q is given by
+
+N(q,n)=1n∑d∣nμ(d)qnd.
+The Möbius function is used in the Möbius inversion formula.
+
+
+=== Physics ===
+The Möbius function also arises in the primon gas or free Riemann gas model of supersymmetry. In this theory, the fundamental particles or "primons" have energies log⁡(p). Under second quantization, multiparticle excitations are considered; these are given by log⁡(n) for any natural number n. This follows from the fact that the factorization of the natural numbers into primes is unique.
+In the free Riemann gas, any natural number can occur, if the primons are taken as bosons. If they are taken as fermions, then the Pauli exclusion principle excludes squares. The operator 
+(−1)F that distinguishes fermions and bosons is then the Möbius function μ(n).
+The free Riemann gas has a number of other interesting connections to number theory, including the fact that the partition function is the Riemann zeta function. This idea underlies Alain Connes's attempted proof of the Riemann hypothesis.
+
+
+== Properties ==
+The Möbius function is multiplicative (i.e., 
+μ(ab)=μ(a)μ(b) whenever a and b are coprime).
+
+Proof: Given two coprime numbers m≥n, we induct on mn. If mn=1, then μ(mn)=1=μ(m)μ(n). Otherwise, m>n≥1, so
+0=∑d|mnμ(d)=μ(mn)+∑d|mn;d<mnμ(d)=inductionμ(mn)−μ(m)μ(n)+∑d|m;d′|nμ(d)μ(d′)=μ(mn)−μ(m)μ(n)+∑d|mμ(d)∑d′|nμ(d′)=μ(mn)−μ(m)μ(n)+0
+
+The sum of the Möbius function over all positive divisors of n (including n itself and 1) is zero except when n=1:
+
+∑d∣nμ(d)={1if n=1,0if n>1.
+The equality above leads to the important Möbius inversion formula and is the main reason why μ is of relevance in the theory of multiplicative and arithmetic functions.
+Other applications of μ(n) in combinatorics are connected with the use of the Pólya enumeration theorem in combinatorial groups and combinatorial enumerations.
+There is a formula for calculating the Möbius function without directly knowing the factorization of its argument:
+
+μ(n)=∑gcd⁡(k,n)=11≤k≤ne2πikn,
+i.e. μ(n) is the sum of the primitive n-th roots of unity. (However, the computational complexity of this definition is at least the same as that of the Euler product definition.)
+Other identities satisfied by the Möbius function include
+
+∑k≤n⌊nk⌋μ(k)=1
+and
+
+∑jk≤nsin⁡(πjk2)μ(k)=1.
+The first of these is a classical result while the second was published in 2020. Similar identities hold for the Mertens function.
+
+
+=== Proof of the formula for the sum of μ over divisors ===
+The formula
+
+∑d∣nμ(d)={1if n=1,0if n>1
+can be written using Dirichlet convolution as:
+1∗μ=ε
+where ε is the identity under the convolution.
+One way of proving this formula is by noting that the Dirichlet convolution of two multiplicative functions is again multiplicative. Thus it suffices to prove the formula for powers of primes. Indeed, for any prime 
+p and for any k>0
+
+1∗μ(pk)=∑d∣pkμ(d)=μ(1)+μ(p)+∑1<m<=kμ(pm)=1−1+∑0=0=ε(pk),
+while for n=1
+
+1∗μ(1)=∑d∣1μ(d)=μ(1)=1=ε(1).
+
+
+==== Other proofs ====
+Another way of proving this formula is by using the identity
+
+μ(n)=∑gcd⁡(k,n)=11≤k≤ne2πikn,
+The formula above is then a consequence of the fact that the nth roots of unity sum to 0, since each nth root of unity is a primitive dth root of unity for exactly one divisor d of n.
+However it is also possible to prove this identity from first principles. First note that it is trivially true when n=1. Suppose then that n>1. Then there is a bijection between the factors d of n for which μ(d)≠0 and the subsets of the set of all prime factors of n. The asserted result follows from the fact that every non-empty finite set has an equal number of odd- and even-cardinality subsets.
+This last fact can be shown easily by induction on the cardinality |S| of a non-empty finite set S. First, if |S|=1, there is exactly one odd-cardinality subset of S, namely S itself, and exactly one even-cardinality subset, namely ∅︀. Next, if 
+|S|>1, then divide the subsets of S into two subclasses depending on whether they contain or not some fixed element x in S. There is an obvious bijection between these two subclasses, pairing those subsets that have the same complement relative to the subset {x}. Also, one of these two subclasses consists of all the subsets of the set S∖{x}, and therefore, by the induction hypothesis, has an equal number of odd- and even-cardinality subsets. These subsets in turn correspond bijectively to the even- and odd-cardinality {x}-containing subsets of S. The inductive step follows directly from these two bijections.
+A related result is that the binomial coefficients exhibit alternating entries of odd and even power which sum symmetrically.
+
+
+=== Average order ===
+The mean value (in the sense of average orders) of the Möbius function is zero. This statement is, in fact, equivalent to the prime number theorem.
+
+
+=== μ(n) sections ===
+μ(n)=0 if and only if n is divisible by the square of a prime. The first numbers with this property are
+
+4, 8, 9, 12, 16, 18, 20, 24, 25, 27, 28, 32, 36, 40, 44, 45, 48, 49, 50, 52, 54, 56, 60, 63, ... (sequence A013929 in the OEIS).
+If n is prime, then μ(n)=−1, but the converse is not true. The first non prime n for which μ(n)=−1 is 30=2×3×5. The first such numbers with three distinct prime factors (sphenic numbers) are
+
+30, 42, 66, 70, 78, 102, 105, 110, 114, 130, 138, 154, 165, 170, 174, 182, 186, 190, 195, 222, ... (sequence A007304 in the OEIS).
+and the first such numbers with 5 distinct prime factors are
+
+2310, 2730, 3570, 3990, 4290, 4830, 5610, 6006, 6090, 6270, 6510, 6630, 7410, 7590, 7770, 7854, 8610, 8778, 8970, 9030, 9282, 9570, 9690, ... (sequence A046387 in the OEIS).
+
+
+== Mertens function ==
+In number theory another arithmetic function closely related to the Möbius function is the Mertens function, defined by
+
+M(n)=∑k=1nμ(k)
+for every natural number n. This function is closely linked with the positions of zeroes of the Riemann zeta function. See the article on the Mertens conjecture for more information about the connection between M(n) and the Riemann hypothesis.
+From the formula
+
+μ(n)=∑gcd⁡(k,n)=11≤k≤ne2πikn,
+it follows that the Mertens function is given by
+
+M(n)=−1+∑a∈ℱne2πia,
+where ℱn is the Farey sequence of order n.
+This formula is used in the proof of the Franel–Landau theorem.
+
+
+== Generalizations ==
+
+
+=== Incidence algebras ===
+In combinatorics, every locally finite partially ordered set (poset) is assigned an incidence algebra. One distinguished member of this algebra is that poset's "Möbius function". The classical Möbius function treated in this article is essentially equal to the Möbius function of the set of all positive integers partially ordered by divisibility. See the article on incidence algebras for the precise definition and several examples of these general Möbius functions.
+Because the Möbius function is multipliciative, so is its (iterated) Dirichlet convolution
+μk=μ∗⋯∗μ to be the k-fold Dirichlet convolution of the Möbius function with itself. We then have
+μk(pa)=(−1)a(ka)
+where the binomial coefficient is taken to be zero if a>k. The definition may be extended to complex k by reading the binomial as a polynomial in k.
+
+
+== Implementations ==
+Mathematica
+Maxima
+geeksforgeeks C++, Python3, Java, C#, PHP, JavaScript
+Rosetta Code
+Sage

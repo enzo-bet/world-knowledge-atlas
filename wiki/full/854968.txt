@@ -1,0 +1,123 @@
+The Burmese alphabet (Burmese: မြန်မာအက္ခရာ, MLCTS: mranma akkhara, pronounced [mjəmà ʔɛʔkʰəjà]) is an abugida used for writing Burmese, based on the Mon–Burmese script. It is ultimately adapted from a Brahmic script, either the Kadamba or Pallava alphabet of South India. The Burmese alphabet is also used for the liturgical languages of Pali and Sanskrit. In recent decades, other, related alphabets, such as Shan and modern Mon, have been restructured according to the standard of the Burmese alphabet (see Mon–Burmese script). Burmese orthography is deep, with an indirect spelling-sound correspondence between graphemes (letters) and phonemes (sounds), due to its long and conservative written history and voicing rules.
+Burmese is written from left to right and requires no spaces between words, although modern writing usually contains spaces after each clause to enhance readability and to avoid grammatical complications. There are several systems of transliteration into the Latin alphabet; for this article, the MLC Transcription System is used.
+The rounded and even circular shapes dominating the script are thought to be due to the historical writing material, palm leaves, drawing straight lines on which can tear the surface.
+
+
+== History ==
+
+
+=== History ===
+
+The Burmese alphabet was derived from the Pyu script, the Old Mon script, or directly from a South Indian script, either the Kadamba or Pallava alphabet. The earliest evidence of the Burmese alphabet is dated to 1035, while a casting made in the 18th century of an old stone inscription points to 984. Burmese calligraphy originally followed a square format, as petroglyphs were a primary writing medium in Old Burmese.
+The medial diacritic la hswe (လဆွဲ) was used in old Burmese from the Bagan to Innwa periods (12th century – 16th century), and could be combined with other diacritics (ya pin, ha hto and wa hswe) to form ⟨◌္လျ⟩ ⟨◌္လွ⟩ ⟨◌္လှ⟩. Similarly, until the Innwa period, ya pin was also combined with ya yit to form ⟨◌ျြ⟩. During the early Bagan period, the rhyme /ɛ́/, now represented with the diacritic ⟨◌ဲ⟩ was represented with ⟨◌ါယ်⟩. 
+The transition to Middle Burmese in the 16th century included phonological changes (e.g., mergers of sound pairs that were distinct in Old Burmese) that were accompanied by changes in the underlying orthography. The high tone marker ⟨း⟩ was introduced in the 16th century (the high tone was previously indicated with ဟ်). Moreover, ⟨အ်⟩, which disappeared by the 16th century, was subscripted to represent the creaky tone (it is now indicated with ⟨◌့⟩). The diacritic combination ⟨◌ိုဝ်⟩ disappeared in the mid-1750s, having been replaced with the ⟨◌ို⟩ combination, introduced in 1638. The rounded cursive format of Burmese took hold from the 17th century when popular writing led to the wider use of palm leaves and folded paper known as parabaiks. A stylus would rip these leaves when making straight lines.
+The standard tone markings found in modern Burmese can be traced to the 19th century. During this time, ⟨◌ော်⟩ replaced ⟨ဝ်⟩ to indicate the rhyme /ɔ̀/. From the 19th century onward, orthographers created spellers to reform Burmese spelling, because of ambiguities that arose over transcribing sounds that had been merged. British rule saw continued efforts to standardize Burmese spelling through dictionaries and spellers.
+In August 1963, the socialist Union Revolutionary Government established the Literary and Translation Commission (the immediate precursor of the Myanmar Language Commission) to standardize Burmese spelling, diction, composition, and terminology. The latest spelling authority, named the Myanma Salonpaung Thatpon Kyan (မြန်မာ စာလုံးပေါင်း သတ်ပုံ ကျမ်း), was compiled in 1978 by the commission.
+
+
+== Alphabet ==
+
+
+=== Arrangement ===
+As with other Brahmic scripts, the Burmese alphabet is traditionally arranged into groups called wet (ဝဂ်, from Pali vagga), each consisting of five letters for stop consonants based on articulation. Within each group:
+
+the first letter is tenuis and unaspirated (သိထိလ, from Pali sithila),
+the second is the aspirated homologue (ဓနိတ, from Pali dhanita),
+the third and fourth are the voiced homologues (လဟု, from Pali lahu), and
+the fifth is the nasal homologue (နိဂ္ဂဟိတ, from Pali niggahita).
+This is true of the first twenty-five letters in the Burmese alphabet, which are called grouped together as wek byi (ဝဂ်ဗျည်း, from Pali vagga byañjana), based on articulation:
+
+The first group of letters, called ka wet (ကဝဂ်), are velars (ကဏ္ဍဇ, from Pali kaṇḍaja),
+the second group of letters, called sa wet (စဝဂ်) are palatals (တာလုဇ, from Pali tāluja),
+the third group of letters, called ta wet (ဋဝဂ်) are alveolars (မုဒ္ဓဇ, from Pali muddhaja),
+the fourth group of letters, called ta wet (တဝဂ်) are classified as dentals (ဒန္တဇ, from Pali dantaja) but pronounced as alveolars, and
+the fifth group of letters, called pa wet (ပဝဂ်) are labials (ဩဋ္ဌဇ, from Pali oṭṭhaja)
+The remaining eight letters ⟨ယ⟩, ⟨ရ⟩, ⟨လ⟩, ⟨ဝ⟩, ⟨သ⟩, ⟨ဟ⟩, ⟨ဠ⟩, ⟨အ⟩ are grouped together as a-wek (အဝဂ်, Pali avagga, lit. 'without group'), as they are not arranged according to phonemic principles.
+
+
+=== Consonant letters ===
+The Burmese alphabet has 33 letters to indicate the initial consonant of a syllable and four diacritics to indicate additional consonants in the onset. Like other abugidas, including the other members of the Brahmic family, each consonant has an inherent vowel /a̰/ (often reduced to /ə/), while other vowels are indicated by diacritics, which are placed above, below, before or after the consonant character. 
+The following table provides the letter, the syllable onset in IPA and as transcription in MLC, and the letter's name in Burmese (which may describe the letter's form or is simply sound of the letter), arranged in the traditional order:
+
+   ⟨ဃ⟩ (gh), ⟨ဈ⟩ (jh), ⟨ဋ⟩ (ṭ), ⟨ဌ⟩ (ṭh), ⟨ဍ⟩ (ḍ), ⟨ဎ⟩ (ḍh), ⟨ဏ⟩ (ṇ), ⟨ဓ⟩ (dh), ⟨ဘ⟩ (bh), and ⟨ဠ⟩ (ḷ) are used primarily in words of Indic origin (Pali and Sanskrit).
+  ⟨ည⟩ has an alternate form ⟨ဉ⟩ (called ညကလေး), which is used with the vowel diacritic ⟨ာ⟩ as a syllable onset and alone as a final, primarily in words of Indic origin (Pali and Sanskrit).
+  ⟨န⟩ (n) uses a shortened form in combination with a subscripted diacritic like ⟨နု⟩ (nu.)
+  ⟨ရ⟩ is often pronounced [ɹ] in words of Indic or foreign origin (e.g., Pali, English).
+   ⟨ၐ⟩ (ś) and ⟨ၑ⟩ (ṣ), both pronounced /ɕ/, are used exclusively in academic works to transcribe Sanskrit words. The consonants merged to ⟨သ⟩ (s) in Pali.
+  ⟨အ⟩ is nominally treated as a consonant in the Burmese alphabet; it represents an initial glottal stop in syllables with no other consonant.
+⟨ၒ⟩ (r̥) and ⟨ၓ⟩ (r̥̄) are used exclusively in academic works to transcribe Sanskrit words.
+⟨ၔ⟩ (ḷ) and ⟨ၕ⟩ (ḹ) are used exclusively in academic works to transcribe Sanskrit words.
+
+
+=== Vowel letters ===
+Burmese also has seven letters to indicate independent vowels; these are used primarily when spelling words of Pali or Sanskrit etymology:
+
+
+=== Consonant stacking ===
+Burmese uses stacked consonants called hna-lon-zin (နှစ်လုံးဆင့်), whereby specific two-letter combinations can be written one atop the other, or stacked — the first consonant letter is written normally (i.e., not super- or subscripted), while the second is stacked underneath the first one. Consonant stacking has an implied virama ⟨◌်⟩, thus suppressing the inherent vowel of the first letter. For instance, 'world' ⟨ကမ္ဘာ⟩ is read ⟨ကမ်ဘာ⟩ (kambha), not ⟨ကမဘာ⟩ kamabha).
+Stacked consonants are largely used in loan words from Indic languages like Pali, Sanskrit, and occasionally English. For instance, the Burmese word for 'self' (via Pali atta) is spelt ⟨အတ္တ⟩, not ⟨အတ်တ⟩, although both are pronounced identically. Stacked consonants are generally not found in native Burmese words, except as informal abbreviations. For example, the word ⟨သမီး⟩ ('daughter') is sometimes abbreviated to ⟨သ္မီး⟩, even though the stacked consonants do not belong to the same row in the ⟨ဝဂ်⟩ and a vowel is pronounced between. Similarly, ⟨လက်ဖက်⟩ 'tea' is commonly abbreviated as ⟨လ္ဘက်⟩.
+Stacked consonants are always homorganic (pronounced in the same place in the mouth), which is indicated by the traditional arrangement of the Burmese alphabet into the seven five-letter groups of letters (called wet or ဝဂ်). Consonants not found in the rows beginning with ⟨က⟩ ⟨စ⟩ ⟨ဋ⟩ ⟨တ⟩ or ⟨ပ⟩ can only be doubled — that is, stacked with themselves. The combination of -ss- is written ⟨ဿ⟩, instead of ⟨သ္သ⟩.
+
+
+=== Stroke order ===
+Burmese letters are written with a specific stroke order. The letter forms are based on circles. Typically, one circle should be done with one stroke, and all circles are written clockwise. Exceptions are mostly letters with an opening on top. The circle of these letters is written with two strokes coming from opposite directions.
+The ten following letters are exceptions to the clockwise rule: ⟨ပ⟩, ⟨ဖ⟩, ⟨ဗ⟩, ⟨မ⟩, ⟨ယ⟩, ⟨လ⟩, ⟨ဟ⟩, ⟨ဃ⟩, ⟨ဎ⟩, ⟨ဏ⟩. Some versions of stroke order may be slightly different.
+The Burmese stroke order can be learned from ⟨ပထမတန်း မြန်မာဖတ်စာ ၂၀၁၇-၂၀၁၈⟩ (Burmese Grade 1, 2017-2018), a textbook published by the Burmese Ministry of Education. The book is available under the LearnBig project of UNESCO. Other resources include the Center for Southeast Asian Studies, Northern Illinois University and an online learning resource published by the Ministry of Education, Taiwan.
+
+
+== Diacritics ==
+Burmese employs numerous combinations of diacritics to mark medial consonants, vowels and tones.
+
+
+=== Medial diacritics ===
+Burmese has 5 medial diacritics. Consonant letters may be modified by up to three medial diacritics at a time, to indicate additional consonants before the vowel. These diacritics are:
+
+All of the possible medial diacritic combinations are listed below, using ⟨မ⟩ [m] as a sample letter:
+
+
+=== Tone and vowel diacritics ===
+Burmese has several vowel diacritics that also indicate an inherent tone:
+
+
+=== Final diacritics ===
+Burmese finals are indicated by the following diacritics:
+
+
+== Orthography ==
+
+Burmese has a deep orthography, with a one-to-many relationship between phonemes and graphemes. While the pronunciation can be deduced for the majority of words, many Burmese words have spellings with irregular pronunciations, especially words of Indic and foreign etymology. Several phonemic changes, including vowel weakening and voicing of consonants (e.g., in compound words) is not transcribed. An example is the words 'to link' ([tɕʰeɪʔ]) and 'hook' ([dʑeɪʔ]), both of which are spelt ⟨ချိတ်⟩. 
+Burmese orthography remains conservative, with spellings that preserve rhymes and consonants that have since merged. Due to its conservatism, Burmese spellings have been used to reconstruct earlier stages of the Burmese language and in Tibeto-Burman historical linguistics. Since the earliest stages of the language, Burmese has assimilated thousands of Indic words, especially from the classical languages of Pali and Sanskrit. These borrowings can be deduced from orthography, with later borrowings adopting more orthographically transparent loans. Examples include words like ⟨သဘော⟩ (sa.bhau, 'disposition') and ⟨သဘာဝ⟩ (sa.bhava., 'nature'), both from Pali sabhāva. 
+Burmese orthography has preserved all the nasalized finals [-n, -m, -ŋ], which have merged to [-ɰ̃] in spoken Burmese. Similarly, Burmese orthography has preserved the consonantal finals [-s, -p, -t, -k], which have since been reduced to [-ʔ]. Burmese has retained a number of phonetically redundant graphemes (  used primarily in words of Indic etymology;   phoneme when word is voiced), including separate letters that are used to spell words of Indic origin: 
+
+
+== Syllable rhymes ==
+The following lists all the permissible syllable rhymes (i.e., vowels and any consonants that may follow them within the same syllable) and their spellings (graphemes); these rhymes are written using a combination of diacritic marks and consonant letters.
+
+
+=== Open syllables ===
+Below are the possible combinations of open syllable rhymes in Burmese spelling, used with the letter ⟨က⟩ [k] as a sample. [a̰] is the inherent vowel, and is not indicated by any diacritic. In theory, virtually any written syllable that is not the final syllable of a word can be pronounced with the vowel [ə] (with no tone and no syllable-final [-ʔ] or [-ɰ̃]) as its rhyme. In practice, the bare consonant letter alone is the most common way of spelling syllables whose rhyme is [ə].
+
+
+=== Closed glottal stop syllables ===
+Below are the possible combinations of glottal stop syllable rhymes in Burmese spelling, used with the letter ⟨က⟩ [k] as a sample. Burmese spelling retains the consonantal finals that have since merged to the glottal stop in spoken Burmese.
+
+
+=== Closed nasalised syllables ===
+Below are the possible combinations of nasalised syllable rhymes in Burmese spelling, used with the letter ⟨က⟩ [k] as a sample.
+
+
+== Numerals ==
+
+Burmese uses a decimal numbering system based on the Hindu–Arabic numeral system, with unique numerals for the digits from zero to nine. Separators, such as commas, are traditionally not used to group numbers. For instance, the number 1945 is written ⟨၁၉၄၅⟩.
+
+
+== Punctuation and other symbols ==
+Burmese has two native punctuation marks. Burmese also uses Western-style punctuation marks, including parentheses, ellipses, and slashes. Others like the exclamation mark and question mark are used more sparingly.
+
+The literary register of Burmese also uses several symbols used to abbreviate frequently used grammatical particles:
+
+
+== Unicode ==
+
+The Burmese script was added to the Unicode Standard in September 1999 with the release of version 3.0.
+The Unicode block for Myanmar is U+1000–U+109F:

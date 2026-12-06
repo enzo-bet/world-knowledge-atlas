@@ -1,0 +1,73 @@
+In complex analysis, Liouville's theorem states that every bounded entire function must be constant. That is, every holomorphic function f for which there exists a positive number M such that |f(z)|≤M for all z∈ℂ is constant. Equivalently, non-constant holomorphic functions on ℂ have unbounded images. 
+The theorem is named after Joseph Liouville, although the theorem was first proven by Cauchy in 1844. The theorem is considerably improved by Picard's little theorem, which says that every entire function whose image omits two or more complex numbers must be constant.
+
+
+== Statement ==
+
+Liouville's theorem: Every holomorphic function f:ℂ→ℂ for which there exists a positive number M such that |f(z)|≤M for all z∈ℂ is constant.
+More succinctly, Liouville's theorem states that every bounded entire function must be constant.
+
+
+== Proof ==
+This important theorem has several proofs.
+A standard analytical proof uses the fact that holomorphic functions are analytic. 
+
+Another proof uses the mean value property of harmonic functions.
+
+The proof can be adapted to the case where the harmonic function f is merely bounded above or below. See Harmonic function#Liouville's theorem.
+Another approach to prove the theorem is
+
+
+== Corollaries ==
+
+
+=== Fundamental theorem of algebra ===
+There is a short proof of the fundamental theorem of algebra using Liouville's theorem.
+
+
+=== No entire function dominates another entire function ===
+A consequence of the theorem is that "genuinely different" entire functions cannot dominate each other, i.e. if f and g are entire, and |f|≤|g| everywhere, then f=αg for some complex number α. Consider that for g=0 the theorem is trivial so we assume g≠0. Consider the function h=f/g. It is enough to prove that h can be extended to an entire function, in which case the result follows by Liouville's theorem. The holomorphy of h is clear except at points in g−1(0). But since h is bounded and all the zeroes of g are isolated, any singularities must be removable. Thus h can be extended to an entire bounded function which by Liouville's theorem implies it is constant.
+
+
+=== If f is less than or equal to a scalar times its input, then it is linear ===
+Suppose that f is entire and |f(z)|≤M|z|, for M>0. We can apply Cauchy's integral formula; we have that
+
+|f′(z)|=12π|∮Crf(ζ)(ζ−z)2dζ|≤12π∮Cr|f(ζ)||(ζ−z)2||dζ|≤12π∮CrM|ζ||(ζ−z)2||dζ|=MI2π
+where I is the value of the remaining integral. This shows that f′ is bounded and entire, so it must be constant, by Liouville's theorem. Integrating then shows that f is affine and then, by referring back to the original inequality, we have that the constant term is zero.
+
+
+=== Non-constant elliptic functions cannot be defined on the complex plane ===
+The theorem can also be used to deduce that the domain of a non-constant elliptic function f cannot be ℂ. Suppose it was. Then, if a and b are two periods of f such that ab is not real, consider the parallelogram P whose vertices are 0, a, b, and a+b. Then the image of f is equal to f(P). Since f is continuous and P is compact, f(P) is also compact and, therefore, it is bounded. So, f is constant.
+The fact that the domain of a non-constant elliptic function f cannot be ℂ is what Liouville actually proved, in 1847, using the theory of elliptic functions. In fact, it was Cauchy who proved Liouville's theorem.
+
+
+=== Entire functions have dense images ===
+If f is a non-constant entire function, then its image is dense in ℂ. This might seem to be a much stronger result than Liouville's theorem, but it is actually an easy corollary. If the image of f is not dense, then there is a complex number w and a real number 
+r>0 such that the open disk centered at w with radius r has no element of the image of f. Define 
+
+g(z)=1f(z)−w.
+Then g is a bounded entire function, since for all z,
+
+|g(z)|=1|f(z)−w|<1r.
+So, g is constant, and therefore f is constant.
+
+
+== On compact Riemann surfaces ==
+Any holomorphic function on a compact Riemann surface is necessarily constant.
+Let f(z) be holomorphic on a compact Riemann surface M. By compactness, there is a point p0∈M where |f(p)| attains its maximum. Then we can find a chart from a neighborhood of p0 to the unit disk 𝔻 such that f(φ−1(z)) is holomorphic on the unit disk and has a maximum at φ(p0)∈𝔻, so it is constant, by the maximum modulus principle.
+
+
+== Remarks ==
+Let ℂ∪{∞} be the one-point compactification of the complex plane ℂ. In place of holomorphic functions defined on regions in ℂ, one can consider regions in ℂ∪{∞}. Viewed this way, the only possible singularity for entire functions, defined on ℂ⊂ℂ∪{∞}, is the point ∞. If an entire function f is bounded in a neighborhood of ∞, then ∞ is a removable singularity of f, i.e. f cannot blow up or behave erratically at ∞. In light of the power series expansion, it is not surprising that Liouville's theorem holds.
+Similarly, if an entire function has a pole of order n at ∞ —that is, it grows in magnitude comparably to zn in some neighborhood of ∞ 
+—then f is a polynomial. This extended version of Liouville's theorem can be more precisely stated: if |f(z)|≤M|z|n for |z| sufficiently large, then f is a polynomial of degree at most n. This can be proved as follows. Again take the Taylor series representation of f,
+
+f(z)=∑k=0∞akzk.
+The argument used during the proof using Cauchy estimates shows that for all k≥0,
+
+|ak|≤Mrn−k.
+So, if k>n, then
+
+|ak|≤limr→∞Mrn−k=0.
+Therefore, ak=0.
+Liouville's theorem does not extend to the generalizations of complex numbers known as double numbers and dual numbers.

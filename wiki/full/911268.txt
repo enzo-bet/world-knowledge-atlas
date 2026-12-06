@@ -1,0 +1,41 @@
+In special relativity, electromagnetism and wave theory, the d'Alembert operator (denoted by a box: ◻), also called the d'Alembertian, wave operator, box operator or sometimes quabla operator (cf. nabla symbol) is the Laplace operator of Minkowski space. The operator is named after French mathematician and physicist Jean le Rond d'Alembert, with the box notation being introduced by French mathematician Henri Poincaré in his lectures on electromagnetism.
+In Minkowski space, in standard coordinates (t, x, y, z), it has the form
+
+◻=∂μ∂μ=ημν∂ν∂μ=1c2∂2∂t2−∂2∂x2−∂2∂y2−∂2∂z2=1c2∂2∂t2−∇2=1c2∂2∂t2−Δ  .
+Here ∇2:=Δ is the 3-dimensional Laplacian and ημν is the inverse Minkowski metric with 
+
+η00=1, η11=η22=η33=−1, ημν=0 for μ≠ν.
+Note that the μ and ν summation indices range from 0 to 3: see Einstein notation. 
+(Some authors alternatively use the negative metric signature of (− + + +), with η00=−1,η11=η22=η33=1.)
+Lorentz transformations leave the Minkowski metric invariant, so the d'Alembertian yields a Lorentz scalar. The above coordinate expressions remain valid for the standard coordinates in every inertial frame.
+
+
+== The box symbol and alternate notations ==
+There are a variety of notations for the d'Alembertian. The most common are the box symbol ◻ (Unicode: U+2610 ☐ BALLOT BOX) whose four sides represent the four dimensions of space-time and the box-squared symbol ◻2 which emphasizes the scalar property through the squared term (much like the Laplacian). In keeping with the triangular notation for the Laplacian, sometimes ΔM is used.
+Another way to write the d'Alembertian in flat standard coordinates is ∂2. This notation is used extensively in quantum field theory, where partial derivatives are usually indexed, so the lack of an index with the squared partial derivative signals the presence of the d'Alembertian.
+Sometimes the box symbol is used to represent the four-dimensional Levi-Civita covariant derivative. The symbol ∇ is then used to represent the space derivatives, but this is coordinate-chart-dependent.
+
+
+== Applications ==
+The wave equation for small vibrations is of the form 
+
+◻cu(x,t)≡utt−c2uxx=0 ,
+where  u(x, t) is the displacement.
+The wave equation for the electromagnetic field in vacuum is
+
+◻Aμ=0
+where Aμ is the electromagnetic four-potential in Lorenz gauge.
+The Klein–Gordon equation has the form
+
+(◻+m2c2ℏ2)ψ=0 .
+
+
+== Green's function ==
+The Green's function, G(x~−x~′), for the d'Alembertian is defined by the equation 
+
+◻G(x~−x~′)=δ(x~−x~′)
+where δ(x~−x~′) is the multidimensional Dirac delta function and x~ and x~′ are two points in Minkowski space.
+A special solution is given by the retarded Green's function which corresponds to signal propagation only forward in time
+
+G(r→,t)=14πrΘ(t)δ(t−rc)
+where Θ is the Heaviside step function.

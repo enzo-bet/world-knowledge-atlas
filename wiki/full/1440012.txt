@@ -1,0 +1,62 @@
+Fourier–Motzkin elimination, also known as the FME method, is a mathematical algorithm for eliminating variables from a system of linear inequalities. It can output real solutions.
+The algorithm is named after Joseph Fourier who proposed the method in 1826 and Theodore Motzkin who re-discovered it in 1936.
+
+
+== Elimination ==
+The elimination of a set of variables, say V, from a system of relations (here linear inequalities) refers to the creation of another system of the same sort, but without the variables in V, such that both systems have the same solutions over the remaining variables.
+If all variables are eliminated from a system of linear inequalities, then one obtains a system of constant inequalities. It is then trivial to decide whether the resulting system is true or false. It is true if and only if the original system has solutions. As a consequence, elimination of all variables can be used to detect whether a system of inequalities has solutions or not.
+Consider a system S of n inequalities with r variables x1 to xr, with xr the variable to be eliminated. Let x′=(x1,…,xr−1) denote the vector consisting of all variables but xr. The linear inequalities in the system can be grouped into three classes depending on the sign (positive, negative or null) of the coefficient for xr.
+
+those inequalities that are of the form xr≥bi−∑k=1r−1aikxk; denote these by xr≥Ai(x′), for i=1,…,nA, where nA is the number of such inequalities;
+those inequalities that are of the form xr≤bj−∑k=1r−1ajkxk; denote these by xr≤Bj(x′), for j=1,…,nB, where nB is the number of such inequalities;
+those inequalities in which xr plays no role, grouped into a single conjunction ϕ.
+The original system is thus equivalent to
+
+maxi=1nA(Ai(x′))≤xr≤minj=1nB(Bj(x′))∧ϕ.
+Elimination consists in producing a system equivalent to ∃xr S. Obviously, this formula is equivalent to 
+
+maxi=1nA(Ai(x′))≤minj=1nB(Bj(x′))∧ϕ.
+The inequality 
+
+maxi=1nA(Ai(x′))≤minj=1nB(Bj(x′)).
+is equivalent to the nA⋅nB inequalities Ai(x′)≤Bj(x′), for 1≤i≤nA and 1≤j≤nB.
+We have therefore transformed the original system into another system where xr is eliminated. Note that the output system has (n−nA−nB)+nA⋅nB inequalities. In particular, if nA=nB=n/2, then the number of output inequalities is n2/4.
+
+
+== Example ==
+Consider the following system of inequalities:
+
+{2x−5y+4z⩽103x−6y+3z⩽9−x+5y−2z⩽−7−3x+2y+6z⩽12
+Since all the inequalities are in the same form (all less-than or all greater-than), we can examine the coefficient signs for each variable.
+Eliminating x would yield 2*2 = 4 inequalities on the remaining variables, and so would eliminating y. Eliminating z would yield only 3*1 = 3 inequalities so we use that instead.
+
+{z⩽10−2x+5y4z⩽9−3x+6y37−x+5y2⩽zz⩽12+3x−2y6
+which gives the 3 inequalities:
+
+{7−x+5y2⩽10−2x+5y47−x+5y2⩽9−3x+6y37−x+5y2⩽12+3x−2y6
+Simplifying:
+
+{5y⩽−4x+y⩽−1−6x+17y⩽−9
+This system uses only 2 variables instead of 3. Examining the coefficient signs for each variable yields all-positive for y, so we can immediately say that the system is unbounded in y: since all y coefficients are positive and all inequalities are less-than-or-equal, setting y to negative infinity (or any sufficiently large negative number) would satisfy the reduced system, therefore there exist corresponding x and z for the larger systems as well, and there are infinitely many such solutions. E.g. setting y = −1000000, x = 0, z = −2222222 satisfies the original system as well as the reduced ones.
+
+
+== Complexity ==
+Running an elimination step over n inequalities can result in at most n2/4 inequalities in the output, thus naively running d successive steps can result in at most 4(n/4)2d, a double exponential complexity. This is due to the algorithm producing many redundant constraints implied by other constraints.
+McMullen's upper bound theorem states that the number of non-redundant constraints grows as a single exponential.  A single exponential implementation of Fourier–Motzkin elimination and complexity estimates are given in.
+Linear programming is well known to give solutions to inequality systems in polynomial time, favoring it over Fourier–Motzkin elimination.
+
+
+== Imbert's acceleration theorems ==
+Two "acceleration" theorems due to Imbert permit the elimination of  redundant inequalities based solely on syntactic properties of the formula derivation tree, thus curtailing the need to solve linear programs or compute matrix ranks.
+Define the history Hi of an inequality i as the set of indexes of inequalities from the initial system S used to produce i. Thus, Hi={i} for inequalities i∈S of the initial system. When adding a new inequality k:Ai(x′)≤Bj(x′) (by eliminating xr), the new history Hk is constructed as Hk=Hi∪Hj.
+Suppose that the variables Ok={xr,…,xr−k+1} have been officially eliminated. Each inequality i partitions the set Ok into Ei∪Ii∪Ri:
+
+Ei, the set of effectively eliminated variables, i.e. on purpose. A variable xj is in the set as soon as at least one inequality in the history Hi of i results from the elimination of xj.
+Ii, the set of implicitly eliminated variables, i.e. by accident. A variable is implicitly eliminated when it appears in at least one inequality of Hi, but appears neither in inequality i nor in Ei
+Ri,  all remaining variables.
+A non-redundant inequality has the property that its history is minimal.
+Theorem (Imbert's first acceleration theorem). If the history Hi of an inequality i is minimal, then 1+|Ei| ≤ |Hi| ≤1+|Ei∪(Ii∩Ok)|.
+An inequality that does not satisfy these bounds is necessarily redundant, and can be removed from the system without changing its solution set.
+The second acceleration theorem detects minimal history sets:
+Theorem (Imbert's second acceleration theorem). If the inequality i is such that 1+|Ei|=|Hi|, then Hi is minimal.
+This theorem provides a quick detection criterion and is used in practice to avoid more costly checks, such as those based on matrix ranks. See the reference for implementation details.

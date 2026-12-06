@@ -1,0 +1,42 @@
+In number theory, the Agoh–Giuga conjecture on the Bernoulli numbers Bk postulates that p is a prime number if and only if 
+
+pBp−1≡−1(modp).
+It is named after Takashi Agoh and Giuseppe Giuga.
+
+
+== Equivalent formulation ==
+The conjecture as stated above is due to Takashi Agoh; an equivalent formulation is due to Giuseppe Giuga, from 1950, to the effect that p is prime if and only if
+
+1p−1+2p−1+⋯+(p−1)p−1≡−1(modp),
+which may also be written as
+
+∑i=1p−1ip−1≡−1(modp).
+It is trivial to show that p being prime is sufficient for the second equivalence to hold, since if p is prime, Fermat's little theorem states that
+
+ap−1≡1(modp)
+for a=1,2,…,p−1, and the equivalence follows since p−1≡−1(modp).
+
+
+== Status ==
+The statement is still a conjecture since it has not yet been proven that if a number n is not prime (that is, if n is composite), then the formula does not hold. It has been shown that a composite number n satisfies the formula if and only if it is both a Carmichael number and a Giuga number, and that if such a number exists, it has at least 13,800 digits. In 2001, Sorini showed that a possible counterexample should be greater than 1036067, which represents the limit suggested by Bedocchi for the demonstration technique specified by Giuga to his own conjecture.
+
+
+== Relation to Wilson's theorem ==
+The Agoh–Giuga conjecture bears a similarity to Wilson's theorem, which has been proven to be true. Wilson's theorem states that a number p is prime if and only if
+
+(p−1)!≡−1(modp),
+which may also be written as
+
+∏i=1p−1i≡−1(modp).
+For an odd prime p we have
+
+∏i=1p−1ip−1≡(−1)p−1≡1(modp),
+and for p=2 we have
+
+∏i=1p−1ip−1≡(−1)p−1≡1(modp).
+So, the truth of the Agoh–Giuga conjecture combined with Wilson's theorem gives: a number p is prime if and only if
+
+∑i=1p−1ip−1≡−1(modp)
+and
+
+∏i=1p−1ip−1≡1(modp).

@@ -1,0 +1,242 @@
+In linear algebra, a QR decomposition, also known as a QR factorization or QU factorization, is a decomposition of a matrix A into a product A = QR of an orthonormal matrix Q and an upper triangular matrix R. QR decomposition is often used to solve the linear least squares (LLS) problem and is the basis for a particular eigenvalue algorithm, the QR algorithm.
+
+
+== Cases and definitions ==
+
+
+=== Square matrix ===
+Any real square matrix A may be decomposed as
+
+A=QR,
+where Q is an orthogonal matrix (its columns are orthogonal unit vectors meaning Q𝖳=Q−1) and R is an upper triangular matrix (also called right triangular matrix). If A is invertible, then the factorization is unique if we require the diagonal elements of R to be positive.
+If instead A is a complex square matrix, then there is a decomposition A = QR where Q is a unitary matrix (so the conjugate transpose Q†=Q−1).
+If A has n linearly independent columns, then the first n columns of Q form an orthonormal basis for the column space of A. More generally, the first k columns of Q form an orthonormal basis for the span of the first k columns of A for any 1 ≤ k ≤ n.  The fact that any column k of A only depends on the first k columns of Q corresponds to the triangular form of R.
+
+
+=== Rectangular matrix ===
+More generally, we can factor a complex m×n matrix A, with m ≥ n, as the product of an m×m unitary matrix Q and an m×n upper triangular matrix R.  As the bottom (m−n) rows of an m×n upper triangular matrix consist entirely of zeroes, it is often useful to partition R, or both R and Q:
+
+A=QR=Q[R10]=[Q1Q2][R10]=Q1R1,
+where R1 is an n×n upper triangular matrix, 0 is an (m − n)×n zero matrix, Q1 is m×n, Q2 is m×(m − n), and Q1 and Q2 both have orthogonal columns.
+Golub & Van Loan (1996, §5.2) call Q1R1 the thin QR factorization of A; Trefethen and Bau call this the reduced QR factorization. If A is of full rank n and we require that the diagonal elements of R1 are positive then R1 and Q1 are unique, but in general Q2 is not. R1 is then equal to the upper triangular factor of the Cholesky decomposition of A* A (= ATA if A is real).
+
+
+=== QL, RQ and LQ decompositions ===
+Analogously, we can define QL, RQ, and LQ decompositions, with L being a lower triangular matrix.
+
+
+== Computing the QR decomposition ==
+There are several methods for actually computing the QR decomposition, such as the Gram–Schmidt process, Householder transformations, or Givens rotations. Each has a number of advantages and disadvantages.
+
+
+=== Using the Gram–Schmidt process ===
+
+Consider the Gram–Schmidt process applied to the columns of the full column rank matrix A=[𝐚1⋯𝐚n], with inner product ⟨𝐯,𝐰⟩=𝐯𝖳𝐰 (or ⟨𝐯,𝐰⟩=𝐯†𝐰 for the complex case).
+Define the projection:
+
+proj𝐮𝐚=⟨𝐮,𝐚⟩⟨𝐮,𝐮⟩𝐮
+then:
+
+𝐮1=𝐚1,𝐞1=𝐮1‖𝐮1‖𝐮2=𝐚2−⟨𝐞1,𝐚2⟩𝐞1,𝐞2=𝐮2‖𝐮2‖𝐮3=𝐚3−⟨𝐞1,𝐚3⟩𝐞1−⟨𝐞2,𝐚3⟩𝐞2,𝐞3=𝐮3‖𝐮3‖⋮⋮𝐮k=𝐚k−∑j=1k−1⟨𝐞j,𝐚k⟩𝐞j,𝐞k=𝐮k‖𝐮k‖
+We can now express the 𝐚is over our newly computed orthonormal basis:
+
+𝐚1=⟨𝐞1,𝐚1⟩𝐞1𝐚2=⟨𝐞1,𝐚2⟩𝐞1+⟨𝐞2,𝐚2⟩𝐞2𝐚3=⟨𝐞1,𝐚3⟩𝐞1+⟨𝐞2,𝐚3⟩𝐞2+⟨𝐞3,𝐚3⟩𝐞3⋮𝐚k=∑j=1k⟨𝐞j,𝐚k⟩𝐞j
+where ⟨𝐞i,𝐚i⟩=‖𝐮i‖. This can be written in matrix form:
+
+A=QR
+where:
+
+Q=[𝐞1⋯𝐞n]
+and
+
+R=[⟨𝐞1,𝐚1⟩⟨𝐞1,𝐚2⟩⟨𝐞1,𝐚3⟩⋯⟨𝐞1,𝐚n⟩0⟨𝐞2,𝐚2⟩⟨𝐞2,𝐚3⟩⋯⟨𝐞2,𝐚n⟩00⟨𝐞3,𝐚3⟩⋯⟨𝐞3,𝐚n⟩⋮⋮⋮⋱⋮000⋯⟨𝐞n,𝐚n⟩].
+
+
+==== Example ====
+
+Consider the decomposition of
+
+A=[12−5146167−68−424−41].
+Recall that an orthonormal matrix Q has the property Q𝖳Q=I.
+Then, we can calculate Q by means of Gram–Schmidt as follows:
+
+U=[𝐮1𝐮2𝐮3]=[12−69−58/561586/5−430−33];Q=[𝐮1‖𝐮1‖𝐮2‖𝐮2‖𝐮3‖𝐮3‖]=[6/7−69/175−58/1753/7158/1756/175−2/76/35−33/35].
+Thus, we have
+
+Q𝖳A=Q𝖳QR=R;R=Q𝖳A=[1421−140175−700035].
+
+
+==== Relation to RQ decomposition ====
+The RQ decomposition transforms a matrix A into the product of an upper triangular matrix R (also known as right-triangular) and an orthogonal matrix Q. The only difference from QR decomposition is the order of these matrices.
+QR decomposition is Gram–Schmidt orthogonalization of columns of A, started from the first column.
+RQ decomposition is Gram–Schmidt orthogonalization of rows of A, started from the last row.
+
+
+==== Advantages and disadvantages ====
+The Gram-Schmidt process is inherently numerically unstable. While the application of the projections has an appealing geometric analogy to orthogonalization, the orthogonalization itself is prone to numerical error. A significant advantage is the ease of implementation.
+
+
+=== Using Householder reflections ===
+
+A Householder reflection (or Householder transformation) is a transformation that takes a vector and reflects it about some plane or hyperplane. We can use this operation to calculate the QR factorization of an m-by-n matrix A with m ≥ n.
+Q can be used to reflect a vector in such a way that all coordinates but one disappear.
+Let 𝐱 be an arbitrary real m-dimensional column vector of A such that ‖𝐱‖=|α| for a scalar α. α should get the same sign as the k-th coordinate of 𝐱, where xk is to be the pivot coordinate after which all entries are 0 in matrix A's final upper triangular form. If the algorithm is implemented using floating-point arithmetic, then α should get the opposite sign to avoid loss of significance (for example, when 𝐱 is almost collinear with 𝐞1, ‖𝐮‖ becomes "small" and 𝐮/‖𝐮‖ is numerically unstable; the extreme case is ‖𝐮‖=0, which causes the previous division to result in NaN).
+In the complex case, set
+
+α=−eiarg⁡xk‖𝐱‖
+and substitute transposition by conjugate transposition in the construction of Q below.
+Then, where 𝐞1 is the vector [1 0 ⋯ 0]T, || · || is the Euclidean norm and I is an m×m identity matrix, set
+
+𝐮=𝐱−α𝐞1,𝐯=𝐮‖𝐮‖,Q=I−2𝐯𝐯𝖳.
+Or, if A is complex
+
+Q=I−2𝐯𝐯†.
+Q is an m-by-m Householder matrix, which is both symmetric and orthogonal (Hermitian and unitary in the complex case), and
+
+Q𝐱=[α0⋮0].
+This can be used to gradually transform an m-by-n matrix A to upper triangular form. First, we multiply A with the Householder matrix Q1 we obtain when we choose the first matrix column for x. This results in a matrix Q1A with zeros in the left column (except for the first row).
+
+Q1A=[α1⋆⋯⋆0⋮A′0]
+This can be repeated for A′ (obtained from Q1A by deleting the first row and first column), resulting in a Householder matrix Q′2. Note that Q′2 is smaller than Q1. Since we want it really to operate on Q1A instead of A′ we need to expand it to the upper left, filling in a 1, or in general:
+
+Qk=[Ik−100Qk′].
+After t iterations of this process, t=min⁡{m−1,n},
+
+R=Qt⋯Q2Q1A
+is an upper triangular matrix. So, with
+
+Q𝖳=Qt⋯Q2Q1,Q=Q1𝖳Q2𝖳⋯Qt𝖳
+A=QR is a QR decomposition of A.
+This method has greater numerical stability than the Gram–Schmidt method above.
+In numerical tests the computed factors Qc and Rc satisfy
+‖QR−QcRc‖∞‖A‖∞=O(ε)
+at machine precision. Also, orthogonality is preserved: ‖Qc𝖳Qc−I‖∞=O(ε). However, the accuracy of Qc and Rc decrease with condition number:
+‖Q−Qc‖∞=O(εκ∞(A)),‖R−Rc‖∞‖R‖∞=O(εκ∞(A)).
+For a well-conditioned example (n=4000, κ∞(A)≈3×103):
+‖QR−QcRc‖∞‖A‖∞≈1.6×10−15,
+‖Q−Qc‖∞≈1.6×10−15,
+‖R−Rc‖∞‖R‖∞≈4.3×10−14,
+‖Qc𝖳Qc−I‖∞≈1.1×10−13.
+In an ill-conditioned test (n=4000, κ∞(A)≈4×1018):
+‖QR−QcRc‖∞‖A‖∞≈1.3×10−15,
+‖Q−Qc‖∞≈5.2×10−4,
+‖R−Rc‖∞‖R‖∞≈1.2×10−4,
+‖Qc𝖳Qc−I‖∞≈1.1×10−13.
+The following table gives the number of operations in the k-th step of the QR-decomposition by the Householder transformation, assuming a square matrix with size n.
+
+Summing these numbers over the n − 1 steps (for a square matrix of size n), the complexity of the algorithm (in terms of floating point multiplications) is given by
+
+23n3+n2+13n−2=O(n3).
+
+
+==== Example ====
+Let us calculate the decomposition of
+
+A=[12−5146167−68−424−41].
+First, we need to find a reflection that transforms the first column of matrix A, vector 𝐚1=[126−4]𝖳, into ‖𝐚1‖𝐞1=[α00]𝖳.
+Now,
+
+𝐮=𝐱−α𝐞1,
+and
+
+𝐯=𝐮‖𝐮‖.
+Here,
+
+α=14 and 𝐱=𝐚1=[126−4]𝖳
+Therefore
+
+𝐮=[−26−4]𝖳=2[−13−2]𝖳 and 𝐯=114[−13−2]𝖳, and then
+Q1=I−21414[−13−2][−13−2]=I−17[1−32−39−62−64]=[6/73/7−2/73/7−2/76/7−2/76/73/7].
+Now observe:
+
+Q1A=[1421−140−49−140168−77],
+so we already have almost a triangular matrix. We only need to zero the (3, 2) entry.
+Take the (1, 1) minor, and then apply the process again to
+
+A′=M11=[−49−14168−77].
+By the same method as above, we obtain the matrix of the Householder transformation
+
+Q2=[1000−7/2524/25024/257/25]
+after performing a direct sum with 1 to make sure the next step in the process works properly.
+Now, we find
+
+Q=Q1𝖳Q2𝖳=[6/7−69/17558/1753/7158/175−6/175−2/76/3533/35].
+Or, to four decimal digits,
+
+Q=Q1𝖳Q2𝖳=[0.8571−0.39430.33140.42860.9029−0.0343−0.28570.17140.9429]R=Q2Q1A=Q𝖳A=[1421−140175−7000−35].
+The matrix Q is orthogonal and R is upper triangular, so A = QR is the required QR decomposition.
+
+
+==== Advantages and disadvantages ====
+The use of Householder transformations is inherently the most simple of the numerically stable QR decomposition algorithms due to the use of reflections as the mechanism for producing zeroes in the R matrix. However, the Householder reflection algorithm is bandwidth heavy and difficult to parallelize, as every reflection that produces a new zero element changes the entirety of both Q and R matrices.
+
+
+==== Parallel implementation of Householder QR ====
+The Householder QR method can be implemented in parallel with algorithms such as the TSQR algorithm (which stands for Tall Skinny QR). This algorithm can be applied in the case when the matrix A has m >> n.
+This algorithm uses a binary reduction tree to compute local householder QR decomposition at each node in the forward pass, and re-constitute the Q matrix in the backward pass. The binary tree structure aims at decreasing the amount of communication between processor to increase performance.
+
+
+=== Using Givens rotations ===
+QR decompositions can also be computed with a series of Givens rotations. Each rotation zeroes an element in the subdiagonal of the matrix, forming the R matrix.  The concatenation of all the Givens rotations forms the orthogonal Q matrix.
+In practice, Givens rotations are not actually performed by building a whole matrix and doing a matrix multiplication.  A Givens rotation procedure is used instead which does the equivalent of the sparse Givens matrix multiplication, without the extra work of handling the sparse elements. The Givens rotation procedure is useful in situations where only relatively few off-diagonal elements need to be zeroed, and is more easily parallelized than Householder transformations.
+
+
+==== Example ====
+Let us calculate the decomposition of
+
+A=[12−5146167−68−424−41].
+First, we need to form a rotation matrix that will zero the lowermost left element, a31=−4.  We form this matrix using the Givens rotation method, and call the matrix G1.  We will first rotate the vector [12−4], to point along the X axis.  This vector has an angle θ=arctan⁡(−(−4)12).  We create the orthogonal Givens rotation matrix, G1:
+
+G1=[cos⁡(θ)0−sin⁡(θ)010sin⁡(θ)0cos⁡(θ)]≈[0.948680−0.316220100.3162200.94868]
+And the result of G1A now has a zero in the a31 element.
+
+G1A≈[12.64911−55.9723116.760076167−6806.64078−37.6311]
+We can similarly form Givens matrices G2 and G3, which will zero the sub-diagonal elements a21 and a32, forming a triangular matrix R.  The orthogonal matrix Q𝖳 is formed from the product of all the Givens matrices Q𝖳=G3G2G1.  Thus, we have G3G2G1A=Q𝖳A=R, and the QR decomposition is A=QR.
+
+
+==== Advantages and disadvantages ====
+The QR decomposition via Givens rotations is the most involved to implement, as the ordering of the rows required to fully exploit the algorithm is not trivial to determine. However, it has a significant advantage in that each new zero element aij affects only the row with the element to be zeroed (i) and a row above (j). This makes the Givens rotation algorithm more bandwidth efficient and parallelizable than the Householder reflection technique.
+
+
+=== Using fast matrix multiplication ===
+It is possible to compute the QR decomposition in a fast way with the use of fast matrix multiplication algorithms in the time O(nω) for 2.37≤ω<3.
+
+
+== Connection to a determinant or a product of eigenvalues ==
+We can use QR decomposition to find the determinant of a square matrix. Suppose a matrix is decomposed as A=QR. Then we have
+det⁡A=det⁡Qdet⁡R.
+Q can be chosen such that det⁡Q=1. Thus,
+det⁡A=det⁡R=∏irii
+where the rii are the entries on the diagonal of R. Furthermore, because the determinant equals the product of the eigenvalues, we have
+∏irii=∏iλi
+where the λi are eigenvalues of A.
+We can extend the above properties to a non-square complex matrix A by introducing the definition of QR decomposition for non-square complex matrices and replacing eigenvalues with singular values.
+Start with a QR decomposition for a non-square matrix A:
+
+A=Q[R0],Q†Q=I
+where 0 denotes the zero matrix and Q is a unitary matrix.
+From the properties of the singular value decomposition (SVD) and the determinant of a matrix, we have
+
+|∏irii|=∏iσi,
+where the σi are the singular values of A.
+Note that the singular values of A and R are identical, although their complex eigenvalues may be different. However, if A is square, then
+
+∏iσi=|∏iλi|.
+It follows that the QR decomposition can be used to efficiently calculate the product of the eigenvalues or singular values of a matrix.
+
+
+== Column pivoting ==
+Pivoted QR differs from ordinary Gram-Schmidt in that it takes the largest remaining column at the beginning of each new step—column pivoting— and thus introduces a permutation matrix P:
+
+AP=QR⟺A=QRP𝖳
+Column pivoting is useful when A is (nearly) rank deficient, or is suspected of being so. It can also improve numerical accuracy. P is usually chosen so that the diagonal elements of R are non-increasing: |r11|≥|r22|≥⋯≥|rnn|. This can be used to find the (numerical) rank of A at lower computational cost than a singular value decomposition, forming the basis of so-called rank-revealing QR algorithms.
+
+
+== Using for solution to linear inverse problems ==
+Compared to the direct matrix inverse, inverse solutions using QR decomposition are more numerically stable as evidenced by their reduced condition numbers.
+To solve the underdetermined (m<n) linear problem A𝐱=𝐛 where the matrix A has dimensions m×n and rank m, first find the QR factorization of the transpose of A: A𝖳=QR, where Q is an orthogonal matrix (i.e. Q𝖳=Q−1), and R has a special form: R=[R10]. Here R1 is a square m×m right triangular matrix, and the zero matrix has dimension (n−m)×m. After some algebra, it can be shown that a solution to the inverse problem can be expressed as: 𝐱=Q[(R1𝖳)−1𝐛0] where one may either find R1−1 by Gaussian elimination or compute (R1𝖳)−1𝐛 directly by forward substitution. The latter technique enjoys greater numerical accuracy and lower computations.
+To find a solution 𝐱̂ to the overdetermined (m≥n) problem A𝐱=𝐛 which minimizes the norm ‖A𝐱̂−𝐛‖, first find the QR factorization of A: A=QR. The solution can then be expressed as 𝐱̂=R1−1(Q1𝖳𝐛), where Q1 is an m×n matrix containing the first n columns of the full orthonormal basis Q and where R1 is as before. Equivalent to the underdetermined case, back substitution can be used to quickly and accurately find this 𝐱̂ without explicitly inverting R1. (Q1 and R1 are often provided by numerical libraries as an "economic" QR decomposition.)
+
+
+== Generalizations ==
+Iwasawa decomposition generalizes QR decomposition to semi-simple Lie groups.

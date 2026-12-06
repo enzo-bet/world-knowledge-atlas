@@ -1,0 +1,182 @@
+In mathematics, the Cauchy–Riemann equations are two partial differential equations that characterize differentiability of complex functions. The equations are 
+
+and
+
+where u(x, y) and v(x, y) are real bivariate differentiable functions. Typically, u and v are the real and imaginary parts, respectively, of a complex-valued function
+f(z)=f(x+iy)=u(x,y)+iv(x,y)
+of a complex variable z = x + iy.
+If f is complex-differentiable at a complex point z = x + iy, then the partial derivatives of u and v exist and satisfy the Cauchy–Riemann equations at that point. Conversely, if the functions u and v are (real) differentiable at z and satisfy the Cauchy-Riemann equations there, then f is complex-differentiable at z.
+In this way, the Cauchy-Riemann equations are closely related to differentiability, which is in turn closely related to analyticity. These close relationships are the starting point of complex analysis.
+
+
+== History ==
+
+The Cauchy–Riemann equations first appeared in the work of Jean le Rond d'Alembert. Later, Leonhard Euler connected this system to the analytic functions. Augustin-Louis Cauchy then used these equations to construct his theory of functions. Bernhard Riemann's dissertation on the theory of functions appeared in 1851.
+
+
+== Simple example ==
+Suppose that z=x+iy. The complex-valued function f(z)=z2 is differentiable at any point z in the complex plane. 
+f(z)=(x+iy)2=x2−y2+2ixy
+The real part u(x,y) and the imaginary part v(x,y) are
+u(x,y)=x2−y2v(x,y)=2xy
+and their partial derivatives are
+ux=2x;uy=−2y;vx=2y;vy=2x
+We see that indeed the Cauchy–Riemann equations are satisfied, ux=vy and uy=−vx.
+
+
+== Interpretation and reformulation ==
+The Cauchy-Riemann equations are one way of looking at the condition for a function to be differentiable in the sense of complex analysis: in other words, they encapsulate the notion of function of a complex variable by means of conventional differential calculus. In the theory there are several other major ways of looking at this notion, and the translation of the condition into other language is often needed.
+
+
+=== Conformal mappings ===
+
+First, the Cauchy–Riemann equations may be written in complex form
+
+In this form, the equations correspond structurally to the condition that the Jacobian matrix is of the form
+(a−bba),
+where a=∂u/∂x=∂v/∂y and b=∂v/∂x=−∂u/∂y. A matrix of this form is the matrix representation of a complex number. Geometrically, such a matrix is always the composition of a rotation with a scaling, and in particular preserves angles. The Jacobian of a function f(z) takes infinitesimal line segments at the intersection of two curves in z and rotates them to the corresponding segments in f(z). Consequently, a function satisfying the Cauchy–Riemann equations, with a nonzero derivative, preserves the angle between curves in the plane. That is, the Cauchy–Riemann equations are the conditions for a function to be conformal.
+Moreover, because the composition of a conformal transformation with another conformal transformation is also conformal, the composition of a solution of the Cauchy–Riemann equations with a conformal map must itself solve the Cauchy–Riemann equations. Thus the Cauchy–Riemann equations are conformally invariant.
+
+
+=== Complex differentiability ===
+Let
+f(z)=u(z)+i⋅v(z)
+where u and v are real-valued functions, be a complex-valued function of a complex variable z=x+iy where x and y are real variables. f(z)=f(x+iy)=f(x,y) so the function can also be regarded as a function of real variables x and y. Then, the complex-derivative of f at a point z0=x0+iy0 is defined by
+f′(z0)=limh→0h∈ℂf(z0+h)−f(z0)h
+provided this limit exists (that is, the limit exists along every path approaching z0, and does not depend on the chosen path).
+A fundamental result of complex analysis is that f is complex differentiable at z0 (that is, it has a complex-derivative), if and only if the bivariate real functions u(x+iy) and v(x+iy) are differentiable at (x0,y0), and satisfy the Cauchy–Riemann equations at this point.
+In fact, if the complex derivative exists at z0, then it may be computed by taking the limit at z0 along the real axis and the imaginary axis, and the two limits must be equal. Along the real axis, the limit is 
+limh→0h∈ℝf(z0+h)−f(z0)h=∂f∂x|z0
+and along the imaginary axis, the limit is
+limh→0h∈ℝf(z0+ih)−f(z0)ih=1i∂f∂y|z0.
+So, the equality of the derivatives implies 
+i∂f∂x|z0=∂f∂y|z0
+which is the complex form of Cauchy–Riemann equations (2) at z0.
+(Note that if f is complex differentiable at z0, it is also real differentiable and the Jacobian of f at z0 is the complex scalar f′(z0), regarded as a real-linear map of ℂ, since the limit |f(z)−f(z0)−f′(z0)(z−z0)|/|z−z0|→0 as z→z0.)
+Conversely, if f is differentiable at z0 (in the real sense) and satisfies the Cauchy-Riemann equations there, then it is complex-differentiable at this point. Assume that f as a function of two real variables x and y is differentiable at z0 (real differentiable). This is equivalent to the existence of the following linear approximation Δf(z0)=f(z0+Δz)−f(z0)=fxΔx+fyΔy+η(Δz)where fx=∂f∂x|z0, fy=∂f∂y|z0, z = x + iy, and η(Δz)/|Δz|→0 as Δz → 0. 
+Since Δz+Δz¯=2Δx and Δz−Δz¯=2iΔy, the above can be re-written as
+Δf(z0)=fx−ify2Δz+fx+ify2Δz¯+η(Δz)ΔfΔz=fx−ify2+fx+ify2⋅Δz¯Δz+η(Δz)Δz,(Δz≠0).  
+Now, if Δz is real, Δz¯/Δz=1, while if it is imaginary, then Δz¯/Δz=−1. Therefore, the second term is independent of the path of the limit Δz→0 when (and only when) it vanishes identically: fx+ify=0, which is precisely the Cauchy–Riemann equations in the complex form. This proof also shows that, in that case,
+dfdz|z0=limΔz→0ΔfΔz=fx−ify2.
+Note that the hypothesis of real differentiability at the point z0 is essential and cannot be dispensed with. For example, the function f(x,y)=|xy|, regarded as a complex function with imaginary part identically zero, has both partial derivatives at (x0,y0)=(0,0), and it moreover satisfies the Cauchy–Riemann equations at that point, but it is not differentiable in the sense of real functions (of several variables), and so the first condition, that of real differentiability, is not met. Therefore, this function is not complex differentiable.
+Some sources state a sufficient condition for the complex differentiability at a point z0 as, in addition to the Cauchy–Riemann equations, the partial derivatives of u and v be continuous at the point because this continuity condition ensures the existence of the aforementioned linear approximation. Note that it is not a necessary condition for the complex differentiability. For example, the function f(z)=z2ei/|z| is complex differentiable at 0, but its real and imaginary parts have discontinuous partial derivatives there. Since complex differentiability is usually considered in an open set, where it in fact implies continuity of all partial derivatives (see below), this distinction is often elided in the literature.
+
+
+=== Independence of the complex conjugate ===
+The above proof suggests another interpretation of the Cauchy–Riemann equations. The complex conjugate of z, denoted z¯, is defined by
+x+iy‾:=x−iy
+for real variables x and y. Defining the two Wirtinger derivatives as∂∂z=12(∂∂x−i∂∂y),∂∂z¯=12(∂∂x+i∂∂y),
+the Cauchy–Riemann equations can then be written as a single equation
+∂f∂z¯=0,
+and the complex derivative of f in that case is dfdz=∂f∂z. In this form, the Cauchy–Riemann equations can be interpreted as the statement that a complex function f of a complex variable z is independent of the variable z¯. As such, we can view analytic functions as true functions of one complex variable (z) instead of complex functions of two real variables (x and y).
+
+
+=== Physical interpretation ===
+
+A standard physical interpretation of the Cauchy–Riemann equations going back to Riemann's work on function theory is that u represents a velocity potential of an incompressible steady fluid flow in the plane, and v is its stream function. Suppose that the pair of (twice continuously differentiable) functions u and v satisfies the Cauchy–Riemann equations. We will take u to be a velocity potential, meaning that we imagine a flow of fluid in the plane such that the velocity vector of the fluid at each point of the plane is equal to the gradient of u, defined by
+∇u=∂u∂x𝐢+∂u∂y𝐣.
+By differentiating the Cauchy–Riemann equations for the functions u and v, with the symmetry of second derivatives, one shows that u solves Laplace's equation:
+∂2u∂x2+∂2u∂y2=0.
+That is, u is a harmonic function. This means that the divergence of the gradient is zero, and so the fluid is incompressible.
+The function v also satisfies the Laplace equation, by a similar analysis. 
+In vector form, the Cauchy–Riemann equations read
+∇v=R∇u
+where R is the rotation through 90 degrees counterclockwise:
+
+R=R(90∘)=[0−110].
+Thus the Cauchy–Riemann equations imply that ∇u and ∇v have the same magnitude, and their dot product is zero:
+∇u⋅∇v=0.
+Geometrically, the direction of the maximum slope of u and that of v are orthogonal to each other. This implies that the gradient of u must point along the v=const curves; so these are the streamlines of the flow. The u=const curves are the equipotential curves of the flow.
+A holomorphic function can therefore be visualized by plotting the two families of level curves u=const and v=const. Near points where the gradient of u (or, equivalently, v) is not zero, these families form an orthogonal family of curves. At the points where ∇u=0, the stationary points of the flow, the equipotential curves of u=const intersect. The streamlines also intersect at the same point, bisecting the angles formed by the equipotential curves.
+
+
+=== Harmonic vector field ===
+Another interpretation of the Cauchy–Riemann equations can be found in Pólya & Szegő. Suppose that u and v satisfy the Cauchy–Riemann equations in an open subset of R2, and consider the vector field
+f¯=[u−v]
+regarded as a (real) two-component vector. Then the second Cauchy–Riemann equation (1b) asserts that f¯ is irrotational (its curl is 0):
+∂(−v)∂x−∂u∂y=0.
+The first Cauchy–Riemann equation (1a) asserts that the vector field is solenoidal (or divergence-free):
+∂u∂x+∂(−v)∂y=0.
+Owing respectively to Green's theorem and the divergence theorem, such a field is necessarily a conservative one on any simply-connected domain, and it is free from sources or sinks, having net flux equal to zero through any open domain without holes. (These two observations combine as real and imaginary parts in Cauchy's integral theorem.) In fluid dynamics, such a vector field is a potential flow. In magnetostatics, such vector fields model static magnetic fields on a region of the plane containing no current. In electrostatics, they model static electric fields in a region of the plane containing no electric charge.
+This interpretation can equivalently be restated in the language of differential forms. The pair u and v satisfy the Cauchy–Riemann equations if and only if the one-form vdx+udy is both closed and coclosed (a harmonic differential form).
+
+
+=== Preservation of complex structure ===
+Another formulation of the Cauchy–Riemann equations involves the complex structure in the plane, given by
+J=[0−110].
+This is a complex structure in the sense that the square of J is the negative of the 2×2 identity matrix: J2=−I. As above, if u(x,y) and v(x,y) are two functions in the plane, put
+f(x,y)=[u(x,y)v(x,y)].
+The Jacobian matrix of f is the matrix of partial derivatives
+Df(x,y)=[∂u∂x∂u∂y∂v∂x∂v∂y]
+Then the pair of functions u, v satisfies the Cauchy–Riemann equations if and only if the 2×2 matrix Df commutes with J.
+This interpretation is useful in symplectic geometry, where it is the starting point for the study of pseudoholomorphic curves.
+
+
+=== Other representations ===
+Other representations of the Cauchy–Riemann equations occasionally arise in other coordinate systems. If (1a) and (1b) hold for a differentiable pair of functions u and v, then so do
+∂u∂n=∂v∂s,∂v∂n=−∂u∂s
+for any coordinate system (n(x, y), s(x, y)) such that the pair (∇n,∇s) is orthonormal and positively oriented. As a consequence, in particular, in the system of coordinates given by the polar representation z=reiθ, the equations then take the form
+∂u∂r=1r∂v∂θ,∂v∂r=−1r∂u∂θ.
+Combining these into one equation for f gives
+∂f∂r=1ir∂f∂θ.
+The inhomogeneous Cauchy–Riemann equations consist of the two equations for a pair of unknown functions u(x, y) and v(x, y) of two real variables
+∂u∂x−∂v∂y=α(x,y)∂u∂y+∂v∂x=β(x,y)
+for some given functions α(x, y) and β(x, y) defined in an open subset of R2. These equations are usually combined into a single equation
+∂f∂z¯=φ(z,z¯)
+where f = u + iv and 𝜑 = (α + iβ)/2.
+If 𝜑 is Ck, then the inhomogeneous equation is explicitly solvable in any bounded domain D, provided 𝜑 is continuous on the closure of D. Indeed, by the Cauchy integral formula,
+f(ζ,ζ¯)=12πi∬Dφ(z,z¯)dz∧dz¯z−ζ
+for all ζ ∈ D.
+
+
+== Generalizations ==
+
+
+=== Goursat's theorem and its generalizations ===
+
+Suppose that f = u + iv is a complex-valued function which is differentiable as a function f:ℝ2→ℝ2. Then Goursat's theorem asserts that f is analytic in an open complex domain Ω if and only if it satisfies the Cauchy–Riemann equation in the domain. In particular, continuous differentiability of f need not be assumed.
+The hypotheses of Goursat's theorem can be weakened significantly. If f = u + iv is continuous in an open set Ω and the partial derivatives of f with respect to x and y exist in Ω, and satisfy the Cauchy–Riemann equations throughout Ω, then f is holomorphic (and thus analytic). This result is the Looman–Menchoff theorem.
+The hypothesis that f obey the Cauchy–Riemann equations throughout the domain Ω is essential. It is possible to construct a continuous function satisfying the Cauchy–Riemann equations at a point, but which is not analytic at the point (e.g., f(z) = z5/|z|4). Similarly, some additional assumption is needed besides the Cauchy–Riemann equations (such as continuity), as the following example illustrates
+f(z)={exp⁡(−z−4)if z≠00if z=0
+which satisfies the Cauchy–Riemann equations everywhere, but fails to be continuous at z = 0.
+Nevertheless, if a function satisfies the Cauchy–Riemann equations in an open set in a weak sense, then the function is analytic. More precisely:
+
+If f is locally integrable in an open domain Ω⊆ℂ, and satisfies the Cauchy–Riemann equations weakly, then f agrees almost everywhere with an analytic function on Ω.
+This is in fact a special case of a more general result on the regularity of solutions of hypoelliptic partial differential equations.
+
+
+=== Several variables ===
+There are Cauchy–Riemann equations, appropriately generalized, in the theory of several complex variables. They form a significant overdetermined system of PDEs. This is done using a straightforward generalization of the Wirtinger derivative, where the function in question is required to have the (partial) Wirtinger derivative with respect to each complex variable vanish.
+
+
+=== Complex differential forms ===
+As often formulated, the d-bar operator
+∂¯
+annihilates holomorphic functions. This generalizes most directly the formulation
+∂f∂z¯=0,
+where
+∂f∂z¯=12(∂f∂x+i∂f∂y).
+
+
+=== Bäcklund transform ===
+Viewed as conjugate harmonic functions, the Cauchy–Riemann equations are a simple example of a Bäcklund transform. More complicated, generally non-linear Bäcklund transforms, such as in the sine-Gordon equation, are of great interest in the theory of solitons and integrable systems.
+
+
+=== Definition in Clifford algebra ===
+In the Clifford algebra Cℓ(2), the complex number z=x+iy is represented as z≡x+Jy where J≡σ1σ2, (σ12=σ22=1, σ1σ2+σ2σ1=0, so J2=−1). The Dirac operator in this Clifford algebra is defined as ∇≡σ1∂x+σ2∂y. The function f=u+Jv is considered analytic if and only if ∇f=0, which can be calculated in the following way:
+0=∇f=(σ1∂x+σ2∂y)(u+σ1σ2v)=σ1∂xu+σ1σ1σ2⏟=σ2∂xv+σ2∂yu+σ2σ1σ2⏟=−σ1∂yv=0
+Grouping by σ1 and σ2:
+∇f=σ1(∂xu−∂yv)+σ2(∂xv+∂yu)=0⇔{∂xu−∂yv=0∂xv+∂yu=0
+Hence, in traditional notation:
+{∂u∂x=∂v∂y∂u∂y=−∂v∂x
+
+
+=== Conformal mappings in higher dimensions ===
+Let Ω be an open set in the Euclidean space ℝn. The equation for an orientation-preserving mapping f:Ω→ℝn to be a conformal mapping (that is, angle-preserving) is that
+Df𝖳Df=(det⁡(Df))2/nI
+where Df is the Jacobian matrix, with transpose Df𝖳, and I denotes the identity matrix. For n = 2, this system is equivalent to the standard Cauchy–Riemann equations of complex variables, and the solutions are holomorphic functions. In dimension n > 2, this is still sometimes called the Cauchy–Riemann system, and Liouville's theorem implies, under suitable smoothness assumptions, that any such mapping is a Möbius transformation.
+
+
+=== Lie pseudogroups ===
+
+One might seek to generalize the Cauchy-Riemann equations instead by asking more generally when are the solutions of a system of PDEs closed under composition. The theory of Lie Pseudogroups addresses these kinds of questions.

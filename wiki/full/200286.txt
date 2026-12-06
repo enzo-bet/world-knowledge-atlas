@@ -1,0 +1,265 @@
+The kinetic theory of gases is a simple classical model of the thermodynamic behavior of gases. Its introduction allowed many principal concepts of thermodynamics to be established. It treats a gas as composed of numerous particles, too small to be seen with a microscope, in constant, random motion. These particles are now known to be the atoms or molecules of the gas. The kinetic theory of gases uses their collisions with each other and with the walls of their container to explain the relationship between the macroscopic properties of gases, such as volume, pressure, and temperature, as well as transport properties such as viscosity, thermal conductivity and mass diffusivity.
+The basic version of the model describes an ideal gas. It treats the collisions as perfectly elastic and as the only interaction between the particles, which are additionally assumed to be much smaller than their average distance apart.
+Due to the time reversibility of microscopic dynamics (microscopic reversibility), the kinetic theory is also connected to the principle of detailed balance, in terms of the fluctuation-dissipation theorem (for Brownian motion) and the Onsager reciprocal relations.
+The theory was historically significant as the first explicit exercise of the ideas of statistical mechanics and it forms the theoretical foundation for rarefied gas dynamics.
+
+
+== History ==
+
+
+=== Kinetic theory of matter ===
+
+
+==== Antiquity ====
+In about 50 BC, the Roman philosopher Lucretius proposed that apparently static macroscopic bodies were composed on a small scale of rapidly moving atoms all bouncing off each other. This Epicurean atomistic point of view was rarely considered in the subsequent centuries, when Aristotelian ideas were dominant.
+
+
+==== Modern era ====
+
+
+===== "Heat is motion" =====
+
+One of the first and boldest statements on the relationship between motion of particles and heat was by the English philosopher Francis Bacon in 1620. "It must not be thought that heat generates motion, or motion heat (though in some respects this be true), but that the very essence of heat ... is motion and nothing else." "not a ... motion of the whole, but of the small particles of the body." In 1623, in The Assayer, Galileo Galilei, in turn, argued that heat, pressure, smell and other phenomena perceived by our senses are apparent properties only, caused by the movement of particles, which is a real phenomenon.
+
+In 1665, in Micrographia, the English polymath Robert Hooke repeated Bacon's assertion, and in 1675, his colleague, Anglo-Irish scientist Robert Boyle noted that a hammer's "impulse" is transformed into the motion of a nail's constituent particles, and that this type of motion is what heat consists of. Boyle also believed that all macroscopic properties, including color, taste and elasticity, are caused by and ultimately consist of nothing but the arrangement and motion of indivisible particles of matter. In a lecture of 1681, Hooke asserted a direct relationship between the temperature of an object and the speed of its internal particles. "Heat ... is nothing but the internal Motion of the Particles of [a] Body; and the hotter a Body is, the more violently are the Particles moved." In a manuscript published 1720, the English philosopher John Locke made a very similar statement: "What in our sensation is heat, in the object is nothing but motion." Locke too talked about the motion of the internal particles of the object, which he referred to as its "insensible parts".
+In his 1744 paper Meditations on the Cause of Heat and Cold, Russian polymath Mikhail Lomonosov made a relatable appeal to everyday experience to gain acceptance of the microscopic and kinetic nature of matter and heat:Movement should not be denied based on the fact it is not seen. Who would deny that the leaves of trees move when rustled by a wind, despite it being unobservable from large distances? Just as in this case motion remains hidden due to perspective, it remains hidden in warm bodies due to the extremely small sizes of the moving particles. In both cases, the viewing angle is so small that neither the object nor their movement can be seen.Lomonosov also insisted that movement of particles is necessary for the processes of dissolution, extraction and diffusion, providing as examples the dissolution and diffusion of salts by the action of water particles on the “molecules of salt”, the dissolution of metals in mercury, and the extraction of plant pigments by alcohol.
+Also the transfer of heat was explained by the motion of particles. Around 1760, Scottish physicist and chemist Joseph Black wrote: "Many have supposed that heat is a tremulous ... motion of the particles of matter, which ... motion they imagined to be communicated from one body to another."
+
+
+=== Kinetic theory of gases ===
+
+In 1738 Daniel Bernoulli published Hydrodynamica, which laid the basis for the kinetic theory of gases. In this work, Bernoulli posited the argument, that gases consist of great numbers of molecules moving in all directions, that their impact on a surface causes the pressure of the gas, and that their average kinetic energy determines the temperature of the gas. The theory was not immediately accepted, in part because conservation of energy had not yet been established, and it was not obvious to physicists how the collisions between molecules could be perfectly elastic.
+Pioneers of the kinetic theory, whose work was also largely neglected by their contemporaries, were Mikhail Lomonosov (1747), Georges-Louis Le Sage (ca. 1780, published 1818), John Herapath (1816) and John James Waterston (1843), which connected their research with the development of mechanical explanations of gravitation.
+In 1856 August Krönig created a simple gas-kinetic model, which only considered the translational motion of the particles. In 1857 Rudolf Clausius developed a similar, but more sophisticated version of the theory, which included translational and, contrary to Krönig, also rotational and vibrational molecular motions. In this same work he introduced the concept of mean free path of a particle. In 1859, after reading a paper about the diffusion of molecules by Clausius, Scottish physicist James Clerk Maxwell formulated the Maxwell distribution of molecular velocities, which gave the proportion of molecules having a certain velocity in a specific range. This was the first-ever statistical law in physics. Maxwell also gave the first mechanical argument that molecular collisions entail an equalization of temperatures and hence a tendency towards equilibrium. In his 1873 thirteen page article 'Molecules', Maxwell states: "we are told that an 'atom' is a material point, invested and surrounded by 'potential forces' and that when 'flying molecules' strike against a solid body in constant succession it causes what is called pressure of air and other gases."
+In 1871, Ludwig Boltzmann generalized Maxwell's achievement and formulated the Maxwell–Boltzmann distribution. The logarithmic connection between entropy and probability was also first stated by Boltzmann.
+At the beginning of the 20th century, atoms were considered by many physicists to be purely hypothetical constructs, rather than real objects. An important turning point was Albert Einstein's (1905) and Marian Smoluchowski's (1906) papers on Brownian motion, which succeeded in making certain accurate quantitative predictions based on the kinetic theory.
+Following the development of the Boltzmann equation, a       framework for its use in developing transport equations was developed independently by David Enskog and Sydney Chapman in   1917 and 1916. The framework provided a route to prediction of the transport properties of dilute gases, and became known as Chapman–Enskog theory. The framework was gradually expanded throughout the following century, eventually becoming a route to prediction of transport properties in real, dense gases.
+
+
+== Assumptions ==
+The application of kinetic theory to ideal gases makes the following assumptions:
+
+The gas consists of very small particles. This smallness of their size is such that the sum of the volume of the individual gas molecules is negligible compared to the volume of the container of the gas. This is equivalent to stating that the average distance separating the gas particles is large compared to their size, and that the elapsed time during a collision between particles and the container's wall is negligible when compared to the time between successive collisions.
+The number of particles is so large that a statistical treatment of the problem is well justified. This assumption is sometimes referred to as the thermodynamic limit.
+The rapidly moving particles constantly collide among themselves and with the walls of the container, and all these collisions are perfectly elastic.
+Interactions (i.e. collisions) between particles are strictly binary and uncorrelated, meaning that there are no three-body (or higher) interactions, and the particles have no memory.
+Except during collisions, the interactions among molecules are negligible. They exert no other forces on one another.
+Thus, the dynamics of particle motion can be treated classically, and the equations of motion are time-reversible.
+As a simplifying assumption, the particles are usually assumed to have the same mass as one another; however, the theory can be generalized to a mass distribution, with each mass type contributing to the gas properties independently of one another in agreement with Dalton's law of partial pressures. Many of the model's predictions are the same whether or not collisions between particles are included, so they are often neglected as a simplifying assumption in derivations (see below).
+More modern developments, such as the revised Enskog theory and the extended Bhatnagar–Gross–Krook model, relax one or more of the above assumptions. These can accurately describe the properties of dense gases, and gases with internal degrees of freedom, because they include the volume of the particles as well as contributions from intermolecular and intramolecular forces as well as quantized molecular rotations, quantum rotational-vibrational symmetry effects, and electronic excitation. While theories relaxing the assumptions that the gas particles occupy negligible volume and that collisions are strictly elastic have been successful, it has been shown that relaxing the requirement of interactions being binary and uncorrelated will eventually lead to divergent results.
+
+
+== Equilibrium properties ==
+
+
+=== Pressure and kinetic energy ===
+In the kinetic theory of gases, the pressure is assumed to be equal to the force (per unit area) exerted by the individual gas atoms or molecules hitting and rebounding from the gas container's surface.
+Consider a gas particle traveling at velocity, vi, along the î-direction in an enclosed volume with characteristic length, Li, cross-sectional area, Ai, and volume, V=AiLi. The gas particle encounters a boundary after characteristic time
+t=Li/vi.
+The momentum of the gas particle can then be described as
+pi=mvi=mLi/t.
+We combine the above with Newton's second law, which states that the force experienced by a particle is related to the time rate of change of its momentum, such that
+Fi=dpidt=mLit2=mvi2Li.
+Now consider a large number, N, of gas particles with random orientation in a three-dimensional volume. Because the orientation is random, the average particle speed, v, in every direction is identical
+vx2=vy2=vz2.
+Further, assume that the volume is symmetrical about its three dimensions, î,ĵ,k̂, such that
+V=Vi=Vj=Vk,F=Fi=Fj=Fk,Ai=Aj=Ak.
+The total surface area on which the gas particles act is therefore
+A=3Ai.
+The pressure exerted by the collisions of the N gas particles with the surface can then be found by adding the force contribution of every particle and dividing by the interior surface area of the volume,
+P=NF‾A=NLFV
+⇒PV=NLF=N3mv2.
+The total translational kinetic energy Kt of the gas is defined as
+Kt=N2mv2,
+providing the result
+PV=23Kt.
+This is an important, non-trivial result of the kinetic theory because it relates pressure, a macroscopic property, to the translational kinetic energy of the molecules, which is a microscopic property.
+The mass density of a gas ρ is expressed through the total mass of gas particles and through volume of this gas: ρ=NmV. Taking this into account, the pressure is equal to
+P=ρv23.
+Relativistic expression for this formula is 
+P=2ρc23((1−v2‾/c2)−1/2−1),
+where c is speed of light. In the limit of small speeds, the expression becomes P≈ρv2‾/3.
+
+
+=== Temperature and kinetic energy ===
+Rewriting the above result for the pressure as PV=13Nmv2, we may combine it with the ideal gas law
+
+where kB is the Boltzmann constant and T is the absolute temperature defined by the ideal gas law, to obtain
+kBT=13mv2,
+which leads to a simplified expression of the average translational kinetic energy per molecule,
+12mv2=32kBT.
+The translational kinetic energy of the system is N times that of a molecule, namely Kt=12Nmv2. The temperature, T is related to the translational kinetic energy by the description above, resulting in
+
+which becomes
+
+Equation (3) is one important result of the kinetic theory:
+The average molecular kinetic energy is proportional to the ideal gas law's absolute temperature.
+From equations (1) and (3), we have
+
+Thus, the product of pressure and volume per mole is proportional to the average
+translational molecular kinetic energy.
+Equations (1) and (4) are called the "classical results", which could also be derived from statistical mechanics;
+for more details, see:
+The equipartition theorem requires that kinetic energy is partitioned equally between all kinetic degrees of freedom, D. A monatomic gas is axially symmetric about each spatial axis, so that D = 3 comprising translational motion along each axis. A diatomic gas is axially symmetric about only one axis, so that D = 5, comprising translational motion along three axes and rotational motion along two axes. A polyatomic gas, like water, is not radially symmetric about any axis, resulting in D = 6, comprising 3 translational and 3 rotational degrees of freedom.
+Because the equipartition theorem requires that kinetic energy is partitioned equally, the total kinetic energy is
+K=DKt=D2Nmv2.
+Thus, the energy added to the system per gas particle kinetic degree of freedom is
+KND=12kBT.
+Therefore, the kinetic energy per kelvin of one mole of monatomic ideal gas (D = 3) is
+K=D2kBNA=32R,
+where NA is the Avogadro constant, and R is the ideal gas constant.
+Thus, the ratio of the kinetic energy to the absolute temperature of an ideal monatomic gas can be calculated easily:
+
+per mole: 12.47 J/K
+per molecule: 20.7 yJ/K = 129 μeV/K
+At standard temperature (273.15 K), the kinetic energy can also be obtained:
+
+per mole: 3406 J
+per molecule: 5.65 zJ = 35.2 meV.
+At higher temperatures (typically thousands of kelvins), vibrational modes become active to provide additional degrees of freedom, creating a temperature-dependence on D and the total molecular energy. Quantum statistical mechanics is needed to accurately compute these contributions.
+
+
+=== Collisions with container wall ===
+For an ideal gas in equilibrium, the rate of collisions with the container wall and velocity distribution of particles hitting the container wall can be calculated based on naive kinetic theory, and the results can be used for analyzing effusive flow rates, which is useful in applications such as the gaseous diffusion method for isotope separation.
+Assume that in the container, the number density (number per unit volume) is n=N/V and that the particles obey Maxwell's velocity distribution:
+fMaxwell(vx,vy,vz)dvxdvydvz=(m2πkBT)3/2e−mv22kBTdvxdvydvz
+Then for a small area dA on the container wall, a particle with speed v at angle θ from the normal of the area dA, will collide with the area within time interval dt, if it is within the distance vdt from the area dA. Therefore, all the particles with speed v at angle θ from the normal that can reach area dA within time interval dt are contained in the tilted pipe with a height of vcos⁡(θ)dt and a volume of vcos⁡(θ)dAdt.
+The total number of particles that reach area dA within time interval dt also depends on the velocity distribution; All in all, it calculates to be:nvcos⁡(θ)dAdt×(m2πkBT)3/2e−mv22kBT(v2sin⁡(θ)dvdθdϕ).
+Integrating this over all appropriate velocities within the constraint v>0, 0<θ<π2, 0<ϕ<2π yields the number of atomic or molecular collisions with a wall of a container per unit area per unit time:
+Jcollision=∫0π/2cos⁡(θ)sin⁡(θ)dθ∫0πsin⁡(θ)dθ×nv¯=14nv¯=n48kBTπm.
+This quantity is also known as the "impingement rate" in vacuum physics. Note that to calculate the average speed v¯ of the Maxwell's velocity distribution, one has to integrate over v>0, 0<θ<π, 0<ϕ<2π.
+The momentum transfer to the container wall from particles hitting the area dA with speed v at angle θ from the normal, in time interval dt is:
+[2mvcos⁡(θ)]×nvcos⁡(θ)dAdt×(m2πkBT)3/2e−mv22kBT(v2sin⁡(θ)dvdθdϕ).
+Integrating this over all appropriate velocities within the constraint v>0, 0<θ<π2, 0<ϕ<2π yields the pressure (consistent with Ideal gas law):
+P=2∫0π/2cos2(θ)sin⁡(θ)dθ∫0πsin⁡(θ)dθ×nmvrms2=13nmvrms2=23n⟨Ekin⟩=nkBT
+If this small area A is punched to become a small hole, the effusive flow rate will be:
+Φeffusion=JcollisionA=nAkBT2πm.
+Combined with the ideal gas law, this yields
+Φeffusion=PA2πmkBT.
+The above expression is consistent with Graham's law.
+To calculate the velocity distribution of particles hitting this small area, we must take into account that all the particles with (v,θ,ϕ) that hit the area dA within the time interval dt are contained in the tilted pipe with a height of vcos⁡(θ)dt and a volume of vcos⁡(θ)dAdt; Therefore, compared to the Maxwell distribution, the velocity distribution will have an extra factor of vcos⁡θ:
+f(v,θ,ϕ)dvdθdϕ=λvcos⁡θ(m2πkT)3/2e−mv22kBT(v2sin⁡θdvdθdϕ)
+with the constraint v>0, 0<θ<π2, 0<ϕ<2π. The constant λ can be determined by the normalization condition ∫f(v,θ,ϕ)dvdθdϕ=1 to be 4/v¯, and overall:
+f(v,θ,ϕ)dvdθdϕ=12π(mkBT)2e−mv22kBT(v3sin⁡θcos⁡θdvdθdϕ);v>0,0<θ<π2,0<ϕ<2π
+
+
+=== Speed of molecules ===
+From the kinetic energy formula it can be shown that
+vp=2⋅kBTm,
+v¯=2πvp=8π⋅kBTm,
+vrms=32vp=3⋅kBTm,
+where v is in m/s, T is in kelvin, and m is the mass of one molecule of gas in kg. The most probable (or mode) speed vp is 81.6% of the root-mean-square speed vrms, and the mean (arithmetic mean, or average) speed v¯ is 92.1% of the rms speed (isotropic distribution of speeds).
+See:
+
+Average,
+Root-mean-square speed
+Arithmetic mean
+Mean
+Mode (statistics)
+
+
+=== Mean free path ===
+
+In kinetic theory of gases, the mean free path is the average distance traveled by a molecule, or a number of molecules per volume, before they make their first collision. Let σ be the collision cross section of one molecule colliding with another. As in the previous section, the number density n is defined as the number of molecules per (extensive) volume, or n=N/V. The collision cross section per volume or collision cross section density is nσ, and it is related to the mean free path ℓ byℓ=1nσ2
+Notice that the unit of the collision cross section per volume nσ is reciprocal of length.
+
+
+== Transport properties ==
+
+The kinetic theory of gases deals not only with gases in thermodynamic equilibrium, but also very importantly with gases not in thermodynamic equilibrium. This means using Kinetic Theory to consider what are known as "transport properties", such as viscosity, thermal conductivity, mass diffusivity and thermal diffusion.
+In its most basic form, kinetic gas theory is only applicable to dilute gases. The extension of kinetic gas theory to dense gas mixtures, Revised Enskog Theory, was developed in 1983–1987 by E. G. D. Cohen, J. M. Kincaid and M. Lòpez de Haro, building on work by H. van Beijeren and M. H. Ernst.
+
+
+=== Viscosity and kinetic momentum ===
+
+In books on elementary kinetic theory one can find results for dilute gas modeling that are used in many fields. Derivation of the kinetic model for shear viscosity usually starts by considering a Couette flow where two parallel plates are separated by a gas layer. The upper plate is moving at a constant velocity to the right due to a force F. The lower plate is stationary, and an equal and opposite force must therefore be acting on it to keep it at rest. The molecules in the gas layer have a forward velocity component u which increase uniformly with distance y above the lower plate. The non-equilibrium flow is superimposed on a Maxwell-Boltzmann equilibrium distribution of molecular motions.
+Inside a dilute gas in a Couette flow setup, let u0 be the forward velocity of the gas at a horizontal flat layer (labeled as y=0); u0 is along the horizontal direction. The number of molecules arriving at the area dA on one side of the gas layer, with speed v at angle θ from the normal, in time interval dt is
+nvcos⁡(θ)dAdt×(m2πkBT)3/2e−mv22kBT(v2sin⁡θdvdθdϕ)
+These molecules made their last collision at y=±ℓcos⁡θ, where ℓ is the mean free path. Each molecule will contribute a forward momentum of
+px±=m(u0±ℓcos⁡θdudy),
+where plus sign applies to molecules from above, and minus sign below. Note that the forward velocity gradient du/dy can be considered to be constant over a distance of mean free path.
+Integrating over all appropriate velocities within the constraint v>0, 0<θ<π2, 0<ϕ<2π yields the forward momentum transfer per unit time per unit area (also known as shear stress):
+τ±=14v¯n⋅m(u0±23ℓdudy)
+The net rate of momentum per unit area that is transported across the imaginary surface is thus
+τ=τ+−τ−=13v¯nm⋅ℓdudy
+Combining the above kinetic equation with Newton's law of viscosity
+τ=ηdudy
+gives the equation for shear viscosity, which is usually denoted η0 when it is a dilute gas:
+η0=13v¯nmℓ
+Combining this equation with the equation for mean free path gives
+η0=132mv¯σ
+Maxwell-Boltzmann distribution gives the average (equilibrium) molecular speed as
+v¯=2πvp=22πkBTm
+where vp is the most probable speed. We note that
+kBNA=RandM=mNA
+and insert the velocity in the viscosity equation above. This gives the well known equation  (with σ subsequently estimated below) for shear viscosity for dilute gases:
+η0=23π⋅mkBTσ=23π⋅MRTσNA
+and M is the molar mass. The equation above presupposes that the gas density is low (i.e. the pressure is low). This implies that the transport of momentum through the gas due to the translational motion of molecules is much larger than the transport due to momentum being transferred between molecules during collisions. The transfer of momentum between molecules is explicitly accounted for in Revised Enskog theory, which relaxes the requirement of a gas being dilute. The viscosity equation further presupposes that there is only one type of gas molecules, and that the gas molecules are perfect elastic and hard core particles of spherical shape. This assumption of elastic, hard core spherical molecules, like billiard balls, implies that the collision cross section of one molecule can be estimated by
+σ=π(2r)2=πd2
+The radius r is called collision cross section radius or kinetic radius, and the diameter d is called collision cross section diameter or kinetic diameter of a molecule in a monomolecular gas. There are no simple general relation between the collision cross section and the hard core size of the (fairly spherical) molecule. The relation depends on shape of the potential energy of the molecule. For a real spherical molecule (i.e. a noble gas atom or a reasonably spherical molecule) the interaction potential is more like the Lennard-Jones potential or Morse potential which have a negative part that attracts the other molecule from distances longer than the hard core radius. The radius for zero Lennard-Jones potential may then be used as a rough estimate for the kinetic radius. However, using this estimate will typically lead to an erroneous temperature dependency of the viscosity. For such interaction potentials, significantly more accurate results are obtained by numerical evaluation of the required collision integrals.
+The expression for viscosity obtained from Revised Enskog Theory reduces to the above expression in the limit of infinite dilution, and can be written as
+η=(1+αη)η0+ηc
+where αη is a term that tends to zero in the limit of infinite dilution that accounts for excluded volume, and ηc is a term accounting for the transfer of momentum over a non-zero distance between particles during a collision.
+
+
+=== Thermal conductivity and heat flux ===
+
+Following a similar logic as above, one can derive the kinetic model for thermal conductivity of a dilute gas:
+Consider two parallel plates separated by a gas layer. Both plates have uniform temperatures, and are so massive compared to the gas layer that they can be treated as thermal reservoirs. The upper plate has a higher temperature than the lower plate. The molecules in the gas layer have a molecular kinetic energy ε which increases uniformly with distance y above the lower plate. The non-equilibrium energy flow is superimposed on a Maxwell-Boltzmann equilibrium distribution of molecular motions.
+Let ε0 be the molecular kinetic energy of the gas at an imaginary horizontal surface inside the gas layer. The number of molecules arriving at an area dA on one side of the gas layer, with speed v at angle θ from the normal, in time interval dt is
+nvcos⁡(θ)dAdt×(m2πkBT)3/2e−mv22kBT(v2sin⁡(θ)dvdθdϕ)
+These molecules made their last collision at a distance ℓcos⁡θ above and below the gas layer, and each will contribute a molecular kinetic energy of
+ε±=(ε0±mcvℓcos⁡θdTdy),
+where cv is the specific heat capacity. Again, plus sign applies to molecules from above, and minus sign below. Note that the temperature gradient dT/dy can be considered to be constant over a distance of mean free path.
+Integrating over all appropriate velocities within the constraint v>0, 0<θ<π2, 0<ϕ<2π yields the energy transfer per unit time per unit area (also known as heat flux):
+qy±=−14v¯n⋅(ε0±23mcvℓdTdy)
+Note that the energy transfer from above is in the −y direction, and therefore the overall minus sign in the equation. The net heat flux across the imaginary surface is thus
+q=qy+−qy−=−13v¯nmcvℓdTdy
+Combining the above kinetic equation with Fourier's law
+q=−κdTdy
+gives the equation for thermal conductivity, which is usually denoted κ0 when it is a dilute gas:
+κ0=13v¯nmcvℓ
+Similarly to viscosity, Revised Enskog theory yields an expression for thermal conductivity that reduces to the above expression in the limit of infinite dilution, and which can be written as
+κ=ακκ0+κc
+where ακ is a term that tends to unity in the limit of infinite dilution, accounting for excluded volume, and κc is a term accounting for the transfer of energy across a non-zero distance between particles during a collision.
+
+
+=== Diffusion coefficient and diffusion flux ===
+Following a similar logic as above, one can derive the kinetic model for mass diffusivity of a dilute gas:
+Consider a steady diffusion between two regions of the same gas with perfectly flat and parallel boundaries separated by a layer of the same gas. Both regions have uniform number densities, but the upper region has a higher number density than the lower region. In the steady state, the number density at any point is constant (that is, independent of time). However, the number density n in the layer increases uniformly with distance y above the lower plate. The non-equilibrium molecular flow is superimposed on a Maxwell–Boltzmann equilibrium distribution of molecular motions.
+Let n0 be the number density of the gas at an imaginary horizontal surface inside the layer. The number of molecules arriving at an area dA on one side of the gas layer, with speed v at angle θ from the normal, in time interval dt is
+nvcos⁡(θ)dAdt×(m2πkBT)3/2e−mv22kBT(v2sin⁡(θ)dvdθdϕ)
+These molecules made their last collision at a distance ℓcos⁡θ above and below the gas layer, where the local number density is
+n±=(n0±ℓcos⁡θdndy)
+Again, plus sign applies to molecules from above, and minus sign below. Note that the number density gradient dn/dy can be considered to be constant over a distance of mean free path.
+Integrating over all appropriate velocities within the constraint v>0, 0<θ<π2, 0<ϕ<2π yields the molecular transfer per unit time per unit area (also known as diffusion flux):
+Jy±=−14v¯⋅(n0±23ℓdndy)
+Note that the molecular transfer from above is in the −y direction, and therefore the overall minus sign in the equation. The net diffusion flux across the imaginary surface is thus
+J=Jy+−Jy−=−13v¯ℓdndy
+Combining the above kinetic equation with Fick's first law of diffusion
+J=−Ddndy
+gives the equation for mass diffusivity, which is usually denoted D0 when it is a dilute gas:
+D0=13v¯ℓ
+The corresponding expression obtained from Revised Enskog Theory may be written as
+D=αDD0
+where αD is a factor that tends to unity in the limit of infinite dilution, which accounts for excluded volume and the variation chemical potentials with density.
+
+
+== Detailed balance ==
+
+
+=== Fluctuation and dissipation ===
+
+The kinetic theory of gases entails that due to the microscopic reversibility of the gas particles' detailed dynamics, the system must obey the principle of detailed balance. Specifically, the fluctuation-dissipation theorem applies to the Brownian motion (or diffusion) and the drag force, which leads to the Einstein–Smoluchowski equation:
+D=μkBT, where
+
+D is the mass diffusivity;
+μ is the "mobility", or the ratio of the particle's terminal drift velocity to an applied force, μ = vd/F;
+kB is the Boltzmann constant;
+T is the absolute temperature.
+Note that the mobility μ = vd/F can be calculated based on the viscosity of the gas; Therefore, the Einstein–Smoluchowski equation also provides a relation between the mass diffusivity and the viscosity of the gas.
+
+
+=== Onsager reciprocal relations ===
+
+The mathematical similarities between the expressions for shear viscosity, thermal conductivity and diffusion coefficient of the ideal (dilute) gas is not a coincidence; It is a direct result of the Onsager reciprocal relations (i.e. the detailed balance of the reversible dynamics of the particles), when applied to the convection (matter flow due to temperature gradient, and heat flow due to pressure gradient) and advection (matter flow due to the velocity of particles, and momentum transfer due to pressure gradient) of the ideal (dilute) gas.

@@ -1,0 +1,294 @@
+In the statistical theory of estimation, the German tank problem consists of estimating the maximum of a discrete uniform distribution from sampling without replacement. In simple terms, suppose there exists an unknown number of items which are sequentially numbered from 1 to N. A random sample of these items is taken and their sequence numbers observed; the problem is to estimate N from these observed numbers.
+The problem can be approached using either frequentist inference or Bayesian inference, leading to different results. Estimating the population maximum based on a single sample yields divergent results, whereas estimation based on multiple samples is a practical estimation question whose answer is simple (especially in the frequentist setting) but not obvious (especially in the Bayesian setting).
+The problem is named after its historical application by Allied forces in World War II to estimate the monthly rate of German tank production from very limited data. The statistical method exploited the manufacturing practice of assigning and attaching ascending serial-number sequences to tank components (chassis, gearbox, engine, wheels), with some of the tanks eventually captured in battle by Allied forces.
+This contrasted with conventional intelligence, which often overestimated Nazi output; this statistical approach yielded a highly accurate estimate.
+
+
+== Suppositions ==
+The adversary is presumed to have manufactured a series of tanks marked with consecutive whole numbers, beginning with serial number 1. Additionally, regardless of a tank's date of manufacture, history of service, or the serial number it bears, the distribution over serial numbers becoming revealed to analysis is uniform, up to the point in time when the analysis is conducted.
+
+
+== Example ==
+
+Assuming tanks are assigned sequential serial numbers starting with 1, suppose that four tanks are captured and that they have the serial numbers: 19, 40, 42 and 60.
+A frequentist approach (using the minimum-variance unbiased estimator) predicts the total number of tanks produced will be:
+
+N≈74
+A Bayesian approach (using a uniform prior over the integers in [4,Ω] for any suitably large Ω) predicts that the median number of tanks produced will be very similar to the frequentist prediction:
+
+Nmed≈73.9
+whereas the Bayesian mean predicts that the number of tanks produced would be:
+
+Nav≈89
+Let N equal the total number of tanks predicted to have been produced, m equal the highest serial number observed and k equal the number of tanks captured.
+The frequentist prediction is calculated as:
+
+N≈m+mk−1=74
+The Bayesian median is calculated as:
+
+Nmed≈m+mln⁡(2)k−1=73.9
+The Bayesian mean is calculated as:
+
+Nav≈(m−1)k−1k−2=89
+These Bayesian quantities are derived from the Bayesian posterior distribution:
+
+Pr⁡(N=n)={0if n<m,k−1k(m−1k−1)(nk)if n≥m.
+This probability mass function has a positive skewness, related to the fact that there are at least 60 tanks. Because of this skewness, the mean may not be the most meaningful estimate. The median in this example is 74.5, in close agreement with the frequentist formula. Using Stirling's approximation, the posterior may be approximated by an exponentially decaying function of n, 
+
+Pr⁡(N=n)≈{0if n<m(k−1)mk−1n−kif n≥m,
+which results in the following approximation for the median:
+
+Nmed≈m+mln⁡(2)k−1
+and the following approximations for the mean and standard deviation:
+
+N≈μ±σ=89±50,μ=(m−1)k−1k−2,σ=(k−1)(m−1)(m−k+1)(k−3)(k−2)2.
+
+
+== Historical example of the problem ==
+
+During the course of the Second World War, the Western Allies made sustained efforts to determine the extent of German production and approached this in two major ways: conventional intelligence gathering and statistical estimation. In many cases, statistical analysis substantially improved on conventional intelligence. In some cases, conventional intelligence was used in conjunction with statistical methods, as was the case in estimation of Panther tank production just prior to D-Day.
+The allied command structure had thought the Panzer V (Panther) tanks seen in Italy, with their high velocity, long-barreled 75 mm/L70 guns, were unusual heavy tanks and would only be seen in northern France in small numbers, much the same way as the Tiger I was seen in Tunisia. The US Army was confident that the Sherman tank would continue to perform well, as it had versus the Panzer III and Panzer IV tanks in North Africa and Sicily. Shortly before D-Day, rumors indicated that large numbers of Panzer V tanks were being used.
+To determine whether this was true, the Allies attempted to estimate the number of tanks being produced.  To do this, they used the serial numbers on captured or destroyed tanks. The principal numbers used were gearbox numbers, as these fell in two unbroken sequences. Chassis and engine numbers were also used, though their use was more complicated.  Various other components were used to cross-check the analysis. Similar analyses were done on wheels, which were observed to be sequentially numbered (i.e., 1, 2, 3, ..., N).
+The analysis of tank wheels yielded an estimate for the number of wheel molds that were in use.  A discussion with British road wheel makers then estimated the number of wheels that could be produced from this many molds, which yielded the number of tanks that were being produced each month.  Analysis of wheels from two tanks (32 road wheels each, 64 road wheels total) yielded an estimate of 270 tanks produced in February 1944, substantially more than had previously been suspected.
+German records after the war showed production for the month of February 1944 was 276. The statistical approach proved to be far more accurate than conventional intelligence methods, and the phrase "German tank problem" became accepted as a descriptor for this type of statistical analysis.
+Estimating production was not the only use of this serial-number analysis.  It was also used to understand German production more generally, including number of factories, relative importance of factories, length of supply chain (based on lag between production and use), changes in production, and use of resources such as rubber.
+
+
+=== Specific data ===
+According to conventional Allied intelligence estimates, the Germans were producing around 1,400 tanks a month between June 1940 and September 1942. Applying the formula below to the serial numbers of captured tanks, the number was calculated to be 246 a month. After the war, captured German production figures from the ministry of Albert Speer showed the actual number to be 245.
+Estimates for some specific months are given as:
+
+
+=== Similar analyses ===
+
+Similar serial-number analysis was used for other military equipment during World War II, most successfully for the V-2 rocket.
+Factory markings on Soviet military equipment were analyzed during the Korean War, and by German intelligence during World War II.
+In the 1980s, some Americans were given access to the production line of Israel's Merkava tanks. The production numbers were classified, but the tanks had serial numbers, allowing estimation of production.
+The formula has been used in non-military contexts, for example to estimate the number of Commodore 64 computers built, where the result (12.5 million) matches the low-end estimates.
+
+
+== Countermeasures ==
+
+To confound serial-number analysis, serial numbers can be excluded, or usable auxiliary information reduced. Alternatively, serial numbers that resist cryptanalysis can be used, most effectively by randomly choosing numbers without replacement from a list that is much larger than the number of objects produced, or by producing random numbers and checking them against the list of already assigned numbers; collisions are likely to occur unless the number of digits possible is more than twice the number of digits in the number of objects produced; this is valid for serial numbers in any base (see: Birthday problem). For this, a cryptographically secure pseudorandom number generator may be used. All these methods require a lookup table (or breaking the cypher) to back out from serial number to production order, which complicates use of serial numbers: a range of serial numbers cannot be recalled, for instance, but each must be looked up individually, or a list generated.
+Alternatively, sequential serial numbers can be encrypted with a simple substitution cipher, which allows easy decoding, but is also easily broken by frequency analysis: even if starting from an arbitrary point, the plaintext has a pattern (namely, numbers are in sequence). One example is given in Ken Follett's novel Code to Zero, where the encryption of the Jupiter-C rocket serial numbers is given by:
+
+The code word here is Huntsville (with repeated letters omitted) to get a 10-letter key. The rocket number 13 was therefore "HN", and the rocket number 24 was "UT".
+
+
+== Frequentist analysis ==
+
+
+=== Minimum-variance unbiased estimator ===
+For point estimation (estimating a single value for the total, N^), the minimum-variance unbiased estimator (MVUE, or UMVU estimator) is given by:
+
+N^=m(1+k−1)−1,
+where m is the largest serial number observed (sample maximum) and k is the number of tanks observed (sample size). Note that once a serial number has been observed, it is no longer in the pool and will not be observed again.
+This has a variance
+
+var⁡(N^)=1k(N−k)(N+1)(k+2)≈N2k2 for small samples k≪N,
+so the standard deviation is approximately N/k, the expected size of the gap between sorted observations in the sample.
+The formula may be understood intuitively as the sample maximum plus the average gap between observations in the sample, the sample maximum being chosen as the initial estimator, due to being the maximum likelihood estimator, with the gap being added to compensate for the negative bias of the sample maximum as an estimator for the population maximum, and written as
+
+N^=m+m−kk=m+mk−1−1=m(1+k−1)−1.
+This can be visualized by imagining that the observations in the sample are evenly spaced throughout the range, with additional observations just outside the range at 0 and N + 1. If starting with an initial gap between 0 and the lowest observation in the sample (the sample minimum), the average gap between consecutive observations in the sample is (m−k)/k, the −k being because the observations themselves are not counted in computing the gap between observations. A derivation of the expected value and the variance of the sample maximum are shown in the page of the discrete uniform distribution.
+This philosophy is formalized and generalized in the method of maximum spacing estimation; a similar heuristic is used for
+plotting position in a Q–Q plot, plotting sample points at k / (n + 1), which is evenly on the uniform distribution, with a gap at the end.
+
+
+=== Confidence intervals ===
+Instead of, or in addition to, point estimation, interval estimation can be carried out, such as confidence intervals.
+These are easily computed, based on the observation that the probability that k observations in the sample will fall in an interval covering p of the range (0 ≤ p ≤ 1) is pk (assuming in this section that draws are with replacement, to simplify computations; if draws are without replacement, this overstates the likelihood, and intervals will be overly conservative).
+Thus the sampling distribution of the quantile of the sample maximum is the graph x1/k from 0 to 1: the p-th to q-th quantile of the sample maximum m are the interval [p1/kN, q1/kN]. Inverting this yields the corresponding confidence interval for the population maximum of [m/q1/k, m/p1/k].
+For example, taking the symmetric 95% interval p = 2.5% and q = 97.5% for k = 5 yields 0.0251/5 ≈ 0.48, 0.9751/5 ≈ 0.995, so the confidence interval is approximately [1.005m, 2.08m]. The lower bound is very close to m, thus more informative is the asymmetric confidence interval from p = 5% to 100%; for k = 5 this yields 0.051/5 ≈ 0.55 and the interval [m, 1.82m].
+More generally, the (downward biased) 95% confidence interval is [m, m/0.051/k] = [m, m·201/k]. For a range of k values, with the UMVU point estimator (plus 1 for legibility) for reference, this yields:
+
+Immediate observations are:
+
+For small sample sizes, the confidence interval is very wide, reflecting great uncertainty in the estimate.
+The range shrinks rapidly, reflecting the exponentially decaying probability that all observations in the sample will be significantly below the maximum.
+The confidence interval exhibits positive skew, as N can never be below the sample maximum, but can potentially be arbitrarily high above it.
+Note that m/k cannot be used naively (or rather (m + m/k − 1)/k) as an estimate of the standard error SE, as the standard error of an estimator is based on the population maximum (a parameter), and using an estimate to estimate the error in that very estimate is circular reasoning.
+
+
+== Bayesian analysis ==
+The Bayesian approach to the German tank problem is to consider the posterior probability (N=n∣M=m,K=k) that the number of enemy tanks N is n, when the number of observed tanks K is k, and the maximum observed serial number M is m. Note that this does not discard the relevant information contained in the samples, as we will see that the likelihood function can be constructed using only the number of samples and the max observed value.
+The answer to this problem depends on the choice of prior for N. One can proceed using a proper prior over the positive integers, e.g., the Poisson or Negative Binomial distribution, where a closed formula for the posterior mean and posterior variance can be obtained.  Below, we will instead adopt a bounded uniform prior.
+For brevity, in what follows, (N=n∣M=m,K=k) is written (n∣m,k).
+
+
+=== Conditional probability ===
+The rule for conditional probability gives
+
+(n∣m,k)(m∣k)=(m∣n,k)(n∣k)=(m,n∣k)
+
+
+=== Probability of M knowing N and K ===
+The expression
+
+(m∣n,k)=(M=m∣N=n,K=k)
+is the conditional probability that the maximum serial number observed, M, is equal to m, when the number of enemy tanks, N, is known to be equal to n, and the number of enemy tanks observed, K, is known to be equal to k.
+It is
+
+(m∣n,k)=(m−1k−1)(nk)−1[k≤m][m≤n]
+where (nk) is a binomial coefficient and [k≤n] is an Iverson bracket.
+The expression can be derived as follows:
+(m∣n,k) answers the question: "What is the probability of a specific serial number m being the highest number observed in a sample of k tanks, given there are n tanks in total?"
+One can think of the sample of size k to be the result of k individual draws without replacement. Assume m is observed on draw number d. The probability of this occurring is:
+m−1n⋅m−2n−1⋅m−3n−2⋯m−d+1n−d+2⏟d−1 times⋅1n−d+1⏟draw no. d⋅m−dn−d⋅m−d−1n−d−1⋯m−d−(k−d−1)n−d−(k−d−1)⏟k−d times=(n−k)!n!⋅(m−1)!(m−k)!.
+As can be seen from the right-hand side, this expression is independent of d and therefore the same for each d≤k. As m can be drawn on k different draws, the probability of any specific m being the largest one observed is k times the above probability:
+(m∣n,k)=k⋅(n−k)!n!⋅(m−1)!(m−k)!=(m−1k−1)(nk)−1.
+Seen differently, after k draws without replacement, one draw was for object m, and the other k−1 were for objects in the range 1 to m−1 ; there are (m−1k−1) ways to achieve this. And there are (nk)
+ways to draw without replacement k objects from a collection of n objects.
+
+
+=== Probability of M knowing only K ===
+The expression (m∣k)=(M=m∣K=k) is the probability that the maximum serial number is equal to m once k tanks have been observed but before the serial numbers have actually been observed.
+The expression (m∣k) can be re-written in terms of the other quantities by marginalizing over all possible n.
+
+(m∣k)=∑n=0∞(m,n∣k)=∑n=0∞(m∣n,k)(n∣k)
+
+
+=== Prior probability of N knowing only K ===
+We assume that k is fixed in advance so that we do not have to consider any distribution over k.  Thus, our prior can depend on k.  
+The expression
+
+(n∣k)=(N=n∣K=k)
+is the credibility that the total number of tanks, N, is equal to n when the number K tanks observed is known to be k, but before the serial numbers have been observed. Assume that it is some discrete uniform distribution
+
+(n∣k)=(Ω−k)−1[k≤n][n<Ω]
+The upper limit  Ω must be finite, because the function
+
+f(n)=limΩ→∞(Ω−k)−1[k≤n][n<Ω]=0
+is not a mass distribution function.  Our result below will not depend on Ω.
+
+
+=== Posterior probability of N knowing  M and K ===
+Provided that Ω>m, so that the prior is consistent with the observed data:
+
+(n∣m,k)=(m∣n,k)(∑n=mΩ−1(m∣n,k))−1[m≤n][n<Ω]
+As Ω→∞, the summation approaches ∑n=m∞(m∣n,k) (which is finite if k ≥ 2).  Thus, for suitably large Ω, we have
+
+(n∣m,k)≈(m∣n,k)(∑n=m∞(m∣n,k))−1[m≤n]
+For k ≥ 1 the mode of the distribution of the number of enemy tanks is m.
+For k ≥ 2, the credibility that the number of enemy tanks is equal to n, is
+
+(N=n∣m,k)=(k−1)(m−1k−1)k−1(nk)−1[m≤n]
+The credibility that the number of enemy tanks, N, is greater than n, is
+
+(N>n∣m,k)={1if n<m(m−1k−1)(nk−1)if n≥m
+
+
+=== Mean value and standard deviation ===
+For k ≥ 3, N has the finite mean value:
+
+(m−1)(k−1)(k−2)−1
+For k ≥ 4, N has the finite standard deviation:
+
+(k−1)1/2(k−2)−1(k−3)−1/2(m−1)1/2(m+1−k)1/2
+These formulas are derived below.
+
+
+=== Summation formula ===
+The following binomial coefficient identity is used below for simplifying series relating to the German Tank Problem.
+
+∑n=m∞1(nk)=kk−11(m−1k−1)
+This sum formula is somewhat analogous to the integral formula
+
+∫n=m∞dnnk=1k−11mk−1
+These formulas apply for k > 1.
+
+
+=== One tank ===
+Observing one tank randomly out of a population of n tanks gives the serial number m with probability 1/n for m ≤ n, and zero probability for m > n. Using Iverson bracket notation this is written
+
+(M=m∣N=n,K=1)=(m∣n)=[m≤n]n
+This is the conditional probability mass distribution function of m.
+When considered a function of n for fixed m this is a likelihood function.
+
+ℒ(n)=[n≥m]n
+The maximum likelihood estimate for the total number of tanks is N0 = m, clearly a biased estimate since the true number can be more than this, potentially many more, but cannot be fewer.
+The marginal likelihood (i.e. marginalized over all models) is infinite, being a tail of the harmonic series.
+
+∑nℒ(n)=∑n=m∞1n=∞
+but
+
+∑nℒ(n)[n<Ω]=∑n=mΩ−11n=HΩ−1−Hm−1
+where Hn is the harmonic number.
+The credibility mass distribution function depends on the prior limit Ω:
+
+(N=n∣M=m,K=1)=(n∣m)=[m≤n]n[n<Ω]HΩ−1−Hm−1
+The mean value of  N is
+
+∑nn⋅(n∣m)=∑n=mΩ−11HΩ−1−Hm−1=Ω−mHΩ−1−Hm−1≈Ω−mlog⁡(Ω−1m−1)
+
+
+=== Two tanks ===
+If two tanks rather than one are observed, then the probability that the larger of the observed two serial numbers is equal to m, is
+
+(M=m∣N=n,K=2)=(m∣n)=[m≤n]m−1(n2)
+When considered a function of n for fixed m this is a likelihood function
+
+ℒ(n)=[n≥m]m−1(n2)
+The total likelihood is
+
+∑nℒ(n)=m−11∑n=m∞1(n2)=m−11⋅22−1⋅1(m−12−1)=2
+and the credibility mass distribution function is
+
+(N=n∣M=m,K=2)=(n∣m)=ℒ(n)∑nℒ(n)=[n≥m]m−1n(n−1)
+The median N~ satisfies
+
+∑n[n≥N~](n∣m)=12
+so
+
+m−1N~−1=12
+and so the median is
+
+N~=2m−1
+but the mean value of N is infinite
+
+μ=∑nn⋅(n∣m)=m−11∑n=m∞1n−1=∞
+
+
+=== Many tanks ===
+
+
+==== Credibility mass distribution function ====
+The conditional probability that the largest of k observations taken from the serial numbers {1,...,n}, is equal to m, is
+
+(M=m∣N=n,K=k≥2)=(m∣n,k)=[m≤n](m−1k−1)(nk)
+The likelihood function of n is the same expression
+
+ℒ(n)=[n≥m](m−1k−1)(nk)
+The total likelihood is finite for k ≥ 2:
+
+∑nℒ(n)=(m−1k−1)1∑n=m∞1(nk)=(m−1k−1)1⋅kk−1⋅1(m−1k−1)=kk−1
+The credibility mass distribution function is
+
+(N=n∣M=m,K=k≥2)=(n∣m,k)=ℒ(n)∑nℒ(n)=[n≥m]k−1k(m−1k−1)(nk)=[n≥m]m−1n(m−2k−2)(n−1k−1)=[n≥m]m−1nm−2n−1k−1k−2(m−3k−3)(n−2k−2)
+The complementary cumulative distribution function is the credibility that N > x
+
+(N>x∣M=m,K=k)={1if x<m∑n=x+1∞(n∣m,k)if x≥m=[x<m]+[x≥m]∑n=x+1∞k−1k(m−1k−1)(Nk)=[x<m]+[x≥m]k−1k(m−1k−1)1∑n=x+1∞1(nk)=[x<m]+[x≥m]k−1k(m−1k−1)1⋅kk−11(xk−1)=[x<m]+[x≥m](m−1k−1)(xk−1)
+The cumulative distribution function is the credibility that N ≤ x
+
+(N≤x∣M=m,K=k)=1−(N>x∣M=m,K=k)=[x≥m](1−(m−1k−1)(xk−1))
+
+
+==== Order of magnitude ====
+The order of magnitude of the number of enemy tanks is
+
+μ=∑nn⋅(N=n∣M=m,K=k)=∑nn[n≥m]m−1n(m−2k−2)(n−1k−1)=m−11(m−2k−2)1∑n=m∞1(n−1k−1)=m−11(m−2k−2)1⋅k−1k−21(m−2k−2)=m−11k−1k−2
+
+
+==== Statistical uncertainty ====
+The statistical uncertainty is the standard deviation σ, satisfying the equation
+
+σ2+μ2=∑nn2⋅(N=n∣M=m,K=k)
+So
+
+σ2+μ2−μ=∑nn(n−1)⋅(N=n∣M=m,K=k)=∑n=m∞n(n−1)m−1nm−2n−1k−1k−2(m−3k−3)(n−2k−2)=m−11m−21k−1k−2⋅(m−3k−3)1∑n=m∞1(n−2k−2)=m−11m−21k−1k−2(m−3k−3)1k−2k−31(m−3k−3)=m−11m−21k−1k−3
+and
+
+σ=m−11m−21k−1k−3+μ−μ2=(k−1)(m−1)(m−k+1)(k−3)(k−2)2
+The variance-to-mean ratio is simply
+
+σ2μ=m−k+1(k−3)(k−2)

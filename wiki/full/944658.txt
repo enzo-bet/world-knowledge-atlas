@@ -1,0 +1,165 @@
+In mathematics and computer science, Horner's method (or Horner's scheme) is an algorithm for polynomial evaluation. It is named after William George Horner, although it is much older, attributed by Horner to Joseph-Louis Lagrange, and was discovered hundreds of years earlier by Chinese and Persian mathematicians. After the introduction of computers, this algorithm became fundamental for computing efficiently with polynomials.
+The algorithm is based on Horner's rule, in which a polynomial is written in nested form:
+a0+a1x+a2x2+a3x3+⋯+anxn=a0+x(a1+x(a2+x(a3+⋯+x(an−1+xan)⋯))).
+This allows the evaluation of a polynomial of degree n with only n multiplications and n additions. This is optimal, as it is impossible to evaluate polynomials of degree n with fewer arithmetic operations when both x and the coefficients a0, ..., an are given as input.
+The name Horner's method (or Horner–Ruffini method) also refers to a method for approximating the roots of polynomials, described by Horner in 1819. It finds a root digit by digit, by repeatedly transforming the equation so that its roots are diminished by the part of the root already found; Horner's rule gives a convenient tabular scheme for each transformation, and each next digit is estimated by a step of the Newton–Raphson method. It was widely used until computers came into general use around 1970.
+
+
+== Polynomial evaluation and long division ==
+Given the polynomialp(x)=∑i=0naixi=a0+a1x+a2x2+a3x3+⋯+anxn,where a0,…,an are constant coefficients, the problem is to evaluate the polynomial at a specific value x0 of x.
+For this, a new sequence of constants is defined recursively as follows:
+
+Then b0 is the value of p(x0).
+To see why this works, the polynomial can be written in the form
+p(x)=a0+x(a1+x(a2+x(a3+⋯+x(an−1+xan)⋯))) .
+Thus, by iteratively substituting the bi into the expression,
+p(x0)=a0+x0(a1+x0(a2+⋯+x0(an−1+bnx0)⋯))=a0+x0(a1+x0(a2+⋯+x0bn−1))⋮=a0+x0b1=b0.
+Similarly, it can be shown that:
+
+This gives a convenient procedure for the polynomial division p(x)/(x−x0): the quotient has coefficients b1,…,bn, and the remainder is b0=p(x0). If x0 is a root of p(x), then b0=0 and x−x0 is a factor of p(x).
+
+
+=== Examples ===
+Evaluate f(x)=2x3−6x2+2x−1 for x=3.
+We use synthetic division as follows:
+
+3 2−62−16062025
+The entries in the third row are the sum of those in the first two. Each entry in the second row is the product of the x-value (3 in this example) with the third-row entry immediately to the left. The entries in the first row are the coefficients of the polynomial to be evaluated. Then the remainder of f(x) on division by x−3 is 5.
+But by the polynomial remainder theorem, we know that the remainder is f(3). Thus, f(3)=5.
+In the notation of the previous section, a3=2,a2=−6,a1=2,a0=−1, and the entries in the third row are b3=2,b2=0,b1=2,b0=5. Synthetic division, which Ruffini published before Horner's paper, is thus the same computation as Horner's method, arranged as a table.
+By equation 2, the first three entries of the third row are the coefficients of the quotient of f(x) on division by x−3, namely 2x2+2, and the last entry, 5, is the remainder. This makes Horner's method useful for polynomial long division.
+Divide x3−6x2+11x−6 by x−2:
+
+2 1−611−62−861−430
+The quotient is x2−4x+3.
+Let f1(x)=4x4−6x3+3x−5 and f2(x)=2x−1. Since f2(x)=2(x−0.5), one can divide f1(x) by x−0.5 using Horner's method and then divide the quotient by 2:
+
+0.5 4−603−52−2−114−4−22−4
+The quotient on division by x−0.5 is 4x3−4x2−2x+2 and the remainder is −4. Dividing the quotient by 2 gives
+f1(x)f2(x)=2x3−2x2−x+1−42x−1.
+
+
+=== Efficiency ===
+Evaluation using the monomial form of a degree n polynomial requires at most n additions and (n2+n)/2 multiplications, if powers are calculated by repeated multiplication and each monomial is evaluated individually.  The cost can be reduced to n additions and 2n−1 multiplications by evaluating the powers of x by iteration.  
+If numerical data are represented in terms of digits (or bits), then the naive algorithm also entails storing approximately 2n times the number of bits of x: the evaluated polynomial has approximate magnitude xn, and one must also store xn itself.  By contrast, Horner's method requires only n additions and n multiplications, and its storage requirements are only n times the number of bits of x. Alternatively, Horner's method can be computed with n fused multiply–adds.  Horner's method can also be extended to evaluate the first k derivatives of the polynomial with kn additions and multiplications.
+Horner's method is optimal, in the sense that any algorithm to evaluate an arbitrary polynomial must use at least as many operations. Alexander Ostrowski proved in 1954 that the number of additions required is minimal. Victor Pan proved in 1966 that the number of multiplications is minimal. 
+These optimality results assume that the polynomial is evaluated in monomial form and that no preconditioning of the representation is allowed, which makes sense if the polynomial is evaluated only once. However, if preconditioning is allowed and the polynomial is to be evaluated many times, then faster algorithms are possible. They involve a transformation of the representation of the polynomial. In general, a degree-n polynomial can be evaluated using only ⌊n/2⌋+2 multiplications and n additions.
+Horner's method is also not optimal for the evaluation of matrix polynomials (where x is a matrix but the coefficients are scalars) when scalar multiplications and matrix multiplications are counted separately, as the former are cheaper than the latter.
+
+
+==== Parallel evaluation ====
+
+A disadvantage of Horner's rule is that all of the operations are sequentially dependent, so it is not possible to take advantage of instruction level parallelism on modern computers.  In most applications where the efficiency of polynomial evaluation matters, many low-order polynomials are evaluated simultaneously (for each pixel or polygon in computer graphics, or for each grid square in a numerical simulation), so it is not necessary to find parallelism within a single polynomial evaluation.
+If, however, one is evaluating a single polynomial of very high order, it may be useful to break it up as follows:
+p(x)=∑i=0naixi=a0+a1x+a2x2+a3x3+⋯+anxn=(a0+a2x2+a4x4+⋯)+(a1x+a3x3+a5x5+⋯)=(a0+a2x2+a4x4+⋯)+x(a1+a3x2+a5x4+⋯)=∑i=0⌊n/2⌋a2ix2i+x∑i=0⌊n/2⌋a2i+1x2i=p0(x2)+xp1(x2).
+More generally, the summation can be broken into k parts:
+p(x)=∑i=0naixi=∑j=0k−1xj∑i=0⌊n/k⌋aki+jxki=∑j=0k−1xjpj(xk)
+where ai is taken to be 0 for i>n, and the inner summations may be evaluated using separate parallel instances of Horner's method.  This requires slightly more operations than the basic Horner's method, but allows k-way SIMD execution of most of them. Modern compilers generally evaluate polynomials this way when advantageous, although for floating-point calculations this requires enabling (unsafe) reassociative math. Another use of breaking a polynomial down this way is to calculate steps of the inner summations in an alternating fashion to take advantage of instruction-level parallelism.
+
+
+=== Application to binary multiplication ===
+
+Horner's method is a fast, code-efficient method for multiplication of binary numbers on a microcontroller with no hardware multiplier.  One of the binary numbers to be multiplied is represented as a polynomial whose coefficients ai are its bits (0 or 1), with x=2.  Then x (or x to some power) is repeatedly factored out.  In this binary numeral system (base 2), x=2, so powers of 2 are repeatedly factored out.
+
+
+==== Example ====
+For example, to find the product of two numbers (0.15625) and m:
+(0.15625)m=(0.00101b)m=(2−3+2−5)m=2−3m+2−5m=2−3(m+2−2m).
+
+
+==== Method ====
+To find the product of a binary fraction d and a number m:
+
+A register holding the intermediate result is initialized to m.
+Begin with the least significant (rightmost) non-zero bit of d. Count (to the left) the number of bit positions to the next more significant non-zero bit, and right-shift the register by that number of bits; then add m to the register.
+Repeat step 2 until the most significant non-zero bit of d has been reached. Finally, right-shift the register by the position of that bit (its number of places to the right of the binary point); the register now holds the product.
+For an integer multiplier, the same nesting can be evaluated from the most significant bit downwards using left shifts.
+
+
+==== Derivation ====
+In general, for a binary number d with bit values (d3d2d1d0) the product is
+(d323+d222+d121+d020)m=d323m+d222m+d121m+d020m.
+This is a polynomial in x=2 with coefficients dim, each equal to either m or 0, so Horner's rule gives
+=d0m+2(d1m+2(d2m+2d3m)),
+or equivalently, factoring out the highest power of 2 (as in the method described above),
+=23(d3m+2−1(d2m+2−1(d1m+2−1d0m))).
+Terms with a zero bit contribute nothing, so consecutive shifts merge into a single shift by several positions.
+In binary (base-2) math, multiplication by a power of 2 is merely a register shift operation.  Thus, multiplying by 2 is calculated in base-2 by an arithmetic shift.  The factor (2−1) is a right arithmetic shift, a (0) results in no operation (since 20 = 1 is the multiplicative identity element), and a (21) results in a left arithmetic shift.
+The multiplication product can now be quickly calculated using only arithmetic shift operations, addition and subtraction.
+The method is particularly fast on processors supporting a single-instruction shift-and-addition-accumulate.  Compared to a C floating-point library, Horner's method sacrifices some accuracy, however it is nominally 13 times faster (16 times faster when the "canonical signed digit" (CSD) form is used) and uses only 20% of the code space.
+
+
+=== Other applications ===
+Horner's method can be used to convert between different positional numeral systems – in which case x is the base of the number system, and the ai coefficients are the digits of the base-x representation of a given number – and can also be used if x is a matrix, in which case the gain in computational efficiency is even greater. However, for such cases faster methods are known.
+
+
+== Polynomial root finding ==
+
+
+=== Horner's root-finding method ===
+Horner's contribution to root finding was essentially a convenient numerical process for computing the coefficients of the equation whose roots differ by a given constant r from the roots of a given equation p(x)=0, that is, the coefficients of p(x+r). By Taylor's theorem these are p(r),p′(r),p″(r)/2!,…, and they are obtained by applying synthetic division by x−r repeatedly: the remainder of the first division is p(r), the remainder of dividing the quotient again by x−r is p′(r), and so on. Whittaker and Robinson describe this as a way of performing the computations of Vieta's method of solving equations which made it preferable to Newton's method and so restored it to favour.
+The root is then found digit by digit. The roots of the equation are first diminished by the first digit of the required root; the roots of the resulting equation are multiplied by 10, which multiplies the coefficient of xn−i by 10i, and diminished by the next digit; and so on. At each stage the next digit is suggested by the last two coefficients: if the transformed equation ends in ⋯+χx+ω, then −ω/χ=−p(r)/p′(r), which is the correction that the Newton–Raphson method would give.
+
+
+==== Example ====
+To find the smallest positive root of x3−4x2+5=0, which lies between 1 and 2, the roots are first diminished by 1:
+
+11−4051−3−31−3−321−21−2−511−1
+The last entry of each row gives the coefficients of the transformed equation x3−x2−5x+2=0. Multiplying its roots by 10 gives x3−10x2−500x+2000=0, which has a root between 3 and 4; diminishing the roots by 3 gives x3−x2−533x+437=0. Multiplying the roots by 10 gives x3−10x2−53300x+437000=0; since 437000/53300=8.19…, the roots are diminished by 8, giving x3+14x2−53268x+10472=0. Multiplying the roots by 10 once more gives x3+140x2−5326800x+10472000=0, for which the last two coefficients give the approximate root 10472000/5326800=1.9659. The required root is therefore 1.3819659, which is in error only by one unit in the seventh decimal place.
+The transformation of each stage can also be read as the formation of a table of divided differences with repeated arguments.
+
+
+=== Newton's method with deflation ===
+Using the long division algorithm in combination with Newton's method, it is possible to approximate the real roots of a polynomial. The algorithm works as follows. Given a polynomial pn(x) of degree n with zeros zn<zn−1<⋯<z1, make some initial guess x0 such that z1<x0. Now iterate the following two steps:
+
+Using Newton's method, find the largest zero z1 of pn(x) using the guess x0.
+Using Horner's method, divide out (x−z1) to obtain pn−1. Return to step 1 but use the polynomial pn−1 and the initial guess z1.
+These two steps are repeated until all real zeros are found for the polynomial. If the approximated zeros are not precise enough, the obtained values can be used as initial guesses for Newton's method but using the full polynomial rather than the reduced polynomials.
+
+
+==== Example ====
+
+Consider the polynomial
+p6(x)=(x+8)(x+5)(x+3)(x−2)(x−3)(x−7)
+which can be expanded to
+p6(x)=x6+4x5−72x4−214x3+1127x2+1602x−5040.
+From the above we know that the largest root of this polynomial is 7 so we are able to make an initial guess of 8. Using Newton's method the first zero of 7 is found as shown in black in the figure to the right. Next p(x) is divided by (x−7) to obtain
+p5(x)=x5+11x4+5x3−179x2−126x+720
+which is drawn in red in the figure to the right. Newton's method is used to find the largest zero of this polynomial with an initial guess of 7. The largest zero of this polynomial which corresponds to the second largest zero of the original polynomial is found at 3 and is circled in red. The degree 5 polynomial is now divided by (x−3) to obtain
+p4(x)=x4+14x3+47x2−38x−240
+which is shown in yellow. The zero for this polynomial is found at 2 again using Newton's method and is circled in yellow. Horner's method is now used to obtain
+p3(x)=x3+16x2+79x+120
+which is shown in green and found to have a zero at −3. This polynomial is further reduced to
+p2(x)=x2+13x+40
+which is shown in blue and yields a zero of −5. The final root of the original polynomial may be found by either using the final zero as an initial guess for Newton's method, or by reducing p2(x) and solving the linear equation. As can be seen, the expected roots of −8, −5, −3, 2, 3, and 7 were found.
+
+
+== Divided difference of a polynomial ==
+Horner's method can be modified to compute the divided difference (p(y)−p(x))/(y−x). Given the polynomial (as before)
+p(x)=∑i=0naixi=a0+a1x+a2x2+a3x3+⋯+anxn,
+proceed as follows
+bn=an,dn=bn,bn−1=an−1+bnx,dn−1=bn−1+dny,  ⋮  ⋮b1=a1+b2x,d1=b1+d2y,b0=a0+b1x.
+At completion, we have
+p(x)=b0,p(y)−p(x)y−x=d1,p(y)=b0+(y−x)d1.
+This computation of the divided difference is subject to less round-off error than evaluating p(x) and p(y) separately, particularly when x≈y.
+
+
+=== Derivative of a polynomial ===
+Substituting y=x in this method gives d1=p′(x)=∑i=1niaixi−1, the derivative of p(x).  Evaluating a polynomial and its derivative at a point is useful for root-finding via Newton's method.
+
+
+== History ==
+
+Horner's paper, titled "A new method of solving numerical equations of all orders, by continuous approximation", was read  before the Royal Society of London, at its meeting on 1 July 1819, with a sequel in 1823. Horner's paper in Part II of Philosophical Transactions of the Royal Society of London for 1819 was warmly and expansively welcomed by a reviewer in the issue of The Monthly Review: or, Literary Journal for April 1820; in comparison, a technical paper by Charles Babbage is dismissed curtly in this review. The sequence of reviews in The Monthly Review for September 1821 concludes that Holdred was the first person to discover a direct and general practical solution of numerical equations. Fuller showed that the method in Horner's 1819 paper differs from what afterwards became known as "Horner's method" and that in consequence the priority for this method should go to Holdred (1820).
+Unlike his English contemporaries, Horner drew on the Continental literature, notably the work of Arbogast. Horner is also known to have made a close reading of John Bonnycastle's book on algebra, though he neglected the work of Paolo Ruffini.
+Although Horner is credited with making the method accessible and practical, it was known long before Horner. In reverse chronological order, Horner's method was already known to:
+
+Paolo Ruffini in 1809 (see Ruffini's rule)
+Isaac Newton in 1669
+the Chinese mathematician Zhu Shijie in the 14th century
+the Chinese mathematician Qin Jiushao in his Mathematical Treatise in Nine Sections in the 13th century
+the Persian mathematician Sharaf al-Dīn al-Ṭūsī in the 12th century (the first to use that method in a general case of cubic equation)
+the Chinese mathematician Jia Xian in the 11th century (Song dynasty)
+The Nine Chapters on the Mathematical Art, a Chinese work of the Han dynasty (202 BC – 220 AD) edited by Liu Hui (fl. 3rd century).
+Qin Jiushao, in his Shùshū Jiǔzhāng (Mathematical Treatise in Nine Sections; 1247), presents a portfolio of methods of Horner-type for solving polynomial equations, which was based on earlier works of the 11th century Song dynasty mathematician Jia Xian; for example, one method is specifically suited to bi-quintics, of which Qin gives an instance, in keeping with the then Chinese custom of case studies. Yoshio Mikami in Development of Mathematics in China and Japan (Leipzig 1913) wrote:"... who can deny the fact of Horner's illustrious process being used in China at least nearly six long centuries earlier than in Europe ... We of course don't intend in any way to ascribe Horner's invention to a Chinese origin, but the lapse of time sufficiently makes it not altogether impossible that the Europeans could have known of the Chinese method in a direct or indirect way."
+Ulrich Libbrecht concluded: It is obvious that this procedure is a Chinese invention ... the method was not known in India. He also suggested that Fibonacci probably learned of it from the Arabs, who perhaps borrowed it from the Chinese. The extraction of square and cube roots along similar lines is already discussed by Liu Hui in connection with Problems IV.16 and 22 in Jiu Zhang Suan Shu, while Wang Xiaotong in the 7th century supposes his readers can solve cubics by an approximation method described in his book Jigu Suanjing.

@@ -1,0 +1,110 @@
+In mathematics, the Kronecker product, sometimes denoted by ⊗, is an operation on two matrices of arbitrary size resulting in a block matrix. It is a specialization of the tensor product (which is denoted by the same symbol) from vectors to matrices and gives the matrix of the tensor product linear map with respect to a standard choice of basis. The Kronecker product is to be distinguished from the usual matrix multiplication, which is an entirely different operation. The Kronecker product is also sometimes called matrix direct product.
+The Kronecker product is named after the German mathematician Leopold Kronecker (1823–1891), even though there is little evidence that he was the first to define and use it. The Kronecker product has also been called the Zehfuss matrix, and the Zehfuss product, after Johann Georg Zehfuss, who in 1858 described this matrix operation, but Kronecker product is currently the most widely used term. The misattribution to Kronecker rather than Zehfuss was due to Kurt Hensel.
+
+
+== Definition ==
+If A is an m × n matrix and B is a p × q matrix, then the Kronecker product A ⊗ B is the pm × qn block matrix:
+
+𝐀⊗𝐁=[a11𝐁⋯a1n𝐁⋮⋱⋮am1𝐁⋯amn𝐁],
+more explicitly:
+
+𝐀⊗𝐁=[a11b11a11b12⋯a11b1q⋯⋯a1nb11a1nb12⋯a1nb1qa11b21a11b22⋯a11b2q⋯⋯a1nb21a1nb22⋯a1nb2q⋮⋮⋱⋮⋮⋮⋱⋮a11bp1a11bp2⋯a11bpq⋯⋯a1nbp1a1nbp2⋯a1nbpq⋮⋮⋮⋱⋮⋮⋮⋮⋮⋮⋱⋮⋮⋮am1b11am1b12⋯am1b1q⋯⋯amnb11amnb12⋯amnb1qam1b21am1b22⋯am1b2q⋯⋯amnb21amnb22⋯amnb2q⋮⋮⋱⋮⋮⋮⋱⋮am1bp1am1bp2⋯am1bpq⋯⋯amnbp1amnbp2⋯amnbpq].
+Using // and % to denote truncating integer division and remainder, respectively, and numbering the matrix elements starting from 0, one obtains 
+
+(A⊗B)pr+v,qs+w=arsbvw
+(A⊗B)i,j=ai//p,j//qbi%p,j%q.
+For the usual numbering starting from 1, one obtains
+
+(A⊗B)p(r−1)+v,q(s−1)+w=arsbvw
+(A⊗B)i,j=a⌈i/p⌉,⌈j/q⌉b((i−1)%p)+1,((j−1)%q)+1.
+If A and B represent linear transformations V1 → W1 and V2 → W2, respectively, then the tensor product of the two maps is a map V1 ⊗ V2 → W1 ⊗ W2 represented by A ⊗ B.
+
+
+=== Examples ===
+[1234]⊗[0567]=[1[0567]2[0567]3[0567]4[0567]]=[1×01×52×02×51×61×72×62×73×03×54×04×53×63×74×64×7]=[0501067121401502018212428].
+Similarly:
+
+[1−47−233]⊗[8−9−651−3−4728−8−312−5−1]=[8−9−65−323624−2056−63−42351−3−47−41216−287−21−284928−8−3−8−3232121456−56−2112−5−1−4−8204714−35−7−161812−1024−27−181524−27−1815−268−143−9−12213−9−1221−4−16166624−24−9624−24−9−2−410236−15−336−15−3]
+
+
+== Properties ==
+
+
+=== Relations to other matrix operations ===
+
+
+=== Abstract properties ===
+
+
+== Matrix equations ==
+The Kronecker product can be used to get a convenient representation for some matrix equations. Consider for instance the equation AXB = C, where A, B and C are given matrices and the matrix X is the unknown. We can use the "vec trick" to rewrite this equation as
+
+(𝐁𝖳⊗𝐀)vec⁡(𝐗)=vec⁡(𝐀𝐗𝐁)=vec⁡(𝐂).
+Here, vec(X) denotes the vectorization of the matrix X, formed by stacking the columns of X into a single column vector.
+It now follows from the properties of the Kronecker product that the equation AXB = C has a unique solution, if and only if A and B are invertible (Horn & Johnson 1991, Lemma 4.3.1).
+If X and C are row-ordered into the column vectors u and v, respectively, then (Jain 1989, 2.8 Block Matrices and Kronecker Products)
+
+𝐯=(𝐀⊗𝐁𝖳)𝐮.
+The reason is that
+
+𝐯=vec⁡((𝐀𝐗𝐁)𝖳)=vec⁡(𝐁𝖳𝐗𝖳𝐀𝖳)=(𝐀⊗𝐁𝖳)vec⁡(𝐗𝖳)=(𝐀⊗𝐁𝖳)𝐮.
+
+
+=== Applications ===
+For an example of the application of this formula, see the article on the Lyapunov equation. This formula also comes in handy in showing that the matrix normal distribution is a special case of the multivariate normal distribution. This formula is also useful for representing 2D image processing operations in matrix-vector form.
+Another example is when a matrix can be factored as a Kronecker product, then matrix multiplication can be performed faster by using the above formula. This can be applied recursively, as done in the radix-2 FFT and the Fast Walsh–Hadamard transform. Splitting a known matrix into the Kronecker product of two smaller matrices is known as the "nearest Kronecker product" problem, and can be solved exactly by using the SVD. To split a matrix into the Kronecker product of more than two matrices, in an optimal fashion, is a difficult problem and the subject of ongoing research; some authors cast it as a tensor decomposition problem.
+In conjunction with the least squares method, the Kronecker product can be used as an accurate solution to the hand–eye calibration problem.
+
+
+== Related matrix operations ==
+Two related matrix operations are the Tracy–Singh and Khatri–Rao products, which operate on partitioned matrices. Let the m × n matrix A be partitioned into the mi × nj blocks Aij and p × q matrix B into the pk × qℓ blocks Bkl, with of course Σi mi = m, Σj nj = n, Σk pk = p and Σℓ qℓ = q.
+
+
+=== Tracy–Singh product ===
+The Tracy–Singh product is defined as
+
+𝐀∘𝐁=(𝐀ij∘𝐁)ij=((𝐀ij⊗𝐁kl)kl)ij
+which means that the (ij)-th subblock of the mp × nq product A ∘ B is the mi p × nj q matrix Aij ∘ B, of which the (kℓ)-th subblock equals the mi pk × nj qℓ matrix Aij ⊗ Bkℓ. Essentially the Tracy–Singh product is the pairwise Kronecker product for each pair of partitions in the two matrices.
+For example, if A and B both are 2 × 2 partitioned matrices e.g.:
+
+𝐀=[𝐀11𝐀12𝐀21𝐀22]=[123456789],𝐁=[𝐁11𝐁12𝐁21𝐁22]=[147258369],
+we get:
+
+𝐀∘𝐁=[𝐀11∘𝐁𝐀12∘𝐁𝐀21∘𝐁𝐀22∘𝐁]=[𝐀11⊗𝐁11𝐀11⊗𝐁12𝐀12⊗𝐁11𝐀12⊗𝐁12𝐀11⊗𝐁21𝐀11⊗𝐁22𝐀12⊗𝐁21𝐀12⊗𝐁22𝐀21⊗𝐁11𝐀21⊗𝐁12𝐀22⊗𝐁11𝐀22⊗𝐁12𝐀21⊗𝐁21𝐀21⊗𝐁22𝐀22⊗𝐁21𝐀22⊗𝐁22]=[1247814312214516282035624422458101661524366912189182781020322540123048121524363045183654782849325693663141635564064184572212442634872275481].
+
+
+=== Khatri–Rao product ===
+
+Block Kronecker product
+Column-wise Khatri–Rao product
+
+
+=== Face-splitting product ===
+
+Mixed-products properties
+
+𝐀⊗(𝐁∙𝐂)=(𝐀⊗𝐁)∙𝐂,
+where ∙ denotes the Face-splitting product.
+
+(𝐀∙𝐁)(𝐂⊗𝐃)=(𝐀𝐂)∙(𝐁𝐃),
+Similarly:
+
+(𝐀∙𝐋)(𝐁⊗𝐌)⋯(𝐂⊗𝐒)=(𝐀𝐁⋯𝐂)∙(𝐋𝐌⋯𝐒),
+𝐜𝖳∙𝐝𝖳=𝐜𝖳⊗𝐝𝖳,
+where 𝐜 and 𝐝 are vectors,
+
+(𝐀∙𝐁)(𝐜⊗𝐝)=(𝐀𝐜)∘(𝐁𝐝),
+where 𝐜 and 𝐝 are vectors, and ∘ denotes the Hadamard product.
+Similarly:
+
+(𝐀∙𝐁)(𝐌𝐍𝐜⊗𝐐𝐏𝐝)=(𝐀𝐌𝐍𝐜)∘(𝐁𝐐𝐏𝐝),
+ℱ(C(1)x⋆C(2)y)=(ℱC(1)∙ℱC(2))(x⊗y)=ℱC(1)x∘ℱC(2)y,
+where ⋆ is vector convolution and ℱ is the Fourier transform matrix (this result is an evolving of count sketch properties),
+
+(𝐀∙𝐋)(𝐁⊗𝐌)⋯(𝐂⊗𝐒)(𝐊∗𝐓)=(𝐀𝐁⋅𝐂𝐊)∘(𝐋𝐌⋯𝐒𝐓),
+where ∗ denotes the column-wise Khatri–Rao product.
+Similarly:
+
+(𝐀∙𝐋)(𝐁⊗𝐌)⋯(𝐂⊗𝐒)(c⊗d)=(𝐀𝐁⋯𝐂𝐜)∘(𝐋𝐌⋯𝐒𝐝),
+(𝐀∙𝐋)(𝐁⊗𝐌)⋯(𝐂⊗𝐒)(𝐏𝐜⊗𝐐𝐝)=(𝐀𝐁⋯𝐂𝐏𝐜)∘(𝐋𝐌⋯𝐒𝐐𝐝),
+where 𝐜 and 𝐝 are vectors.

@@ -1,0 +1,21 @@
+In Euclidean geometry, the butterfly theorem is a classical result which can be stated as follows:
+Let M be the midpoint of a chord PQ of a circle, through which two other chords AB and CD are drawn; AD and BC intersect chord PQ at X and Y correspondingly. Then M is the midpoint of XY.
+
+
+== Proof ==
+
+A formal proof of the theorem is as follows:
+Let the perpendiculars XX′  and XX″ be dropped from the point X on the straight lines AM and DM respectively. Similarly, let YY′ and YY″ be dropped from the point Y perpendicular to the straight lines BM and CM respectively.
+△MXX′∼△MYY′,∴MX‾MY‾=XX′‾YY′‾.△MXX″∼△MYY″,∴MX‾MY‾=XX″‾YY″‾.△AXX′∼△CYY″,∴XX′‾YY″‾=AX‾CY‾.△DXX″∼△BYY′,∴XX″‾YY′‾=DX‾BY‾.
+From the preceding equations and the intersecting chords theorem, it can be seen that
+(MX‾MY‾)2=XX′‾YY′‾⋅XX″‾YY″‾,=AX‾⋅DX‾CY‾⋅BY‾,=PX‾⋅QX‾PY‾⋅QY‾,=(PM‾−XM‾)⋅(MQ‾+XM‾)(PM‾+MY‾)⋅(QM‾−MY‾),=PM‾2−MX‾2PM‾2−MY‾2,
+since PM = MQ. Thus,
+MX‾2MY‾2=PM‾2−MX‾2PM‾2−MY‾2.
+Cross-multiplying the latter equation and cancelling out common terms,
+MX‾2⋅PM‾2−MX‾2⋅MY‾2=MY‾2⋅PM‾2−MX‾2⋅MY‾2,⇒MX‾2⋅PM‾2=MY‾2⋅PM‾2,⇒MX‾2=MY‾2,⇒MX‾=MY‾.
+Thus, M is the midpoint of XY.
+Other proofs exist, including one using projective geometry.
+
+
+== History ==
+Proving the butterfly theorem was posed as a problem by William Wallace in The Gentleman's Mathematical Companion (1803). Three solutions were published in 1804, and in 1805 Sir William Herschel posed the question again in a letter to Wallace. Reverend Thomas Scurr asked the same question again in 1814 in the Gentleman's Diary or Mathematical Repository.

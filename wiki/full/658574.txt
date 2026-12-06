@@ -1,0 +1,390 @@
+In mathematics, the Hermite polynomials are a classical orthogonal polynomial sequence.
+The polynomials arise in:
+
+signal processing as Hermitian wavelets for wavelet transform analysis
+probability, such as the Edgeworth series, as well as in connection with Brownian motion;
+combinatorics, as an example of an Appell sequence, obeying the umbral calculus;
+numerical analysis as Gaussian quadrature;
+physics, where they give rise to the eigenstates of the quantum harmonic oscillator; and they also occur in some cases of the heat equation (when the term xux is present);
+systems theory in connection with nonlinear operations on Gaussian noise.
+random matrix theory in Gaussian ensembles.
+Hermite polynomials were defined by Pierre-Simon Laplace in 1810, though in scarcely recognizable form, and studied in detail by Pafnuty Chebyshev in 1859. Chebyshev's work was overlooked, and they were named later after Charles Hermite, who wrote on the polynomials in 1864, describing them as new. They were not new, although Hermite was the first to define the multidimensional polynomials.
+
+
+== History ==
+The polynomials arose in probability theory half a century before the work of Charles Hermite, after whom they are named. They first appear in a memoir by Pierre-Simon Laplace of 1810, printed the following year, on definite integrals and their application to probability. There Laplace obtained a second-order partial differential equation, now recognized as the Fokker–Planck equation of the one-dimensional Ornstein–Uhlenbeck process, and found solutions of it as expansions in the polynomials. The equation arose from an urn model of diffusion, the Bernoulli–Laplace model. Laplace's reasoning was not rigorous, but it can be justified by the modern theory of weak convergence of stochastic processes.
+A detailed study of the polynomials was published in 1859 by Pafnuty Chebyshev. The general theory of orthogonal polynomials stems from Chebyshev's work of 1858 on continued fractions, and the families later named after Hermite, Laguerre and Gegenbauer are special cases of it.
+Hermite's own study followed in 1864, in two notes in the Comptes rendus of the French Academy of Sciences titled "On a new series expansion of functions". In the 1860s he also introduced polynomials of the same kind in n variables. These n-dimensional Hermite polynomials form a biorthogonal system, and they were later studied in detail in a monograph by Paul Appell and Joseph Kampé de Fériet. The polynomials in one variable came to be called Hermite polynomials, or Chebyshev–Hermite polynomials. Some authors, following the statistician Maurice Kendall, give the double name to the polynomials orthogonal with respect to the standard normal density; in this usage the name Hermite polynomials is kept for those with weight function e−x2.
+
+
+== Definition ==
+Like the other classical orthogonal polynomials, the Hermite polynomials can be defined from several different starting points. Noting from the outset that there are two different standardizations in common use, one convenient method is as follows:
+
+The "probabilist's Hermite polynomials" are given by Hen(x)=(−1)nex22dndxne−x22,
+while the "physicist's Hermite polynomials" are given by Hn(x)=(−1)nex2dndxne−x2.
+These equations have the form of a Rodrigues' formula and can also be written as,
+Hen(x)=(x−ddx)n⋅1,Hn(x)=(2x−ddx)n⋅1.
+The two definitions are a rescaling of each other:
+Hn(x)=2n2Hen(2x),Hen(x)=2−n2Hn(x2).
+These are Hermite polynomial sequences of different variances; see the material on variances below.
+The notation He and H is that used in the standard references.
+The polynomials Hen are sometimes denoted by Hn, especially in probability theory, because
+12πe−x22
+is the probability density function for the normal distribution with expected value 0 and standard deviation 1. The probabilist's Hermite polynomials are also called the monic Hermite polynomials, because they are monic.
+
+The first eleven probabilist's Hermite polynomials are: He0(x)=1,He1(x)=x,He2(x)=x2−1,He3(x)=x3−3x,He4(x)=x4−6x2+3,He5(x)=x5−10x3+15x,He6(x)=x6−15x4+45x2−15,He7(x)=x7−21x5+105x3−105x,He8(x)=x8−28x6+210x4−420x2+105,He9(x)=x9−36x7+378x5−1260x3+945x,He10(x)=x10−45x8+630x6−3150x4+4725x2−945.
+The first eleven physicist's Hermite polynomials are: H0(x)=1,H1(x)=2x,H2(x)=4x2−2,H3(x)=8x3−12x,H4(x)=16x4−48x2+12,H5(x)=32x5−160x3+120x,H6(x)=64x6−480x4+720x2−120,H7(x)=128x7−1344x5+3360x3−1680x,H8(x)=256x8−3584x6+13440x4−13440x2+1680,H9(x)=512x9−9216x7+48384x5−80640x3+30240x,H10(x)=1024x10−23040x8+161280x6−403200x4+302400x2−30240.
+
+
+== Properties ==
+The nth-order Hermite polynomial is a polynomial of degree n. The probabilist's version Hen has leading coefficient 1, while the physicist's version Hn has leading coefficient 2n.
+
+
+=== Symmetry ===
+From the Rodrigues formulae given above, we can see that Hn(x) and Hen(x) are even or odd functions, with the same parity as n:
+Hn(−x)=(−1)nHn(x),Hen(−x)=(−1)nHen(x).
+
+
+=== Orthogonality ===
+Hn(x) and Hen(x) are nth-degree polynomials for n = 0, 1, 2, 3,.... These polynomials are orthogonal with respect to the weight function (measure)
+w(x)=e−x22(for He⁡) or w(x)=e−x2(for H).
+That is, we have
+∫−∞∞Hm(x)Hn(x)w(x)dx=0for all m≠n.
+Furthermore,
+∫−∞∞Hm(x)Hn(x)e−x2dx=π2nn!δnm,
+and
+∫−∞∞Hem(x)Hen(x)e−x22dx=2πn!δnm,
+where δnm 
+is the Kronecker delta.
+The probabilist polynomials are thus orthogonal with respect to the standard normal probability density function.
+
+
+=== Completeness ===
+The Hermite polynomials (probabilist's or physicist's) form an orthogonal basis of the Hilbert space of functions satisfying
+∫−∞∞|f(x)|2w(x)dx<∞,
+in which the inner product is given by the integral
+⟨f,g⟩=∫−∞∞f(x)g(x)‾w(x)dx
+including the Gaussian weight function w(x) defined in the preceding section.
+An orthogonal basis for L2(R, w(x) dx) is a complete orthogonal system. For an orthogonal system, completeness is equivalent to the fact that the 0 function is the only function f ∈ L2(R, w(x) dx) orthogonal to all functions in the system.
+Since the linear span of Hermite polynomials is the space of all polynomials, one has to show (in physicist case) that if f satisfies
+∫−∞∞f(x)xne−x2dx=0
+for every n ≥ 0, then f = 0.
+One possible way to do this is to appreciate that the entire function
+F(z)=∫−∞∞f(x)ezx−x2dx=∑n=0∞znn!∫f(x)xne−x2dx=0
+vanishes identically. The fact then that F(it) = 0 for every real t means that the Fourier transform of f(x)e−x2 is 0, hence f is 0 almost everywhere. Variants of the above completeness proof apply to other weights with exponential decay.
+In the Hermite case, it is also possible to prove an explicit identity that implies completeness (see section on the Completeness relation below).
+An equivalent formulation of the fact that Hermite polynomials are an orthogonal basis for L2(R, w(x) dx) consists in introducing Hermite functions (see below), and in saying that the Hermite functions are an orthonormal basis for L2(R).
+
+
+=== Hermite's differential equation ===
+The probabilist's Hermite polynomials are solutions of the Sturm–Liouville differential equation
+(e−12x2u′)′+λe−12x2u=0,
+where λ is a constant. Imposing the boundary condition that u should be polynomially bounded at infinity, the equation has solutions only if λ is a non-negative integer, and the solution is uniquely given by u(x)=C1Heλ(x), where C1 denotes a constant.
+Rewriting the differential equation as an eigenvalue problem
+L[u]=u″−xu′=−λu,
+the Hermite polynomials Heλ(x) may be understood as eigenfunctions of the differential operator L[u] . This eigenvalue problem is called the Hermite equation, although the term is also used for the closely related equation
+u″−2xu′=−2λu. 
+whose solution is uniquely given in terms of physicist's Hermite polynomials in the form u(x)=C1Hλ(x), where C1 denotes a constant, after imposing the boundary condition that u should be polynomially bounded at infinity.
+The general solutions to the above second-order differential equations are in fact linear combinations of both Hermite polynomials and confluent hypergeometric functions of the first kind. For example, for the physicist's Hermite equation
+u″−2xu′+2λu=0,
+the general solution takes the form
+u(x)=C1Hλ(x)+C2hλ(x),
+where C1 and C2 are constants, Hλ(x) are physicist's Hermite polynomials (of the first kind), and  hλ(x) are physicist's Hermite functions (of the second kind). The latter functions are compactly represented as hλ(x)=1F1(−λ2;12;x2) where  1F1(a;b;z) are Confluent hypergeometric functions of the first kind. The conventional Hermite polynomials may also be expressed in terms of confluent hypergeometric functions, see below.
+With more general boundary conditions, the Hermite polynomials can be generalized to obtain more general analytic functions for complex-valued λ. An explicit formula of Hermite polynomials in terms of contour integrals (Courant & Hilbert 1989) is also possible.
+
+
+=== Recurrence relation ===
+The sequence of probabilist's Hermite polynomials also satisfies the recurrence relation
+Hen+1(x)=xHen(x)−Hen′(x).
+Individual coefficients are related by the following recursion formula:
+an+1,k={−(k+1)an,k+1k=0,an,k−1−(k+1)an,k+1k>0, 
+and a0,0 = 1, a1,0 = 0, a1,1 = 1.
+For the physicist's polynomials, assuming 
+Hn(x)=∑k=0nan,kxk,
+we have
+Hn+1(x)=2xHn(x)−Hn′(x).
+Individual coefficients are related by the following recursion formula:
+an+1,k={−an,k+1k=0,2an,k−1−(k+1)an,k+1k>0,
+and a0,0 = 1, a1,0 = 0, a1,1 = 2.
+The Hermite polynomials constitute an Appell sequence, i.e., they are a polynomial sequence satisfying the identity
+Hen′(x)=nHen−1(x),Hn′(x)=2nHn−1(x).
+An integral recurrence that is deduced and demonstrated in  is as follows:
+Hen+1(x)=(n+1)∫0xHen(t)dt−He'n(0),
+Hn+1(x)=2(n+1)∫0xHn(t)dt−H'n(0).
+Equivalently, by Taylor-expanding,
+Hen(x+y)=∑k=0n(nk)xn−kHek(y)=2−n2∑k=0n(nk)Hen−k(x2)Hek(y2),Hn(x+y)=∑k=0n(nk)Hk(x)(2y)n−k=2−n2⋅∑k=0n(nk)Hn−k(x2)Hk(y2).
+These umbral identities are self-evident and included in the differential operator representation detailed below, 
+Hen(x)=e−D22xn,Hn(x)=2ne−D24xn.
+In consequence, for the mth derivatives the following relations hold:
+Hen(m)(x)=n!(n−m)!Hen−m(x)=m!(nm)Hen−m(x),Hn(m)(x)=2mn!(n−m)!Hn−m(x)=2mm!(nm)Hn−m(x).
+It follows that the Hermite polynomials also satisfy the recurrence relation
+Hen+1(x)=xHen(x)−nHen−1(x),Hn+1(x)=2xHn(x)−2nHn−1(x).
+These last relations, together with the initial polynomials H0(x) and H1(x), can be used in practice to compute the polynomials quickly.
+Turán's inequalities are
+𝐻n(x)2−𝐻n−1(x)𝐻n+1(x)=(n−1)!∑i=0n−12n−ii!𝐻i(x)2>0.
+Moreover, the following multiplication theorem holds:
+Hn(γx)=∑i=0⌊n2⌋γn−2i(γ2−1)i(n2i)(2i)!i!Hn−2i(x),Hen(γx)=∑i=0⌊n2⌋γn−2i(γ2−1)i(n2i)(2i)!i!2−iHen−2i(x).
+
+
+=== Explicit expression ===
+The physicist's Hermite polynomials can be written explicitly as
+Hn(x)={n!∑l=0n2(−1)n2−l(2l)!(n2−l)!(2x)2lfor even n,n!∑l=0n−12(−1)n−12−l(2l+1)!(n−12−l)!(2x)2l+1for odd n.
+These two equations may be combined into one using the floor function:
+Hn(x)=n!∑m=0⌊n2⌋(−1)mm!(n−2m)!(2x)n−2m.
+The probabilist's Hermite polynomials He have similar formulas, which may be obtained from these by replacing the power of 2x with the corresponding power of √2 x and multiplying the entire sum by 2−⁠n/2⁠:
+Hen(x)=n!∑m=0⌊n2⌋(−1)mm!(n−2m)!xn−2m2m.
+
+
+=== Inverse explicit expression ===
+The inverse of the above explicit expressions, that is, those for monomials in terms of probabilist's Hermite polynomials He are
+xn=n!∑m=0⌊n2⌋12mm!(n−2m)!Hen−2m(x).
+The corresponding expressions for the physicist's Hermite polynomials H follow directly by properly scaling this:
+xn=n!2n∑m=0⌊n2⌋1m!(n−2m)!Hn−2m(x).
+
+
+=== Generating function ===
+The Hermite polynomials are given by the exponential generating function
+ext−12t2=∑n=0∞Hen(x)tnn!,e2xt−t2=∑n=0∞Hn(x)tnn!.
+This equality is valid for all complex values of x and t, and can be obtained by writing the Taylor expansion at x of the entire function z → e−z2 (in the physicist's case). One can also derive the (physicist's) generating function by using Cauchy's integral formula to write the Hermite polynomials as
+Hn(x)=(−1)nex2dndxne−x2=(−1)nex2n!2πi∮γe−z2(z−x)n+1dz.
+Using this in the sum 
+∑n=0∞Hn(x)tnn!, 
+one can evaluate the remaining integral using the calculus of residues and arrive at the desired generating function.
+A slight generalization statese2xt−t2Hk(x−t)=∑n=0∞Hn+k(x)tnn!
+
+
+=== Expected values ===
+If X is a random variable with a normal distribution with standard deviation 1 and expected value μ, then
+𝔼⁡[Hen(X)]=μn.
+The moments of the standard normal (with expected value zero) may be read off directly from the relation for even indices:
+𝔼⁡[X2n]=(−1)nHe2n(0)=(2n−1)!!,
+where (2n − 1)!! is the double factorial. Note that the above expression is a special case of the representation of the probabilist's Hermite polynomials as a Gaussian integral (or equivalently, a  Gaussian expectation) with a standard Gaussian random variable Z∼𝒩(0,1) of mean 0 and variance 1::
+Hen(x)=12π∫−∞∞(x+iz)ne−z22dz=𝔼[(x+iZ)n].
+
+
+=== Integral representations ===
+From the generating-function representation above, we see that the Hermite polynomials have a representation in terms of a contour integral, as
+Hen(x)=n!2πi∮Cetx−t22tn+1dt,Hn(x)=n!2πi∮Ce2tx−t2tn+1dt,
+with the contour encircling the origin.
+Using the Fourier transform of the gaussian e−x2=1π∫e−t2+2ixtdt, we haveHn(x)=(−1)nex2dndxne−x2=(−2i)nex2π∫tne−t2+2ixtdtHen(x)=(−i)nex2/22π∫tne−t2/2+ixtdt.
+
+
+=== Other properties ===
+The discriminant is expressed as a hyperfactorial:
+Disc⁡(Hn)=232n(n−1)∏j=1njjDisc⁡(Hen)=∏j=1njj
+The addition theorem, or the summation theorem, states that(∑k=1rak2)n2n!Hn(∑k=1rakxk∑k=1rak2)=∑m1+m2+…+mr=n,mi≥0∏k=1r{akmkmk!Hmk(xk)}for any nonzero vector a1:r.
+The multiplication theorem states thatHn(λx)=λn∑ℓ=0⌊n/2⌋(−n)2ℓℓ!(1−λ−2)ℓHn−2ℓ(x)for any nonzero λ.
+Feldheim formula1aπ∫−∞+∞e−x2aHm(x+yλ)Hn(x+zμ)dx=(1−aλ2)m2(1−aμ2)n2∑r=0min⁡(m,n)r!(mr)(nr)(2a(λ2−a)(μ2−a))rHm−r(yλ2−a)Hn−r(zμ2−a)where a∈ℂ has a positive real part. As a special case,1π∫−∞+∞e−t2Hm(tsin⁡θ+vcos⁡θ)Hn(tcos⁡θ−vsin⁡θ)dt=(−1)ncosmθsinnθHm+n(v)
+
+
+=== Asymptotics ===
+As n → ∞,
+e−x22⋅Hn(x)∼2nπΓ(n+12)cos⁡(x2n−nπ2)For certain cases concerning a wider range of evaluation, it is necessary to include a factor for changing amplitude:
+e−x22⋅Hn(x)∼2nπΓ(n+12)cos⁡(x2n−nπ2)(1−x22n+1)−14=Γ(n+1)Γ(n2+1)cos⁡(x2n−nπ2)(1−x22n+1)−14,
+which, using Stirling's approximation, can be further simplified, in the limit, to
+e−x22⋅Hn(x)∼(2ne)n22cos⁡(x2n−nπ2)(1−x22n+1)−14.This expansion is needed to resolve the wavefunction of a quantum harmonic oscillator such that it agrees with the classical approximation in the limit of the correspondence principle. The term (1−x22n+1)−12 corresponds to the probability of finding a classical particle in a potential well of shape V(x)=12x2 at location x, if its total energy is n+12. This is a general method in semiclassical analysis. The semiclassical approximation breaks down near ±2n+1, the location where the classical particle would be turned back. This is a fold catastrophe, at which point the Airy function is needed.
+A better approximation, which accounts for the variation in frequency, is given by
+e−x22⋅Hn(x)∼(2ne)n22cos⁡(x2n+1−x23−nπ2)(1−x22n+1)−14.
+The Plancherel–Rotach asymptotics method, applied to Hermite polynomials, takes into account the uneven spacing of the zeros near the edges. It makes use of the substitution 
+x=2n+1cos⁡(φ),0<ε≤φ≤π−ε, 
+with which one has the uniform approximation
+e−x22⋅Hn(x)=2n2+14n!(πn)−14(sin⁡φ)−12⋅(sin⁡(3π4+(n2+14)(sin⁡2φ−2φ))+O(n−1)).
+Similar approximations hold for the monotonic and transition regions. Specifically, if 
+x=2n+1cosh⁡(φ),0<ε≤φ≤ω<∞, 
+then
+e−x22⋅Hn(x)=2n2−34n!(πn)−14(sinh⁡φ)−12⋅e(n2+14)(2φ−sinh⁡2φ)(1+O(n−1)),
+while for x=2n+1+t with t complex and bounded, the approximation is
+e−x22⋅Hn(x)=π142n2+14n!n−112(Ai⁡(212n16t)+O(n−23)),
+where Ai is the Airy function of the first kind.
+
+
+=== Special values ===
+The physicist's Hermite polynomials evaluated at zero argument Hn(0) are called Hermite numbers.
+Hn(0)={0for odd n,(−2)n2(n−1)!!for even n,
+which satisfy the recursion relation Hn(0) = −2(n − 1)Hn − 2(0). Equivalently, H2n(0)=(−2)n(2n−1)!!.
+In terms of the probabilist's polynomials this translates to
+Hen(0)={0for odd n,(−1)n2(n−1)!!for even n.
+
+
+=== Kibble–Slepian formula ===
+Let M be a real n×n symmetric matrix, then the Kibble–Slepian formula states thatdet⁡(I+M)−12exTM(I+M)−1x=∑K[∏1≤i≤j≤n(Mij/2)kijkij!]2−tr(K)Hk1(x1)⋯Hkn(xn) where ∑K is the n(n+1)2-fold summation over all n×n symmetric matrices with non-negative integer entries, tr(K) is the trace of K, and ki is defined as kii+∑j=1nkij. This gives Mehler's formula when M=[0uu0].
+Equivalently stated, if T is a positive semidefinite matrix, then set M=−T(I+T)−1, we have M(I+M)−1=−T, so e−xTTx=det⁡(I+T)−12∑K[∏1≤i≤j≤n(Mij/2)kijkij!]2−tr(K)Hk1(x1)…Hkn(xn)Equivalently stated in a form closer to the boson quantum mechanics of the harmonic oscillator:π−n/4det⁡(I+M)−12e−12xT(I−M)(I+M)−1x=∑K[∏1≤i≤j≤nMijkij/kij!][∏1≤i≤nki!]1/22−tr⁡Kψk1(x1)⋯ψkn(xn). where each ψn(x) is the n-th eigenfunction of the harmonic oscillator, defined as ψn(x):=12nn!(1π)14e−12x2Hn(x)The Kibble–Slepian formula was proposed by Kibble in 1945 and proven by Slepian in 1972 using Fourier analysis. Foata gave a combinatorial proof while Louck gave a proof via boson quantum mechanics. It has a generalization for complex-argument Hermite polynomials.
+
+
+=== Zeroes ===
+Let xn,1>⋯>xn,n be the roots of Hn in descending order. Let am be the m-th zero of the Airy function Ai⁡(x) in descending order: 0>a1>a2>⋯. By the symmetry of Hn, we need only consider the positive half of its roots.
+We have(2n+1)12>xn,1>xn,2>⋯>xn,⌊n/2⌋>0. For each m, asymptotically at n→∞,xn,m=(2n+1)12+2−13(2n+1)−16am+ϵn,m, where ϵn,m=O(n−56), and ϵn,m<0.
+See also, and the formulas involving the zeroes of Laguerre polynomials.
+Let Fn(t):=1n#{i:xn,i≤t} be the cumulative distribution function for the roots of Hn, then we have the semicircle lawlimn→∞Fn(2nt)=2π∫−1t1−s2dst∈(−1,+1) The Stieltjes relation states that−xn,i+∑1≤j≤n,i≠j1xn,i−xn,j=0 and can be physically interpreted as the equilibrium position of n particles on a line, such that each particle i is attracted to the origin by a linear force −xn,i, and repelled by each other particle j by a reciprocal force 1xn,i−xn,j. This can be constructed by confining n positively charged particles in ℝ2 to the real line, and connecting each particle to the origin by a spring. This is also called the electrostatic model, and relates to the Coulomb gas interpretation of the eigenvalues of gaussian ensembles.
+As the zeroes specify the polynomial up to scaling, the Stieltjes relation provides an alternative way to uniquely characterize the Hermite polynomials.
+Similarly, we have∑ixn,i2=∑1≤i≤nn∑1≤j≤n,i≠j1(xn,i−xn,j)2xn,i=∑1≤j≤n,i≠j1xn,i−xn,j2n−2−xn,i23=∑1≤j≤n,i≠j1(xn,i−xn,j)212xn,i=∑1≤j≤n,i≠j1(xn,i−xn,j)3
+
+
+== Relations to other functions ==
+
+
+=== Laguerre polynomials ===
+The Hermite polynomials can be expressed as a special case of the Laguerre polynomials:
+H2n(x)=(−4)nn!Ln(−12)(x2)=4nn!∑k=0n(−1)n−k(n−12n−k)x2kk!,H2n+1(x)=2(−4)nn!xLn(12)(x2)=2⋅4nn!∑k=0n(−1)n−k(n+12n−k)x2k+1k!.
+
+
+=== Hypergeometric functions ===
+The physicist's Hermite polynomials can be expressed as a special case of the parabolic cylinder functions:
+Hn(x)=2nU(−12n,12,x2)
+in the right half-plane, where U(a, b, z) is Tricomi's confluent hypergeometric function. Similarly,
+H2n(x)=(−1)n(2n)!n!1F1(−n,12;x2),H2n+1(x)=(−1)n(2n+1)!n!2x1F1(−n,32;x2),
+where 1F1(a, b; z) = M(a, b; z) is Kummer's confluent hypergeometric function.He2n(x)=(−1)n(2n−1)!!1F1(−n,12;x22),He2n+1(x)=(−1)n(2n+1)!!x1F1(−n,32;x22).There is alsoHn(x)=(2x)n2F0(−12n,−12n+12−;−1x2).
+
+
+=== Limit relations ===
+The Hermite polynomials can be obtained as the limit of various other polynomials.
+As a limit of Jacobi polynomials:limα→∞α−12nPn(α,α)(α−12x)=Hn(x)2nn!. As a limit of ultraspherical polynomials:limλ→∞λ−12nCn(λ)(λ−12x)=Hn(x)n!. As a limit of associated Laguerre polynomials:limα→∞(2α)12nLn(α)((2α)12x+α)=(−1)nn!Hn(x).
+
+
+== Hermite polynomial expansion ==
+Similar to Taylor expansion, some functions are expressible as an infinite sum of Hermite polynomials. Specifically, if ∫e−x2f(x)2dx<∞, then it has an expansion in the physicist's Hermite polynomials.
+For f that does not grow too fast, it has Hermite expansion f(x)=∑k𝔼X∼𝒩(0,1)[f(k)(X)]k!Hek(x).
+Given such f, the partial sums of the Hermite expansion of f converges to in the Lp norm if and only if 4/3<p<4.xn=n!2n∑k=0⌊n/2⌋1k!(n−2k)!Hn−2k(x)=n!∑k=0⌊n/2⌋1k!2k(n−2k)!Hen−2k(x),n∈ℤ+.eax=ea2/4∑n≥0ann!2nHn(x),a∈ℂ,x∈ℝ.e−a2x2=∑n≥0(−1)na2nn!(1+a2)n+1/222nH2n(x).erf⁡(x)=2π∫0xe−t2 dt=12π∑k≥0(−1)kk!(2k+1)23kH2k+1(x).cosh⁡(ax)=ea2/2∑m=0∞a2m(2m)!He2m(x),sinh⁡(ax)=ea2/2∑m=0∞a2m+1(2m+1)!He2m+1(x)cos⁡(ax)=e−a2/2∑m=0∞(−1)ma2m(2m)!He2m(x),sin⁡(ax)=e−a2/2∑m=0∞(−1)ma2m+1(2m+1)!He2m+1(x)δ=12π∑k=0∞(−1)k(2k)!!He2k1x>0=12He0+12π∑k=0∞(−1)k(2k)!!(2k+1)He2k+1The probabilist's Hermite expansion for the power functions are the same as the power expansions for the probabilist's Hermite polynomials, except with positive signs. For example:He3(x)=x3−3x,x3=He3(x)+3He1(x)
+
+
+== Differential-operator representation ==
+The probabilist's Hermite polynomials satisfy the identity Hen(x)=e−D22xn, where D represents differentiation with respect to x, and the exponential is interpreted by expanding it as a power series. There are no delicate questions of convergence of this series when it operates on polynomials, since all but finitely many terms vanish.
+Since the power-series coefficients of the exponential are well known, and higher-order derivatives of the monomial xn can be written down explicitly, this differential-operator representation gives rise to a concrete formula for the coefficients of Hn that can be used to quickly compute these polynomials.
+Since the formal expression for the Weierstrass transform W is eD2, we see that the Weierstrass transform of (√2)nHen(⁠x/√2⁠) is xn. Essentially the Weierstrass transform thus turns a series of Hermite polynomials into a corresponding Maclaurin series.
+The existence of some formal power series g(D) with nonzero constant coefficient, such that Hen(x) = g(D)xn, is another equivalent to the statement that these polynomials form an Appell sequence. Since they are an Appell sequence, they are a fortiori a Sheffer sequence.
+
+
+== Generalizations ==
+
+
+=== Variance ===
+The probabilist's Hermite polynomials defined above are orthogonal with respect to the standard normal probability distribution, whose density function is
+12πe−x22,
+which has expected value 0 and variance 1.
+Scaling, one may analogously speak of generalized Hermite polynomials
+Hen[α](x)
+of variance α, where α is any positive number. These are then orthogonal with respect to the normal probability distribution whose density function is
+12παe−x22α.
+They are given by
+Hen[α](x)=αn2Hen(xα)=(α2)n2Hn(x2α)=e−αD22(xn).
+Now, if 
+Hen[α](x)=∑k=0nhn,k[α]xk,
+then the polynomial sequence whose nth term is
+(Hen[α]∘He[β])(x)≡∑k=0nhn,k[α]Hek[β](x)
+is called the umbral composition of the two polynomial sequences. It can be shown to satisfy the identities
+(Hen[α]∘He[β])(x)=Hen[α+β](x)
+and
+Hen[α+β](x+y)=∑k=0n(nk)Hek[α](x)Hen−k[β](y).
+The last identity is expressed by saying that this parameterized family of polynomial sequences is known as a cross-sequence. (See the above section on Appell sequences and on the differential-operator representation, which leads to a ready derivation of it. This binomial type identity, for α = β = ⁠1/2⁠, has already been encountered in the above section on #Recursion relations.)
+
+
+=== "Negative variance" ===
+Since polynomial sequences form a group under the operation of umbral composition, one may denote by
+Hen[−α](x)
+the sequence that is inverse to the one similarly denoted, but without the minus sign, and thus speak of Hermite polynomials of negative variance. For α > 0, the coefficients of Hen[−α](x) are just the absolute values of the corresponding coefficients of Hen[α](x).
+These arise as moments of normal probability distributions: The nth moment of the normal distribution with expected value μ and variance σ2 is
+E[Xn]=Hen[−σ2](μ),
+where X is a random variable with the specified normal distribution. A special case of the cross-sequence identity then says that
+∑k=0n(nk)Hek[α](x)Hen−k[−α](y)=Hen[0](x+y)=(x+y)n.
+
+
+== Hermite functions ==
+
+
+=== Definition ===
+One can define the Hermite functions (often called Hermite-Gaussian functions) from the physicist's polynomials:
+ψn(x)=(2nn!π)−12e−x22Hn(x)=(−1)n(2nn!π)−12ex22dndxne−x2.
+Thus, 
+2(n+1)  ψn+1(x)=(x−ddx)ψn(x).
+Since these functions contain the square root of the weight function and have been scaled appropriately, they are orthonormal:
+∫−∞∞ψn(x)ψm(x)dx=δnm,
+and they form an orthonormal basis of L2(R). This fact is equivalent to the corresponding statement for Hermite polynomials (see above).
+The Hermite functions are closely related to the Whittaker function (Whittaker & Watson 1996) Dn(z):
+Dn(z)=(n!π)12ψn(z2)=(−1)nez24dndzne−z22
+and thereby to other parabolic cylinder functions.
+The Hermite functions satisfy the differential equation
+ψn″(x)+(2n+1−x2)ψn(x)=0.
+This equation is equivalent to the Schrödinger equation for a harmonic oscillator in quantum mechanics, so these functions are the eigenfunctions.
+
+ψ0(x)=π−14e−12x2,ψ1(x)=2π−14xe−12x2,ψ2(x)=(2π14)−1(2x2−1)e−12x2,ψ3(x)=(3π14)−1(2x3−3x)e−12x2,ψ4(x)=(26π14)−1(4x4−12x2+3)e−12x2,ψ5(x)=(215π14)−1(4x5−20x3+15x)e−12x2.
+
+
+=== Recursion relation ===
+Following recursion relations of Hermite polynomials, the Hermite functions obey
+ψn′(x)=n2ψn−1(x)−n+12ψn+1(x)
+and
+xψn(x)=n2ψn−1(x)+n+12ψn+1(x).
+Extending the first relation to the arbitrary mth derivatives for any positive integer m leads to
+ψn(m)(x)=∑k=0m(mk)(−1)k2m−k2n!(n−m+k)!ψn−m+k(x)Hek(x).
+This formula can be used in connection with the recurrence relations for Hen and ψn to calculate any derivative of the Hermite functions efficiently.
+
+
+=== Cramér's inequality ===
+For real x, the Hermite functions satisfy the following bound due to Harald Cramér and Jack Indritz:
+|ψn(x)|≤π−14.
+
+
+=== As eigenfunctions of the Fourier transform ===
+The Hermite functions ψn(x) are a set of eigenfunctions of the continuous Fourier transform F. To see this, take the physicist's version of the generating function and multiply by e−⁠1/2⁠x2. This gives
+e−12x2+2xt−t2=∑n=0∞e−12x2Hn(x)tnn!.
+The Fourier transform of the left side is given by
+ℱ{e−12x2+2xt−t2}(k)=12π∫−∞∞e−ixke−12x2+2xt−t2dx=e−12k2−2kit+t2=∑n=0∞e−12k2Hn(k)(−it)nn!.
+The Fourier transform of the right side is given by
+ℱ{∑n=0∞e−12x2Hn(x)tnn!}=∑n=0∞ℱ{e−12x2Hn(x)}tnn!.
+Equating like powers of t in the transformed versions of the left and right sides finally yields
+ℱ{e−12x2Hn(x)}=(−i)ne−12k2Hn(k).
+The Hermite functions ψn(x) are thus an orthonormal basis of L2(R), which diagonalizes the Fourier transform operator. In short, we have:12π∫e−ikxψn(x)dx=(−i)nψn(k),12π∫e+ikxψn(k)dk=inψn(x)
+
+
+=== Wigner distribution functions ===
+The Wigner distribution function of the nth-order Hermite function is related to the nth-order Laguerre polynomial. The Laguerre polynomials are 
+Ln(x):=∑k=0n(nk)(−1)kk!xk,
+leading to the oscillator Laguerre functions
+ln(x):=e−x2Ln(x).
+For all natural integers n, one can prove that that
+Wψn(t,f)=2(−1)nln(4π(t2+f2)),
+where the Wigner distribution of a function ψ ∈ L2(R, C) is defined as
+Wψ(t,f)=∫−∞∞ψ(t+τ2)ψ(t−τ2)∗e−2πiτfdτ.
+This is a fundamental result for the quantum harmonic oscillator discovered by Hip Groenewold in 1946 in his PhD thesis. It is the standard paradigm of quantum mechanics in phase space.
+There are further relations between the two families of polynomials.
+
+
+=== Partial overlap integrals ===
+It can be shown that the overlap between two different Hermite functions (k≠ℓ) over a given interval has the exact result:
+∫x1x2ψk(x)ψℓ(x)dx=12(ℓ−k)(ψk′(x2)ψℓ(x2)−ψℓ′(x2)ψk(x2)−ψk′(x1)ψℓ(x1)+ψℓ′(x1)ψk(x1)).
+
+
+=== Combinatorial interpretation of coefficients ===
+In the Hermite polynomial Hen(x) of variance 1, the absolute value of the coefficient of xk is the number of (unordered) partitions of an n-element set into k singletons and ⁠n − k/2⁠ (unordered) pairs. Equivalently, it is the number of involutions of an n-element set with precisely k fixed points, or in other words, the number of matchings in the complete graph on n vertices that leave k vertices uncovered (indeed, the Hermite polynomials are the matching polynomials of these graphs). The sum of the absolute values of the coefficients gives the total number of partitions into singletons and pairs, the so-called telephone numbers
+
+1, 1, 2, 4, 10, 26, 76, 232, 764, 2620, 9496,... (sequence A000085 in the OEIS).
+This combinatorial interpretation can be related to complete exponential Bell polynomials as
+Hen(x)=Bn(x,−1,0,…,0),
+where xi = 0 for all i > 2.
+These numbers may also be expressed as a special value of the Hermite polynomials:
+T(n)=Hen(i)in.
+
+
+=== Completeness relation ===
+The Christoffel–Darboux formula for Hermite polynomials reads
+∑k=0nHk(x)Hk(y)k!2k=1n!2n+1Hn(y)Hn+1(x)−Hn(x)Hn+1(y)x−y.
+Moreover, the following completeness identity for the above Hermite functions holds in the sense of distributions:
+∑n=0∞ψn(x)ψn(y)=δ(x−y),
+where δ is the Dirac delta function, ψn the Hermite functions, and δ(x − y) represents the Lebesgue measure on the line y = x in R2, normalized so that its projection on the horizontal axis is the usual Lebesgue measure.
+This distributional identity follows Wiener (1958) by taking u → 1 in Mehler's formula, valid when −1 < u < 1:
+E(x,y;u):=∑n=0∞unψn(x)ψn(y)=1π(1−u2)exp⁡(−1−u1+u(x+y)24−1+u1−u(x−y)24),
+which is often stated equivalently as a separable kernel,
+∑n=0∞Hn(x)Hn(y)n!(u2)n=11−u2e2u1+uxy−u21−u2(x−y)2.
+The function (x, y) → E(x, y; u) is the bivariate Gaussian probability density on R2, which is, when u is close to 1, very concentrated around the line y = x, and very spread out on that line. It follows that
+∑n=0∞un⟨f,ψn⟩⟨ψn,g⟩=∬E(x,y;u)f(x)g(y)‾dxdy→∫f(x)g(x)‾dx=⟨f,g⟩
+when f and g are continuous and compactly supported.
+This yields that f can be expressed in Hermite functions as the sum of a series of vectors in L2(R), namely,
+f=∑n=0∞⟨f,ψn⟩ψn.
+In order to prove the above equality for E(x,y;u), the Fourier transform of Gaussian functions is used repeatedly:
+ρπe−ρ2x24=∫eisx−s2ρ2dsfor ρ>0.
+The Hermite polynomial is then represented as
+Hn(x)=(−1)nex2dndxn(12π∫eisx−s24ds)=(−1)nex212π∫(is)neisx−s24ds.
+With this representation for Hn(x) and Hn(y), it is evident that
+E(x,y;u)=∑n=0∞un2nn!πHn(x)Hn(y)e−x2+y22=ex2+y224ππ∬(∑n=0∞12nn!(−ust)n)eisx+ity−s24−t24dsdt=ex2+y224ππ∬e−ust2eisx+ity−s24−t24dsdt,
+and this yields the desired resolution of the identity result, using again the Fourier transform of Gaussian kernels under the substitution
+s=σ+τ2,t=σ−τ2.
