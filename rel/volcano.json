@@ -181,7 +181,7 @@
 "1638549":[["geo","volcano",1638549,"Morne Diablotins",0],["geo","volcano",1535776,"Morne Watt",2],["arch","heritage",629436,"Morne Trois Pitons National Park",2]],
 "1518286":[["geo","volcano",1518286,"Pico Basilé",0],["geo","volcano",190562,"Mount Cameroon",1],["geo","landform",1322134,"Gulf",1]],
 "422737":[["geo","volcano",422737,"Pomerape",0],["geo","volcano",255010,"Parinacota",2]],
-"48784":[["geo","volcano",48784,"Tolbachik",0],["geo","mineral",425639,"Cotunnite",2],["geo","mineral",1070610,"Alarsite",2],["geo","mineral",3905932,"Piypite",2],["geo","mineral",4006570,"Urusovite",2],["geo","mineral",3699575,"Cuprospinel",2],["geo","mineral",3612663,"Native aluminium",2]],
+"48784":[["geo","volcano",48784,"Tolbachik",0],["trades","material",3612663,"Native aluminium",2],["geo","mineral",425639,"Cotunnite",2],["geo","mineral",1070610,"Alarsite",2],["geo","mineral",3905932,"Piypite",2],["geo","mineral",4006570,"Urusovite",2],["geo","mineral",3699575,"Cuprospinel",2]],
 "2729991":[["geo","volcano",2729991,"Lewotobi",0],["geo","volcano",2597888,"Ilimuda",2]],
 "1478283":[["geo","volcano",1478283,"Maat Mons",0],["geo","volcano",2043117,"Ozza Mons",2]],
 "1269774":[["geo","volcano",1269774,"Mount Liamuiga",0]],

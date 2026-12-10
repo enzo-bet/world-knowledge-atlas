@@ -131,7 +131,7 @@
 "1444264":[["geo","landform",878223,"Highland",1],["myth","creature",1503117,"Morag",2]],
 "384811":[["geo","mineral",415984,"Antarcticite",2]],
 "1291135":[["arch","heritage",11812902,"Serengeti National Park",1],["history","explorer",79021,"Oscar Baumann",2]],
-"577250":[["arch","material",13085,"Sandstone",1],["geo","rock",13085,"Sandstone",1]],
+"577250":[["arch","material",13085,"Sandstone",1],["geo","rock",13085,"Sandstone",1],["trades","material",13085,"Sandstone",1]],
 "14515":[["media","singer",9358,"Friedrich Nietzsche",1],["music","composer",9358,"Friedrich Nietzsche",1]],
 "1142015":[["geo","volcano",422713,"Licancabur",1],["geo","volcano",337644,"Acamarachi",1],["politics","intorg",1065,"United Nations",1],["geo","volcano",2933191,"Caichinque",2],["geo","volcano",1130319,"Chiliques",2],["geo","volcano",2997213,"Cordón de Puntas Negras",2],["geo","volcano",2982330,"Colachi",2],["geo","volcano",3528545,"Tilocálar",2],["geo","crater",639122,"Monturaqui",2]],
 "14638420":[["geo","eruption",23578835,"946 eruption of Mount Paektu",2]],
